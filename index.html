@@ -7386,13 +7386,13 @@ function dvAll(){
 }
 // Tâche sélectionnée pour l'enregistrement (DV.sel = 'id|i' ou 'u|son' pour débloquer un son)
 function dvCurrent(){
-  if(DV.sel && DV.sel.startsWith('u|')){ const n = DV.sel.slice(2); return myJardin()[n] ? null : { unlock:n, texte:'Débloquer le son ' + n, bpm:SON_BPM[S.level] || 80, id:'u_' + n, i:0 }; }
+  if(DV.sel && DV.sel.startsWith('u|')){ const n = DV.sel.slice(2); return myJardin()[n] ? null : { unlock:n, texte:'Débloquer le son ' + n, bpm:null, id:'u_' + n, i:0 }; }
   const all = dvAll(), opts = [];
   all.forEach(dv => dvTasks(dv).forEach((t, i) => { if(t.type === 'tabata') return; const st = taskStatus(dv, i).k; if(st !== 'ok' && st !== 'lock') opts.push({ dv, t, i }); }));
   const rank = o => { const k = taskStatus(o.dv, o.i).k; return k === 'attente' ? 1 : 0; }; // d'abord ce qui n'est pas encore envoyé
   const pick = opts.find(o => o.dv.id + '|' + o.i === DV.sel) || opts.slice().sort((a, b) => rank(a) - rank(b))[0];
   if(!pick) return null;
-  return { dv:pick.dv, task:pick.t, i:pick.i, id:pick.dv.id, texte:(pick.dv.texte ? pick.dv.texte + ' · ' : '') + tLabel(pick.t, S.level), bpm:dvTempo(pick.dv, pick.i, pick.t), bpmDemande:dvBaseBpm(pick.t, tLv(pick.dv, pick.i, pick.t)), lvl:tLv(pick.dv, pick.i, pick.t), perso:!!pick.dv.perso, son:pick.t.type === 'son' ? pick.t.son : '', kind:pick.t.type };
+  return { dv:pick.dv, task:pick.t, i:pick.i, id:pick.dv.id, texte:(pick.dv.texte ? pick.dv.texte + ' · ' : '') + tLabel(pick.t, S.level), bpm:pick.t.type === 'son' ? null : dvTempo(pick.dv, pick.i, pick.t), bpmDemande:pick.t.type === 'son' ? null : dvBaseBpm(pick.t, tLv(pick.dv, pick.i, pick.t)), lvl:tLv(pick.dv, pick.i, pick.t), perso:!!pick.dv.perso, son:pick.t.type === 'son' ? pick.t.son : '', kind:pick.t.type };
 }
 function dvStatus(cur){ return cur && cur.dv ? taskStatus(cur.dv, cur.i) : { k:'afaire' }; }
 // Clic pendant l'enregistrement (joué par le haut-parleur : le prof l'entend dans l'enregistrement)
@@ -7442,7 +7442,7 @@ function phPatHTML(ph, l, j){ const g = fitGrid(phSrc(ph, l), phMes(ph), phDiv(p
   for(let r = 0; r < g.tok.length; r += per){ const beats = []; for(let b = r; b < r + per; b += g.div) beats.push(`<span class="dvbeat">${g.tok.slice(b, b + g.div).map(x => x === '.' ? '<span class="dvsil">·</span>' : `<span class="dvtk" style="--c:${colorOf(x) || '#9bb'}">${esc(x)}</span>`).join('')}</span>`); rows.push(`<div class="dvmes">${beats.join('')}</div>`); }
   return `<div class="dvphr">${j != null ? `<span class="dvphn">${j + 1}</span>` : ''}<div class="dvmesl">${rows.join('')}</div></div>`; }
 function dvTaskHTML(dv, t, i){
-  const lv = tLv(dv, i, t), st = taskStatus(dv, i), lab = ST_LAB[st.k] || ['', ''], bpm = tBpm(t, lv), sel = DV.cur && DV.cur.dv && DV.cur.id === dv.id && DV.cur.i === i;
+  const lv = tLv(dv, i, t), st = taskStatus(dv, i), lab = ST_LAB[st.k] || ['', ''], bpm = t.type === 'son' ? 0 : tBpm(t, lv), sel = DV.cur && DV.cur.dv && DV.cur.id === dv.id && DV.cur.i === i;
   const tempoUI = t.type !== 'tabata' && st.k !== 'ok' && st.k !== 'lock' && dvBaseBpm(t, lv) ? dvTempoHTML(dv, i, t) : '';
   let body = '';
   if(t.type === 'son') body = `${tagHTML(t.son || '?')}${bpm ? ` <span class="ctag">🥁 ${bpm} BPM</span>` : ''}`;
@@ -7465,7 +7465,7 @@ function dvTaskHTML(dv, t, i){
     ${st.d && (st.k === 'ok' || st.k === 'refaire') ? ptagsStuHTML(st.d) : ''}
     ${st.k === 'attente' ? '<div class="small muted">Tu peux encore renvoyer une meilleure version si tu veux.</div>' : ''}
     ${acts.length ? `<div class="row" style="gap:6px">${acts.join('')}</div>` : ''}
-    ${sel && st.k !== 'ok' && st.k !== 'lock' && t.type !== 'tabata' ? `<div class="dvrec inl"><div class="small"><b>🎤 À toi : enregistre ce devoir</b></div>${dvRecInner()}</div>` : ''}</div>`;
+    ${sel && st.k !== 'ok' && st.k !== 'lock' && t.type !== 'tabata' ? `<div class="dvrec inl"><div class="small"><b>🎤 À toi : enregistre ce devoir</b></div>${t.type === 'son' ? '<div class="small muted">Pas de clic : fais juste ton son, seul, une fois ou quelques fois, tranquillement. Pas d\'enchaînement avec d\'autres sons.</div>' : ''}${dvRecInner()}</div>` : ''}</div>`;
 }
 function dvTempoHTML(dv, i, t){
   const b = dvBaseBpm(t, tLv(dv, i, t)), v = dvTempo(dv, i, t), key = esc(dv.id + '|' + i), rec = DV.rec && DV.rec.state === 'recording';
@@ -7521,7 +7521,7 @@ function dvRender(){
   const canRec = !!DV.cur || !all.length;
   // l'enregistreur s'affiche SOUS la tâche choisie ; ici seulement pour débloquer un son ou s'enregistrer sans devoir
   el.innerHTML = `<div class="row"><div class="h2" style="margin:0">🎧 Mes devoirs</div><span class="sp"></span>${iBtn('devoirsEleve')}</div>
-    ${canRec && (!DV.cur || !DV.cur.dv) ? `<div class="dvrec">${DV.cur ? `<div class="small"><b>🎤 ${DV.cur.unlock ? '🔓 ' : ''}${esc(DV.cur.texte)}</b>${DV.cur.bpm ? ' · ' + DV.cur.bpm + ' BPM' : ''}</div>` : ''}${dvRecInner()}</div>` : ''}
+    ${canRec && (!DV.cur || !DV.cur.dv) ? `<div class="dvrec">${DV.cur ? `<div class="small"><b>🎤 ${DV.cur.unlock ? '🔓 ' : ''}${esc(DV.cur.texte)}</b>${DV.cur.bpm ? ' · ' + DV.cur.bpm + ' BPM' : ''}</div>${DV.cur.unlock || DV.cur.kind === 'son' ? '<div class="small muted">Pas de clic : fais juste ton son, seul, une fois ou quelques fois, tranquillement. Pas d\'enchaînement avec d\'autres sons.</div>' : ''}` : ''}${dvRecInner()}</div>` : ''}
     ${dvCurHTML()}
     ${list.length ? `<div class="sec dark" style="margin-top:8px">📈 Mes progrès <span class="lock">tous mes enregistrements, rangés par son, du premier au dernier</span></div>${dvGroups(list).map((G0, n) => `<details class="dvgrp"${n === 0 ? ' open' : ''}><summary>${dvGroupHead(G0)}</summary>${G0.l.map(([id, d]) => dvRecRow(id, d)).join('')}</details>`).join('')}` : ''}`;
   homeBadges();
