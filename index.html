@@ -7404,7 +7404,7 @@ function dvAll(){
 function dvCurrent(){
   if(DV.sel && DV.sel.startsWith('u|')){ const n = DV.sel.slice(2); return myJardin()[n] ? null : { unlock:n, texte:'Débloquer le son ' + n, bpm:null, id:'u_' + n, i:0 }; }
   const all = dvAll(), opts = [];
-  all.forEach(dv => dvTasks(dv).forEach((t, i) => { if(t.type === 'tabata') return; const st = taskStatus(dv, i).k; if(st !== 'ok' && st !== 'lock') opts.push({ dv, t, i }); }));
+  all.forEach(dv => dvTasks(dv).forEach((t, i) => { if(t.type === 'tabata') return; const st = taskStatus(dv, i).k; if(st !== 'ok' && st !== 'lock' && st !== 'attente') opts.push({ dv, t, i }); }));
   const rank = o => { const k = taskStatus(o.dv, o.i).k; return k === 'attente' ? 1 : 0; }; // d'abord ce qui n'est pas encore envoyé
   const pick = opts.find(o => o.dv.id + '|' + o.i === DV.sel) || opts.filter(o => o.dv.id + '|' + o.i !== DV.justSent).sort((a, b) => rank(a) - rank(b))[0];
   if(!pick) return null;
@@ -7457,7 +7457,10 @@ function patHTML(p){ return `<div class="dvpat">${parseGrid(p).map(x => x === '.
 function phPatHTML(ph, l, j){ const g = fitGrid(phSrc(ph, l), phMes(ph), phDiv(ph)), per = 4 * g.div, rows = [];
   for(let r = 0; r < g.tok.length; r += per){ const beats = []; for(let b = r; b < r + per; b += g.div) beats.push(`<span class="dvbeat">${g.tok.slice(b, b + g.div).map(x => x === '.' ? '<span class="dvsil">·</span>' : `<span class="dvtk" style="--c:${colorOf(x) || '#9bb'}">${esc(x)}</span>`).join('')}</span>`); rows.push(`<div class="dvmes">${beats.join('')}</div>`); }
   return `<div class="dvphr">${j != null ? `<span class="dvphn">${j + 1}</span>` : ''}<div class="dvmesl">${rows.join('')}</div></div>`; }
+// v2.87 : une tâche faite ou envoyée disparaît de l'écran de l'élève (le prof garde le suivi ; l'envoi reste dans « Mes progrès »)
+const dvGone = (dv, i) => { const k = taskStatus(dv, i).k; return k === 'ok' || k === 'attente'; };
 function dvTaskHTML(dv, t, i){
+  if(dvGone(dv, i)) return '';
   const lv = tLv(dv, i, t), st = taskStatus(dv, i), lab = ST_LAB[st.k] || ['', ''], bpm = t.type === 'son' ? 0 : tBpm(t, lv), sel = DV.cur && DV.cur.dv && DV.cur.id === dv.id && DV.cur.i === i;
   const tempoUI = t.type !== 'tabata' && t.type !== 'son' && st.k !== 'ok' && st.k !== 'lock' && dvBaseBpm(t, lv) ? dvTempoHTML(dv, i, t) : '';
   let body = '';
@@ -7507,6 +7510,7 @@ document.addEventListener('click', e => {
   dvRender();
 });
 function dvCardHTML(dv){
+  if(dvTasks(dv).length && dvTasks(dv).every((t, i) => dvGone(dv, i))) return '';
   const ts = dvTasks(dv), done = dvDone(dv), L = LVL[S.level] || LVL[1];
   return `<div class="dvcur${done ? ' ok' : ''}"><div class="row" style="gap:6px"><b>${dv.perso ? '⭐ Devoir rien que pour toi' : '📝 Devoir du cours'}</b><span class="sp"></span>${done ? '<span class="dvst ok">✅ Réussi !</span>' : `<span class="lvtag" style="--c:${L.c};--t:${LVL_INK}">${esc(lvlName(S.level))}</span>`}</div>
     ${dv.texte ? `<div class="dvtxt">${esc(dv.texte)}</div>` : ''}${!dv.perso && (dv.cours || dv.clsNom) ? `<div class="small muted">${(HOME.mine || []).length > 1 && dv.clsNom ? '🏫 ' + esc(dv.clsNom) + ' · ' : ''}${dv.cours ? `Cours « ${esc(dv.cours)} »` : ''}</div>` : ''}
@@ -7516,7 +7520,7 @@ function dvCardHTML(dv){
 }
 function dvCurHTML(){
   const l = dvAll(); if(!l.length) return '<div class="muted small">Pas de devoir pour l\'instant. Tu peux quand même t\'enregistrer (60 s max) : ton prof écoute et valide.</div>';
-  return l.map(dvCardHTML).join('');
+  return l.map(dvCardHTML).join('') || '<div class="small"><b>Devoir envoyé.</b> Ton prof va l\'écouter. Le prochain devoir arrive au prochain cours.</div>';
 }
 function dvRecInner(){
   const rec = DV.rec && DV.rec.state === 'recording';
