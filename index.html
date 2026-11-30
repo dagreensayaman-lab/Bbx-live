@@ -5619,7 +5619,7 @@ function jardinHTML(jd, editable, code, list){
    L'élève peut réenregistrer le son seul plus tard (15 s max) : solo/{code}/jaud/{son}/{id} = { id, t, jour, dur }, audio dans devoirsAudio.
    Pour ne pas en garder 36 : un enregistrement tous les 3 mois par son (côté prof, une nouvelle validation dans les 3 mois remplace la précédente).
    « Le son » = une seule frappe, découpée et mixée (jrClip), rangée à côté (clip) ; l'enregistrement complet reste écoutable.
-   Avant la v2.87, le dernier envoi validé du son est retrouvé dans les devoirs. */
+   Les envois du son déjà validés avant la v2.87 sont repris depuis les devoirs (un tous les 3 mois au plus). */
 const JR_GAP = 90 * 864e5, JR_MAX = 15;
 // Le son seul : dans l'enregistrement (le son joué plusieurs fois), on garde la frappe la plus propre
 // (attaque nette, pas saturée, pas de clic dessus, pas d'autre son dans la queue, niveau proche des autres),
@@ -5681,8 +5681,9 @@ function jrList(code, n){
   const { jd, so, dv } = jrSrc(code), out = [], seen = new Set();
   const add = (x, src) => { if(!x || !x.id || seen.has(x.id)) return; seen.add(x.id); out.push({ ...x, src }); };
   Object.values(((jd[n] || {}).hist) || {}).forEach(x => add(x, 'prof'));
-  if(!out.length){ const l = Object.entries(dv || {}).filter(([id, d]) => jrIsolated(d) && d.son === n && d.statut === 'ok').sort((a, b) => (b[1].vu || b[1].t || 0) - (a[1].vu || a[1].t || 0));
-    if(l.length){ const [id, d] = l[0]; add({ id, t:d.vu || d.t || 0, jour:d.jour, dur:d.dur, bpm:d.bpm, par:d.prof }, 'prof'); } }
+  // envois du son déjà validés (avant la v2.87 ou remplacés) : on les reprend, un tous les 3 mois au plus
+  Object.entries(dv || {}).filter(([id, d]) => jrIsolated(d) && d.son === n && d.statut === 'ok').map(([id, d]) => ({ id, t:d.vu || d.t || 0, jour:d.jour, dur:d.dur, bpm:d.bpm, par:d.prof })).sort((a, b) => b.t - a.t)
+    .forEach(x => { if(!out.some(y => y.id === x.id || Math.abs((y.t || 0) - x.t) < JR_GAP)) add(x, 'prof'); });
   Object.values((((so || {}).jaud) || {})[n] || {}).forEach(x => add(x, 'eleve'));
   return out.sort((a, b) => (b.t || 0) - (a.t || 0));
 }
