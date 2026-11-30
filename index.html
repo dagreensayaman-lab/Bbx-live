@@ -5693,14 +5693,14 @@ function jrStage(l, k){ const m = l.map((x, i) => [x, i]).filter(([x]) => (x.eta
 // Prochain réenregistrement possible (élève) : 3 mois après le dernier enregistrement gardé
 const jrNext = l => l.length ? (l[0].t || 0) + JR_GAP : 0;
 // Le prof valide un envoi « son » : on le range sur le son (une validation dans les 3 mois remplace la précédente)
-async function jrKeep(k, d, id, etat){
-  if(!jrIsolated(d)) return;
-  const r = G('jardin/' + k + '/' + d.son + '/hist'), h = (await r.once('value')).val() || {}, now = Date.now(); etat = etat || 'fleur';
+async function jrKeep(k, d, id, etat, db, par){
+  if(!jrIsolated(d)) return; const R = p => db ? db.ref(p) : G(p);
+  const r = R('jardin/' + k + '/' + d.son + '/hist'), h = (await r.once('value')).val() || {}, now = Date.now(); etat = etat || 'fleur';
   const mine = Object.entries(h).find(([, x]) => x && x.id === id); if(mine){ if((mine[1].etat || 'fleur') !== etat) await r.child(mine[0] + '/etat').set(etat); return; } // même envoi revalidé à un autre stade
   const same = Object.entries(h).filter(([, x]) => x && (x.etat || 'fleur') === etat).sort((a, b) => (b[1].t || 0) - (a[1].t || 0))[0]; // un par stade tous les 3 mois
   if(same && etat === 'graine' && now - (same[1].t || 0) < JR_GAP) return; // graine : on garde le son du début
-  let clip = null; try{ const src = (await G('devoirsAudio/' + id).once('value')).val(), c = src && await jrClip(src, d.son); if(c && c.length < 900000){ clip = 'c' + id; await G('devoirsAudio/' + clip).set(c); AUDC[clip] = c; } }catch(err){ console.warn('son seul', err); }
-  const e = clean({ id, clip, etat, t:now, jour:d.jour || dayKey(), dur:d.dur || null, bpm:d.bpm || null, par:profName() });
+  let clip = null; try{ const src = (await R('devoirsAudio/' + id).once('value')).val(), c = src && await jrClip(src, d.son); if(c && c.length < 900000){ clip = 'c' + id; await R('devoirsAudio/' + clip).set(c); AUDC[clip] = c; } }catch(err){ console.warn('son seul', err); }
+  const e = clean({ id, clip, etat, t:now, jour:d.jour || dayKey(), dur:d.dur || null, bpm:d.bpm || null, par:par || profName() });
   if(same && now - (same[1].t || 0) < JR_GAP) await r.child(same[0]).set(e); else await r.child(id).set(e);
 }
 const JR = { code:'', n:'', rec:null, chunks:[], blob:null, url:'', dur:0, t0:0, timer:0, busy:false };
@@ -7244,13 +7244,29 @@ async function dvSend(){
   if(!DV.blob) return;
   const data = await blobToDataURL(DV.blob);
   if(data.length > 900000){ toast('Enregistrement trop long, fais plus court'); return; }
-  const id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), dur = DV.dur || 0;
+  const id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), dur = DV.dur || 0, key = DV.cur && DV.cur.dv ? DV.cur.id + '|' + DV.cur.i : '';
   try{
     await Sync.db.ref('devoirsAudio/' + id).set(data);
-    await Sync.db.ref('devoirs/' + CODE + '/' + id).set(clean({ t:Date.now(), jour:dayKey(), statut:'attente', consigne:DV.consigne || '', nom:S.name, dur, did:(DV.cur || {}).id || null, tid:(DV.cur || {}).i || 0, kind:(DV.cur || {}).unlock ? 'deblocage' : ((DV.cur || {}).kind || null), bpm:(DV.cur || {}).bpm || null, bpmDemande:DV.cur && DV.cur.bpmDemande && DV.cur.bpmDemande !== DV.cur.bpm ? DV.cur.bpmDemande : undefined, lvl:(DV.cur || {}).lvl || S.level, perso:(DV.cur || {}).perso || null, son:(DV.cur || {}).unlock || (DV.cur || {}).son || null, pat:(DV.cur || {}).kind === 'pattern' && DV.cur.task ? tPhs(DV.cur.task).map(ph => ({ div:phDiv(ph), mes:phMes(ph), tok:fitGrid(phSrc(ph, DV.cur.lvl || S.level), phMes(ph), phDiv(ph)).tok.join(' ') })) : null, ana:DV.ana && !DV.ana.err ? DV.ana : null }));
+    const rec = clean({ t:Date.now(), jour:dayKey(), statut:'attente', consigne:DV.consigne || '', nom:S.name, dur, did:(DV.cur || {}).id || null, tid:(DV.cur || {}).i || 0, kind:(DV.cur || {}).unlock ? 'deblocage' : ((DV.cur || {}).kind || null), bpm:(DV.cur || {}).bpm || null, bpmDemande:DV.cur && DV.cur.bpmDemande && DV.cur.bpmDemande !== DV.cur.bpm ? DV.cur.bpmDemande : undefined, lvl:(DV.cur || {}).lvl || S.level, perso:(DV.cur || {}).perso || null, son:(DV.cur || {}).unlock || (DV.cur || {}).son || null, pat:(DV.cur || {}).kind === 'pattern' && DV.cur.task ? tPhs(DV.cur.task).map(ph => ({ div:phDiv(ph), mes:phMes(ph), tok:fitGrid(phSrc(ph, DV.cur.lvl || S.level), phMes(ph), phDiv(ph)).tok.join(' ') })) : null, ana:DV.ana && !DV.ana.err ? DV.ana : null });
+    await Sync.db.ref('devoirs/' + CODE + '/' + id).set(rec);
+    // v2.87 : espace élève du prof → il valide lui-même (personne d'autre ne voit ses envois)
+    const selfOk = typeof SELF !== 'undefined' && SELF.db ? await dvSelfValidate(id, rec) : false;
     if(DV.sel && DV.sel.startsWith('u|')) DV.sel = '';
-    DV.blob = null; DV.ana = null; toast('Devoir envoyé à ton prof !'); await dvLoad(); dvRender();
+    if(key){ DV.justSent = key; if(DV.sel === key) DV.sel = ''; } // v2.87 : la tâche envoyée se referme (plus de « Enregistrer » qui revient)
+    DV.blob = null; DV.ana = null; toast(selfOk ? 'Envoyé et validé (ton espace de prof)' : 'Devoir envoyé à ton prof !'); await dvLoad(); dvRender();
   }catch(e){ toast('Erreur : ' + (e.code || e.message)); }
+}
+// Espace élève du prof : l'envoi est validé tout de suite (avec son compte prof) ; un son va dans son jardin avec son enregistrement
+async function dvSelfValidate(id, d){
+  try{
+    const db = SELF.db, me = (S.name || 'Moi'); let etat = null;
+    if(d.son){ const jr = db.ref('jardin/' + CODE + '/' + d.son), jc = (await jr.once('value')).val() || {};
+      etat = d.kind === 'deblocage' ? (jc.etat && jc.etat !== 'graine' ? jc.etat : 'pousse') : (jc.etat || 'pousse');
+      const v = clean({ ...jc, etat, par:me, jour:dayKey(), cours:d.kind === 'deblocage' ? 'Débloqué par enregistrement' : jc.cours }); await jr.set(v); HOME.jardin = { ...(HOME.jardin || {}), [d.son]:v }; }
+    await db.ref('devoirs/' + CODE + '/' + id).set(clean({ ...d, statut:'ok', prof:me, vu:Date.now(), etat }));
+    if(d.son){ try{ await jrKeep(CODE, d, id, etat, db, me); HOME.jardin[d.son] = (await db.ref('jardin/' + CODE + '/' + d.son).once('value')).val() || HOME.jardin[d.son]; }catch(e){ console.warn('jardin enregistrement', e); } }
+    return true;
+  }catch(e){ console.warn('validation espace prof', e); return false; }
 }
 async function dvLoad(){
   try{ DV.list = (await Sync.db.ref('devoirs/' + CODE).once('value')).val() || {}; }catch(e){ DV.list = {}; }
@@ -7390,7 +7406,7 @@ function dvCurrent(){
   const all = dvAll(), opts = [];
   all.forEach(dv => dvTasks(dv).forEach((t, i) => { if(t.type === 'tabata') return; const st = taskStatus(dv, i).k; if(st !== 'ok' && st !== 'lock') opts.push({ dv, t, i }); }));
   const rank = o => { const k = taskStatus(o.dv, o.i).k; return k === 'attente' ? 1 : 0; }; // d'abord ce qui n'est pas encore envoyé
-  const pick = opts.find(o => o.dv.id + '|' + o.i === DV.sel) || opts.slice().sort((a, b) => rank(a) - rank(b))[0];
+  const pick = opts.find(o => o.dv.id + '|' + o.i === DV.sel) || opts.filter(o => o.dv.id + '|' + o.i !== DV.justSent).sort((a, b) => rank(a) - rank(b))[0];
   if(!pick) return null;
   return { dv:pick.dv, task:pick.t, i:pick.i, id:pick.dv.id, texte:(pick.dv.texte ? pick.dv.texte + ' · ' : '') + tLabel(pick.t, S.level), bpm:pick.t.type === 'son' ? null : dvTempo(pick.dv, pick.i, pick.t), bpmDemande:pick.t.type === 'son' ? null : dvBaseBpm(pick.t, tLv(pick.dv, pick.i, pick.t)), lvl:tLv(pick.dv, pick.i, pick.t), perso:!!pick.dv.perso, son:pick.t.type === 'son' ? pick.t.son : '', kind:pick.t.type };
 }
@@ -7443,7 +7459,7 @@ function phPatHTML(ph, l, j){ const g = fitGrid(phSrc(ph, l), phMes(ph), phDiv(p
   return `<div class="dvphr">${j != null ? `<span class="dvphn">${j + 1}</span>` : ''}<div class="dvmesl">${rows.join('')}</div></div>`; }
 function dvTaskHTML(dv, t, i){
   const lv = tLv(dv, i, t), st = taskStatus(dv, i), lab = ST_LAB[st.k] || ['', ''], bpm = t.type === 'son' ? 0 : tBpm(t, lv), sel = DV.cur && DV.cur.dv && DV.cur.id === dv.id && DV.cur.i === i;
-  const tempoUI = t.type !== 'tabata' && st.k !== 'ok' && st.k !== 'lock' && dvBaseBpm(t, lv) ? dvTempoHTML(dv, i, t) : '';
+  const tempoUI = t.type !== 'tabata' && t.type !== 'son' && st.k !== 'ok' && st.k !== 'lock' && dvBaseBpm(t, lv) ? dvTempoHTML(dv, i, t) : '';
   let body = '';
   if(t.type === 'son') body = `${tagHTML(t.son || '?')}${bpm ? ` <span class="ctag">🥁 ${bpm} BPM</span>` : ''}`;
   if(t.type === 'pattern') body = `${t.choix && st.k !== 'ok' ? `<div class="dvchoix"><span class="small"><b>Choisis ta version</b></span><div class="row lvtabs">${[1,2,3].map(l => `<button class="mini lvbtn${lv === l ? ' on' : ''}" style="--c:${LVL[l].c};--t:${LVL_INK}" data-dvlv="${esc(dv.id)}|${i}" data-l="${l}"${DV.rec && DV.rec.state === 'recording' ? ' disabled' : ''}>${lvlName(l)}</button>`).join('')}</div></div>` : ''}<div class="dvphs">${tPhs(t).map((ph, j, a) => phPatHTML(ph, lv, a.length > 1 ? j : null)).join('')}</div>${bpm ? `<span class="ctag">🥁 ${bpm} BPM</span>` : ''}`;
@@ -7455,7 +7471,7 @@ function dvTaskHTML(dv, t, i){
   else if(st.k !== 'ok'){
     if(t.type === 'tabata') acts.push(`<button class="mini b-pink" data-dvtab="${esc(dv.id)}|${i}">▶ Lancer ce Tabata</button>`);
     else { if(t.type === 'pattern') acts.push(`<button class="mini b-cyan" data-dvpat="${esc(dv.id)}|${i}">▶ S'entraîner</button>`);
-      acts.push(`<button class="mini${sel ? ' b-pink' : ''}" data-dvsel="${esc(dv.id)}|${i}">${sel ? '🎤 Tu enregistres celui-ci ↓' : '🎤 Enregistrer ce devoir'}</button>`); }
+      acts.push(`<button class="mini${sel ? ' b-pink' : ''}" data-dvsel="${esc(dv.id)}|${i}">${sel ? '🎤 Tu enregistres celui-ci ↓' : st.k === 'attente' ? 'Renvoyer une meilleure version' : '🎤 Enregistrer ce devoir'}</button>`); }
     if(st.d && st.d._id) acts.push(`<button class="mini b-ghost" data-dv="play" data-id="${esc(st.d._id)}">▶ Écouter mon envoi</button>${ryResumeHTML(st.d.ana, true)}`);
   }
   return `<div class="dvtask ${lab[1]}${sel ? ' sel' : ''}"><div class="row" style="gap:6px"><b>${DV_TYPES[t.type][0]} ${esc(DV_TYPES[t.type][1])}</b><span class="sp"></span><span class="dvst ${lab[1]}">${lab[0]}</span></div>
@@ -7463,7 +7479,7 @@ function dvTaskHTML(dv, t, i){
     <div class="row" style="gap:6px;flex-wrap:wrap">${body}</div>${tempoUI}
     ${st.d && (st.d.com || st.d.retour) && (st.k === 'ok' || st.k === 'refaire') ? `<div class="small row" style="gap:6px">${st.d.com ? `💬 <span class="rsmsg">« ${esc(st.d.com)} »</span>` : ''}${st.d.prof ? ' · ' + esc(st.d.prof) : ''}${st.d.retour ? `<button class="mini b-cyan" data-dv="play" data-ret="1" data-id="${esc(st.d.retour)}">🎧 Écoute le retour de ton prof</button>` : ''}</div>` : ''}
     ${st.d && (st.k === 'ok' || st.k === 'refaire') ? ptagsStuHTML(st.d) : ''}
-    ${st.k === 'attente' ? '<div class="small muted">Tu peux encore renvoyer une meilleure version si tu veux.</div>' : ''}
+    ${st.k === 'attente' ? `<div class="small"><b>Bien envoyé à ton prof</b>${st.d && st.d.t ? ' le ' + esc(fmtDay(dayKey(new Date(st.d.t)))) + ' à ' + new Date(st.d.t).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : ''}. Il va l'écouter.</div><div class="small muted">Tu peux encore renvoyer une meilleure version si tu veux.</div>` : ''}
     ${acts.length ? `<div class="row" style="gap:6px">${acts.join('')}</div>` : ''}
     ${sel && st.k !== 'ok' && st.k !== 'lock' && t.type !== 'tabata' ? `<div class="dvrec inl"><div class="small"><b>🎤 À toi : enregistre ce devoir</b></div>${t.type === 'son' ? '<div class="small muted">Pas de clic : fais juste ton son, seul, une fois ou quelques fois, tranquillement. Pas d\'enchaînement avec d\'autres sons.</div>' : ''}${dvRecInner()}</div>` : ''}</div>`;
 }
