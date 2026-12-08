@@ -1784,8 +1784,9 @@ function trackCode(code, nom){ if(!code || code === 'invité' || !(S.eleves || {
 function trackTick(){
   if(!IS_PROF || Sync.mode !== 'firebase' || !S.state) return;
   { const ck = csFresh(S.state.courseStart) ? String(S.state.courseStart) : '', kk = 'bbx-track-ck-' + ROOM, old = LS.get(kk, '');
-    if(ck && ck !== old){ LS.set(kk, ck); if(old){ const t0 = Date.now(); Object.values(TRACK).forEach(t => { t.ms = 0; t.first = t0; t.micro = t.main = t.ponct = t.n3 = false; t.lv0 = null; }); } } } // nouveau cours le même jour : on recompte le temps de présence
+    if(ck && ck !== old){ LS.set(kk, ck); { const t0 = Date.now(); Object.values(TRACK).forEach(t => { t.ms = 0; t.first = t0; t.micro = t.main = t.ponct = t.n3 = false; t.lv0 = null; }); } } } // nouveau cours le même jour : on recompte le temps de présence
   const started = csFresh(S.state.courseStart), nowT = Date.now(), step = Math.max(0, Math.min(15000, nowT - (trackTick.last || nowT - 10000))); trackTick.last = nowT; // temps réel écoulé depuis le dernier passage
+  if(!(typeof PL !== 'undefined' && PL.on) || !started || S.state.closed) return; // v2.90 : la présence ne compte que pendant un cours ouvert (« Ouvrir le cours »), jamais avant ni après
   (S.parts || []).forEach(p => { const t = trackCode(p.code, p.name); if(!t) return; t.ms += step; if(!started || nowT - S.state.courseStart < 180000) t.ponct = true; if(+p.level === 3) t.n3 = true; const lv = +p.level || 1; if(t.lv0 == null) t.lv0 = lv; t.lv = lv; });
   Object.keys(S.mains || {}).forEach(uid => { const p = (S.parts || []).find(x => x.id === uid); const t = p && trackCode(p.code, p.name); if(t) t.main = true; });
   LS.set(trackKey(), TRACK); clogNote(); suiviSave();
@@ -1832,6 +1833,7 @@ async function finalizeAttendance(rec){ // rec : cours retrouvé (le prof était
     if(!rec) trackTick();
     const TR = rec ? (rec.eleves || {}) : TRACK, vals = Object.values(TR);
     const ckNow = rec ? String(rec.ck) : (csFresh(S.state.courseStart) ? String(S.state.courseStart) : '');
+    if(!rec && (!ckNow || S.state.closed)){ toast('Cours pas ouvert : rien n\'est compté (ni présence, ni crédit, ni devoir)'); return false; } // v2.90 : sans « Ouvrir le cours », rien ne se décompte
     if(!vals.length){ if(ckNow) await suiviDone(ckNow, rec ? rec.day : dayKey(new Date(+ckNow)), {}); return true; }
     const start = rec ? +rec.ck : csFresh(S.state.courseStart) ? S.state.courseStart : Math.min(...vals.map(t => t.first));
     const half = Math.max(60000, (rec ? (rec.t || Date.now()) : Date.now()) - start) * .5, day = rec ? rec.day : dayKey();
@@ -1878,7 +1880,7 @@ function onStepSeen(){
   if(lastStepSeen !== null && st.step !== lastStepSeen){
     const step = plan.steps[st.step];
     if(step && step.type === 'fin' && ac && (IS_PROF ? S.profSound : S.sound)){ ensureAudio(); SND.fanfare(ac.currentTime + .05); }
-    if(step && step.type === 'fin' && IS_PROF) finalizeAttendance().then(function(ok){ if(ok && window.grindCours) window.grindCours(); }).catch(function(){});
+    if(step && step.type === 'fin' && IS_PROF && typeof PL !== 'undefined' && PL.on) finalizeAttendance().then(function(ok){ if(ok && window.grindCours) window.grindCours(); }).catch(function(){});
   }
   lastStepSeen = st.step;
 }
