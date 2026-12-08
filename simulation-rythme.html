@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation · Rythme ensemble</title>
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:system-ui, -apple-system, "Segoe UI", sans-serif; background:#12162b; color:#fff; height:100vh; display:flex; flex-direction:column; }
+  header{ padding:10px 16px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; border-bottom:1px solid #2a3157; }
+  header h1{ font-size:17px; margin:0; }
+  header ol{ margin:0; padding-left:18px; font-size:13px; line-height:1.5; color:#c9d0f0; columns:2; column-gap:28px; flex:1; min-width:420px; }
+  header button{ background:#2a3157; color:#fff; border:none; border-radius:8px; padding:8px 12px; font-size:13px; cursor:pointer; }
+  main{ flex:1; display:flex; min-height:0; }
+  section{ flex:1; display:flex; flex-direction:column; min-width:0; border-right:2px solid #2a3157; }
+  section:last-child{ border-right:none; }
+  section h2{ margin:0; padding:6px 12px; font-size:13px; letter-spacing:.06em; text-transform:uppercase; background:#1b2142; }
+  section.prof h2{ color:#ff8fb4; } section.eleve h2{ color:#7fdcff; }
+  iframe{ flex:1; border:none; width:100%; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Simulation : tu es le prof et l'élève</h1>
+  <ol>
+    <li>Mets un casque si tu peux (sinon le micro entend le clic).</li>
+    <li>À droite, l'élève entre dans le cours (prénom puis « Rejoindre le cours »).</li>
+    <li>À gauche (prof) : « Exemple » pour remplir la grille, puis « Qui ? » sur une ligne et choisis l'élève.</li>
+    <li>Prof : « Chacun enregistre sa partie ».</li>
+    <li>Élève : REC, fais ta ligne, puis Réécouter / Refaire / Valider.</li>
+    <li>Prof : la partie arrive, puis « Écouter tout le monde ensemble ».</li>
+  </ol>
+  <button id="reset">Tout recommencer</button>
+</header>
+<main>
+  <section class="prof"><h2>Toi, le prof</h2><iframe id="fprof" allow="microphone; autoplay"></iframe></section>
+  <section class="eleve"><h2>Toi, l'élève</h2><iframe id="feleve" allow="microphone; autoplay"></iframe></section>
+</main>
+<script>
+// Base de données en mémoire, partagée par les deux fenêtres (rien n'est envoyé en ligne)
+window.SIMU = {
+  v:{}, subs:[],
+  get(path){ return path.split('/').filter(Boolean).reduce((a, k) => a == null ? null : a[k], this.v) ?? null; },
+  set(path, val){
+    const ks = path.split('/').filter(Boolean); let o = this.v;
+    ks.slice(0, -1).forEach(k => o = o[k] = (o[k] && typeof o[k] === 'object') ? o[k] : {});
+    if(val == null) delete o[ks[ks.length - 1]]; else o[ks[ks.length - 1]] = JSON.parse(JSON.stringify(val));
+    const subs = this.subs.filter(x => x.path === path || x.path.startsWith(path + '/') || path.startsWith(x.path + '/'));
+    setTimeout(() => subs.forEach(x => { if(this.subs.includes(x)) try{ x.cb(this.snap(x.path, x.win)); }catch(e){ console.warn(e); } }), 0);
+  },
+  snap(path, win){ const v = this.get(path); return { val:() => v == null ? null : win.JSON.parse(JSON.stringify(v)), exists:() => v != null, key:path.split('/').pop() }; },
+  ref(path, win){
+    const S = this;
+    const r = {
+      key:path.split('/').pop(),
+      on(ev, cb){ S.subs.push({ path, cb, win }); setTimeout(() => cb(S.snap(path, win)), 0); return cb; },
+      off(ev, cb){ S.subs = S.subs.filter(x => !(x.path === path && x.win === win && (!cb || x.cb === cb))); },
+      once: async () => S.snap(path, win),
+      set: async v => S.set(path, v),
+      remove: async () => S.set(path, null),
+      update: async o => { for(const k in o) S.set(path + '/' + k, o[k]); },
+      push(v){ const k = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); if(v !== undefined) S.set(path + '/' + k, v); return S.ref(path + '/' + k, win); },
+      child: p => S.ref(path + '/' + p, win),
+      onDisconnect(){ return { remove(){ return Promise.resolve(); }, cancel(){ return Promise.resolve(); }, set(){ return Promise.resolve(); } }; },
+      limitToFirst(){ return r; }, limitToLast(){ return r; }, orderByChild(){ return r; }, orderByKey(){ return r; },
+    };
+    return r;
+  },
+};
+const plan = { titre:'Simulation', steps:[{ type:'rythme' }] };
+const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(plan)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const room = 'SIMU' + Math.random().toString(36).slice(2, 6).toUpperCase();
+function start(){
+  SIMU.v = {}; SIMU.subs = [];
+  document.getElementById('fprof').src = 'index.html?prof&simu&salle=' + room + '#cours=' + b64;
+  setTimeout(() => { document.getElementById('feleve').src = 'index.html?simu&salle=' + room; }, 1200);
+}
+document.getElementById('reset').onclick = () => location.reload();
+start();
+</script>
+</body>
+</html>
