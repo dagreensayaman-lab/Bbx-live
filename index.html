@@ -6241,7 +6241,7 @@ function essaiDue(code, e){
 // ---------- formulaire d'inscription à l'essai (salle d'attente) ----------
 function essaiFormHTML(){
   const lg = (navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
-  const pv = k => String(params.get(k) || '').replace(/^\{\{.*\}\}$/, '').slice(0, 80), src = params.get('src') || '';
+  const pv = k => String(params.get(k) || '').replace(/^(\{\{.*\}\}|%.*%)$/, '').slice(0, 80), src = params.get('src') || '';
   return `<div class="essaiform"><div class="hint">🎟 Cours d'essai gratuit : remplis ces infos pour entrer dans la classe.</div><div class="hint" id="jessh" hidden></div>
     <label class="fld">Ton prénom<input id="jname" maxlength="30" value="${esc(S.name || pv('prenom'))}" placeholder="Ex. Léa"></label>
     <div class="row" style="gap:8px"><label class="fld" style="flex:1">Ton âge<input id="jage" type="number" min="5" max="99" inputmode="numeric" placeholder="Ex. 16"></label>
@@ -6349,7 +6349,7 @@ async function essaiRoute(){
   const P = essaiPick(C, lg);
   if(P.today){
     const q = new URLSearchParams(); q.set('salle', P.today.c); q.set('essai', '1'); q.set('src', 'funnel');
-    ['prenom', 'email', 'tel'].forEach(k => { const v = params.get(k); if(v && !/^\{\{.*\}\}$/.test(v)) q.set(k, v.slice(0, 80)); });
+    ['prenom', 'email', 'tel'].forEach(k => { const v = params.get(k); if(v && !/^(\{\{.*\}\}|%.*%)$/.test(v)) q.set(k, v.slice(0, 80)); });
     location.replace(baseURL() + '?' + q.toString()); return;
   }
   box(`<div class="h2">Pas de cours gratuit aujourd'hui</div>
