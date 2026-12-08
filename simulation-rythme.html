@@ -17,6 +17,10 @@
   section h2{ margin:0; padding:6px 12px; font-size:13px; letter-spacing:.06em; text-transform:uppercase; background:#1b2142; }
   section.prof h2{ color:#ff8fb4; } section.eleve h2{ color:#7fdcff; }
   iframe{ flex:1; border:none; width:100%; background:#fff; }
+  iframe[hidden]{ display:none; }
+  .tabs{ margin-left:14px; text-transform:none; letter-spacing:0; }
+  .tabs button{ background:#2a3157; color:#c9d0f0; border:none; border-radius:7px; padding:4px 10px; margin-right:4px; font-size:13px; cursor:pointer; }
+  .tabs button.on{ background:#7fdcff; color:#12162b; font-weight:700; }
 </style>
 </head>
 <body>
@@ -24,17 +28,19 @@
   <h1>Simulation : tu es le prof et l'élève</h1>
   <ol>
     <li>Mets un casque si tu peux (sinon le micro entend le clic).</li>
-    <li>À droite, l'élève entre dans le cours (prénom puis « Rejoindre le cours »).</li>
-    <li>À gauche (prof) : « Exemple » pour remplir la grille, puis « Qui ? » sur une ligne et choisis l'élève.</li>
+    <li>3 élèves sont déjà dans le cours : Léa, Tom, Sami (onglets à droite).</li>
+    <li>Prof (à gauche) : « Exemple », puis « Répartir les élèves » (ou « Qui ? » ligne par ligne).</li>
     <li>Prof : « Chacun enregistre sa partie ».</li>
-    <li>Élève : REC, fais ta ligne, puis Réécouter / Refaire / Valider.</li>
-    <li>Prof : la partie arrive, puis « Écouter tout le monde ensemble ».</li>
+    <li>Onglet Élève 1 : REC, fais sa ligne, Réécouter / Refaire / Valider. Puis Élève 2, puis Élève 3.</li>
+    <li>Prof : les parties arrivent, puis « Écouter tout le monde ensemble ».</li>
+    <li>Le son vient seulement de la fenêtre où tu as cliqué en dernier.</li>
   </ol>
   <button id="reset">Tout recommencer</button>
 </header>
 <main>
   <section class="prof"><h2>Toi, le prof</h2><iframe id="fprof" allow="microphone; autoplay"></iframe></section>
-  <section class="eleve"><h2>Toi, l'élève</h2><iframe id="feleve" allow="microphone; autoplay"></iframe></section>
+  <section class="eleve"><h2>Toi, l'élève <span class="tabs"><button data-e="1" class="on">Élève 1 : Léa</button><button data-e="2">Élève 2 : Tom</button><button data-e="3">Élève 3 : Sami</button></span></h2>
+    <iframe id="fe1" allow="microphone; autoplay"></iframe><iframe id="fe2" allow="microphone; autoplay" hidden></iframe><iframe id="fe3" allow="microphone; autoplay" hidden></iframe></section>
 </main>
 <script>
 // Base de données en mémoire, partagée par les deux fenêtres (rien n'est envoyé en ligne)
@@ -70,11 +76,27 @@ window.SIMU = {
 const plan = { titre:'Simulation', steps:[{ type:'rythme' }] };
 const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(plan)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const room = 'SIMU' + Math.random().toString(36).slice(2, 6).toUpperCase();
+const $ = id => document.getElementById(id), FR = ['fprof', 'fe1', 'fe2', 'fe3'];
+function autoJoin(k){ // l'élève k entre tout seul dans le cours
+  const f = $('fe' + k); let n = 0;
+  const t = setInterval(() => { n++; try{ const d = f.contentDocument, i = d && d.getElementById('jname'), g = d && d.getElementById('jgo');
+    if(i && g){ i.value = ['', 'Léa', 'Tom', 'Sami'][k]; i.dispatchEvent(new Event('input', { bubbles:true })); g.click(); clearInterval(t); } }catch(e){} if(n > 60) clearInterval(t); }, 250);
+}
 function start(){
   SIMU.v = {}; SIMU.subs = [];
-  document.getElementById('fprof').src = 'index.html?prof&simu&salle=' + room + '#cours=' + b64;
-  setTimeout(() => { document.getElementById('feleve').src = 'index.html?simu&salle=' + room; }, 1200);
+  $('fprof').src = 'index.html?prof&simu&salle=' + room + '#cours=' + b64;
+  [1, 2, 3].forEach(k => setTimeout(() => { $('fe' + k).src = 'index.html?simu=' + k + '&salle=' + room; autoJoin(k); }, 1200 + k * 700));
 }
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  [1, 2, 3].forEach(k => $('fe' + k).hidden = String(k) !== b.dataset.e);
+});
+// le son vient seulement de la fenêtre utilisée en dernier (sinon on entend tout en double)
+let lastF = 'fprof';
+setInterval(() => {
+  const a = document.activeElement; if(a && FR.includes(a.id)) lastF = a.id;
+  FR.forEach(id => { try{ const w = $(id).contentWindow; w.eval("typeof master !== 'undefined' && master && (master.gain.value = " + (id === lastF && !$(id).hidden ? .9 : 0) + ")"); }catch(e){} });
+}, 250);
 document.getElementById('reset').onclick = () => location.reload();
 start();
 </script>
