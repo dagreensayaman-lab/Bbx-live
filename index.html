@@ -9360,9 +9360,9 @@ setInterval(() => {
 // prof : vérifie que les règles Firebase sont à jour (sinon bandeau rouge)
 async function rulesCheck(){
   if(Sync.mode !== 'firebase') return;
-  const paths = isAdmin() ? ['scene', 'jardin', 'devoirs', 'retours', 'solo', 'profil', 'biblio/cours', 'historique', 'replay', 'profs', 'acces', 'noms'] : ['biblio/cours', 'replay', 'profs', 'acces/' + myKey()]; // v3.13 : un prof ne lit plus les blocs de toute l'école, seulement les siens (acces = nouvelles règles) // v2.83 : + profs (liste des collègues, pour nommer un remplaçant) // v2.73 : on ne lit qu'un élément par bloc (même contrôle des droits, sans tout télécharger)
+  const paths = isAdmin() ? ['scene', 'jardin', 'devoirs', 'retours', 'solo', 'profil', 'biblio/cours', 'historique', 'replay', 'profs', 'acces', 'noms', 'profDemandes'] : ['biblio/cours', 'replay', 'profs', 'acces/' + myKey()]; // v3.13 : un prof ne lit plus les blocs de toute l'école, seulement les siens (acces = nouvelles règles) // v2.83 : + profs (liste des collègues, pour nommer un remplaçant) // v2.73 : on ne lit qu'un élément par bloc (même contrôle des droits, sans tout télécharger)
   const bad = [];
-  if(!isAdmin()) paths.push('__hist'); await Promise.all(paths.map(p => (p === '__hist' ? histRef().limitToFirst(1) : Sync.db.ref(p).limitToFirst(1)).once('value').catch(e => { if(String(e && (e.code || e.message)).toLowerCase().includes('permission')) bad.push(p); })));
+  if(!isAdmin()) paths.push('__hist', '__pd'); await Promise.all(paths.map(p => (p === '__hist' ? histRef().limitToFirst(1) : p === '__pd' ? G('profDemandes').orderByChild('prof').equalTo(myKey()).limitToFirst(1) : Sync.db.ref(p).limitToFirst(1)).once('value').catch(e => { if(String(e && (e.code || e.message)).toLowerCase().includes('permission')) bad.push(p); })));
   if(bad.length && !$('#rulesbad')){
     const d = document.createElement('div'); d.id = 'rulesbad'; d.className = 'vbanner red';
     d.innerHTML = `⚠ Les règles Firebase ne sont pas à jour : certaines fonctions ne marcheront pas (ressentis, votes, devoirs…). Colle le dernier fichier regles-firebase.json dans Firebase → Realtime Database → Règles, puis Publier. <button class="mini" onclick="this.parentNode.remove()">✕</button>`;
