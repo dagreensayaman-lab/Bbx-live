@@ -1,0 +1,16 @@
+{
+  "name": "BBX Classroom",
+  "short_name": "BBX Classroom",
+  "description": "Cours de beatbox en direct, jardin des sons, Tabata et devoirs.",
+  "lang": "fr",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#29AADC",
+  "theme_color": "#29AADC",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
