@@ -2041,7 +2041,8 @@ let TRACK = {};
 const PSL = (() => { const v = LS.get('bbx-pres-' + ROOM, null) || {}; return { on:!!v.on, codes:v.codes || {}, acc:v.acc || {}, n:0, busy:false, sync:false }; })();
 const presSave = () => LS.set('bbx-pres-' + ROOM, { on:PSL.on, codes:PSL.codes, acc:PSL.acc });
 const presList = () => Object.entries(S.eleves || {}).filter(([c, e]) => e && !e.moi && !e.archive).sort((a, b) => String(a[1].nom || a[0]).localeCompare(String(b[1].nom || b[0])));
-const presCodes = () => PSL.on ? Object.keys(PSL.codes).filter(c => PSL.codes[c] && (S.eleves || {})[c] && !S.eleves[c].moi) : [];
+const presAutoCls = () => /pr[ée]sentiel/i.test(typeof CLS_NOM !== 'undefined' ? CLS_NOM || '' : '');
+const presCodes = () => { if(!PSL.on) return []; if(presAutoCls()) presList().forEach(([c]) => { if(!(c in PSL.codes)){ PSL.codes[c] = true; presSave(); } }); return Object.keys(PSL.codes).filter(c => PSL.codes[c] && (S.eleves || {})[c] && !S.eleves[c].moi); }; // v3.43 : classe « présentiel » : un élève ajouté à la classe après coup est coché tout seul (décoché = false, gardé)
 const presOnline = () => Sync.mode === 'firebase' && Sync.connected !== false;
 const presLvl = c => Math.max(1, Math.min(3, +((S.eleves || {})[c] || {}).lvl || 1));
 const trackKey = () => 'bbx-track-' + ROOM + '-' + dayKey();
@@ -5543,7 +5544,7 @@ function presSheet(){
   d.innerHTML = `<div class="card" style="max-width:520px"><div class="row"><b class="f" style="font-size:1.15rem">Cours en présentiel</b><span class="sp"></span><button class="mini b-ghost" data-x>Annuler</button></div>
     <div class="consigne">Coche les élèves qui sont avec toi dans la salle. Ils n'ont pas besoin d'être connectés : leur présence, leur cours du pack, leur temps de travail par activité, leurs sons du jardin et le devoir comptent quand même.</div>
     ${L.length ? `<div class="row small" style="gap:8px;margin:8px 0"><button class="mini b-ghost" data-presall="1">Tout cocher</button><button class="mini b-ghost" data-presall="0">Tout décocher</button></div>
-    <div class="preslist">${L.map(([c, e]) => `<label class="presrow"><input type="checkbox" value="${esc(c)}"${PSL.codes[c] || !Object.keys(PSL.codes).length ? ' checked' : ''}> <span>${esc(e.nom || c)}</span> <span class="small muted">${esc(lvlName(presLvl(c)))}${e.credits != null ? ' · ' + e.credits + ' cours restant' + (e.credits > 1 ? 's' : '') : ''}</span></label>`).join('')}</div>`
+    <div class="preslist">${L.map(([c, e]) => `<label class="presrow"><input type="checkbox" value="${esc(c)}"${PSL.codes[c] || !Object.keys(PSL.codes).length || (presAutoCls() && !(c in PSL.codes)) ? ' checked' : ''}> <span>${esc(e.nom || c)}</span> <span class="small muted">${esc(lvlName(presLvl(c)))}${e.credits != null ? ' · ' + e.credits + ' cours restant' + (e.credits > 1 ? 's' : '') : ''}</span></label>`).join('')}</div>`
     : '<div class="small muted">Aucun élève dans cette classe. Ajoute-les dans Élèves.</div>'}
     <div class="row" style="gap:8px;margin-top:12px"><button class="b-pink" data-presok="1">Valider</button></div></div>`;
   document.body.appendChild(d);
@@ -5551,9 +5552,9 @@ function presSheet(){
     if(ev.target === d || ev.target.closest('[data-x]')){ d.remove(); return; }
     const all = ev.target.closest('[data-presall]'); if(all){ d.querySelectorAll('.preslist input').forEach(i => { i.checked = all.dataset.presall === '1'; }); return; }
     if(ev.target.closest('[data-presok]')){
-      const codes = {}; d.querySelectorAll('.preslist input:checked').forEach(i => { codes[i.value] = true; });
+      const codes = {}; d.querySelectorAll('.preslist input').forEach(i => { codes[i.value] = !!i.checked; });
       PSL.codes = codes; PSL.on = true; presSave(); d.remove(); try{ renderCtl(); }catch(e){}
-      const n = Object.keys(codes).length; toast(n ? 'Présentiel : ' + n + ' élève' + (n > 1 ? 's' : '') + ' présent' + (n > 1 ? 's' : '') + (PL.on ? '' : '. Ouvre le cours quand tu es prêt.') : 'Présentiel : aucun élève coché');
+      const n = Object.values(codes).filter(Boolean).length; toast(n ? 'Présentiel : ' + n + ' élève' + (n > 1 ? 's' : '') + ' présent' + (n > 1 ? 's' : '') + (PL.on ? '' : '. Ouvre le cours quand tu es prêt.') : 'Présentiel : aucun élève coché');
     }
   });
 }
