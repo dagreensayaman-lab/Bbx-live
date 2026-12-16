@@ -583,6 +583,16 @@ body.visfull #vstrip{position:relative;z-index:81} /* petit écran : ta caméra 
 .preslist{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}
 .presrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:#f4f6f8;cursor:pointer}
 .presrow input{width:20px;height:20px}
+
+/* v3.46 : textes blancs ou très clairs sur fond clair (illisibles) */
+.armed-on{background:var(--pink)!important;color:#fff!important;border-color:var(--pink)!important}
+.bdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+[style*="--c:#5CC8E8" i],[style*="--c:#8fd9ee" i]{--t:#1a2a3a;color:#1a2a3a;text-shadow:none}
+[style*="--c:#5CC8E8" i] b,[style*="--c:#5CC8E8" i] .go,[style*="--c:#5CC8E8" i] .x{color:#1a2a3a;text-shadow:none}
+.schip .x{color:#1a2a3a}
+.lvbtn small{opacity:1;color:#1a2a3a}
+.beats4 span.on{color:#1a2a3a}
+.tag.jgris{color:#45606f;text-shadow:none;opacity:1}
 </style>
 </head>
 <body>
@@ -646,6 +656,7 @@ const IS_DEMO = ROOM === 'DEMO' || ROOM.startsWith('DEMO-');
 const INVITE = (params.get('invite') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); // v3.31 : lien invité (intervenant)
 let CLS_INV = '', CLS_PROF = '', CLS_CO = {};
 const SIMU = (() => { try{ return params.has('simu') && window.parent !== window && window.parent.SIMU || null; }catch(e){ return null; } })(); // v3.05 : page de simulation (prof + élève sur le même écran, sans la base en ligne)
+const SG = { cur:null, in:false, pilot:false, main:null, saved:null, grpUrl:LS.get('bbx-visio-grp', ''), pick:{}, open:false, busy:false, t0:0 };
 const MY_ID = (() => { if(params.has('simu')) return IS_PROF ? 'simuprof' : 'simueleve' + (params.get('simu') || ''); try{ let id = sessionStorage.getItem('bbx-id'); if(!id){ id = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('bbx-id', id); } return id; }catch(e){ return Math.random().toString(36).slice(2, 10); } })();
 const baseURL = () => location.href.split('#')[0].split('?')[0];
 const fmtSec = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -3255,8 +3266,8 @@ function onProfClick(e){
 }
 function armed(btn, label){
   if(btn.dataset.armed){ return true; }
-  btn.dataset.armed = '1'; const old = btn.textContent; btn.textContent = label; btn.classList.add('b-pink');
-  setTimeout(() => { if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = old; btn.classList.remove('b-pink'); } }, 3000);
+  btn.dataset.armed = '1'; const old = btn.textContent; btn.textContent = label; btn.classList.add('b-pink', 'armed-on');
+  setTimeout(() => { if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = old; btn.classList.remove('b-pink', 'armed-on'); } }, 3000);
   return false;
 }
 
@@ -7154,7 +7165,7 @@ function btStageHTML(step, state, head){
   if(!bt || bt.phase === 'setup') return head + `<div class="kicker">${title}</div><div class="h1">${esc(stepTitle(step))}</div>${vs}<div class="consigne">Le prof prépare le prochain passage…</div>`;
   const c = btClock(bt, Sync.now());
   if(c.ph === 'count' || c.ph === 'round' || c.ph === 'gap'){
-    const side = bt.order[c.ri], who = btWho(bt, side).name || '?', col = side === 'A' ? 'var(--pink)' : 'var(--cyan)';
+    const side = bt.order[c.ri], who = btWho(bt, side).name || '?', col = side === 'A' ? 'var(--pink)' : '#197599'; /* v3.46 : cyan illisible en texte sur blanc */
     const lab = mode === 'showcase' ? 'Showcase' : `Round ${Math.floor(c.ri / 2) + 1} · ${c.ri + 1}/${bt.order.length}`;
     if(c.ph === 'count') return head + `<div class="kicker">${title} · ${esc(lab)}</div>${vs}<div class="h2" style="color:${col}">${esc(who)}</div><div class="btcount" style="color:${col}">${c.n > 0 ? c.n : '<span class="btgo">BEATBOX !</span>'}</div>`;
     if(c.ph === 'gap'){ const nx = btWho(bt, bt.order[c.ri + 1]).name || '?'; return head + `<div class="kicker">${title}</div>${vs}<div class="btcount small">🔔 Temps !</div><div class="consigne">Au tour de <b>${esc(nx)}</b>…</div>`; }
@@ -10147,7 +10158,7 @@ const sceneTxt = r => `🎤 ${r.total} passage${r.total > 1 ? 's' : ''}${r.battl
 // Une autre page prof (l'assistant, ou un 2e onglet) clique « M'occuper du petit groupe » : elle pilote alors l'écran du groupe
 // (même déroulé, son exercice à elle, son tempo) dans config/sg/st, jamais l'état du cours. « Faire revenir » rend les élèves à la classe.
 // Aucune règle Firebase changée.
-const SG = { cur:null, in:false, pilot:false, main:null, saved:null, grpUrl:LS.get('bbx-visio-grp', ''), pick:{}, open:false, busy:false, t0:0 };
+// (SG est déclaré plus haut, juste après SIMU : la simulation s'en sert dès le démarrage)
 const sgRef = p => Sync.ref('config/sg' + (p ? '/' + p : ''));
 const sgOn = () => !!(SG.cur && SG.cur.on && Object.keys(SG.cur.uids || {}).length);
 const sgFirst = n => String(n || '?').split(' ')[0];
