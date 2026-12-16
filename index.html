@@ -1699,7 +1699,7 @@ function introHTML(step, ctx){
   switch(step.type){
     case 'echauffement': return `<div class="h1" style="margin-top:22px">Échauffement</div><ul class="list">${arr(step.exercices).map(e => `<li><b>${esc(e.nom)}</b><span class="sp"></span><span class="muted">${fmtSec(e.duree)}</span></li>`).join('')}</ul>${wait}`;
     case 'tabata': return `<div class="h1" style="margin-top:22px">Tabata</div><div class="consigne">Sons du jour</div><div class="letters">${sonsList(step.sons).map(tagHTML).join('')}</div>
-      <ul class="list">${arr(step.blocs).map((k, ti) => `<li><b><i class="bdot" style="background:${BLOCS[k].color}"></i>Tour ${ti + 1} · ${BLOCS[k].nom}</b><span class="sp"></span><span class="muted">${fmtSec(step.duree)} par son</span></li>`).join('')}</ul>
+      <ul class="list">${arr(step.blocs).map((k, ti) => `<li><b style="color:${BLOCS[k].color}">Tour ${ti + 1} · ${BLOCS[k].nom}</b><span class="sp"></span><span class="muted">${fmtSec(step.duree)} par son</span></li>`).join('')}</ul>
       <div class="consigne muted">${ctx.isProf ? 'Niveau 1 : 1 son par temps · Niveau 2 : 2 · Niveau 3 : 4' : 'Tu es en ' + lvlTag(ctx.level) + ' Tu peux changer de niveau en haut.'}</div>${wait}`;
     case 'freestyle': return `<div class="h1" style="margin-top:22px">Freestyle</div><div class="consigne">Improvise avec les sons du jour :</div><div class="letters">${sonsList(step.lettres).map(tagHTML).join('')}</div>${wait}`;
     case 'qr': { const p = arr(step.phrases)[0]; return `<div class="h1" style="margin-top:22px">${esc(stepTitle(step))}</div><div class="consigne">Le prof joue une phrase, <b>tu la répètes juste après</b>.<br>Regarde la grille pour savoir quoi faire.</div>${p ? gridsHTML(phraseGrids(p), null, ctx, true) : ''}${wait}`; }
