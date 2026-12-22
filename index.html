@@ -9504,7 +9504,8 @@ const RY = (() => {
     }
     // l'élève ne joue pas mais le micro entend le clic : ce qui « tombe » au millième près, ou n'est que du clic, n'est pas l'élève
     if(a._best){ const h = a._best.hits, ton = h.filter(z => (z.o.ton || 0) >= 60).length, exp = h.length + a._best.miss.length;
-      if((h.length >= 3 && a.reg <= 3) || (h.length >= 3 && ton >= .6 * h.length && a.reg <= 6) || (hl != null && h.length < 3 && exp >= 4)){ a.pct = null; a.off = null; a.dr = null; a.hits = 0; a.miss = exp; a.extra = 0; a.cells = null; } }
+      const res = hl != null ? h.filter(z => z.o.nr != null && z.o.nr < .25).length : 0; // il ne reste presque rien une fois le clic enlevé
+      if((h.length >= 3 && res >= .4 * h.length) || (h.length >= 3 && a.reg <= 3) || (h.length >= 3 && ton >= .6 * h.length && a.reg <= 6) || (hl != null && h.length < 3 && exp >= 4)){ a.pct = null; a.off = null; a.dr = null; a.hits = 0; a.miss = exp; a.extra = 0; a.cells = null; } }
     if(cl){ a.hpLat = +cl.lat.toFixed(3); } a.hp = hl != null ? 1 : 0; return a;
   }
   // Version légère à stocker (Firebase)
