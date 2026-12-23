@@ -1,0 +1,8 @@
+{
+  "name": "classroom-achats",
+  "private": true,
+  "description": "Achats du site Lyrebird (WooCommerce) ajoutés aux élèves de Classroom",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": { "firebase-admin": "^14.7.0" }
+}
