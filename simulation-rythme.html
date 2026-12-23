@@ -75,9 +75,14 @@ window.SIMU = {
 };
 // ?direct (v3.60) : essai de l'analyse en direct pendant un Workout et un Tabata
 const DIRECT = new URLSearchParams(location.search).has('direct');
-const plan = DIRECT ? { titre:'Simulation direct', steps:[{ type:'calage', bpm:90, duree:2 }, { type:'qr', bpm:90, reps:4, phrases:[{ mesures:2, div:2, reps:4, niv1:'P . K . P P K . P . K . P P K .' }] }, { type:'tabata', bpm:90, duree:60, sons:'P Ts', blocs:['controle'], demo:'live' }] } : { titre:'Simulation', steps:[{ type:'rythme' }] };
+// ?jeu (v3.64) : essai de l'étape de cours « BBX Hero »
+const JEU = new URLSearchParams(location.search).has('jeu');
+const plan = JEU ? { titre:'Simulation BBX Hero', steps:[{ type:'hero', txt:'P . K . P P K .', bpm:80, tours:2, niv:1 }, { type:'fin' }] } : DIRECT ? { titre:'Simulation direct', steps:[{ type:'calage', bpm:90, duree:2 }, { type:'qr', bpm:90, reps:4, phrases:[{ mesures:2, div:2, reps:4, niv1:'P . K . P P K . P . K . P P K .' }] }, { type:'tabata', bpm:90, duree:60, sons:'P Ts', blocs:['controle'], demo:'live' }] } : { titre:'Simulation', steps:[{ type:'rythme' }] };
 if(DIRECT){
   document.title = 'Simulation · Calés ou pas, en direct'; document.querySelector('header ol').innerHTML = ['Autorise le micro. Le même micro sert aux 3 élèves : clique dans la fenêtre d\'un élève pour l\'entendre, lui.', 'Prof (à gauche) : lance le « Calage du son » quelques secondes. Au casque, approche-le du micro.', 'Passe au Workout, lance, et fais la phrase quand c\'est « À vous ».', 'Prof : « Calés ou pas, en direct » se remplit après chaque passage.', 'Essaie exprès : pile, en retard, en avance, un son oublié, silence.', 'Rien n\'est envoyé en ligne.'].map(t => '<li>' + t + '</li>').join('');
+}
+if(JEU){
+  document.title = 'Simulation · BBX Hero'; document.querySelector('header ol').innerHTML = ['Mets un casque et autorise le micro.', 'Élève (à droite) : « Jouer », fais le test de sons, puis joue la phrase.', 'Prof (à gauche) : le meilleur essai de chaque élève arrive sur ton écran.', 'Prof : « Étape suivante » referme le jeu chez l\'élève.', 'Rien n\'est envoyé en ligne.'].map(t => '<li>' + t + '</li>').join('');
 }
 const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(plan)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const room = 'SIMU' + Math.random().toString(36).slice(2, 6).toUpperCase();
