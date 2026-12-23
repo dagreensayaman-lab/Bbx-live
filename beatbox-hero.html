@@ -3112,13 +3112,13 @@ function duelFx(w, big){
 /* =====================================================================
    DANS CLASSROOM (v62) — le jeu ouvert par-dessus BBX Classroom (beatbox-hero.html?classroom=1 dans une iframe de la même adresse).
    Échanges par postMessage, seulement avec la page parente de la même origine :
-     jeu → Classroom : { bbxHero:'pret', v } · { bbxHero:'resultat', defi, pct, stars, score, miss, extra, leak, dead } · { bbxHero:'fermer' }
+     jeu → Classroom : { bbxHero:'pret', v } · { bbxHero:'resultat', defi, pct, stars, score, miss, extra, leak, dead } · { bbxHero:'fermer' } · { bbxHero:'micro', name, message } (micro refusé : Classroom affiche son aide)
      Classroom → jeu : { bbxHero:'init', nom, defi? }   defi = { id, nom, phrase:{ n, t, txt, bpm, cyc, niv } } (même format que « Mes cours »)
    La progression (localStorage) est gérée par Classroom : il la range par élève avant d'ouvrir le jeu et après chaque partie.
    Un défi est une phrase du cours « Défis de la classe » (id « classe ») : jouée par crsLaunch, elle reste rejouable dans Mes cours.
    ===================================================================== */
 const CLS = { on:(() => { try{ return /[?&]classroom\b/.test(location.search) && window.parent !== window && window.parent.location.origin === location.origin; }catch(e){ return false; } })(), defi:null, pend:false };
-const CLS_ID = 'classe', CLS_MAX = 12;
+const CLS_ID = 'classe', CLS_MAX = 12, CLS_LAT = 120, CLS_CAL = 7 * 864e5; // latence supposée tant qu'elle n'est pas mesurée (ms) · un test de sons sert 7 jours
 const clsPost = m => { if(CLS.on) try{ window.parent.postMessage(m, location.origin); }catch(e){} };
 function clsInit(){ if(!CLS.on) return;
   document.body.classList.add('cls'); const s = document.createElement('div'); s.id = 'clsS'; s.className = 'scr'; s.innerHTML = '<h1>🎮 BBX Hero</h1><div id="clsB"></div>'; $('.wrap').appendChild(s);
@@ -3128,13 +3128,32 @@ function clsStart(d){ if(d.nom && !LS.get('bbx-hero-name', '')) LS.set('bbx-hero
   if(!d.defi) return; let P; try{ P = crsNormPhrase(d.defi.phrase, 1); }catch(e){ alert('Ce défi est illisible : ' + (e.message || e)); return; }
   P.id = String(d.defi.id); let C = CRS.courses.find(c => c.id === CLS_ID); if(!C){ C = { id:CLS_ID, nom:'Défis de la classe', niv:1, phrases:[] }; CRS.courses.push(C); }
   C.phrases = C.phrases.filter(p => p.id !== P.id).concat(P).slice(-CLS_MAX); crsSave(); CLS.defi = P; clsShow(); }
-function clsShow(){ const P = CLS.defi, B = $('#clsB'); if(!P) return; CLS.pend = false; show('clsS'); const sn = [...new Set(P.m.map(z => z[1]).join(' ').split(' ').filter(x => x !== '.').map(stripInt))], bb = CRS.b[CLS_ID + ':' + P.id], ok = !!getCal() && calOk();
+function clsShow(){ const P = CLS.defi, B = $('#clsB'); if(!P) return; CLS.pend = false; show('clsS'); const sn = [...new Set(P.m.map(z => z[1]).join(' ').split(' ').filter(x => x !== '.').map(stripInt))], bb = CRS.b[CLS_ID + ':' + P.id], ok = clsReady();
   B.innerHTML = `<div class="card"><h2 style="margin:0">${escH(P.n)}</h2>${P.t ? `<div class="small" style="margin-top:4px">${escH(P.t)}</div>` : ''}<div class="d" style="margin:10px 0">${sn.map(t => `<span class="tk" style="--c:${tokCol(t, HERO.laneOf(t))}">${escH(t)}</span>`).join(' ')} <b>${P.bpm} BPM</b></div>
-    ${bb != null ? `<div class="small" style="font-weight:800">Ton record : ${bb} %</div>` : ''}<div class="small muted" style="margin:8px 0">🎧 Mets ton casque, sinon le micro entend le clic.${ok ? '' : ' Avant de jouer, le jeu écoute tes sons (P, K, Ts) pendant 15 secondes.'}</div>
+    ${bb != null ? `<div class="small" style="font-weight:800">Ton record : ${bb} %</div>` : ''}<div class="small muted" style="margin:8px 0">🎧 Mets ton casque, sinon le micro entend le clic.${ok ? '' : ' Avant de jouer, le jeu écoute tes sons : environ 30 secondes, une seule fois.'}</div>
     <div class="row"><button class="b-pink big" id="clsGo">${ok ? '▶ Jouer' : '▶ Tester mes sons et jouer'}</button>${ok ? '<button class="b-ghost" id="clsCal">🎚 Refaire le test de sons</button>' : ''}<button class="b-ghost" id="clsX">Retour au cours</button></div></div>`;
   $('#clsGo').onclick = () => { ensure(); if(ok) clsGo(); else clsCal(); }; $('#clsX').onclick = () => clsPost({ bbxHero:'fermer' }); const c = $('#clsCal'); if(c) c.onclick = clsCal; }
-function clsCal(){ CLS.pend = true; calStep = getLat() ? 2 : 0; renderCal(); show('cal'); } // latence déjà mesurée dans Classroom (bbx-rylat) : on passe droit au test de sons
-/* fin du test de sons : en défi, retour direct au défi (intensité et synchro casque restent facultatives) */
+const clsReady = () => { const c = getCal(); return !!c && Date.now() - c.t < CLS_CAL && !(ac && c.sr && c.sr !== ac.sampleRate); };
+const clsCalOn = () => CLS.on && !!CLS.defi && CLS.pend && $('#cal').classList.contains('on');
+/* réglage rapide (v63) : un seul appui → test de sons, puis 8 « P » sur le clic si la latence n'est pas connue. Rien ne bloque : au pire, le jeu juge seulement le rythme. */
+function clsCal(){ CLS.pend = true; calStep = 2; renderCal(); show('cal'); CLS.pend = true;
+  $('#calSub').textContent = 'Une seule fois, environ 30 secondes'; $('#calbody h2').textContent = 'Le jeu apprend tes sons'; $('#calbody p').innerHTML = '<b>Mets ton casque.</b> Reste silencieux 2 secondes, puis fais 4 fois le son affiché, à ton rythme.';
+  $('#cPrev').style.display = $('#cNext').style.display = 'none'; soundCheck(); }
+function clsSound(good, cal, cnt){ if(!clsCalOn()) return; const n = Object.values(cnt).reduce((s, x) => s + Math.min(4, x || 0), 0);
+  if(good){ setTimeout(clsLat, 0); return; } // après la fin de soundCheck
+  if(n < 3){ $('#cMsg').innerHTML = '<div class="res no"><b>Je ne t\'entends presque pas.</b> Rapproche le micro de ta bouche (5 à 10 cm), joue plus fort, puis touche « Refaire le test ».</div>'; return; }
+  $('#cMsg').innerHTML = '<div class="res warn"><b>J\'ai raté quelques sons.</b> Tu peux jouer quand même : le jeu jugera seulement ton rythme.</div><div class="row" style="margin-top:10px"><button class="b-pink big" id="clsF">▶ Jouer quand même</button></div>';
+  $('#clsF').onclick = () => { ensure(); cal.sep = null; LS.set('bbx-hero-cal', cal); clsLat(); }; }
+async function clsLat(){ if(getLat()){ clsShow(); return; }
+  const B = $('#calbody'), s0 = SES; B.innerHTML = '<h2>Joue sur le clic</h2><p>Écoute 4 clics, puis fais un <b>P</b> sur chacun des 8 clics suivants.</p><div class="bigletter" id="clsN" style="--c:' + LC.grave + '">…</div><div class="meter"><i id="cLvl"></i></div>';
+  const st = { cur:0 }, stop = lvlLoop(st, 'cLvl'); await sleep(2200); if(SES !== s0 || !clsCalOn()){ stop(); return; }
+  try{ const { v } = await latVoix(p => { if(p > st.cur) st.cur = p; }, (T0, spb) => { for(let k = 0; k < 12; k++) setTimeout(() => { const e = $('#clsN'); if(e) e.textContent = k < 4 ? k + 1 : 'P'; }, (T0 - ac.currentTime + k * spb) * 1000); });
+    if(v.length >= 5 && HERO.std(v) <= 60){ LS.set('bbx-rylat', { ms:Math.max(0, Math.min(400, Math.round(HERO.median(v)))), t:Date.now(), n:v.length, via:'voix' }); LS.set('bbx-hero-adj', 0); }
+  }catch(e){ console.warn('latence', e); }
+  stop(); if(SES === s0 && clsCalOn()) clsShow(); }
+/* micro refusé ou occupé : l'aide de Classroom s'affiche par-dessus le jeu */
+function clsMic(e){ if(!CLS.on) return false; clsPost({ bbxHero:'micro', name:String((e && e.name) || ''), message:String((e && e.message) || '').slice(0, 120) }); return true; }
+/* bouton « Retour » du réglage, en défi : retour au défi */
 function clsAfterCal(){ if(!CLS.on || !CLS.defi || !CLS.pend) return false; clsShow(); return true; }
 function clsGo(){ const ci = CRS.courses.findIndex(c => c.id === CLS_ID), pi = ci < 0 ? -1 : CRS.courses[ci].phrases.findIndex(p => p.id === CLS.defi.id); if(pi >= 0) crsLaunch(ci, pi); }
 function clsResult(){ const R = LASTRES; if(!CLS.on || !R || R.cls) return; R.cls = 1; const J = R.g.J, a = R.g.adv, cn = J.cnt, pct = J.accuracy();
@@ -3298,13 +3317,21 @@ const bpmOf = () => ADV ? ADV.bpm : CFG.speed === 3 ? (+CFG.bpm || 85) : styleOf
 const AC = window.AudioContext || window.webkitAudioContext; let ac = null, wkOk = false;
 const ensure = () => { if(!ac) ac = new AC({ latencyHint:'interactive' }); if(ac.state !== 'running') ac.resume(); return ac; };
 const WK = `class R extends AudioWorkletProcessor{process(i){const c=i[0];if(c&&c[0]){const m=new Float32Array(c[0].length);for(let k=0;k<c.length;k++){const d=c[k];for(let j=0;j<d.length;j++)m[j]+=d[j]/c.length;}this.port.postMessage({f:currentFrame,d:m},[m.buffer]);}return true;}}registerProcessor('rec-ry',R);`;
+/* v63 : micro occupé un instant (visio…) → 2e essai, puis réglages par défaut de l'appareil ; un refus n'est pas réessayé */
+async function micStream(){
+  const md = navigator.mediaDevices; if(!md || !md.getUserMedia) throw Object.assign(new Error('ce navigateur ne donne pas le micro'), { name:'PasDeMicro' });
+  const raw = { echoCancellation:false, noiseSuppression:false, autoGainControl:false }, stop = e => ['NotAllowedError', 'SecurityError', 'NotFoundError', 'TypeError'].includes(e && e.name);
+  try{ return await md.getUserMedia({ audio:raw }); }catch(e){ if(stop(e)) throw e; await sleep(500); }
+  try{ return await md.getUserMedia({ audio:raw }); }catch(e){ if(stop(e)) throw e; }
+  return md.getUserMedia({ audio:true });
+}
 async function micOpen(onBlock){
   ensure();
   if(!wkOk){
     try{ await ac.audioWorklet.addModule(URL.createObjectURL(new Blob([WK], { type:'application/javascript' }))); }
     catch(e){ await ac.audioWorklet.addModule('data:application/javascript;base64,' + btoa(WK)); } // repli (page ouverte en file://)
     wkOk = true; }
-  const st = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false } });
+  const st = await micStream();
   const src = ac.createMediaStreamSource(st), node = new AudioWorkletNode(ac, 'rec-ry'), mute = ac.createGain(); mute.gain.value = 0;
   src.connect(node); node.connect(mute); mute.connect(ac.destination);
   node.port.onmessage = e => onBlock(e.data.d, e.data.f);
@@ -3365,7 +3392,7 @@ const getLat = () => LS.get('bbx-rylat', null);       // { ms, t, n } : partagé
 const intLine = g => { const J = g.J; if(!J || !J.dyn) return ''; const c = J.icnt; return `<div class="small" style="color:#fff;font-weight:800;margin-top:4px">🎚 Intensité : ${c.ok} juste${c.ok > 1 ? 's' : ''}${c.hi ? ' · ' + c.hi + ' trop fort' : ''}${c.lo ? ' · ' + c.lo + ' trop faible' : ''}</div>`; };
 const getCal = () => { const c = LS.get('bbx-hero-cal', null); return c && c.refs ? c : null; };
 const getAdj = () => +LS.get('bbx-hero-adj', 0) || 0;  // décalage fin (ms), ajouté à la latence
-const latEffMs = () => (getLat() ? getLat().ms : 0) + getAdj();
+const latEffMs = () => (getLat() ? getLat().ms : CLS.on ? CLS_LAT : 0) + getAdj();
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'à l\'instant' : m < 60 ? 'il y a ' + m + ' min' : m < 1440 ? 'il y a ' + Math.round(m / 60) + ' h' : 'il y a ' + Math.round(m / 1440) + ' j'; };
 function calOk(){ const c = getCal(); return !!c && Date.now() - c.t < 1000 * 3600 * 12; }
 function refreshStatus(){
@@ -3448,6 +3475,16 @@ let calStep = 0, calBusy = false;
 const calSteps = ['Micro', 'Latence', 'Test de sons', 'Intensité', 'Synchro casque'];
 function calHead(){ $('#calSub').textContent = 'Étape ' + (calStep + 1) + '/5 · ' + calSteps[calStep]; }
 function lvlLoop(rec, id){ const iv = setInterval(() => { const m = $('#' + id); if(!m){ clearInterval(iv); return; } m.style.width = Math.min(100, rec.cur * 160) + '%'; rec.cur *= .7; }, 60); return () => clearInterval(iv); }
+/* 4 clics pour écouter, puis un P sur chacun des 8 suivants → décalages (ms) des sons entendus */
+async function latVoix(onPeak, onStart){
+  const spb = .6, rec = await recStart(d => { let p = 0; for(let i = 0; i < d.length; i++){ const a = Math.abs(d[i]); if(a > p) p = a; } onPeak(p); });
+  const T0 = ac.currentTime + .4; for(let b = 0; b < 12; b++) clickAt(T0 + b * spb, b % 4 === 0); if(onStart) onStart(T0, spb);
+  await sleep((T0 - ac.currentTime + 12 * spb + .6) * 1000); const r = rec.stop();
+  let ons = RY.onsets(r.x, r.sr); if(ons.length < 5) ons = RY.onsets(r.x, r.sr, { sens:.03, dynDb:50, dynDb2:65 });
+  const T0r = T0 - r.tStart, v = [];
+  for(let k = 4; k < 12; k++){ const c = T0r + k * spb, o = ons.find(q => q.t >= c - .05 && q.t <= c + .45); if(o) v.push((o.t - c) * 1000); }
+  return { v, r };
+}
 function renderCal(){
   calHead(); const B = $('#calbody'); calBusy = false;
   if(calStep === 0){
@@ -3478,12 +3515,7 @@ function renderCal(){
     $('#cSkip').onclick = () => { calStep = 2; renderCal(); };
     $('#cAlt').onclick = async () => {
       $('#cAlt').disabled = true; $('#cGo').disabled = true; $('#cSkip').disabled = true; const st = { cur:0 }, stop = lvlLoop(st, 'cLvl'); $('#cLat').textContent = 'Écoute les 4 clics, puis joue P sur les 8 suivants…';
-      try{ const spb = .6, rec = await recStart(d => { let p = 0; for(let i = 0; i < d.length; i++){ const a = Math.abs(d[i]); if(a > p) p = a; } if(p > st.cur) st.cur = p; });
-        const T0 = ac.currentTime + .4; for(let b = 0; b < 12; b++) clickAt(T0 + b * spb, b % 4 === 0);
-        await sleep((T0 - ac.currentTime + 12 * spb + .6) * 1000); const r = rec.stop(); stop();
-        let ons = RY.onsets(r.x, r.sr); if(ons.length < 5) ons = RY.onsets(r.x, r.sr, { sens:.03, dynDb:50, dynDb2:65 });
-        const T0r = T0 - r.tStart, v = [];
-        for(let k = 4; k < 12; k++){ const c = T0r + k * spb, o = ons.find(q => q.t >= c - .05 && q.t <= c + .45); if(o) v.push((o.t - c) * 1000); }
+      try{ const { v, r } = await latVoix(p => { if(p > st.cur) st.cur = p; }); stop();
         if(v.length < 5) $('#cLat').innerHTML = '❌ Je n\'ai entendu que ' + v.length + ' sons sur 8 (niveau max ' + Math.round(20 * Math.log10(r.peak + 1e-9)) + ' dB). Joue plus fort et franc, ou passe (0 ms) : tu régleras ensuite avec « Synchro casque ».';
         else { const med = Math.round(HERO.median(v)), sd = Math.round(HERO.std(v)); const ms = Math.max(0, Math.min(400, med));
           LS.set('bbx-rylat', { ms, t:Date.now(), n:v.length, via:'voix' }); LS.set('bbx-hero-adj', 0);
@@ -3573,8 +3605,8 @@ async function soundCheck(){
     if(clip) verdict += '<div class="res warn">Ça sature : éloigne un peu le micro.</div>';
     msg.innerHTML = rows + verdict + `<div class="small muted">Niveau max ${peakDb} dB · bruit de fond ${noiseDb} dB · sensibilité ${T.idx + 1}/3 · séparation des familles ${sep == null ? '?' : sep}</div>`;
     if(good){ LS.set('bbx-hero-cal', cal); $('#cNext').disabled = false; } else { PENDCAL = cal; const f = $('#cForce'); if(f) f.onclick = () => { LS.set('bbx-hero-cal', PENDCAL); f.textContent = 'Enregistré ✓'; f.disabled = true; $('#cNext').disabled = false; }; }
-    big.innerHTML = '';
-  }catch(e){ stop(); msg.innerHTML = '<div class="res no">Micro indisponible : ' + (e.message || e) + '</div>'; big.innerHTML = ''; }
+    big.innerHTML = ''; clsSound(good, cal, cnt);
+  }catch(e){ stop(); clsMic(e); msg.innerHTML = '<div class="res no">Micro indisponible : ' + (e.message || e) + '</div>'; big.innerHTML = ''; }
   $('#cGo').disabled = false; $('#cGo').textContent = 'Refaire le test'; $('#cPrev').disabled = false; if(getCal() && calOk()) $('#cNext').disabled = false; calBusy = false;
 }
 /* étape « Intensité » : P, K, Ts à trois forces (normal, fort, faible) ; on garde le niveau médian (dB) de chaque force, famille par famille */
@@ -3665,7 +3697,7 @@ async function startGame0(){
   if(!B.notes.length){ alert('Phrase vide.'); return; }
   const useInt = B.notes.some(n => n.int != null); // phrase d'intensité (fort / normal / faible) : il faut les niveaux de l'élève
   if(useInt && !cal.int){ if(confirm('Cette phrase travaille l\'intensité (fort / normal / faible). Il faut d\'abord régler tes niveaux dans la calibration (environ 1 minute). On y va ?')){ calStep = 3; renderCal(); show('cal'); } return; }
-  ensure(); if(cal.sr && cal.sr !== ac.sampleRate){ alert('La fréquence audio a changé (' + cal.sr + ' → ' + ac.sampleRate + ' Hz) : refais le test de sons.'); return; }
+  ensure(); if(cal.sr && cal.sr !== ac.sampleRate){ if(CLS.on && CLS.defi){ clsCal(); return; } alert('La fréquence audio a changé (' + cal.sr + ' → ' + ac.sampleRate + ' Hz) : refais le test de sons.'); return; }
   $('#game').classList.add('on'); fit(); $('#warn').style.display = 'none';
   if(useInt){ const w = $('#warn'); w.innerHTML = '<span>🎚 Intensité : garde le micro à la même distance que pendant la calibration.</span><button id="warnX" aria-label="Fermer">✕</button>'; w.style.display = 'flex'; $('#warnX').onclick = () => { w.style.display = 'none'; }; setTimeout(() => { w.style.display = 'none'; }, 6000); }
   const lat = latEffMs() / 1000, spb = B.spb;
@@ -3677,7 +3709,7 @@ async function startGame0(){
     g.mic = await micOpen((d, f) => { if(g.f0 == null) g.f0 = f; g.chunks.push(d); if(g.flat){ const o = f - g.f0; if(o >= 0 && o + d.length <= g.flat.length) g.flat.set(d, o); } g.D.feed(d, f); if(g.PT) g.PT.feed(d, f); });
     const t = Date.now(); while(g.f0 == null && Date.now() - t < 2500) await sleep(20);
     if(g.f0 == null) throw new Error('le micro ne donne aucun son');
-  }catch(e){ if(G === g && !g.done){ alert('Micro indisponible : ' + (e.message || e)); quitGame(true); } return; }
+  }catch(e){ if(G === g && !g.done){ if(!clsMic(e)) alert('Micro indisponible : ' + (e.message || e)); quitGame(true); } return; }
   if(g.done || G !== g || START_SES !== SES){ try{ g.mic && g.mic.close(); }catch(e){} return; }
   g.bus = ac.createGain(); g.bus.connect(ac.destination); AUD.add(g.bus);
   g.board = boardKey(); g.mk = []; if(!ADV && CFG.style === 'song'){ const F = songFlat(); for(let c = 0; c < cycles; c++) F.marks.forEach(m => g.mk.push({ beat:4 + c * B.P + m.b, name:m.name.toUpperCase() })); } else for(let k = 1; k < cycles; k++) g.mk.push({ beat:4 + k * B.P, name:'TOUR ' + (k + 1) + ' / ' + cycles }); g.T0 = ac.currentTime + (ADV && ADV.duel ? duelStartT0() : .9);
@@ -3978,7 +4010,7 @@ async function arcade(R){
   ARC_KEY = key; document.addEventListener('keydown', key); draw(); $('#arc').classList.add('on'); }
 $('#bTop').onclick = () => showBoard(boardKey(), null);
 
-const VERSION = 'v62', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
+const VERSION = 'v63', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
 const FB_CFG = { apiKey:'AIzaSyDe0lJLmnTlRLORBzVpBDjt3KHEEECqCys', authDomain:'bbx-live.firebaseapp.com', databaseURL:'https://bbx-live-default-rtdb.europe-west1.firebasedatabase.app', projectId:'bbx-live', appId:'1:559192276580:web:7820ed3825b8dc3add6971' };
 /* compte Google : le même code d'analyse est retrouvé sur tous les appareils et dans les autres applis (comptes/{uid}/codeAnalyse) */
 async function gLink(){ const st = $('#gSt'); try{ st.textContent = '…';
