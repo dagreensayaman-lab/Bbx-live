@@ -75,7 +75,7 @@ window.SIMU = {
 };
 // ?direct (v3.60) : essai de l'analyse en direct pendant un Workout et un Tabata
 const DIRECT = new URLSearchParams(location.search).has('direct');
-// ?jeu (v3.64) : essai de l'étape de cours « BBX Hero »
+// ?jeu (v3.65) : essai de l'étape de cours « BBX Hero »
 const JEU = new URLSearchParams(location.search).has('jeu');
 const plan = JEU ? { titre:'Simulation BBX Hero', steps:[{ type:'hero', txt:'P . K . P P K .', bpm:80, tours:2, niv:1 }, { type:'fin' }] } : DIRECT ? { titre:'Simulation direct', steps:[{ type:'calage', bpm:90, duree:2 }, { type:'qr', bpm:90, reps:4, phrases:[{ mesures:2, div:2, reps:4, niv1:'P . K . P P K . P . K . P P K .' }] }, { type:'tabata', bpm:90, duree:60, sons:'P Ts', blocs:['controle'], demo:'live' }] } : { titre:'Simulation', steps:[{ type:'rythme' }] };
 if(DIRECT){
