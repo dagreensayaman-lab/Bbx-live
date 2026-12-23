@@ -192,6 +192,8 @@ body.advon{overflow:hidden;background:#1b63c4}
 .vOpt.sel{border-color:#ffb000;background:#fff3c4}
 .vOpt.lock canvas{opacity:.45}
 .vOpt .vLb{color:#17324a;font:800 10px Nunito,system-ui,sans-serif;min-height:12px;margin-top:2px}
+/* v62 : ouvert depuis Classroom, on cache les réglages techniques */
+body.cls #cardSend,body.cls #profBtns,body.cls .row:has(#oProf),body.cls .row:has(#oUnlock),body.cls #home>.sub,body.cls #home>p.small{display:none}
 </style></head><body>
 <div id="ptToast"></div>
 <div class="wrap">
@@ -200,7 +202,7 @@ body.advon{overflow:hidden;background:#1b63c4}
 <div id="home" class="scr on">
   <h1>🎮 BBX Hero</h1>
   <div id="marq" class="marq"></div>
-  <p class="sub">Prototype · le beatbox façon Guitar Hero. Mets un casque filaire !<br><span style="opacity:.8;font-size:.85rem">Version 61 · 3 nov. 2026 · combats plus longs, animation K.O., arcade 6 combattants + boss, duel en ligne, vestiaire, intensité fort/faible, Mes cours · Défi amis</span></p>
+  <p class="sub">Prototype · le beatbox façon Guitar Hero. Mets un casque filaire !<br><span style="opacity:.8;font-size:.85rem">Version 62 · 23 déc. 2026 · jouable dans BBX Classroom · combats plus longs, animation K.O., arcade 6 combattants + boss, duel en ligne, vestiaire, intensité fort/faible, Mes cours · Défi amis</span></p>
 
   <div class="card advcard">
     <h2>🌱 LES SONS · TABLEAU 1</h2>
@@ -277,7 +279,7 @@ body.advon{overflow:hidden;background:#1b63c4}
     <div class="row" style="margin-top:4px"><label><input type="checkbox" id="oStrict" checked> Vérifier le son (grave / medium / aigu)</label></div>
   </div>
 
-  <div class="card">
+  <div class="card" id="cardSend">
     <h2>4. Aider à régler le jeu</h2>
     <div class="row"><label><input type="checkbox" id="oSend"> Envoyer automatiquement mes parties pour analyse</label></div>
     <div class="row" style="margin-top:6px"><label>Ton prénom <input id="oName" maxlength="30" style="width:160px"></label></div>
@@ -1303,7 +1305,7 @@ function advInitUI(){
   $('#advBack').onclick = () => { advMusic(null); try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} renderHome(); show('home'); };
   $('#advBook').onclick = () => { advSfx('ui'); advDialog(ADV_PROLOGUE, '📖 L\'HISTOIRE'); };
   $('#advSnd').onclick = advSndToggle; $('#advCredBtn').onclick = () => { advSfx('ui'); advCredits(); }; advSndBtn();
-  $('#bAdv').onclick = () => { try{ const el = document.documentElement; if(!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen({ navigationUI:'hide' }).catch(() => {}); }catch(e){} advShow(); };
+  $('#bAdv').onclick = () => { try{ const el = document.documentElement; if(!CLS.on && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen({ navigationUI:'hide' }).catch(() => {}); }catch(e){} advShow(); };
   advHomeSt();
 }
 function advHomeSt(){ const e = $('#advHomeSt'); if(e) e.textContent = '★ ' + [1, 2, 3].map(l => advTotal(l)).join(' · ') + ' / ' + ADV_W.length * 3 + (advMax(1) + advMax(2) + advMax(3) ? ' · ✦ ' + (advMax(1) + advMax(2) + advMax(3)) : ''); }
@@ -2261,7 +2263,7 @@ function lrnInit(){
   $('#lrnBack').onclick = () => { advMusic(null); try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} renderHome(); show('home'); };
   $('#lrnSnd').onclick = () => { advSndToggle(); lrnSndBtn(); };
   $('#lrnIslX').onclick = () => { advSfx('ui'); lrnCloseIsl(); };
-  $('#bLrn').onclick = () => { try{ const el = document.documentElement; if(!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen({ navigationUI:'hide' }).catch(() => {}); }catch(e){} lrnShow(); };
+  $('#bLrn').onclick = () => { try{ const el = document.documentElement; if(!CLS.on && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen({ navigationUI:'hide' }).catch(() => {}); }catch(e){} lrnShow(); };
   window.addEventListener('resize', () => { if($('#lrn').classList.contains('on')) lrnResize(); });
   document.addEventListener('keydown', e => { if(!$('#lrn').classList.contains('on') || $('#lrnIsl').classList.contains('on')) return; if(e.key === 'ArrowDown' || e.key === 'ArrowLeft') lrnSelect(Math.max(0, A.sel - 1), true); else if(e.key === 'ArrowUp' || e.key === 'ArrowRight') lrnSelect(Math.min(LRN_PN, A.sel + 1), true); else if(e.key === 'Enter') lrnSelect(A.sel); });
   lrnHomeSt();
@@ -2697,7 +2699,7 @@ const crsExport = ci => { const L = ci == null ? CRS.courses : [CRS.courses[ci]]
 
 /* ---------- écran « Mes cours » ---------- */
 const crsStars = (C, P) => Math.min(3, CRS.s[C.id + ':' + P.id] || 0);
-function crsShow(from){ if(from) CRS_BACK = from; show('crs'); try{ stopAll(); }catch(e){} crsRender(); }
+function crsShow(from){ if(!from && CLS.defi){ clsShow(); return; } if(from) CRS_BACK = from; show('crs'); try{ stopAll(); }catch(e){} crsRender(); }
 function crsRender(){ const B = $('#crsB'); if(!B) return; const prof = !!CFG.prof;
   let h = `<div class="card"><div class="row"><h2 style="margin:0">📚 Mes cours</h2><span class="sp"></span><button class="b-ghost" id="crsBack" style="padding:6px 12px">◀ Retour</button></div>
     <div class="small muted" style="margin-top:4px">Les cours que tu importes depuis BBX Classroom (ou que tu écris ici), à jouer comme les exercices des planètes : mêmes étoiles, même détection.</div>
@@ -2737,7 +2739,7 @@ function crsBanner(g, stars, why){
   const S = ADV_ST[a.lv], blue = stars >= 4, n3 = Math.min(3, stars), col = blue ? '#5ef0ff' : '#ffd23f', sh = blue ? '0 0 14px #19b6ff' : '0 3px 0 #a56a00', C = CRS.courses[a.crs[0]];
   const star = '<span style="font-size:2.4rem;letter-spacing:6px;color:' + col + ';text-shadow:' + sh + '">' + '★'.repeat(n3) + '<span style="color:#3a4a66;text-shadow:none">' + '★'.repeat(3 - n3) + '</span></span>' + (blue ? '<div style="font:900 1rem \'Courier New\',monospace;letter-spacing:.2em;color:#5ef0ff;text-shadow:0 0 10px #19b6ff;margin-top:2px">✦ PARFAIT ✦</div>' : '');
   const msg = why === 'dead' ? 'Plus de cœurs… respire, écoute le clic et retente !' : blue ? 'Rien de faux, tout pile !' : stars === 3 ? '3 étoiles : tout est bien dans le temps !' : stars === 2 ? 'Bravo ! Vise « Parfait » sur chaque son.' : stars === 1 ? 'Passé ! Encore ' + Math.max(0, S.t2 - g.J.accuracy()) + ' points de précision pour la 2e étoile.' : 'Il faut au moins ' + S.t1 + ' % de précision pour passer. Retente !';
-  const nx = r.courseDone ? '<div class="res ok" style="font-weight:900;text-align:center">🎓 Cours terminé !</div>' : '';
+  const nx = r.courseDone && C.id !== CLS_ID ? '<div class="res ok" style="font-weight:900;text-align:center">🎓 Cours terminé !</div>' : '';
   return `<div class="advend"><div class="advk">📚 ${escH(C ? C.nom : '').toUpperCase()}</div><div class="small" style="color:#fff;font-weight:800;margin-top:2px">Phrase ${a.crs[1] + 1}/${C ? C.phrases.length : '?'} · ${escH(a.style)}</div><div style="margin:6px 0">${star}</div><div class="small" style="color:#fff;font-weight:800">${msg}</div>${intLine(g)}</div>${nx}`; }
 
 { const sc = PLN_SCENE.lb1; if(ADV_SCENE[sc]){ ADV_SCENE.crs = ADV_SCENE[sc]; ADV_FRAME.crs = ADV_FRAME[sc]; } }
@@ -3106,6 +3108,38 @@ function duelFx(w, big){
 { const b = $('#bDuel'); if(b) b.onclick = () => duelShow(); const q = (new URLSearchParams(location.search).get('duel') || '').toUpperCase(); if(/^[A-Z]{4}$/.test(q)) setTimeout(() => duelShow('join', q), 700); }
 
 { const sc = PLN_SCENE.lb1; if(ADV_SCENE[sc]){ ADV_SCENE.duel = ADV_SCENE[sc]; ADV_FRAME.duel = ADV_FRAME[sc]; } }
+
+/* =====================================================================
+   DANS CLASSROOM (v62) — le jeu ouvert par-dessus BBX Classroom (beatbox-hero.html?classroom=1 dans une iframe de la même adresse).
+   Échanges par postMessage, seulement avec la page parente de la même origine :
+     jeu → Classroom : { bbxHero:'pret', v } · { bbxHero:'resultat', defi, pct, stars, score, miss, extra, leak, dead } · { bbxHero:'fermer' }
+     Classroom → jeu : { bbxHero:'init', nom, defi? }   defi = { id, nom, phrase:{ n, t, txt, bpm, cyc, niv } } (même format que « Mes cours »)
+   La progression (localStorage) est gérée par Classroom : il la range par élève avant d'ouvrir le jeu et après chaque partie.
+   Un défi est une phrase du cours « Défis de la classe » (id « classe ») : jouée par crsLaunch, elle reste rejouable dans Mes cours.
+   ===================================================================== */
+const CLS = { on:(() => { try{ return /[?&]classroom\b/.test(location.search) && window.parent !== window && window.parent.location.origin === location.origin; }catch(e){ return false; } })(), defi:null, pend:false };
+const CLS_ID = 'classe', CLS_MAX = 12;
+const clsPost = m => { if(CLS.on) try{ window.parent.postMessage(m, location.origin); }catch(e){} };
+function clsInit(){ if(!CLS.on) return;
+  document.body.classList.add('cls'); const s = document.createElement('div'); s.id = 'clsS'; s.className = 'scr'; s.innerHTML = '<h1>🎮 BBX Hero</h1><div id="clsB"></div>'; $('.wrap').appendChild(s);
+  window.addEventListener('message', e => { if(e.source !== window.parent || e.origin !== location.origin || !e.data) return; if(e.data.bbxHero === 'init') clsStart(e.data); });
+  clsPost({ bbxHero:'pret', v:VERSION }); }
+function clsStart(d){ if(d.nom && !LS.get('bbx-hero-name', '')) LS.set('bbx-hero-name', String(d.nom).slice(0, 14));
+  if(!d.defi) return; let P; try{ P = crsNormPhrase(d.defi.phrase, 1); }catch(e){ alert('Ce défi est illisible : ' + (e.message || e)); return; }
+  P.id = String(d.defi.id); let C = CRS.courses.find(c => c.id === CLS_ID); if(!C){ C = { id:CLS_ID, nom:'Défis de la classe', niv:1, phrases:[] }; CRS.courses.push(C); }
+  C.phrases = C.phrases.filter(p => p.id !== P.id).concat(P).slice(-CLS_MAX); crsSave(); CLS.defi = P; clsShow(); }
+function clsShow(){ const P = CLS.defi, B = $('#clsB'); if(!P) return; CLS.pend = false; show('clsS'); const sn = [...new Set(P.m.map(z => z[1]).join(' ').split(' ').filter(x => x !== '.').map(stripInt))], bb = CRS.b[CLS_ID + ':' + P.id], ok = !!getCal() && calOk();
+  B.innerHTML = `<div class="card"><h2 style="margin:0">${escH(P.n)}</h2>${P.t ? `<div class="small" style="margin-top:4px">${escH(P.t)}</div>` : ''}<div class="d" style="margin:10px 0">${sn.map(t => `<span class="tk" style="--c:${tokCol(t, HERO.laneOf(t))}">${escH(t)}</span>`).join(' ')} <b>${P.bpm} BPM</b></div>
+    ${bb != null ? `<div class="small" style="font-weight:800">Ton record : ${bb} %</div>` : ''}<div class="small muted" style="margin:8px 0">🎧 Mets ton casque, sinon le micro entend le clic.${ok ? '' : ' Avant de jouer, le jeu écoute tes sons (P, K, Ts) pendant 15 secondes.'}</div>
+    <div class="row"><button class="b-pink big" id="clsGo">${ok ? '▶ Jouer' : '▶ Tester mes sons et jouer'}</button>${ok ? '<button class="b-ghost" id="clsCal">🎚 Refaire le test de sons</button>' : ''}<button class="b-ghost" id="clsX">Retour au cours</button></div></div>`;
+  $('#clsGo').onclick = () => { ensure(); if(ok) clsGo(); else clsCal(); }; $('#clsX').onclick = () => clsPost({ bbxHero:'fermer' }); const c = $('#clsCal'); if(c) c.onclick = clsCal; }
+function clsCal(){ CLS.pend = true; calStep = getLat() ? 2 : 0; renderCal(); show('cal'); } // latence déjà mesurée dans Classroom (bbx-rylat) : on passe droit au test de sons
+/* fin du test de sons : en défi, retour direct au défi (intensité et synchro casque restent facultatives) */
+function clsAfterCal(){ if(!CLS.on || !CLS.defi || !CLS.pend) return false; clsShow(); return true; }
+function clsGo(){ const ci = CRS.courses.findIndex(c => c.id === CLS_ID), pi = ci < 0 ? -1 : CRS.courses[ci].phrases.findIndex(p => p.id === CLS.defi.id); if(pi >= 0) crsLaunch(ci, pi); }
+function clsResult(){ const R = LASTRES; if(!CLS.on || !R || R.cls) return; R.cls = 1; const J = R.g.J, a = R.g.adv, cn = J.cnt, pct = J.accuracy();
+  const P = a && a.crs && CRS.courses[a.crs[0]] && CRS.courses[a.crs[0]].id === CLS_ID ? CRS.courses[a.crs[0]].phrases[a.crs[1]] : null;
+  clsPost({ bbxHero:'resultat', defi:P ? P.id : null, pct, stars:a ? Math.min(3, advStars(J, R.why, a.lv)) : 0, score:J.score, miss:cn.miss, extra:cn.extra, leak:R.g.leak >= 2 ? 1 : 0, dead:R.why === 'dead' ? 1 : 0 }); }
 
 const CFG = Object.assign({ style:'rock', niv:1, len:'long', speed:1, bpm:null, cycles:2, die:true, boss:false, unlock:false, prof:false, songId:'bj120', kck:'P', snr:'K', hat:'T', part:'beat', guide:true, mus:true, clk:true, mvol:.55, audOff:0, audBpm:0, strict:true, ptok:'P . K . P P K .', pdiv:2 }, LS.get('bbx-hero-cfg', {}));
 const saveCfg = () => LS.set('bbx-hero-cfg', CFG);
@@ -3476,7 +3510,7 @@ function renderCal(){
       <div class="row"><button class="b-yel" id="cGo">Lancer le test</button><div class="meter"><i id="cLvl"></i></div></div>
       <div id="scBig"></div><div class="timebar" id="scBar" style="display:none"><i></i></div><div id="cMsg"></div>
       <div class="row" style="margin-top:10px"><button id="cPrev">← Précédent</button><span class="sp"></span><button class="b-pink" id="cNext" ${getCal() ? '' : 'disabled'}>Suivant →</button></div>`;
-    $('#cPrev').onclick = () => { calStep = 1; renderCal(); }; $('#cNext').onclick = () => { calStep = 3; renderCal(); };
+    $('#cPrev').onclick = () => { calStep = 1; renderCal(); }; $('#cNext').onclick = () => { if(clsAfterCal()) return; calStep = 3; renderCal(); };
     $('#cGo').onclick = soundCheck;
   }
   else if(calStep === 3){
@@ -3601,7 +3635,7 @@ async function syncTest(){
   $('#cGo').disabled = false; calBusy = false;
 }
 $('#bCal').onclick = () => { calStep = 0; renderCal(); show('cal'); };
-$('#calBack').onclick = () => { if(amiOn()){ amiShow(); return; } renderHome(); show('home'); };
+$('#calBack').onclick = () => { if(amiOn()){ amiShow(); return; } if(clsAfterCal()) return; renderHome(); show('home'); };
 
 /* ---------- jeu ---------- */
 const cv = $('#cv'), ctx = cv.getContext('2d'); let VW = 0, VH = 0;
@@ -3944,7 +3978,7 @@ async function arcade(R){
   ARC_KEY = key; document.addEventListener('keydown', key); draw(); $('#arc').classList.add('on'); }
 $('#bTop').onclick = () => showBoard(boardKey(), null);
 
-const VERSION = 'v61', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
+const VERSION = 'v62', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
 const FB_CFG = { apiKey:'AIzaSyDe0lJLmnTlRLORBzVpBDjt3KHEEECqCys', authDomain:'bbx-live.firebaseapp.com', databaseURL:'https://bbx-live-default-rtdb.europe-west1.firebasedatabase.app', projectId:'bbx-live', appId:'1:559192276580:web:7820ed3825b8dc3add6971' };
 /* compte Google : le même code d'analyse est retrouvé sur tous les appareils et dans les autres applis (comptes/{uid}/codeAnalyse) */
 async function gLink(){ const st = $('#gSt'); try{ st.textContent = '…';
@@ -3989,6 +4023,7 @@ function confetti(gold){
     if(t - t0 < 7000 && P.some(p => p.y < H + 30)) requestAnimationFrame(f); else c.remove(); })();
 }
 function renderEnd(){
+  try{ clsResult(); }catch(e){}
   const { g, a, why, err } = LASTRES, J = g.J, cn = J.cnt, hasA = a && a.pct != null;
   if(hasA && !a._x){ a._x = 1; // sons confondus : référence = tes sons du test de calibration (l'analyse seule ne voit rien si tout est joué pareil)
     const C = getCal(), bad = (J.strict && C) ? HERO.crossCheck(a, C.fp) : null;
@@ -4078,5 +4113,6 @@ renderHome();
 if(AMI_ONLY){ if(amiInit()) amiShow(); else amiNoLink(); }
 else { if(amiInit() && !/[?&]admin\b/.test(location.search)) amiShow();
 if(/[?&]admin\b/.test(location.search)) admInit(); }
+clsInit();
 </script>
 </body></html>
