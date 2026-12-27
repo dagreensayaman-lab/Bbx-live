@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.89"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.90"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -694,9 +694,11 @@ body.visfull #vstrip{position:relative;z-index:81} /* petit écran : ta caméra 
 .rpcams{display:none}.cams .rpcams{display:flex;flex-direction:column;gap:10px;justify-content:center;width:300px;padding:10px;background:var(--bg)}
 .cams .rpcams.n4{width:236px}.rpcam{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#1d2b4f}.rpcam video{width:100%;height:100%;object-fit:cover}.rpcam span{position:absolute;left:8px;bottom:8px;background:rgba(23,50,74,.8);color:#fff;font-weight:800;font-size:.8rem;border-radius:10px;padding:2px 10px}
 .rpdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e5383b;flex:none;border:2px solid #fff}.rpdot.off{background:#5B7080}.rptime{font-weight:900;font-variant-numeric:tabular-nums}
-#rpsheet.rpwide{align-items:center;padding:8px;background:rgba(15,30,44,.82)}#rpsheet.rpwide .card{max-width:min(1100px,calc((100dvh - 190px) * 16 / 9));min-width:min(100%,340px);border-radius:20px;padding:14px;gap:10px;max-height:100%;overflow:auto}
-@media (max-height:500px){#rpsheet.rpwide .card{max-width:min(1100px,calc((100dvh - 90px) * 16 / 9))}}
+#rpsheet.rpwide{z-index:9000;align-items:center;padding:8px;background:rgba(15,30,44,.82)}#rpsheet.rpwide .card{max-width:min(1100px,calc((100dvh - 190px) * 16 / 9));min-width:min(100%,340px);border-radius:20px;padding:14px;gap:10px;max-height:100%;overflow:auto}
 .rpvid{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0f2a3d;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}.rpvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* v3.90 : les commandes du lecteur du Drive prennent environ 190 px en bas de son cadre. Sur téléphone, un cadre 16/9 en était entièrement couvert (écran sombre, barre hors du cadre) : on lui donne toute la hauteur, la vidéo reste au milieu et les commandes passent dessous */
+@media (max-width:640px) and (orientation:portrait),(max-height:500px){#rpsheet.rpwide{padding:0;align-items:stretch}#rpsheet.rpwide .card{max-width:none;min-width:0;border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));gap:8px}#rpsheet.rpwide .rpvid{aspect-ratio:auto;flex:1 0 auto;min-height:420px;background:#000}}
+@media (max-height:500px){#rpsheet.rpwide .card{padding:6px calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));gap:5px}#rpsheet.rpwide .rpvid{min-height:calc(100dvh - 52px)}}
 a.rplien{display:inline-block;text-decoration:none;color:#fff;font-weight:900;padding:8px 16px;border-radius:14px}
 .vxi{display:inline-flex;vertical-align:-.25em}.vxi svg{width:1.25em;height:1.25em}
 #vxask{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));z-index:91;display:flex;justify-content:center;padding:0 12px;pointer-events:none}#vxask .vcq{pointer-events:auto;background:#fff;color:var(--dark);border-radius:20px;padding:12px 16px;box-shadow:0 8px 26px rgba(16,40,70,.28);border:3px solid var(--pink);text-align:center;max-width:460px}
