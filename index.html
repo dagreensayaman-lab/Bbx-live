@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.80"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.81"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -1105,10 +1105,16 @@ async function heroSave(){
   try{ await Sync.db.ref('solo/' + CODE + '/hero').set({ save:s, t, et }); HERO.last = s; if(HOME.solo) HOME.solo.hero = { save:s, t, et }; }catch(e){ console.warn('jeu : progression non rangée', e); }
 }
 /* ---------- cadre du jeu ---------- */
+// le micro de la visio reste ouvert pendant le jeu : le prof entend l'élève jouer. Appelée par le jeu (classroom.js) : copie de la piste de la visio.
+// Sur iPhone, ouvrir le micro une 2e fois peut couper la 1re : on partage toujours. Ailleurs, en mode voix (son filtré), le jeu ouvre son propre micro, sans filtre.
+function heroMicTrack(){
+  if(!VIS.joined || !VIS.mic || !VIS.call || (VIS.mode !== 'bbx' && a2hsOS() !== 'ios')) return null;
+  const p = VIS.call.participants().local, t = p && p.tracks && p.tracks.audio && p.tracks.audio.persistentTrack;
+  return t && t.readyState === 'live' && t.enabled ? t.clone() : null;
+}
 async function heroOpen(defi, si){
   if(HERO.el || HERO.busy) return; HERO.busy = true;
   try{
-    if(VIS.joined && VIS.mic && (!IS_PROF || a2hsOS() === 'ios')){ HERO.remic = IS_PROF; visMic(false); toast('Ton micro de la visio est coupé pendant le jeu'); } // iPhone : un seul usage du micro à la fois
     try{ rylCapStop(); }catch(e){}
     const d = document.createElement('div'); d.id = 'herobox';
     d.innerHTML = `<div class="herobar"><b>BBX Hero</b><span class="herolive" id="herolive"></span><span class="sp"></span><button class="mini" data-hero="close">✕ Fermer le jeu</button></div><div class="heroload">Le jeu se charge…</div>`;
@@ -1120,7 +1126,6 @@ async function heroOpen(defi, si){
 }
 function heroClose(){
   const d = HERO.el; if(!d) return; if(HERO.k){ heroOn(0); HERO.k = null; } HERO.el = null; HERO.fr = null; HERO.defi = null; HERO.si = null; HERO.live = ''; d.remove(); document.body.classList.remove('herolock');
-  if(HERO.remic){ HERO.remic = false; if(VIS.joined && !VIS.mic) visMic(true); }
   heroSave().then(() => { if($('#home') && !S.soloRun) renderHome(); }); lastHTML = '';
 }
 window.addEventListener('message', e => {
