@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.84"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.87"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -119,6 +119,10 @@ body:has(.actbar) .bgchibi{bottom:66px}
 .hbx{width:100%;max-width:560px;margin:14px auto 0;text-align:left}.hbx .list li{align-items:center;flex-wrap:wrap;background:var(--soft);color:var(--dark)}.hbx .list li.me{outline:3px solid var(--pink)}
 .hbr{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:14px;background:#dbe8f0;color:var(--dark);font-weight:900;font-size:.9rem}.hbr.r1{background:#FFC93C}.hbr.r2{background:#CBD5DE}.hbr.r3{background:#E9A978}
 .hbx .hbd{flex-basis:100%;margin-left:38px;font-size:.78rem;color:#5B7080;font-weight:700}.hbup{color:#0a7a4c;font-weight:900}.hbon{background:var(--dark);color:#fff;border-radius:10px;padding:1px 8px;font-size:.75rem}.hbmsg{text-align:center;font-weight:800;margin:8px 0}
+/* v3.85 : BBX Hero en direct */
+.hdslot:empty{display:none}#herodirect{width:100%}.hdslot .hdir{margin:0 0 12px}.hdir{box-sizing:border-box;width:100%;max-width:720px;margin:12px auto;background:#141a33;color:#fff;border-radius:16px;padding:10px 12px;text-align:left}.hdir canvas{display:block;width:100%;height:210px;border-radius:10px;margin-top:8px}
+.hdir .row{gap:6px;align-items:center}.hdir .hdet{font-size:.85rem;font-weight:800;color:#bfe9ff}.hdir .hdkpi{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;font-weight:800;margin-top:8px}.hdir .mini.on{background:var(--pink);color:#fff}
+.hdbil{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.hdbil span{min-width:34px;text-align:center;border-radius:8px;padding:4px 3px;font-weight:900;font-size:.9rem;line-height:1.15;color:#10203a}.hdbil small{display:block;font-size:.68rem}
 /* v3.65 : BBX Hero */
 #herobox{position:fixed;inset:0;z-index:10000;background:#141a33;display:flex;flex-direction:column}#herobox iframe{flex:1;width:100%;border:0;min-height:0}body.herolock{overflow:hidden}
 .herobar{display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top,0px));color:#fff}.herolive{font-size:.85rem;font-weight:800}.heroload{color:#fff;text-align:center;padding:40px 16px;font-weight:800}
@@ -309,7 +313,7 @@ select.ctag{padding:0 6px;height:20px}
 .lvlpick button{border-radius:16px;padding:12px 8px;background:var(--soft);box-shadow:none;border:3px solid transparent}
 .lvlpick button.on{border-color:var(--c);background:#fff;color:var(--c)}
 .lvlpick small{display:block;font-weight:600;font-family:'Nunito Sans',sans-serif;color:var(--muted);font-size:.72rem}
-.calres{margin-top:8px;border-radius:12px;padding:10px 12px;background:#e8eef3;color:#22313f}.calres[hidden]{display:none}.calres b{display:block;font-size:1.25rem}.calres span{font-size:.88rem}.calres.ok{background:#c9f0d6}.calres.non{background:#ffd9b0}.calrows{margin-top:6px}.calrow{display:grid;grid-template-columns:1fr auto 62px 34px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #eef3f7}.calrow .small{text-align:right}.calchip{border-radius:9px;padding:2px 9px;font-weight:800;font-size:.8rem;color:#22313f;background:#e8eef3}.calchip.ok{background:#c9f0d6}.calchip.non{background:#ffd9b0}.calchip.main{background:#cfe3ff}
+.calres{margin-top:8px;border-radius:12px;padding:10px 12px;background:#e8eef3;color:#22313f}.calres[hidden]{display:none}.calres b{display:block;font-size:1.25rem}.calres span{font-size:.88rem}.calres.ok{background:#c9f0d6}.calres.non{background:#ffd9b0}.calauto{border-radius:12px;padding:10px 12px;background:#e8eef3;color:#22313f}.calauto b{display:block;font-size:1.25rem}.calauto span{font-size:.88rem}.calmain{margin-top:10px}.calmain summary{cursor:pointer;font-weight:800;padding:6px 0}.calmain .row{margin-top:8px}.calmain .row button{flex:1}.calrows{margin-top:6px}.calrow{display:grid;grid-template-columns:1fr auto 62px 34px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #eef3f7}.calrow .small{text-align:right}.calchip{border-radius:9px;padding:2px 9px;font-weight:800;font-size:.8rem;color:#22313f;background:#e8eef3}.calchip.ok{background:#c9f0d6}.calchip.non{background:#ffd9b0}.calchip.main{background:#cfe3ff}
 .calbar input[type=range]{width:100%;accent-color:var(--pink)}
 .sheet{position:fixed;inset:0;background:rgba(26,42,58,.45);display:flex;align-items:flex-end;justify-content:center;z-index:40}
 .sheet .card{width:100%;max-width:480px;border-radius:24px 24px 0 0;margin:0;padding:20px;display:flex;flex-direction:column;gap:14px}
@@ -786,7 +790,7 @@ Object.assign(I18N_DICT, {"Cours enregistré":{"en":"Lesson being recorded","ja"
 Object.assign(I18N_DICT, {"Ma voix dans les replays : pas encore choisi":{"en":"My voice in replays: not chosen yet","ja":"リプレイの自分の声：まだ選んでいません"},"Ma voix dans les replays : oui":{"en":"My voice in replays: yes","ja":"リプレイの自分の声：はい"},"Ma voix dans les replays : non":{"en":"My voice in replays: no","ja":"リプレイの自分の声：いいえ"},"Replay : voix gardée (accord donné)":{"en":"Replay: voice kept (consent given)","ja":"リプレイ：声あり（同意済み）"},"Replay : voix coupée (a dit non)":{"en":"Replay: voice cut (said no)","ja":"リプレイ：声なし（拒否）"},"Replay : voix coupée (pas encore de réponse)":{"en":"Replay: voice cut (no answer yet)","ja":"リプレイ：声なし（未回答）"}}); // v3.72
 Object.assign(I18N_DICT, {"C'est toi qui choisis ce qu'on garde quand tu passes sur scène. Ton prénom n'est jamais dans la vidéo. Ta classe peut voir le replay pendant deux mois, puis l'école en garde une copie.":{"en":"You choose what we keep when you go on stage. Your name is never in the video. Your class can watch the replay for two months, then the school keeps a copy.","ja":"ステージに上がったとき何を残すかは自分で選べます。名前は動画に入りません。リプレイはクラスが2か月間見られ、その後は学校がコピーを保管します。"},"Ma voix et mon image":{"en":"My voice and my image","ja":"声と映像"},"Seulement ma voix":{"en":"Only my voice","ja":"声だけ"},"Ni l'une ni l'autre":{"en":"Neither","ja":"どちらも残さない"},"Tu peux changer d'avis dans ton espace, onglet Progrès.":{"en":"You can change your mind in your space, Progress tab.","ja":"あとで自分のスペースの「進歩」タブで変更できます。"},"Merci ! On pourra te voir dans le replay":{"en":"Thanks! You may be seen in the replay","ja":"ありがとう！リプレイに映ることがあります"},"D'accord : ton image ne sera pas dans le replay":{"en":"OK: your image will not be in the replay","ja":"わかりました：あなたの映像はリプレイに入りません"},"Mon image dans les replays : oui":{"en":"My image in replays: yes","ja":"リプレイの自分の映像：はい"},"Mon image dans les replays : non":{"en":"My image in replays: no","ja":"リプレイの自分の映像：いいえ"},"Oui, montre mon image":{"en":"Yes, show my image","ja":"はい、映像を出す"},"Non, retire mon image":{"en":"No, remove my image","ja":"いいえ、映像を消す"},"Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. Elle n'est jamais dans un replay, sauf si tu le choisis toi-même.":{"en":"Your camera is seen live only by the teacher and the students in this class. It is never in a replay unless you choose it yourself.","ja":"カメラは先生とこのクラスの生徒だけがライブで見ます。自分で選ばない限りリプレイには入りません。"},"Les élèves : jamais leur prénom. Leur voix, seulement s'ils ont dit oui (avec leurs parents avant 16 ans).":{"en":"Students: never their name. Their voice only if they said yes (with their parents under 16).","ja":"生徒：名前は出ません。声は同意した場合のみ（16歳未満は保護者と一緒に）。"},"À partir de 16 ans, l'élève peut choisir d'apparaître en vidéo quand il est sur scène. Il faut que son âge soit sur sa fiche.":{"en":"From age 16, students can choose to appear on video when on stage. Their age must be on their profile.","ja":"16歳以上の生徒は、ステージに上がったとき映るかどうかを選べます。プロフィールに年齢が必要です。"}}); // v3.72
 Object.assign(I18N_DICT, {"Voir le replay 1":{"en":"Watch replay 1","ja":"リプレイ1を見る"},"Voir le replay 2":{"en":"Watch replay 2","ja":"リプレイ2を見る"},"Voir le replay 3":{"en":"Watch replay 3","ja":"リプレイ3を見る"},"Visible jusqu'au {0}":{"en":"Available until {0}","ja":"{0}まで見られます"}}); // v3.73
-Object.assign(I18N_DICT, {"Replay du cours":{"en":"Lesson replay","ja":"レッスンのリプレイ"},"La vidéo charge…":{"en":"The video is loading…","ja":"動画を読み込み中…"},"La vidéo ne démarre pas ? Juste après le cours, elle est encore en préparation : réessaie un peu plus tard.":{"en":"The video won't start? Right after the lesson it is still being prepared: try again a bit later.","ja":"動画が始まらない？レッスン直後はまだ準備中です。少し後でもう一度試してね。"},"Toujours rien ? Ouvre-la dans une autre page":{"en":"Still nothing? Open it in another page","ja":"まだ見られない？別のページで開く"}}); // v3.84
+Object.assign(I18N_DICT, {"Replay du cours":{"en":"Lesson replay","ja":"レッスンのリプレイ"},"La vidéo charge…":{"en":"The video is loading…","ja":"動画を読み込み中…"},"La vidéo ne démarre pas ? Juste après le cours, elle est encore en préparation : réessaie un peu plus tard.":{"en":"The video won't start? Right after the lesson it is still being prepared: try again a bit later.","ja":"動画が始まらない？レッスン直後はまだ準備中です。少し後でもう一度試してね。"},"Toujours rien ? Ouvre-la dans une autre page":{"en":"Still nothing? Open it in another page","ja":"まだ見られない？別のページで開く"}}); // v3.87
 Object.assign(I18N_DICT, {"Vue élève":{"en":"Student view","ja":"生徒画面"},"Vue élève sur un 2e écran":{"en":"Student view on a 2nd screen","ja":"生徒画面を2台目の画面に"},"Plein écran":{"en":"Full screen","ja":"全画面"}}); // v3.58
 Object.assign(I18N_DICT, {"Renommer":{"en":"Rename","ja":"名前を変更"},"Nom du cours":{"en":"Class name","ja":"レッスン名"},"Changer le nom de ce cours":{"en":"Change this class's name","ja":"このレッスンの名前を変更"},"Cours renommé":{"en":"Class renamed","ja":"レッスン名を変更しました"}}); // v3.59
 // v2.71 : étiquettes positives nuancées
@@ -801,7 +805,7 @@ Object.assign(I18N_DICT, {"Pendant le calage, le Tabata et le Workout, cette pag
 Object.assign(I18N_DICT, {"Vitesse": {"en": "Speed", "ja": "スピード"}, "Trop dur ? Baisse la vitesse, puis remonte petit à petit.": {"en": "Too hard? Lower the speed, then raise it little by little.", "ja": "難しすぎる？スピードを下げて、少しずつ上げていこう。"}, "Ton prof a demandé {0} BPM": {"en": "Your teacher asked for {0} BPM", "ja": "先生の指定は {0} BPM"}, "Revenir à {0}": {"en": "Back to {0}", "ja": "{0} に戻す"}, "Plus lent (−5 BPM)": {"en": "Slower (−5 BPM)", "ja": "遅く (−5 BPM)"}, "Plus rapide (+5 BPM)": {"en": "Faster (+5 BPM)", "ja": "速く (+5 BPM)"}, "Revenir à la vitesse du prof": {"en": "Back to the teacher's speed", "ja": "先生のスピードに戻す"}, "(demandé : {0})": {"en": "(asked: {0})", "ja": "(指定: {0})"}});
 // v2.59 : espace élève du prof
 Object.assign(I18N_DICT, {"🎒 Ton espace élève de prof": {"en": "🎒 Your teacher's student space", "ja": "🎒 先生用の生徒スペース"}, "Tu valides toi-même ton jardin. Rien ici ne compte dans les stats de l'école.": {"en": "You validate your own garden. Nothing here counts in the school stats.", "ja": "自分のガーデンは自分で認定できるよ。ここでの記録はスクールの統計には入らないよ。"}, "Connexion prof introuvable sur cet appareil : tu peux t'entraîner, mais pas valider ton jardin.": {"en": "No teacher login found on this device: you can practise, but not validate your garden.", "ja": "この端末に先生のログインが見つからないよ。練習はできるけど、ガーデンの認定はできないよ。"}, "↩ Espace prof": {"en": "↩ Teacher space", "ja": "↩ 先生スペース"}, "Ton espace de prof : fais pousser tes sons toi-même, 🌰 graine → 🌱 pousse → 🌸 fleur, et note ta vitesse max en BPM. Touche un son pour voir sa fiche.": {"en": "Your teacher space: grow your sounds yourself, 🌰 seed → 🌱 sprout → 🌸 flower, and note your top speed in BPM. Tap a sound to see its sheet.", "ja": "先生用スペース：自分で音を育てよう 🌰 たね → 🌱 め → 🌸 はな。最高テンポ(BPM)も記録できるよ。音をタップすると説明が見られるよ。"}, "🔑 Pour valider tes sons toi-même, ouvre cet espace depuis ton compte prof (Profil → 🎒 Mon espace élève), sur ce même appareil.": {"en": "🔑 To validate your sounds yourself, open this space from your teacher account (Profile → 🎒 My student space), on this same device.", "ja": "🔑 自分で音を認定するには、この端末で先生アカウントから開いてね（プロフィール → 🎒 マイ生徒スペース）。"}, "🎒 Mon espace élève": {"en": "🎒 My student space", "ja": "🎒 マイ生徒スペース"}, "Ouvrir ↗": {"en": "Open ↗", "ja": "開く ↗"}, "Entraîne-toi comme un élève : Tabata du jour, gemmes, progrès, et ton jardin des sons que tu valides toi-même. Ce compte ne compte pas dans les stats de l'école et n'apparaît pas dans tes listes d'élèves.": {"en": "Practise like a student: daily Tabata, gems, progress, and your sound garden that you validate yourself. This account doesn't count in the school stats and doesn't appear in your student lists.", "ja": "生徒と同じように練習しよう：今日のタバタ、ジェム、進歩、そして自分で認定するサウンドガーデン。このアカウントはスクールの統計にも生徒リストにも出ないよ。"}, "T'entraîner comme un élève et valider ton propre jardin": {"en": "Practise like a student and validate your own garden", "ja": "生徒として練習し、自分のガーデンを認定する"}, "Il faut être connecté en ligne": {"en": "You need to be online", "ja": "オンライン接続が必要だよ"}});
-Object.assign(I18N_DICT, {"Avant d'allumer ta caméra": {"en": "Before you turn on your camera", "ja": "カメラをオンにする前に"}, "Si tu as moins de 18 ans, demande à tes parents si c'est d'accord de montrer ton image à la classe.": {"en": "If you are under 18, ask your parents if it's OK to show your image to the class.", "ja": "18歳未満なら、クラスに自分の映像を見せてもいいか、保護者の方に聞いてね。"}, "Tu as moins de 18 ans : demande à tes parents si c'est d'accord de montrer ton image à la classe.": {"en": "You are under 18: ask your parents if it's OK to show your image to the class.", "ja": "あなたは18歳未満です。クラスに自分の映像を見せてもいいか、保護者の方に聞いてね。"}, "Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. L'école n'enregistre pas ta vidéo et ne la transmet à personne.": {"en": "Your camera is only seen live by the teacher and the students in this class. The school does not record your video or share it with anyone.", "ja": "カメラの映像は、このレッスンの先生と生徒だけがライブで見ます。スクールはあなたの映像を録画せず、誰にも渡しません。"}, "Tu peux suivre tout le cours sans caméra. Ta réponse est gardée sur ta fiche et ton prof la voit : on ne te la redemandera pas.": {"en": "You can follow the whole class without a camera. Your answer is saved on your profile and your teacher can see it: we won't ask you again.", "ja": "カメラなしでもレッスンは全部受けられるよ。答えはあなたのページに保存され、先生も見られます。もう一度聞くことはありません。"}, "Mes parents sont d'accord": {"en": "My parents agree", "ja": "保護者の同意あり"}, "Pas maintenant": {"en": "Not now", "ja": "今はしない"}, "J'ai 18 ans ou plus": {"en": "I am 18 or older", "ja": "18歳以上です"}, "Pas de souci : tu peux suivre le cours sans caméra.": {"en": "No problem: you can follow the class without a camera.", "ja": "大丈夫！カメラなしでレッスンを受けられるよ。"}});
+Object.assign(I18N_DICT, {"Avant d'allumer ta caméra": {"en": "Before you turn on your camera", "ja": "カメラをオンにする前に"}, "Si tu as moins de 18 ans, demande à tes parents si c'est d'accord de montrer ton image à la classe.": {"en": "If you are under 18, ask your parents if it's OK to show your image to the class.", "ja": "18歳未満なら、クラスに自分の映像を見せてもいいか、保護者の方に聞いてね。"}, "Tu as moins de 18 ans : demande à tes parents si c'est d'accord de montrer ton image à la classe.": {"en": "You are under 18: ask your parents if it's OK to show your image to the class.", "ja": "あなたは18歳未満です。クラスに自分の映像を見せてもいいか、保護者の方に聞いてね。"}, "Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. Si le cours est enregistré pour le replay, ton image n'y est jamais, et on te demande à part pour ta voix.": {"en": "Your camera is only seen live by the teacher and the students in this class. If the lesson is recorded for the replay, your image is never in it, and we ask you separately about your voice.", "ja": "カメラの映像は、先生とこのクラスの生徒だけがライブで見ます。レッスンがリプレイ用に録画されても、あなたの映像は入りません。声については別に確認します。"}, "Tu peux suivre tout le cours sans caméra. Ta réponse est gardée sur ta fiche et ton prof la voit : on ne te la redemandera pas.": {"en": "You can follow the whole class without a camera. Your answer is saved on your profile and your teacher can see it: we won't ask you again.", "ja": "カメラなしでもレッスンは全部受けられるよ。答えはあなたのページに保存され、先生も見られます。もう一度聞くことはありません。"}, "Mes parents sont d'accord": {"en": "My parents agree", "ja": "保護者の同意あり"}, "Pas maintenant": {"en": "Not now", "ja": "今はしない"}, "J'ai 18 ans ou plus": {"en": "I am 18 or older", "ja": "18歳以上です"}, "Pas de souci : tu peux suivre le cours sans caméra.": {"en": "No problem: you can follow the class without a camera.", "ja": "大丈夫！カメラなしでレッスンを受けられるよ。"}});
 // v3.26 : connexion par e-mail
 Object.assign(I18N_DICT, {"Ex. 16": {"en": "e.g. 16", "ja": "例：16"}, "Ex. +41 79 123 45 67": {"en": "e.g. +41 79 123 45 67", "ja": "例：+41 79 123 45 67"}, "Ex. parent@mail.com": {"en": "e.g. parent@mail.com", "ja": "例：parent@mail.com"}, "Nouveaux inscrits ({0})": {"en": "New sign-ups ({0})", "ja": "新しい登録者（{0}）"}, "Ils ont créé leur espace eux-mêmes avec leur e-mail (0 cours). Mets-les dans une classe et ajoute leurs cours depuis leur fiche.": {"en": "They created their own space with their email (0 classes). Put them in a class and add their classes from their profile.", "ja": "メールで自分のスペースを作った生徒です（レッスン0回）。クラスに入れて、生徒カードからレッスンを追加してください。"}, "C'est noté": {"en": "Noted", "ja": "確認済み"}, "Nouvel inscrit": {"en": "New sign-up", "ja": "新規登録"}, "{0} nouvel inscrit": {"en": "{0} new sign-up", "ja": "新規登録 {0}人"}, "{0} nouveaux inscrits": {"en": "{0} new sign-ups", "ja": "新規登録 {0}人"}, "Nouvel inscrit : {0}. Mets-le dans une classe.": {"en": "New sign-up: {0}. Put them in a class.", "ja": "新規登録：{0}。クラスに入れてください。"}, "Inscrit seul": {"en": "Self sign-up", "ja": "自分で登録"}, "Voir tous les élèves": {"en": "See all students", "ja": "すべての生徒を見る"}, "Retiré des nouveaux inscrits": {"en": "Removed from new sign-ups", "ja": "新規登録者リストから外しました"}, "cours individuel": {"en": "private class", "ja": "個人レッスン"}, "cours collectif": {"en": "group class", "ja": "グループレッスン"}}); // v3.57 (2)
 Object.assign(I18N_DICT, {"Inscrire un autre élève": {"en": "Sign up another student", "ja": "別の生徒を登録"}, "Bienvenue sur Classroom": {"en": "Welcome to Classroom", "ja": "Classroom へようこそ"}, "Il aura son propre espace, ouvert avec le même mail.": {"en": "They'll have their own space, opened with the same email.", "ja": "同じメールで開ける、その子専用のスペースができるよ。"}, "Aucun espace n'est encore relié à ce mail. Crée ton espace élève en 30 secondes : ton prof te met ensuite dans ta classe.": {"en": "No space is linked to this email yet. Create your student space in 30 seconds: your teacher will then put you in your class.", "ja": "このメールにつながったスペースはまだないよ。30秒で生徒スペースを作ろう。そのあと先生がクラスに入れてくれるよ。"}, "Prénom et nom de l'élève": {"en": "Student's first and last name", "ja": "生徒の名前（フルネーム）"}, "Âge de l'élève": {"en": "Student's age", "ja": "生徒の年齢"}, "Moins de 16 ans : un parent doit être d'accord.": {"en": "Under 16: a parent must agree.", "ja": "16歳未満：保護者の同意が必要だよ。"}, "Je suis le parent, ou mes parents sont d'accord": {"en": "I'm the parent, or my parents agree", "ja": "私が保護者です／保護者が同意しています"}, "Créer mon espace": {"en": "Create my space", "ja": "スペースを作る"}, "Retour": {"en": "Back", "ja": "戻る"}, "Tu es déjà élève ? Ton prof a peut-être un autre de tes e-mails (essaie celui de Lyrebird), ou ouvre une fois ton lien personnel et touche « Relier mon e-mail ».": {"en": "Already a student? Your teacher may have another of your emails (try your Lyrebird one), or open your personal link once and tap “Link my email”.", "ja": "もう生徒？先生は別のメールを登録しているかも（Lyrebird のメールを試してね）。または自分専用リンクを一度開いて「メールをつなげる」をタップしてね。"}, "Je veux d'abord le cours d'essai gratuit": {"en": "I'd like the free trial class first", "ja": "まず無料体験レッスンを受けたい"}, "Inscrire un autre élève avec ce mail (frère, sœur…)": {"en": "Sign up another student with this email (brother, sister…)", "ja": "このメールで別の生徒を登録（きょうだいなど）"}, "Création…": {"en": "Creating…", "ja": "作成中…"}, "Ton inscription est bien reçue": {"en": "Your sign-up is confirmed", "ja": "登録を受け付けたよ"}, "Ton prof va te mettre dans ta classe : ton prochain cours apparaîtra ici, et tu y entreras directement. En attendant, ton espace est ouvert : entraîne-toi avec le Tabata du jour.": {"en": "Your teacher will put you in your class: your next class will show up here and you'll go straight in. Meanwhile your space is open: practise with today's Tabata.", "ja": "先生がクラスに入れてくれるよ。次のレッスンがここに表示されて、そのまま参加できるよ。それまでスペースは使えるから、今日のタバタで練習しよう。"}, "Écris le prénom et le nom": {"en": "Enter the first and last name", "ja": "名前（フルネーム）を入力してね"}, "Écris l'âge": {"en": "Enter the age", "ja": "年齢を入力してね"}, "Cet élève a déjà un espace avec ce mail": {"en": "This student already has a space with this email", "ja": "この生徒はこのメールでもうスペースがあるよ"}, "L'inscription n'est pas encore ouverte. Écris à ton prof : il crée ton espace.": {"en": "Sign-up isn't open yet. Write to your teacher: they'll create your space.", "ja": "まだ登録できないよ。先生に連絡すればスペースを作ってくれるよ。"}, "Ex. Léa Martin": {"en": "e.g. Emma Smith", "ja": "例：山田 花子"}}); // v3.57
@@ -810,16 +814,28 @@ Object.assign(I18N_DICT, {"Connexion à ton espace": {"en": "Log in to your spac
 Object.assign(I18N_DICT, {"L'étape a changé : le jeu se ferme": {"en": "The step changed: the game closes", "ja": "ステップが変わったのでゲームを閉じます"}, "Vue élève : on joue depuis l'écran prof ou depuis l'appareil d'un élève.": {"en": "Student view: play from the teacher screen or from a student's device.", "ja": "生徒ビュー：先生の画面か生徒の端末からプレイします。"}, "▶ Essayer dans le jeu": {"en": "▶ Try it in the game", "ja": "▶ ゲームで試す"}, "Les élèves ont le même bouton sur leur écran.": {"en": "Students have the same button on their screen.", "ja": "生徒の画面にも同じボタンがあります。"}, "Écris d'abord une phrase": {"en": "Write a phrase first", "ja": "先にフレーズを入力してください"}, "Phrase copiée": {"en": "Copied phrase", "ja": "コピーしたフレーズ"}, "📚 Depuis la bibliothèque": {"en": "📚 From the library", "ja": "📚 ライブラリから"}, "📋 Copier": {"en": "📋 Copy", "ja": "📋 コピー"}, "📋 Coller ici": {"en": "📋 Paste here", "ja": "📋 ここに貼り付け"}, "➕ Coller à la suite": {"en": "➕ Paste after", "ja": "➕ 後ろに追加"}, "Phrase collée": {"en": "Phrase pasted", "ja": "フレーズを貼り付けました"}, "📋 Phrase copiée. Colle-la dans une étape BBX Hero": {"en": "📋 Phrase copied. Paste it into a BBX Hero step", "ja": "📋 コピーしました。BBX Heroのステップに貼り付けてください"}, "Ou choisir une phrase du Workout de ce cours": {"en": "Or pick a phrase from this class's Workout", "ja": "またはこのレッスンのワークアウトから選ぶ"}, "Écrire ou corriger la phrase à la main": {"en": "Write or edit the phrase by hand", "ja": "フレーズを手で入力・修正する"}, "Pour reprendre une phrase déjà travaillée : ouvre un Workout (de ce cours ou d'un autre), touche « 📋 Copier » à côté de la phrase, puis reviens la coller ici.": {"en": "To reuse a phrase you already worked on: open a Workout (from this class or another), tap “📋 Copy” next to the phrase, then come back and paste it here.", "ja": "前に練習したフレーズを使うには、ワークアウト(このレッスンでも別のレッスンでも)を開き、フレーズの横の「📋 コピー」を押してから、ここに貼り付けてください。"}, "🎮 Jeu": {"en": "🎮 Game", "ja": "🎮 ゲーム"}, "BBX Hero": {"en": "BBX Hero", "ja": "BBX Hero"}, "✕ Fermer le jeu": {"en": "✕ Close the game", "ja": "✕ ゲームを閉じる"}, "Le jeu se charge…": {"en": "Loading the game…", "ja": "ゲームを読み込み中…"}, "Le jeu qui écoute ton beatbox : les notes défilent, tu fais les sons au micro, en rythme. Apprends les sons de planète en planète, puis pars à l'aventure.": {"en": "The game that listens to your beatbox: notes scroll by and you make the sounds into the mic, in rhythm. Learn the sounds planet by planet, then set off on an adventure.", "ja": "君のビートボックスを聴くゲーム。流れてくるノートに合わせて、マイクに向かって音を出そう。惑星をめぐって音を覚えたら、冒険に出発！"}, "étoiles gagnées": {"en": "stars earned", "ja": "獲得した星"}, "Jouer ▶": {"en": "Play ▶", "ja": "プレイ ▶"}, "Rejouer ▶": {"en": "Play again ▶", "ja": "もう一度プレイ ▶"}, "Mets ton casque. La première fois, le jeu règle ton micro (1 à 2 minutes).": {"en": "Put on your headphones. The first time, the game sets up your mic (1 to 2 minutes).", "ja": "ヘッドホンをつけてね。初回はマイクの設定をするよ（1〜2分）。"}, "Mets ton casque. Ton prof voit ton meilleur essai.": {"en": "Put on your headphones. Your teacher sees your best try.", "ja": "ヘッドホンをつけてね。先生には君のベスト記録が見えるよ。"}, "Joue la phrase dans le jeu et vise les 3 étoiles !": {"en": "Play the phrase in the game and go for 3 stars!", "ja": "ゲームでフレーズを演奏して、星3つを目指そう！"}, "Le prof prépare la phrase…": {"en": "The teacher is preparing the phrase…", "ja": "先生がフレーズを準備中…"}, "Le prof passe à la suite": {"en": "The teacher is moving on", "ja": "先生が次に進むよ"}, "Ton micro de la visio est coupé pendant le jeu": {"en": "Your video call mic is muted during the game", "ja": "ゲーム中はビデオ通話のマイクがオフになるよ"}, "Ton cours commence !": {"en": "Your class is starting!", "ja": "レッスンが始まるよ！"}, "pas encore joué": {"en": "not played yet", "ja": "まだプレイしていない"}, "sans casque ?": {"en": "no headphones?", "ja": "ヘッドホンなし？"}, "{0} essai": {"en": "{0} try", "ja": "{0}回"}, "{0} essais": {"en": "{0} tries", "ja": "{0}回"}, "Les résultats des élèves arrivent ici.": {"en": "Student results show up here.", "ja": "生徒の結果はここに表示されます。"}, "Chaque élève joue cette phrase dans BBX Hero, à son rythme, autant de fois qu'il veut. Tu vois le meilleur essai de chacun sur ton écran. Passe à l'étape suivante pour refermer le jeu chez tout le monde.": {"en": "Each student plays this phrase in BBX Hero, at their own pace, as many times as they like. You see everyone's best try on your screen. Go to the next step to close the game for everyone.", "ja": "生徒はそれぞれ自分のペースで、何度でもこのフレーズをBBX Heroで演奏できます。全員のベスト記録が先生の画面に表示されます。次のステップに進むと、全員のゲームが閉じます。"}, "Phrase (2 cases par temps ; « | » sépare les mesures ; « 4: » au début = 4 cases par temps)": {"en": "Phrase (2 cells per beat; “|” separates bars; “4:” at the start = 4 cells per beat)", "ja": "フレーズ（1拍2マス、「|」で小節区切り、先頭の「4:」は1拍4マス）"}, "Reprendre une phrase du Workout de ce cours": {"en": "Reuse a Workout phrase from this lesson", "ja": "このレッスンのワークアウトのフレーズを使う"}, "Exigence": {"en": "Strictness", "ja": "判定の厳しさ"}, "Niveau 1 (souple)": {"en": "Level 1 (lenient)", "ja": "レベル1（やさしい）"}, "Niveau 3 (strict)": {"en": "Level 3 (strict)", "ja": "レベル3（厳しい）"}, "Cases par temps : 1, 2, 3, 4 ou 8.": {"en": "Cells per beat: 1, 2, 3, 4 or 8.", "ja": "1拍のマス数は1、2、3、4、8のどれかです。"}, "Son que le jeu ne connaît pas : {0}": {"en": "Sound the game doesn't know: {0}", "ja": "ゲームにない音：{0}"}, "Écris une phrase, par exemple : P . K . P P K .": {"en": "Write a phrase, for example: P . K . P P K .", "ja": "フレーズを書いてください。例：P . K . P P K ."}});
 // v3.80 : nouvelle version
 Object.assign(I18N_DICT, {"Bonne nouvelle, il y a une nouvelle version ! Recharge ta page pour en profiter.":{"en":"Good news, there's a new version! Reload your page to enjoy it.","ja":"新しいバージョンが出たよ！ページを再読み込みして使ってみてね。"},"Recharger":{"en":"Reload","ja":"再読み込み"}});
+// v3.85 : BBX Hero en direct
+Object.assign(I18N_DICT, {"Mets ton casque. Ton prof peut te voir jouer en direct.":{"en":"Put your headphones on. Your teacher can watch you play live.","ja":"ヘッドホンをつけてね。先生はきみのプレイをリアルタイムで見られるよ。"},"En direct":{"en":"Live","ja":"ライブ"},"En train de jouer":{"en":"Playing","ja":"プレイ中"},"Règle ses sons":{"en":"Setting up their sounds","ja":"音を設定中"},"Partie finie":{"en":"Game finished","ja":"プレイ終了"},"Partie perdue":{"en":"Game lost","ja":"ゲームオーバー"},"Dans le menu du jeu":{"en":"In the game menu","ja":"ゲームのメニュー"},"Jeu fermé":{"en":"Game closed","ja":"ゲームを閉じました"},"Plus de nouvelles de son appareil":{"en":"No news from their device","ja":"生徒の端末から応答がありません"},"Bien":{"en":"Good","ja":"グッド"},"Raté":{"en":"Missed","ja":"ミス"},"Mauvais son":{"en":"Wrong sound","ja":"違う音"},"En trop":{"en":"Extra","ja":"余分な音"},"Plutôt en retard":{"en":"Rather late","ja":"遅れぎみ"},"Plutôt en avance":{"en":"Rather early","ja":"走りぎみ"},"Le petit chiffre : + en retard, - en avance (millisecondes).":{"en":"The small number: + late, - early (milliseconds).","ja":"小さい数字：＋は遅れ、－は早い（ミリ秒）。"}});
 // v3.79 : classement BBX Hero
 Object.assign(I18N_DICT, {"Classement du défi":{"en":"Challenge ranking","ja":"チャレンジのランキング"},"BBX Hero : classement du mois":{"en":"BBX Hero: ranking of the month","ja":"BBX Hero：今月のランキング"},"Chaque défi joué en cours rapporte ton meilleur %, donc 100 points au maximum.":{"en":"Each challenge played in class earns your best %, so 100 points at most.","ja":"レッスンで遊んだチャレンジごとに、ベストの％がポイントになるよ（最大100ポイント）。"},"Joue la phrase pour entrer dans le classement !":{"en":"Play the phrase to get into the ranking!","ja":"フレーズをプレイしてランキングに入ろう！"},"Tu es en tête ! Rejoue pour garder ta place.":{"en":"You're in the lead! Play again to keep your spot.","ja":"トップだよ！もう一度プレイして順位を守ろう。"},"Encore {0} % pour rattraper":{"en":"{0}% more to catch up with","ja":"あと{0}％で追いつく："},"Même score : gagne une étoile de plus pour dépasser":{"en":"Same score: earn one more star to pass","ja":"同じスコア：星をもう1つ取れば追いこせる："},"Plus belle progression :":{"en":"Biggest progress:","ja":"いちばん伸びた人："},"Ta place : {0} sur {1}":{"en":"Your place: {0} of {1}","ja":"順位：{1}人中{0}位"},"(toi)":{"en":"(you)","ja":"（きみ）"},"points":{"en":"points","ja":"ポイント"},"joue":{"en":"playing","ja":"プレイ中"},"Montrer aux élèves":{"en":"Show to students","ja":"生徒に見せる"},"Cacher aux élèves":{"en":"Hide from students","ja":"生徒に隠す"},"Classement caché aux élèves":{"en":"Ranking hidden from students","ja":"ランキングを生徒に非表示"},"Les élèves voient le classement":{"en":"Students can see the ranking","ja":"生徒にランキングを表示中"},"dernier : {0} %":{"en":"last: {0}%","ja":"前回のプレイ：{0}％"},"au cours d'avant : {0} %":{"en":"previous class: {0}%","ja":"前のレッスン：{0}％"},"{0} raté, {1} en trop":{"en":"{0} missed, {1} extra","ja":"ミス{0}、余分{1}"},"{0} ratés, {1} en trop":{"en":"{0} missed, {1} extra","ja":"ミス{0}、余分{1}"},"{0} défi":{"en":"{0} challenge","ja":"{0}チャレンジ"},"{0} défis":{"en":"{0} challenges","ja":"{0}チャレンジ"},"Résultats BBX Hero":{"en":"BBX Hero results","ja":"BBX Hero の結果"}});
 // v3.66 : aide micro
 Object.assign(I18N_DICT, {"Touche la petite icône à gauche de l'adresse du site, puis « Autorisations ».": {"en": "Tap the small icon to the left of the site address, then “Permissions”.", "ja": "サイトのアドレス左の小さなアイコン、次に「権限」をタップ。"}, "Descends le volet du haut de l'écran, deux fois : si « Accès au micro » est éteint, allume-le.": {"en": "Swipe down twice from the top of the screen: if “Mic access” is off, turn it on.", "ja": "画面の上から2回スワイプし、「マイクのアクセス」がオフならオンにする。"}, "On n'entend rien": {"en": "We can't hear anything", "ja": "何も聞こえません"}, "L'enregistrement est complètement vide : le micro de l'appareil est sans doute coupé.": {"en": "The recording is completely empty: the device's mic is probably off.", "ja": "録音が完全に無音です。端末のマイクがオフになっているかも。"}, "Débranche ton casque, ou vérifie que son micro n'est pas coupé.": {"en": "Unplug your headset, or check that its mic isn't muted.", "ja": "ヘッドセットを抜くか、マイクがミュートになっていないか確認。"}, "Ferme cette fenêtre et recommence ton enregistrement.": {"en": "Close this window and record again.", "ja": "この画面を閉じて、もう一度録音してね。"}}); // v3.67
 Object.assign(I18N_DICT, {"Réessayer": {"en": "Try again", "ja": "もう一度試す"}, "Copier le lien": {"en": "Copy link", "ja": "リンクをコピー"}, "Que faire ?": {"en": "What can I do?", "ja": "どうすればいい？"}, "Le micro marche : tu peux recommencer": {"en": "The mic works: you can start again", "ja": "マイクが使えるよ：もう一度始めてね"}, "Pour ton prof :": {"en": "For your teacher:", "ja": "先生用の情報："}, "Ouvre ton lien dans le vrai navigateur": {"en": "Open your link in the real browser", "ja": "リンクを普通のブラウザで開いてね"}, "Tu es dans le navigateur d'une autre appli (WhatsApp, mail, Instagram…), et il bloque le micro.": {"en": "You are in another app's browser (WhatsApp, mail, Instagram…), and it blocks the mic.", "ja": "別のアプリ（WhatsApp、メール、Instagram など）の中のブラウザなので、マイクが使えません。"}, "Ce navigateur ne donne pas le micro": {"en": "This browser can't use the mic", "ja": "このブラウザではマイクが使えません"}, "Il est trop ancien ou ne sait pas enregistrer.": {"en": "It is too old or can't record.", "ja": "古すぎるか、録音に対応していません。"}, "Le micro est bloqué": {"en": "The mic is blocked", "ja": "マイクがブロックされています"}, "Le téléphone ou le navigateur a gardé la réponse « Non » pour cette page. Il faut la changer une fois.": {"en": "The phone or browser remembered “No” for this page. You need to change it once.", "ja": "このページへの「許可しない」が保存されています。一度だけ変更してください。"}, "Le micro est bloqué dans les réglages": {"en": "The mic is blocked in the settings", "ja": "設定でマイクがブロックされています"}, "Ton navigateur n'a pas le droit d'utiliser le micro de l'appareil.": {"en": "Your browser is not allowed to use the device's mic.", "ja": "ブラウザに端末のマイクを使う許可がありません。"}, "Il faut autoriser le micro": {"en": "You need to allow the mic", "ja": "マイクを許可してね"}, "La question s'est fermée sans réponse. Touche « Réessayer », puis « Autoriser ».": {"en": "The question closed without an answer. Tap “Try again”, then “Allow”.", "ja": "確認画面が答えないまま閉じました。「もう一度試す」、次に「許可」をタップしてね。"}, "Le micro est déjà pris": {"en": "The mic is already in use", "ja": "マイクは使用中です"}, "Une autre appli utilise le micro en ce moment.": {"en": "Another app is using the mic right now.", "ja": "今、別のアプリがマイクを使っています。"}, "Aucun micro trouvé": {"en": "No mic found", "ja": "マイクが見つかりません"}, "L'appareil ne voit pas de micro.": {"en": "The device can't see a mic.", "ja": "端末がマイクを認識していません。"}, "Le micro n'a pas démarré": {"en": "The mic didn't start", "ja": "マイクを開始できませんでした"}, "L'appareil a répondu une erreur inattendue.": {"en": "The device returned an unexpected error.", "ja": "端末で予期しないエラーが起きました。"}, "Touche « Copier le lien » ci-dessous.": {"en": "Tap “Copy link” below.", "ja": "下の「リンクをコピー」をタップ。"}, "Ouvre Safari et colle le lien dans la barre d'adresse.": {"en": "Open Safari and paste the link in the address bar.", "ja": "Safari を開き、アドレスバーにリンクを貼り付け。"}, "Ouvre Chrome et colle le lien dans la barre d'adresse.": {"en": "Open Chrome and paste the link in the address bar.", "ja": "Chrome を開き、アドレスバーにリンクを貼り付け。"}, "Quand la question s'affiche, touche « Autoriser ».": {"en": "When the question appears, tap “Allow”.", "ja": "確認が出たら「許可」をタップ。"}, "Mets à jour ton iPhone ou ton iPad (Réglages, Général, Mise à jour logicielle).": {"en": "Update your iPhone or iPad (Settings, General, Software Update).", "ja": "iPhone / iPad をアップデート（設定、一般、ソフトウェアアップデート）。"}, "Mets Chrome à jour, ou installe-le.": {"en": "Update Chrome, or install it.", "ja": "Chrome を更新するか、インストール。"}, "Rouvre ton lien.": {"en": "Open your link again.", "ja": "リンクをもう一度開く。"}, "Termine les appels en cours (téléphone, WhatsApp, visio) et ferme les applis qui enregistrent.": {"en": "End any calls (phone, WhatsApp, video) and close apps that record.", "ja": "通話（電話、WhatsApp、ビデオ）を終え、録音中のアプリを閉じる。"}, "Touche « Réessayer ».": {"en": "Tap “Try again”.", "ja": "「もう一度試す」をタップ。"}, "Si ça ne change rien, redémarre l'appareil.": {"en": "If that doesn't help, restart the device.", "ja": "直らなければ端末を再起動。"}, "Débranche puis rebranche ton casque ou ton micro.": {"en": "Unplug your headset or mic, then plug it back in.", "ja": "ヘッドセットやマイクを抜いて、もう一度つなぐ。"}, "Ferme cette page, rouvre ton lien et réessaie.": {"en": "Close this page, open your link again and retry.", "ja": "このページを閉じ、リンクを開き直して試す。"}, "Si ça ne change rien, envoie une capture de cette fenêtre à ton prof.": {"en": "If that doesn't help, send your teacher a screenshot of this window.", "ja": "直らなければ、この画面のスクリーンショットを先生に送ってね。"}, "Ouvre les Réglages de l'iPhone, puis Apps, et choisis ton navigateur (Chrome…).": {"en": "Open iPhone Settings, then Apps, and pick your browser (Chrome…).", "ja": "iPhone の設定、アプリを開き、ブラウザ（Chrome など）を選ぶ。"}, "Active « Micro ».": {"en": "Turn on “Microphone”.", "ja": "「マイク」をオンにする。"}, "Reviens ici et touche « Réessayer ».": {"en": "Come back here and tap “Try again”.", "ja": "ここに戻って「もう一度試す」をタップ。"}, "Ouvre les Réglages de l'iPhone, puis Apps, Safari, Micro : choisis « Demander » ou « Autoriser ».": {"en": "Open iPhone Settings, then Apps, Safari, Microphone: choose “Ask” or “Allow”.", "ja": "iPhone の設定、アプリ、Safari、マイクを開き、「確認」か「許可」を選ぶ。"}, "Reviens ici et recharge la page.": {"en": "Come back here and reload the page.", "ja": "ここに戻ってページを再読み込み。"}, "Touche la petite icône à gauche de l'adresse, en haut, puis « Autorisations ».": {"en": "Tap the small icon to the left of the address, at the top, then “Permissions”.", "ja": "上のアドレス左の小さなアイコン、次に「権限」をタップ。"}, "Mets « Micro » sur « Autoriser », puis touche « Réessayer ».": {"en": "Set “Microphone” to “Allow”, then tap “Try again”.", "ja": "「マイク」を「許可」にして、「もう一度試す」をタップ。"}, "Ouvre les Réglages du téléphone, puis Applications, ton navigateur (Chrome ou Samsung Internet), Autorisations, Micro : choisis « Autoriser ».": {"en": "Open the phone Settings, then Apps, your browser (Chrome or Samsung Internet), Permissions, Microphone: choose “Allow”.", "ja": "スマホの設定、アプリ、ブラウザ（Chrome か Samsung Internet）、権限、マイクを開き、「許可」を選ぶ。"}, "Toujours bloqué ? Ouvre les Réglages du téléphone, puis Applications, ton navigateur (Chrome ou Samsung Internet), Autorisations, Micro : choisis « Autoriser ».": {"en": "Still blocked? Open the phone Settings, then Apps, your browser (Chrome or Samsung Internet), Permissions, Microphone: choose “Allow”.", "ja": "まだ使えない？スマホの設定、アプリ、ブラウザ（Chrome か Samsung Internet）、権限、マイクを開き、「許可」を選ぶ。"}, "Ouvre les réglages de confidentialité de l'ordinateur, puis Microphone, et autorise ton navigateur.": {"en": "Open the computer's privacy settings, then Microphone, and allow your browser.", "ja": "パソコンのプライバシー設定、マイクを開き、ブラウザを許可。"}, "Clique sur la petite icône à gauche de l'adresse, en haut.": {"en": "Click the small icon to the left of the address, at the top.", "ja": "上のアドレス左の小さなアイコンをクリック。"}, "Mets « Micro » sur « Autoriser », puis clique sur « Réessayer ».": {"en": "Set “Microphone” to “Allow”, then click “Try again”.", "ja": "「マイク」を「許可」にして、「もう一度試す」をクリック。"}});
 // v3.76 : coffre cadeau de la semaine
+Object.assign(I18N_DICT, {"Micro coupé, il se rouvre":{"en":"Mic dropped, reopening","ja":"マイクが切れました。再接続中"},"Micro coupé, je le rouvre…":{"en":"Mic dropped, reopening it…","ja":"マイクが切れました。再接続しています…"},"On t'entend, mais pas encore sur la phrase : écoute bien le clic.":{"en":"We can hear you, but not on the phrase yet: listen closely to the click.","ja":"音は聞こえていますが、まだフレーズに合っていません。クリックをよく聞いてね。"},"{0} sons entendus, mais pas sur la phrase.":{"en":"{0} sounds heard, but not on the phrase.","ja":"{0}個の音が聞こえましたが、フレーズに合っていません。"}});
 Object.assign(I18N_DICT, {"Coffre de la semaine":{"en":"Weekly chest","ja":"今週の宝箱"},"Ton coffre est prêt !":{"en":"Your chest is ready!","ja":"宝箱の準備ができたよ！"},"Ton coffre de la semaine dernière t'attend !":{"en":"Last week's chest is waiting for you!","ja":"先週の宝箱が待っているよ！"},"Bravo pour tes {0} jours de travail.":{"en":"Well done for your {0} days of practice.","ja":"{0}日間の練習、よくがんばったね。"},"Coffre ouvert !":{"en":"Chest opened!","ja":"宝箱を開けたよ！"},"Le prochain commence lundi.":{"en":"The next one starts on Monday.","ja":"次の宝箱は月曜日からスタート。"},"Encore {0} jours de travail pour l'ouvrir":{"en":"{0} more days of practice to open it","ja":"あと{0}日の練習で開くよ"},"Encore 1 jour de travail pour l'ouvrir":{"en":"1 more day of practice to open it","ja":"あと1日の練習で開くよ"},"Aujourd'hui, c'est fait. Reviens demain !":{"en":"Done for today. Come back tomorrow!","ja":"今日の分は完了。また明日！"},"Aujourd'hui : {0} / {1} min":{"en":"Today: {0} / {1} min","ja":"今日：{0} / {1}分"},"Ouvrir mon coffre":{"en":"Open my chest","ja":"宝箱を開ける"},"Mes cadeaux":{"en":"My gifts","ja":"プレゼント一覧"},"Mes cadeaux ({0})":{"en":"My gifts ({0})","ja":"プレゼント一覧（{0}）"},"Coffre : {0} jours sur {1}":{"en":"Chest: {0} days out of {1}","ja":"宝箱：{1}日中{0}日"},"Encore {0} min aujourd'hui pour ton coffre":{"en":"{0} more min today for your chest","ja":"宝箱まで今日あと{0}分"},"Ce coffre est déjà ouvert":{"en":"This chest is already open","ja":"この宝箱はもう開いています"},"Touche le coffre !":{"en":"Tap the chest!","ja":"宝箱をタップ！"},"Suivant":{"en":"Next","ja":"次へ"},"Voir tout":{"en":"See all","ja":"全部見る"},"Super !":{"en":"Great!","ja":"やったー！"},"{0} gemmes":{"en":"{0} gems","ja":"ジェム{0}個"},"Pour monter de palier":{"en":"To reach the next tier","ja":"次のランクへ"},"Tes cadeaux de la semaine":{"en":"Your gifts this week","ja":"今週のプレゼント"},"Mettre":{"en":"Use","ja":"使う"},"C'est mis":{"en":"In use","ja":"使用中"},"Commun":{"en":"Common","ja":"コモン"},"Rare":{"en":"Rare","ja":"レア"},"Épique":{"en":"Epic","ja":"エピック"},"Émote":{"en":"Emote","ja":"エモート"},"Bulle":{"en":"Bubble","ja":"ふきだし"},"Cadre":{"en":"Frame","ja":"フレーム"},"Couleur":{"en":"Colour","ja":"カラー"},"Émotes":{"en":"Emotes","ja":"エモート"},"Bulles":{"en":"Bubbles","ja":"ふきだし"},"Cadres":{"en":"Frames","ja":"フレーム"},"Couleurs":{"en":"Colours","ja":"カラー"},"Gagnés dans mes coffres":{"en":"Won in my chests","ja":"宝箱でゲットしたもの"},"Mes émotes":{"en":"My emotes","ja":"マイエモート"},"Micro en feu":{"en":"Mic on fire","ja":"燃えるマイク"},"Kick qui explose":{"en":"Exploding kick","ja":"爆発キック"},"Bouche qui explose":{"en":"Exploding mouth","ja":"爆発する口"},"Cerveau qui explose":{"en":"Mind blown","ja":"頭が爆発"},"Grosse basse":{"en":"Big bass","ja":"重低音"},"Robot beatbox":{"en":"Beatbox robot","ja":"ビートボックスロボ"},"Chat DJ":{"en":"DJ cat","ja":"DJネコ"},"Note fantôme":{"en":"Ghost note","ja":"ゴーストノート"},"Bonbon":{"en":"Candy","ja":"キャンディ"},"Vinyle":{"en":"Vinyl","ja":"レコード"},"Ondes sonores":{"en":"Sound waves","ja":"音の波"},"Notes de musique":{"en":"Music notes","ja":"音符"},"Néon":{"en":"Neon","ja":"ネオン"},"Étoiles":{"en":"Stars","ja":"星"},"Arc-en-ciel":{"en":"Rainbow","ja":"虹"},"Flammes":{"en":"Flames","ja":"炎"},"Corail":{"en":"Coral","ja":"コーラル"},"Pêche":{"en":"Peach","ja":"ピーチ"},"Lavande":{"en":"Lavender","ja":"ラベンダー"},"Citron vert":{"en":"Lime","ja":"ライム"},"Lagon":{"en":"Lagoon","ja":"ラグーン"},"Coucher de soleil":{"en":"Sunset","ja":"夕焼け"},"Galaxie":{"en":"Galaxy","ja":"銀河"},"Disque d'or":{"en":"Gold record","ja":"ゴールドディスク"},"Travaille {0} vrais jours dans la semaine, du lundi au dimanche, et ton coffre s'ouvre.":{"en":"Practise on {0} real days in the week, Monday to Sunday, and your chest opens.","ja":"月曜から日曜の間に{0}日しっかり練習すると、宝箱が開きます。"},"Un vrai jour, c'est au moins {0} minutes d'entraînement, ou un cours suivi.":{"en":"A real day means at least {0} minutes of practice, or a class attended.","ja":"1日と数えるのは、{0}分以上の練習か、レッスンに参加した日です。"},"Tu as oublié d'ouvrir ton coffre ? Il t'attend encore la semaine suivante.":{"en":"Forgot to open your chest? It still waits for you the following week.","ja":"開け忘れても、次の週まで待っています。"},"Le coffre se gagne en travaillant. Il ne s'achète jamais.":{"en":"You earn the chest by practising. It can never be bought.","ja":"宝箱は練習でもらえます。お金では買えません。"},"Pouce en l'air":{"en":"Thumbs up","ja":"いいね"},"Force":{"en":"Strength","ja":"パワー"},"Allez !":{"en":"Let's go!","ja":"がんばれ！"},"Bravo":{"en":"Well done","ja":"ブラボー"},"Triste":{"en":"Sad","ja":"かなしい"},"Choqué":{"en":"Shocked","ja":"びっくり"},"Mort de rire":{"en":"Laughing out loud","ja":"大爆笑"},"Trop stylé":{"en":"So cool","ja":"かっこいい"},"J'adore":{"en":"Love it","ja":"大好き"},"Beatbox":{"en":"Beatbox","ja":"ビートボックス"},"Dedans : des gemmes, {0} paquets d'émotes ou de bulles à envoyer en cours, et un cadre ou une couleur pour ton profil.":{"en":"Inside: gems, {0} packs of emotes or bubbles to send in class, and a frame or a colour for your profile.","ja":"中身：ジェム、レッスン中に送れるエモートかふきだし{0}パック、プロフィール用のフレームかカラー。"},"Chances pour les émotes et les bulles : Commun {0} %, Rare {1} %, Épique {2} %. Au moins une rare ou une épique tous les {3} coffres.":{"en":"Odds for emotes and bubbles: Common {0}%, Rare {1}%, Epic {2}%. At least one rare or epic every {3} chests.","ja":"エモートとふきだしの確率：コモン{0}%、レア{1}%、エピック{2}%。宝箱{3}個ごとに必ず1つはレア以上。"},"{0} fois la même émote : tu gagnes sa version argent. {1} fois : sa version or.":{"en":"{0} of the same emote: you win its silver version. {1}: its gold version.","ja":"同じエモート{0}個でシルバー版、{1}個でゴールド版をゲット。"},"En cours, laisse le doigt appuyé sur une émote pour choisir sa version.":{"en":"In class, press and hold an emote to choose its version.","ja":"レッスン中にエモートを長押しすると、バージョンを選べます。"},"Envoie tes émotes pendant le prochain cours : toute la classe les verra.":{"en":"Send your emotes during the next class: everyone will see them.","ja":"次のレッスンでエモートを送ろう。クラス全員に見えるよ。"},"{0} / {1} pour l'argent":{"en":"{0} / {1} to silver","ja":"シルバーまで {0} / {1}"},"{0} / {1} pour l'or":{"en":"{0} / {1} to gold","ja":"ゴールドまで {0} / {1}"},"Tout débloqué":{"en":"All unlocked","ja":"すべて解放"},"Version argent débloquée !":{"en":"Silver version unlocked!","ja":"シルバー版ゲット！"},"Version or débloquée !":{"en":"Gold version unlocked!","ja":"ゴールド版ゲット！"},"Normale":{"en":"Normal","ja":"ノーマル"},"Argent":{"en":"Silver","ja":"シルバー"},"Or":{"en":"Gold","ja":"ゴールド"},"Touche une émote pour choisir sa version.":{"en":"Tap an emote to choose its version.","ja":"エモートをタップしてバージョンを選ぼう。"},"En cours, touche le bouton bulle pour les envoyer.":{"en":"In class, tap the bubble button to send them.","ja":"レッスン中は、ふきだしボタンから送れます。"},"Choisir ma barre du cours":{"en":"Choose my class bar","ja":"レッスン用バーを選ぶ"},"Ma barre du cours":{"en":"My class bar","ja":"レッスン用バー"},"Touche une case, puis l'émote que tu veux y mettre.":{"en":"Tap a slot, then the emote you want there.","ja":"枠をタップして、入れたいエモートを選ぼう。"},"Ouvre ton coffre de la semaine pour gagner des émotes.":{"en":"Open your weekly chest to win emotes.","ja":"今週の宝箱を開けてエモートをゲットしよう。"},"Remettre comme au début":{"en":"Reset","ja":"最初に戻す"},"Changer d'émote":{"en":"Change emote","ja":"エモートを変える"},"Mes bulles":{"en":"My bubbles","ja":"マイふきだし"},"Laisse le doigt appuyé sur une émote pour la changer":{"en":"Press and hold an emote to change it","ja":"エモートを長押しすると変えられるよ"}});
 // v3.77 : XP, statuts, boutique, persos
 Object.assign(I18N_DICT, {"La régularité, c'est la clé": {"en": "Regular practice is the key", "ja": "大切なのは続けること"}, "Ça fait {0} jours sans entraînement. On s'y remet : trois sons, environ 10 minutes.": {"en": "It's been {0} days without practice. Let's get back to it: three sounds, about 10 minutes.", "ja": "{0}日間練習していないよ。また始めよう：3つの音、約10分。"}, "{0} devoirs pas faits": {"en": "{0} homework tasks not done", "ja": "宿題があと{0}つ"}, "1 devoir pas fait": {"en": "1 homework task not done", "ja": "宿題があと1つ"}, "{0} devoirs en retard": {"en": "{0} homework tasks overdue", "ja": "期限切れの宿題 {0}つ"}, "1 devoir en retard": {"en": "1 homework task overdue", "ja": "期限切れの宿題 1つ"}, "{0} jours sans travail seul": {"en": "{0} days without practising alone", "ja": "{0}日間、自主練習なし"}, "Rappels à envoyer ({0})": {"en": "Reminders to send ({0})", "ja": "送るリマインダー（{0}）"}, "Lancer mon Tabata": {"en": "Start my Tabata", "ja": "タバタを始める"}, "Rappels à envoyer": {"en": "Reminders to send", "ja": "送るリマインダー"}, "Prévenir après": {"en": "Alert after", "ja": "通知するまで"}, "Voir le message": {"en": "See the message", "ja": "メッセージを見る"}, "Pas cette fois": {"en": "Not this time", "ja": "今回はしない"}, "Aucun élève à relancer.": {"en": "No student to remind.", "ja": "リマインドする生徒はいません。"}, "Rappels arrêtés.": {"en": "Reminders are off.", "ja": "リマインダーはオフです。"}, "C'est envoyé": {"en": "It's sent", "ja": "送信済み"}, "Ouvrir dans mes e-mails": {"en": "Open in my email", "ja": "メールで開く"}, "Ouvrir dans WhatsApp": {"en": "Open in WhatsApp", "ja": "WhatsAppで開く"}}); // v3.78 : rappels du travail à la maison
 Object.assign(I18N_DICT, {"Boutique":{"en":"Shop","ja":"ショップ"},"Mes statuts et récompenses":{"en":"My ranks and rewards","ja":"ランクとごほうび"},"Mes statuts":{"en":"My ranks","ja":"マイランク"},"Ton statut":{"en":"Your rank","ja":"今のランク"},"Statut maximum":{"en":"Top rank","ja":"最高ランク"},"Bois":{"en":"Wood","ja":"ウッド"},"Bronze":{"en":"Bronze","ja":"ブロンズ"},"Platine":{"en":"Platinum","ja":"プラチナ"},"Émeraude":{"en":"Emerald","ja":"エメラルド"},"Saphir":{"en":"Sapphire","ja":"サファイア"},"Diamant":{"en":"Diamond","ja":"ダイヤモンド"},"Mythique":{"en":"Mythic","ja":"ミシック"},"Encore {0} XP pour {1}":{"en":"{0} XP to go for {1}","ja":"{1}まであと{0} XP"},"Encore {0} XP":{"en":"{0} XP to go","ja":"あと{0} XP"},"Chaque minute de travail te donne de l'XP. Ton XP ne baisse jamais, même quand tu dépenses tes gemmes.":{"en":"Every minute of practice gives you XP. Your XP never goes down, even when you spend your gems.","ja":"練習1分ごとにXPがもらえるよ。ジェムを使ってもXPは減らないよ。"},"Ouvrir mes {0} coffres":{"en":"Open my {0} chests","ja":"宝箱を{0}個開ける"},"{0} coffres":{"en":"{0} chests","ja":"宝箱{0}個"},"1 coffre":{"en":"1 chest","ja":"宝箱1個"},"Ta photo":{"en":"Your photo","ja":"自分の写真"},"Fond":{"en":"Background","ja":"背景"},"Chibi":{"en":"Chibi","ja":"ちびキャラ"},"Tu gagnes des gemmes en t'entraînant et dans tes coffres. Rien ne s'achète avec de l'argent.":{"en":"You earn gems by practising and from your chests. Nothing is bought with real money.","ja":"ジェムは練習と宝箱でもらえるよ。お金では買えないよ。"},"Coffre surprise":{"en":"Surprise chest","ja":"びっくり宝箱"},"Des émotes, des bulles, et un perso, un cadre ou une couleur.":{"en":"Emotes, bubbles, and a character, a frame or a colour.","ja":"エモート、ふきだし、そしてキャラかフレームかカラー。"},"Persos offerts":{"en":"Free characters","ja":"無料キャラ"},"Persos communs":{"en":"Common characters","ja":"コモンキャラ"},"Persos rares":{"en":"Rare characters","ja":"レアキャラ"},"Persos épiques":{"en":"Epic characters","ja":"エピックキャラ"},"Persos":{"en":"Characters","ja":"キャラクター"},"Perso":{"en":"Character","ja":"キャラクター"},"Offert":{"en":"Free","ja":"無料"},"Il te manque {0}":{"en":"{0} more needed","ja":"あと{0}個"},"ou statut {0}":{"en":"or {0} rank","ja":"または{0}ランク"},"Confirmer":{"en":"Confirm","ja":"決定"},"Achat impossible":{"en":"Purchase not possible","ja":"購入できません"},"Il est à toi !":{"en":"It's yours!","ja":"ゲットしたよ！"},"Mettre dans mon profil":{"en":"Use on my profile","ja":"プロフィールに使う"},"Plus tard":{"en":"Later","ja":"あとで"},"À dépenser dans la boutique":{"en":"To spend in the shop","ja":"ショップで使えるよ"},"Coffre de statut":{"en":"Rank chest","ja":"ランクの宝箱"},"Tes cadeaux":{"en":"Your gifts","ja":"プレゼント"},"Tu n'as pas assez de gemmes":{"en":"You don't have enough gems","ja":"ジェムが足りません"},"Va à la boutique":{"en":"Go to the shop","ja":"ショップへ"},"Ouvre des coffres, monte de statut, ou choisis-les dans la boutique.":{"en":"Open chests, rank up, or pick them in the shop.","ja":"宝箱を開ける、ランクを上げる、またはショップで選ぼう。"},"Entraîne-toi pour gagner de l'XP et des gemmes. L'XP te fait changer de statut, les gemmes s'échangent dans la boutique.":{"en":"Practise to earn XP and gems. XP raises your rank, gems are spent in the shop.","ja":"練習でXPとジェムをゲット。XPでランクアップ、ジェムはショップで使えるよ。"},"Nouveau statut :":{"en":"New rank:","ja":"新しいランク："},"Voir mes récompenses":{"en":"See my rewards","ja":"ごほうびを見る"},"+{0} XP et +{0} gemmes":{"en":"+{0} XP and +{0} gems","ja":"+{0} XP ＆ +{0} ジェム"},"Tu peux aussi acheter un coffre dans la boutique, avec les gemmes gagnées en travaillant.":{"en":"You can also buy a chest in the shop, with the gems you earned by practising.","ja":"練習でもらったジェムで、ショップの宝箱も買えるよ。"},"Dedans : des gemmes, {0} paquets d'émotes ou de bulles à envoyer en cours, et un perso, un cadre ou une couleur pour ton profil.":{"en":"Inside: gems, {0} packs of emotes or bubbles to send in class, and a character, a frame or a colour for your profile.","ja":"中身：ジェム、レッスンで送れるエモートかふきだし{0}パック、プロフィール用のキャラかフレームかカラー。"},"Gemmes, XP et statuts":{"en":"Gems, XP and ranks","ja":"ジェム・XP・ランク"},"Tu gagnes autant d'XP que de gemmes avec ton Tabata du jour (1 par minute + bonus), tes cours (+10), ta série de jours et tes devoirs réussis (+10).":{"en":"You earn the same amount of XP and gems with your daily Tabata (1 per minute + bonus), your classes (+10), your day streak and your completed homework (+10).","ja":"毎日のタバタ（1分1＋ボーナス）、レッスン（+10）、連続日数、合格した宿題（+10）で、XPとジェムが同じだけもらえるよ。"},"L'XP ne baisse jamais : elle te fait passer de Bois à Mythique, et chaque statut donne des récompenses.":{"en":"XP never goes down: it takes you from Wood to Mythic, and every rank gives rewards.","ja":"XPは減らないよ。ウッドからミシックまでランクが上がり、ランクごとにごほうびがあるよ。"},"Les gemmes sont ta monnaie : achète des persos et des coffres dans la boutique.":{"en":"Gems are your money: buy characters and chests in the shop.","ja":"ジェムはお金の代わり。ショップでキャラや宝箱を買おう。"},"MC casquette":{"en":"MC cap","ja":"キャップMC"},"MC fille":{"en":"MC girl","ja":"MCガール"},"Ninja":{"en":"Ninja","ja":"忍者"},"Samouraï":{"en":"Samurai","ja":"侍"},"Fille à couettes":{"en":"Pigtails girl","ja":"ツインテール"},"Kawaii":{"en":"Kawaii","ja":"カワイイ"},"Princesse":{"en":"Princess","ja":"プリンセス"},"Guerrière":{"en":"Warrior","ja":"女戦士"},"Robot":{"en":"Robot","ja":"ロボット"},"Chat":{"en":"Cat","ja":"ネコ"},"Alien":{"en":"Alien","ja":"エイリアン"},"Alien fille":{"en":"Alien girl","ja":"エイリアンガール"},"Chevalier":{"en":"Knight","ja":"騎士"},"Chevalière":{"en":"Lady knight","ja":"女騎士"},"Viking":{"en":"Viking","ja":"バイキング"},"Viking fille":{"en":"Viking girl","ja":"バイキングガール"},"Cow-boy":{"en":"Cowboy","ja":"カウボーイ"},"Cow-girl":{"en":"Cowgirl","ja":"カウガール"},"B-boy":{"en":"B-boy","ja":"Bボーイ"},"B-girl":{"en":"B-girl","ja":"Bガール"},"Les persos rares s'ouvrent au statut {0}, ici et dans les coffres.":{"en":"Rare characters open at {0} rank, here and in chests.","ja":"レアキャラは{0}ランクから、ここと宝箱に登場するよ。"},"Les persos épiques s'ouvrent au statut {0}, ici et dans les coffres.":{"en":"Epic characters open at {0} rank, here and in chests.","ja":"エピックキャラは{0}ランクから、ここと宝箱に登場するよ。"},"Les persos rares arrivent dans les coffres et la boutique.":{"en":"Rare characters now appear in chests and the shop.","ja":"レアキャラが宝箱とショップに登場するよ。"},"Les persos épiques arrivent dans les coffres et la boutique.":{"en":"Epic characters now appear in chests and the shop.","ja":"エピックキャラが宝箱とショップに登場するよ。"},"Ton statut ouvre aussi les persos : les rares et les épiques n'arrivent dans les coffres et la boutique qu'au bon statut.":{"en":"Your rank also opens characters: rare and epic ones only appear in chests and the shop at the right rank.","ja":"ランクが上がるとキャラも増えるよ。レアとエピックは、決まったランクになると宝箱とショップに登場するよ。"}});
+// v3.86 : audios gardés 1 mois
+Object.assign(I18N_DICT, {
+  'Tes audios de devoirs et les retours audio de ton prof sont gardés 1 mois après la correction, puis effacés. Télécharge ceux que tu veux garder.':{ en:'Your homework recordings and your teacher\'s audio feedback are kept for 1 month after they\'re marked, then deleted. Download the ones you want to keep.', ja:'宿題の録音と先生の音声コメントは、チェックされてから1か月間保存され、その後削除されるよ。残したいものはダウンロードしてね。' },
+  'Les notes, les petits mots et les sons de ton jardin restent.':{ en:'Your results, written comments and the sounds in your garden stay.', ja:'結果、コメント、庭の音は残るよ。' },
+  'Les audios de devoirs et les retours audio du prof sont gardés 1 mois après la correction, puis effacés. L\'élève peut les télécharger avant.':{ en:'Homework recordings and the teacher\'s audio feedback are kept for 1 month after they\'re marked, then deleted. The student can download them before then.', ja:'宿題の録音と先生の音声コメントは、チェックされてから1か月間保存され、その後削除されます。それまでに生徒がダウンロードできます。' },
+  'Tout télécharger':{ en:'Download all', ja:'すべてダウンロード' }, 'Télécharger':{ en:'Download', ja:'ダウンロード' }, 'Télécharger le retour':{ en:'Download feedback', ja:'コメントをダウンロード' }, 'Préparation…':{ en:'Preparing…', ja:'準備中…' },
+  'Gardé jusqu\'au {0}':{ en:'Kept until {0}', ja:'{0}まで保存' }, 'Audio effacé le {0}':{ en:'Audio deleted on {0}', ja:'{0}に音声を削除' }, 'Retour audio effacé':{ en:'Audio feedback deleted', ja:'音声コメントは削除済み' },
+  'Cet audio a été effacé':{ en:'This audio has been deleted', ja:'この音声は削除されました' }, 'Aucun audio à télécharger':{ en:'No audio to download', ja:'ダウンロードできる音声がありません' }, 'Téléchargement impossible, réessaie':{ en:'Download failed, try again', ja:'ダウンロードできませんでした。もう一度試してね' } });
+Object.assign(I18N_DICT, {"Écoute le kick de ton prof et ton clic aigu. Touche jusqu'à ce que les deux tombent ensemble.": {"en": "Listen to your teacher's kick and your high click. Tap until both land together.", "ja": "先生のキックと自分の高いクリックを聞いて、ぴったり重なるまでボタンを押してね。"}, "En attente": {"en": "Waiting", "ja": "待機中"}, "Le kick arrive avant mon clic": {"en": "The kick comes before my click", "ja": "キックがクリックより早い"}, "Le kick arrive après mon clic": {"en": "The kick comes after my click", "ja": "キックがクリックより遅い"}, "J'écoute le kick de ton prof…": {"en": "Listening for your teacher's kick…", "ja": "先生のキックを聞いているよ…"}, "Ne touche à rien, ton clic se règle tout seul.": {"en": "Don't touch anything, your click adjusts by itself.", "ja": "何も押さなくてOK。クリックは自動で合うよ。"}, "Tape 4 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.": {"en": "Tap 4 times, right when you hear the teacher's kick on the 1. It adjusts by itself.", "ja": "1拍目の先生のキックが聞こえた瞬間に4回タップしてね。調整は自動だよ。"}, "Ça ne tombe pas ensemble ?": {"en": "Not landing together?", "ja": "ぴったり重ならない？"}, "Ton prof sait que tu es prêt. Tu n'as plus rien à faire.": {"en": "Your teacher knows you're ready. Nothing else to do.", "ja": "準備OKだと先生に伝わったよ。もう何もしなくて大丈夫。"}, "C'est bon, tu peux arrêter de taper.": {"en": "Done, you can stop tapping.", "ja": "OK！もうタップしなくていいよ。"}, "Regarde juste en dessous.": {"en": "Look just below.", "ja": "すぐ下を見てね。"}, "Ton clic se calera sur sa voix.": {"en": "Your click will match their voice.", "ja": "クリックが先生の声に合うよ。"}, ". Ton clic se calera sur sa voix.": {"en": ". Your click will match their voice.", "ja": "。クリックが先生の声に合うよ。"}, "(le clic aigu), sans parler.": {"en": "(the high click), without talking.", "ja": "（高いクリック）。話さないでね。"}, ", sans parler.": {"en": ", without talking.", "ja": "。話さないでね。"}, "Le prof fait un kick seulement sur le 1 (clic aigu). Dans la visio de l'appli, chaque élève se cale tout seul sur ce kick. Sans la visio, il tape sur TAP à chaque kick.": {"en": "The teacher does a kick only on the 1 (high click). In the app's video call, each student syncs automatically to that kick. Without the video call, they tap TAP on every kick.", "ja": "先生は1拍目（高いクリック）だけキックを打ちます。アプリのビデオ通話では、生徒は自動でそのキックに合います。ビデオ通話なしの場合は、キックのたびにTAPを押します。"}, "Fais ton kick seulement sur le 1, sans parler, pendant 4 mesures. Dans la visio de l'appli, chaque élève se cale tout seul et passe à « Prêt ».": {"en": "Do your kick only on the 1, without talking, for 4 bars. In the app's video call, each student syncs automatically and turns to “Ready”.", "ja": "話さずに、1拍目だけキックを4小節続けてください。アプリのビデオ通話では、生徒は自動で合い、「準備OK」になります。"}, "Si l'élève n'est pas dans la visio, ou si ton kick n'est pas reconnu, un gros bouton TAP apparaît chez lui : il tape 4 fois sur ton kick.": {"en": "If the student isn't in the video call, or your kick isn't recognised, a big TAP button appears for them: they tap 4 times on your kick.", "ja": "生徒がビデオ通話にいない場合や、キックが認識されない場合は、大きなTAPボタンが表示されます。キックに合わせて4回タップします。"}, "« Bien calé » : le kick tombe toujours au même endroit. « Pas encore calé » : ses taps sont irréguliers, il doit retaper.": {"en": "“Well synced”: the kick always lands in the same place. “Not synced yet”: their taps are irregular, they need to tap again.", "ja": "「ぴったり合っている」：キックがいつも同じ位置に来ています。「まだ合っていない」：タップが不規則なので、もう一度タップが必要です。"}});
 /* ---------- langues (FR / EN / JA) : traduction automatique de l'interface ---------- */
 const LANGS = { fr:'🇫🇷 FR', en:'🇬🇧 EN', ja:'🇯🇵 日本語' };
 const I18N = { lang:'fr', classLang:'', exact:{}, pats:[], frags:[], cache:new Map(), orig:new WeakMap(), oattr:new WeakMap(), obs:null };
@@ -1129,7 +1145,7 @@ async function heroOpen(defi, si){
   } finally{ HERO.busy = false; }
 }
 function heroClose(){
-  const d = HERO.el; if(!d) return; if(HERO.k){ heroOn(0); HERO.k = null; } HERO.el = null; HERO.fr = null; HERO.defi = null; HERO.si = null; HERO.live = ''; d.remove(); document.body.classList.remove('herolock');
+  const d = HERO.el; if(!d) return; if(HERO.k){ hdSend({ s:{ e:'ferme' } }); heroOn(0); HERO.k = null; } HERO.el = null; HERO.fr = null; HERO.defi = null; HERO.si = null; HERO.live = ''; d.remove(); document.body.classList.remove('herolock');
   setTimeout(visReveil, 300); // la visio reprend tout de suite
   heroSave().then(() => { if($('#home') && !S.soloRun) renderHome(); }); lastHTML = '';
 }
@@ -1139,6 +1155,7 @@ window.addEventListener('message', e => {
   if(m.bbxHero === 'pret') HERO.fr.contentWindow.postMessage(clean({ bbxHero:'init', nom:String(S.name || '').split(' ')[0], defi:HERO.defi }), location.origin);
   else if(m.bbxHero === 'fermer') heroClose();
   else if(m.bbxHero === 'micro') micFail(micErr(m.name || 'Error', m.message));
+  else if(m.bbxHero === 'direct') hdSend(m);
   else if(m.bbxHero === 'resultat'){ heroSave(); if(HERO.defi && m.defi === HERO.defi.id) heroResult(m); }
 });
 window.addEventListener('pagehide', () => { if(HERO.el) heroSave(); });
@@ -1181,10 +1198,10 @@ function heroStageHTML(step, state, isProf, film){
   const grid = heroGridHTML(P.m) + `<div class="small muted" style="margin:6px 0 12px">${HERO_BPM(step)} BPM</div>`;
   if(isProf){
     const mine = HERO.mine[heroKey(state, D.id)], play = `<button class="b-pink b-xl" data-hero="defi">${mine ? 'Rejouer' : 'Jouer'} ▶</button><div class="small muted" style="margin:8px 0 12px">${mine ? `<b>${mine.pct} %</b> ${heroStar(mine.stars)}` : '<span>Les élèves ont le même bouton sur leur écran.</span>'}</div>`;
-    return top + grid + play + hbProfHTML(heroKey(state, D.id));
+    return top + '<div id="herodirect"></div>' + grid + play + hbProfHTML(heroKey(state, D.id));
   }
   const r = HERO.mine[heroKey(state, D.id)];
-  return top + grid + (r ? `<div class="h2">${heroStar(r.stars)} ${r.pct} %</div>` : '') + `<button class="b-pink b-xl" data-hero="defi"${VUE ? ' disabled' : ''}>${r ? 'Rejouer' : 'Jouer'} ▶</button><div class="small muted" style="margin-top:8px">${VUE ? 'Vue élève : on joue depuis l\'écran prof ou depuis l\'appareil d\'un élève.' : 'Mets ton casque. Ton prof voit ton meilleur essai.'}</div>` + (film ? '' : hbStuHTML(heroKey(state, D.id)));
+  return top + grid + (r ? `<div class="h2">${heroStar(r.stars)} ${r.pct} %</div>` : '') + `<button class="b-pink b-xl" data-hero="defi"${VUE ? ' disabled' : ''}>${r ? 'Rejouer' : 'Jouer'} ▶</button><div class="small muted" style="margin-top:8px">${VUE ? 'Vue élève : on joue depuis l\'écran prof ou depuis l\'appareil d\'un élève.' : 'Mets ton casque. Ton prof peut te voir jouer en direct.'}</div>` + (film ? '' : hbStuHTML(heroKey(state, D.id)));
 }
 // copier une phrase du Workout, la coller ici : gardée sur l'appareil, donc valable d'un cours à l'autre
 const heroClip = () => { const c = LS.get('bbx-hero-clip', null); return c && c.ph && c.ph.niv1 != null ? c : null; };
@@ -1245,6 +1262,81 @@ setInterval(() => { try{
   if(HERO.el && HERO.si != null && S.state){ const st = S.state, fini = !IS_PROF && st.closed && st.closed !== HERO.ferme; if(!st.closed) HERO.ferme = 0; if(fini || st.step !== HERO.si){ heroClose(); toast(IS_PROF ? 'L\'étape a changé : le jeu se ferme' : 'Le prof passe à la suite'); } }
   if(IS_PROF && rylNet()) (S.parts || []).forEach(p => { if(!p.id || p.code === 'prof' || HERO.subs[p.id]) return; const r = Sync.ref('rythme/' + p.id + '/hero'); HERO.subs[p.id] = r; r.on('value', s => { HERO.data[p.id] = s.val(); lastHTML = ''; }, () => {}); });
 }catch(e){ console.warn('jeu', e); } }, 700);
+/* ---------- v3.85 : HERO DIRECT — le prof voit la partie de l'élève pendant qu'elle se joue ----------
+   Élève : le jeu raconte la partie (direct.js, projet BBX Hero), rangée dans salles/{salle}/rythme/{uid}/direct = { k, g (la phrase), s (où il en est) }.
+   Prof : écoute un seul élève à la fois (celui qui joue, ou celui qu'il choisit) et redessine la partie. Aucune règle changée.
+   L'affichage a HD_RET secondes de retard : le temps que la réponse de l'élève arrive, une note est donc déjà jugée quand elle passe la ligne. */
+const HD = { w:null, auto:true, r:null, cb:null, d:null, el:null, base:null, id:'', html:'', recu:0, last:null }, HD_RET = .6;
+const HD_COL = { p:'#38d67a', g:'#ffd84d', m:'#ff4d6d', w:'#c07bff' };
+function hdSend(m){ if(!HERO.k || IS_PROF || VUE || !rylNet()) return;
+  if(m.s.e === 'ferme') m = { s:{ ...(HERO.dir || {}), e:'ferme' } }; HERO.dir = m.s.e === 'ferme' ? null : m.s; // jeu fermé : le bilan reste chez le prof
+  const o = clean({ ...(m.g ? { g:m.g } : {}), s:{ ...m.s, k:HERO.k, t:Sync.now() } });
+  Sync.ref('rythme/' + rylUid() + '/direct').update(o).catch(e => console.warn('jeu en direct', e)); }
+const hdParts = () => (S.parts || []).filter(p => p && p.id && p.code !== 'prof' && !hbMine(p.code));
+const hdJoue = (u, k) => { const v = HERO.data[u]; return !!(v && v.on && v.k === k); };
+function hdStop(){ if(HD.r) try{ HD.r.off('value', HD.cb); }catch(e){} Object.assign(HD, { r:null, cb:null, w:null, d:null, base:null, id:'', last:null }); }
+function hdWatch(u){ if(HD.w === u) return; hdStop(); if(!u) return; HD.w = u; HD.r = Sync.ref('rythme/' + u + '/direct');
+  HD.cb = HD.r.on('value', s => { if(HD.w === u) hdRecu(s.val()); }, e => console.warn('jeu en direct', e)); }
+function hdRecu(v){
+  const s = v && v.s; if(!s){ HD.d = null; return; } HD.recu = performance.now();
+  if(s.id !== HD.id){ HD.id = s.id || ''; HD.base = null; }
+  const g = v.g && v.g.id === s.id ? v.g : null;
+  if(g && (!HD.d || !HD.d.g || HD.d.g.id !== g.id)) g.L = String(g.n || '').split('|').filter(Boolean).map(x => { const a = x.split('/'); return { b:+a[0], tok:a[1], l:Math.max(0, Math.min(2, +a[2] || 0)), c:+a[3] || 0 }; }); else if(g) g.L = HD.d.g.L;
+  if(s.e === 'joue'){ const b = (+s.p || 0) - HD.recu / 1000; HD.base = HD.base == null ? b : Math.max(HD.base, b); } else HD.base = null; // le message arrivé le plus vite donne l'heure de la partie
+  HD.d = { g, s, R:String(s.r || '').split(',').map(x => x ? { v:x[0], ms:x.length > 1 ? +x.slice(1) : null } : null), X:String(s.x || '').split('|').filter(Boolean).map(x => { const a = x.split('/'); return { t:+a[0], l:Math.max(0, Math.min(2, +a[1] || 0)) }; }) };
+}
+const hdMs = r => r && r.ms != null && r.v !== 'm' ? (r.ms > 0 ? '+' : '') + r.ms : '';
+function hdBilan(){ // partie finie : chaque note avec son résultat, un tour par ligne
+  const { g, R } = HD.d, T0 = []; g.L.forEach((n, i) => { (T0[n.c] = T0[n.c] || []).push(`<span style="background:${R[i] ? HD_COL[R[i].v] : '#8a93b8'}" data-noi18n>${esc(n.tok || '♪')}<small>${hdMs(R[i]) || '&nbsp;'}</small></span>`); });
+  return T0.filter(Boolean).map(x => `<div class="hdbil">${x.join('')}</div>`).join('') + '<div class="small" style="margin-top:6px;color:#bfe9ff">Le petit chiffre : + en retard, - en avance (millisecondes).</div>'; }
+function hdHTML(k){
+  const P = hdParts(), J = P.filter(p => hdJoue(p.id, k)), w = P.find(p => p.id === HD.w), d = HD.d; if(!w || !d || d.s.k !== k) return '';
+  const s = d.s, live = hdJoue(HD.w, k), coupe = s.e === 'joue' && performance.now() - HD.recu > 5000;
+  const et = coupe ? 'Plus de nouvelles de son appareil' : !live || s.e === 'ferme' ? 'Jeu fermé' : s.e === 'joue' ? 'En train de jouer' : s.e === 'pause' ? 'En pause' : s.e === 'cal' ? 'Règle ses sons' : s.e === 'fin' ? (s.mort ? 'Partie perdue' : 'Partie finie') : 'Dans le menu du jeu';
+  const n = { p:0, g:0, m:0, w:0 }; d.R.forEach(r => { if(r) n[r.v]++; });
+  const ms = d.R.filter(r => r && r.ms != null && (r.v === 'p' || r.v === 'g')).map(r => r.ms).sort((a, b) => a - b), md = ms.length >= 4 ? ms[ms.length >> 1] : 0;
+  const cv = d.g && (s.e === 'joue' || s.e === 'pause');
+  return `<div class="row"><b>👁 <span>En direct</span></b><b data-noi18n>${esc(w.name || 'Élève')}</b><span class="hdet">${et}</span><span class="sp"></span>${J.length > 1 || (J.length === 1 && J[0].id !== HD.w) ? J.map(p => `<button class="mini${p.id === HD.w ? ' on' : ''}" data-hdw="${esc(p.id)}" data-noi18n>${esc(p.name || 'Élève')}</button>`).join('') : ''}</div>`
+    + (cv ? '<canvas></canvas>' : '')
+    + (d.g ? `<div class="hdkpi"><span style="font-size:1.05rem">${+s.pct || 0} %</span><span style="color:${HD_COL.p}"><span>Parfait</span> ${n.p}</span><span style="color:${HD_COL.g}"><span>Bien</span> ${n.g}</span><span style="color:${HD_COL.m}"><span>Raté</span> ${n.m}</span><span style="color:${HD_COL.w}"><span>Mauvais son</span> ${n.w}</span><span><span>En trop</span> ${d.X.length}</span>${Math.abs(md) >= 25 ? `<span style="color:#fff">${md > 0 ? 'Plutôt en retard' : 'Plutôt en avance'}</span>` : ''}</div>` : '')
+    + (d.g && !cv && d.R.some(Boolean) ? hdBilan() : ''); }
+function hdDraw(cv){
+  const d = HD.d, g = d.g, s = d.s, W = cv.clientWidth, H = cv.clientHeight, r = Math.min(2, window.devicePixelRatio || 1); if(!W) return;
+  if(cv.width !== Math.round(W * r)){ cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
+  const c = cv.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0);
+  const spb = 60 / (+g.bpm || 80), t = performance.now(); let p = s.e === 'joue' && HD.base != null ? HD.base + Math.min(t, HD.recu + 5000) / 1000 - HD_RET : +s.p || 0;
+  if(HD.last && HD.last.id === g.id && p < HD.last.p && HD.last.p - p < 1.5) p = HD.last.p; HD.last = { id:g.id, p }; // jamais de saut en arrière
+  const x0 = W * .62, px = Math.max(70, Math.min(130, W / 5)) / spb, X = u => x0 + (u - p) * px, y0 = 24, lh = (H - y0 - 6) / 3, Y = l => y0 + (2 - l) * lh + lh / 2;
+  c.fillStyle = '#0d1129'; c.fillRect(0, 0, W, H); c.textAlign = 'center'; c.textBaseline = 'middle';
+  ['#ff8fb4', '#ffd36b', '#7fdcff'].forEach((q, l) => { c.globalAlpha = .1; c.fillStyle = q; c.fillRect(0, Y(l) - lh / 2 + 2, W, lh - 4); }); c.globalAlpha = 1;
+  for(let b = Math.max(0, Math.floor((p - x0 / px) / spb)); b <= g.fin && X(b * spb) < W + 10; b++){ const x = X(b * spb), a = b % 4 === 0; c.fillStyle = a ? 'rgba(255,255,255,.4)' : 'rgba(255,255,255,.14)'; c.fillRect(x, y0 - 4, a ? 2 : 1, H); c.fillStyle = a ? '#fff' : '#9fb0d8'; c.font = '800 12px system-ui'; c.fillText(b < 4 ? 4 - b : b % 4 + 1, x, 11); }
+  c.fillStyle = '#fff'; c.fillRect(x0 - 1.5, y0 - 6, 3, H);
+  d.X.forEach(z => { const x = X(z.t); if(x < -20 || x > x0) return; c.fillStyle = '#ff9a3c'; c.font = '900 20px system-ui'; c.fillText('✕', x, Y(z.l) - lh * .3); });
+  let gap = 9; g.L.forEach((n, i) => { const q = g.L[i + 1]; if(q && q.b > n.b) gap = Math.min(gap, q.b - n.b); }); const w = Math.max(12, Math.min(44, gap * spb * px - 4)), h = Math.min(38, lh - 12);
+  g.L.forEach((n, i) => { const x = X(n.b * spb), y = Y(n.l); if(x < -40 || x > W + 40) return; const R = x <= x0 + w / 2 ? d.R[i] : null;
+    c.fillStyle = R ? HD_COL[R.v] : colorOf(n.tok) || '#9bb'; c.globalAlpha = R || x > x0 ? 1 : .45; c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - h / 2, w, h, 8) : c.rect(x - w / 2, y - h / 2, w, h); c.fill();
+    c.fillStyle = '#10203a'; c.font = '900 ' + (w < 24 ? 10 : 15) + 'px system-ui'; c.fillText(n.tok || '♪', x, R && hdMs(R) && h > 28 ? y - 6 : y); if(R && hdMs(R) && w >= 24 && h > 28){ c.font = '800 10px system-ui'; c.fillText(hdMs(R), x, y + 10); } c.globalAlpha = 1; });
+}
+function hdFrame(){ requestAnimationFrame(hdFrame); try{
+  const st0 = $('#herodirect'); if(!st0){ if(HD.el && HD.el.parentNode) HD.el.remove(); return; }
+  const box = VIS.joined || window.innerWidth <= 920 ? $('#hdslot') || st0 : st0; // visio ou petit écran : en haut du Pilotage, sinon la vidéo pousse la partie hors de l'écran
+  if(!HD.el){ HD.el = document.createElement('div'); HD.el.className = 'hdir'; HD.html = null; }
+  const st = S.state, step = st && S.plan && S.plan.steps[st.step], D = step && step.type === 'hero' && (HD.D && HD.D.t === step.txt + step.bpm + step.tours + step.niv ? HD.D.v : (HD.D = { t:step.txt + step.bpm + step.tours + step.niv, v:heroDefi(step) }).v), h = D ? hdHTML(heroKey(st, D.id)) : '';
+  if(h !== HD.html){ // le dessin en cours est gardé : pas de clignotement
+    const o = HD.el.querySelector('canvas'); HD.el.innerHTML = h; HD.html = h; const n = HD.el.querySelector('canvas'); if(o && n) n.replaceWith(o); }
+  if(!h){ if(HD.el.parentNode) HD.el.remove(); return; }
+  if(HD.el.parentNode !== box) box.appendChild(HD.el); // l'écran du cours est redessiné : on remet le même bloc
+  const cv = HD.el.querySelector('canvas'); if(cv && HD.d && HD.d.g) hdDraw(cv);
+}catch(e){ if(!HD.err){ HD.err = 1; console.warn('jeu en direct', e); } } }
+if(IS_PROF){
+  requestAnimationFrame(hdFrame);
+  setInterval(() => { try{ if(!rylNet()) return; // qui regarder : le choix du prof, sinon celui qui joue
+    const st = S.state, step = st && S.plan && S.plan.steps[st.step], D = step && step.type === 'hero' && heroDefi(step); if(!D){ if(HD.w) hdStop(); HD.auto = true; return; }
+    const k = heroKey(st, D.id), P = hdParts(), ici = P.some(p => p.id === HD.w); if(HD.w && !ici){ hdStop(); HD.auto = true; }
+    if(HD.w && (hdJoue(HD.w, k) || !HD.auto)) return; const j = P.find(p => hdJoue(p.id, k)); if(j) hdWatch(j.id);
+  }catch(e){ console.warn('jeu en direct', e); } }, 500);
+  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('[data-hdw]'); if(b){ e.preventDefault(); HD.auto = false; hdWatch(b.dataset.hdw); } });
+}
 /* ---------- v3.79 : classement BBX Hero ----------
    Prof : les résultats de rythme/{uid}/hero sont rassemblés par défi (HB.res), rangés dans historique/{cours}/hero/{étape_défi}
    = { t, bpm, r:{ code:{ nom, p, p0, s, n, last } } }, et le classement est envoyé à la classe dans salles/{salle}/classe/hero
@@ -2379,7 +2471,7 @@ function introHTML(step, ctx){
     case 'freestyle': return `<div class="h1" style="margin-top:22px">Freestyle</div><div class="consigne">Improvise avec les sons du jour :</div><div class="letters">${sonsList(step.lettres).map(tagHTML).join('')}</div>${wait}`;
     case 'qr': { const p = arr(step.phrases)[0]; return `<div class="h1" style="margin-top:22px">${esc(stepTitle(step))}</div><div class="consigne">Le prof joue une phrase, <b>tu la répètes juste après</b>.<br>Regarde la grille pour savoir quoi faire.</div>${p ? gridsHTML(phraseGrids(p), null, ctx, true) : ''}${wait}`; }
     case 'qrlibre': return `<div class="h1" style="margin-top:22px">Workout libre</div><div class="consigne">${esc(step.texte)}</div><div class="consigne muted">${step.mesures > 1 ? step.mesures + ' mesures' : '1 mesure'} chacun, ${step.tours} échanges.</div>${wait}`;
-    case 'calage': return `<div class="h1" style="margin-top:22px">Calage du son</div><div class="consigne">${ctx.isProf ? 'Lance le clic puis fais un kick (P) <b>seulement sur le 1</b> (le clic aigu).' : 'Le prof va faire un kick <b>seulement sur le 1</b>. Tu caleras ton clic sur sa voix.'}</div>${wait}`;
+    case 'calage': return `<div class="h1" style="margin-top:22px">Calage du son</div><div class="consigne">${ctx.isProf ? 'Lance le clic puis fais un kick (P) <b>seulement sur le 1</b> (le clic aigu), sans parler.' : 'Le prof va faire un kick <b>seulement sur le 1</b>. Ton clic se calera sur sa voix.'}</div>${wait}`;
   }
   return wait;
 }
@@ -2498,7 +2590,7 @@ function segHTML(step, sg, b, ctx){
         ${gridsHTML(sg.grids, rel, sg.kind === 'vous' ? { ...ctx, jauge:true } : ctx)}<div class="row" style="justify-content:center">${pulseHTML(b)}</div>${nextHTML}`;
     }
     case 'free': return `<div class="big" style="color:var(--pink);margin-top:20px">FREESTYLE</div><div class="letters">${sonsList(step.lettres).map(tagHTML).join('')}</div>${isFinite(sg.len) ? `<div class="timer" style="font-size:2.4rem">${fmtSec(left * spb)}</div>` : ''}${pulseHTML(b, true)}`;
-    case 'calage': { const cur = ((Math.floor(rel) % 4) + 4) % 4; return `<div class="h1" style="margin-top:22px">Calage du son</div><div class="consigne">${ctx.isProf ? 'Fais un kick (P) <b>seulement sur le 1</b>.' : 'Le prof fait un kick <b>seulement sur le 1</b> (ton clic aigu).<br>Tape sur le gros bouton à chaque kick du prof, ou règle le curseur à la main.'}</div><div class="beats4">${[0,1,2,3].map(k => `<span class="${k === cur ? 'on' : ''}${k === 0 ? ' one' : ''}">${k + 1}</span>`).join('')}</div>`; }
+    case 'calage': { const cur = ((Math.floor(rel) % 4) + 4) % 4; return `<div class="h1" style="margin-top:22px">Calage du son</div><div class="consigne">${ctx.isProf ? 'Fais un kick (P) <b>seulement sur le 1</b>, sans parler.' : 'Le prof fait un kick <b>seulement sur le 1</b> (ton clic aigu).<br>Regarde juste en dessous.'}</div><div class="beats4">${[0,1,2,3].map(k => `<span class="${k === cur ? 'on' : ''}${k === 0 ? ' one' : ''}">${k + 1}</span>`).join('')}</div>`; }
   }
   return '';
 }
@@ -2577,7 +2669,7 @@ function vueStart(){
     vueReadOnly(); Sync.subscribeStudent();
   }
   studentMain();
-  document.querySelectorAll('.actbar, #lrswrap, #gear, #delaychip').forEach(x => x.remove());
+  document.querySelectorAll('.actbar, #lrswrap, #gear').forEach(x => x.remove());
   if(LRS.timer){ clearInterval(LRS.timer); LRS.timer = null; }
   const st = $('#status'); if(st) st.insertAdjacentHTML('afterend', `<span class="chip vuechip"><span>Vue élève</span> · ${esc(ROOM)}</span>`);
   const lc = $('#lvlchip'); if(lc){ lc.title = 'Voir l\'écran d\'un autre niveau'; lc.onclick = () => { S.level = S.level % 3 + 1; LS.set('bbx-vue-lvl', S.level); updateLvlChip(); }; lc.insertAdjacentHTML('afterend', '<button class="chip" id="vuefs" style="border:none">Plein écran</button>'); }
@@ -2589,9 +2681,9 @@ function enterCourse(){
   studentMain();
 }
 function studentMain(){
-  $('#app').innerHTML = `<div class="top">${LOGO}<span class="chip" id="status"></span><span class="chip stuclock" id="stuclock" hidden></span><span class="chip" id="delaychip" title="Calage du son">⏱ <span class="dv">${S.delay}</span> ms</span><span class="sp"></span><button class="chip w" id="lvlchip" style="border:none;padding:8px 14px" title="Changer de niveau"></button><button class="icon" id="gear" title="Réglages">⚙︎</button></div>
+  $('#app').innerHTML = `<div class="top">${LOGO}<span class="chip" id="status"></span><span class="chip stuclock" id="stuclock" hidden></span><span class="sp"></span><button class="chip w" id="lvlchip" style="border:none;padding:8px 14px" title="Changer de niveau"></button><button class="icon" id="gear" title="Réglages">⚙︎</button></div>
     <main class="stu"><div class="stuside"><div class="card vis" id="visbox" hidden></div></div><div class="stumain"><div class="card ytdock" id="ytdock" hidden></div><div class="card stage" id="stage"></div><div class="card rybox" id="rybox" hidden></div><div class="card rsbox" id="rsbox" hidden></div><div class="card rsbox btbox" id="btbox" hidden></div>
-      <div class="card calbar" id="calbar" hidden>${calageHTML()}</div></div></main>
+      <div class="card calbar" id="calbar" hidden>${calageHTML(true)}</div></div></main>
     ${Sync.mode === 'firebase' ? `<div id="lrswrap"></div><div class="actbar"><button id="handbtn">✋ Lever la main</button><span class="sp"></span><span id="cfbar">${cfBarHTML()}</span><button class="rx cfrx" id="cfrx" title="Mes bulles" aria-label="Mes bulles" hidden><img src="${cfSrc('_bulle')}" alt=""></button></div>` : ''}`;
   renderStatus(); updateLvlChip(); bindCal($('#calbar')); rsInit();
   const hb = $('#handbtn');
@@ -2649,15 +2741,18 @@ function lvlAskSheet(){
   };
 }
 function setLevel(l){ if(lvlFixed()){ lvlAskSheet(); return; } S.level = l; LS.set('bbx-level', l); updateLvlChip(); Sync.join({ name:S.name, level:l, v:APP_VERSION, code:S.myCode || 'invité' }); toast(lvlName(l)); }
-function calageHTML(){
-  return `<div class="row"><b class="f">Calage</b><span class="sp"></span><b class="f"><span class="dv">${S.delay}</span> ms</b></div>
-    <button class="b-pink b-xl taps" style="width:100%;margin:8px 0">TAP à chaque kick du prof</button>
-    <div class="hint tapinfo">Pendant le calage, tape 4 à 8 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.</div>
+// v3.84 : l'élève ne voit plus de millisecondes. Dans la visio, l'appli se cale toute seule sur le kick du prof (CALA, plus bas) ; sinon l'élève tape sur le kick ; à la main en dernier recours.
+function calageHTML(step){
+  const main = `<div class="hint">Écoute le kick de ton prof et ton clic aigu. Touche jusqu'à ce que les deux tombent ensemble.</div>
+    <div class="row"><button class="mini dm" data-d="-30">Le kick arrive avant mon clic</button><button class="mini dm" data-d="30">Le kick arrive après mon clic</button></div>`;
+  if(!step) return `<div class="fld">Calage du son</div>${main}`;
+  return `<b class="f">Calage du son</b>
+    <div class="calauto" data-calauto hidden style="margin-top:8px"><b>J'écoute le kick de ton prof…</b><span>Ne touche à rien, ton clic se règle tout seul.</span></div>
+    <div data-caltap hidden><button class="b-pink b-xl taps" style="width:100%;margin:8px 0">TAP à chaque kick du prof</button>
+      <div class="hint tapinfo">Tape 4 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.</div></div>
     <div class="calres" data-calres hidden></div>
-    <div class="hint vcalh" hidden>🎥 Pendant que tu tapes, ton clic se coupe : écoute seulement le kick de ton prof dans la visio. Il revient tout seul après.</div>
-    <div class="row" style="margin-top:8px"><button class="mini dm" data-d="-10">−10</button><input type="range" min="0" max="2000" step="5" value="${S.delay}" class="dr" style="flex:1"><button class="mini dm" data-d="10">+10</button></div>
-    <div class="hint">À la main : la voix du prof arrive <b>après</b> ton clic → vers la droite. <b>Avant</b> → vers la gauche. Le kick du prof doit tomber sur le clic <b>aigu</b>.</div>
-    <button class="b-cyan b-xl calok" data-calok style="width:100%;margin-top:8px">✅ C'est calé, je suis prêt !</button>`;
+    <details class="calmain"><summary>Ça ne tombe pas ensemble ?</summary>${main}</details>
+    <button class="b-cyan b-xl calok" data-calok hidden style="width:100%;margin-top:8px">✅ C'est calé, je suis prêt !</button>`;
 }
 // « Je suis prêt » : chaque élève le signale, le prof voit qui est calé (clé = jour + étape + relance du prof)
 const calKey = () => dayKey() + '|' + ((S.state || {}).step || 0) + '|' + ((S.state || {}).calR || 0);
@@ -2666,15 +2761,20 @@ const CALQ_LAB = { ok:['Bien calé', 'ok'], non:['Pas encore calé', 'non'], mai
 const calQ = p => p && p.calq && p.calq.k === calKey() ? p.calq : null;
 let calqT = 0;
 function calqSet(q, why){ const me = Sync.me; if(IS_PROF || !me) return; const st = S.state, step = st && S.plan && S.plan.steps[st.step]; if(!step || step.type !== 'calage') return;
-  me.calq = clean({ k:calKey(), q, why:why || null }); me.delay = S.delay; if(q === 'non') me.cal = null;
+  me.calq = clean({ k:calKey(), q, why:why || null }); me.delay = S.delay; if(q === 'non') me.cal = null; else if(q === 'ok') me.cal = calKey(); // calé = prêt : rien d'autre à toucher
   calOkPaint(); clearTimeout(calqT); calqT = setTimeout(() => Sync.pushMe(), 400); }
 // position moyenne des taps dans la mesure et écart entre eux (ms), sans un tap vraiment à côté des autres (dès qu'il y en a 5)
 function calMeasure(phs, bar){
   const stat = v => { let x = 0, y = 0; v.forEach(p => { x += Math.cos(2 * Math.PI * p / bar); y += Math.sin(2 * Math.PI * p / bar); }); const m = ((Math.atan2(y, x) / (2 * Math.PI) * bar) % bar + bar) % bar, d = v.map(p => { let e = p - m; if(e > bar / 2) e -= bar; if(e < -bar / 2) e += bar; return e; }); return { m, d, sd:Math.sqrt(d.reduce((a, e) => a + e * e, 0) / v.length) }; };
   let r = stat(phs); if(phs.length >= 5){ const i = r.d.reduce((b, e, k) => Math.abs(e) > Math.abs(r.d[b]) ? k : b, 0); const r2 = stat(phs.filter((_, k) => k !== i)); if(Math.abs(r.d[i]) > 2.5 * r2.sd + 40) r = r2; } return r;
 }
-function calResPaint(){ const c = calQ(Sync.me); document.querySelectorAll('[data-calres]').forEach(el => { const h = !c ? '' : c.q === 'ok' ? `<b>${T('Bien calé')}</b><span>${T('Écoute : le kick du prof doit tomber sur ton clic aigu. Si oui, touche « Je suis prêt ».')}</span>` : c.q === 'main' ? `<b>${T('Réglé à la main')}</b><span>${T('Écoute : le kick du prof doit tomber sur ton clic aigu. Si oui, touche « Je suis prêt ».')}</span>` : `<b>${T('Pas encore, retape sur le kick')}</b><span>${T(c.why === 'temps' ? 'Tape seulement sur le 1, quand tu entends le kick du prof (pas sur chaque clic).' : 'Tes taps ne tombent pas tous au même endroit. Écoute le kick du prof et tape pile dessus.')}</span>`;
-  if(el._h !== h){ el._h = h; el.innerHTML = h; } el.className = 'calres' + (c ? ' ' + c.q : ''); el.hidden = !c; }); }
+function calResPaint(){ const c = calQ(Sync.me); document.querySelectorAll('[data-calres]').forEach(el => { const h = !c ? '' : c.q === 'ok' ? `<b>${T('Bien calé')}</b><span>${T('Ton prof sait que tu es prêt. Tu n\'as plus rien à faire.')}</span>` : c.q === 'main' ? `<b>${T('Réglé à la main')}</b><span>${T('Écoute : le kick du prof doit tomber sur ton clic aigu. Si oui, touche « Je suis prêt ».')}</span>` : `<b>${T('Pas encore, retape sur le kick')}</b><span>${T(c.why === 'temps' ? 'Tape seulement sur le 1, quand tu entends le kick du prof (pas sur chaque clic).' : 'Tes taps ne tombent pas tous au même endroit. Écoute le kick du prof et tape pile dessus.')}</span>`;
+  if(el._h !== h){ el._h = h; el.innerHTML = h; } el.className = 'calres' + (c ? ' ' + c.q : ''); el.hidden = !c; });
+  const run = !!(S.state && S.state.running), auto = calaListening(); // une seule chose à la fois : l'appli écoute, ou l'élève tape
+  document.querySelectorAll('[data-calauto]').forEach(el => el.hidden = !(auto && run && !c));
+  document.querySelectorAll('[data-caltap]').forEach(el => el.hidden = !run || auto || !!(c && c.q === 'ok' && c.why === 'auto'));
+  if(!c && !(taps.length && Sync.now() - taps[taps.length - 1].t < 6000)) document.querySelectorAll('.tapinfo').forEach(x => { const t = T('Tape 4 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.'); if(x.textContent !== t) x.textContent = t; }); // calage redemandé : la consigne revient
+  document.querySelectorAll('[data-calok]').forEach(el => el.hidden = !(c && c.q === 'main')); }
 function calOkPaint(){ calResPaint();  const ok = Sync.me && Sync.me.cal === calKey(); document.querySelectorAll('[data-calok]').forEach(b => { b.textContent = ok ? T('✅ Prêt ! (touche pour annuler)') : T('✅ C\'est calé, je suis prêt !'); b.classList.toggle('b-cyan', !ok); b.classList.toggle('b-green', ok); }); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-calok]'); if(!b || IS_PROF || !Sync.me) return; const ok = Sync.me.cal === calKey(); Sync.me.cal = ok ? null : calKey(); Sync.me.delay = S.delay; Sync.pushMe(); calOkPaint(); if(!ok) toast(T('👍 Ton prof sait que tu es prêt')); });
 if(!window.__calT) window.__calT = setInterval(() => { if(!IS_PROF && document.querySelector('[data-calok]')) calOkPaint(); }, 1000);
@@ -2684,14 +2784,12 @@ function calStatHTML(){
   const all = n > 0 && !no.length;
   return `<div class="calstat${all ? ' all' : ''}"><div class="row" style="gap:6px"><b>${all ? '✅ Tout le monde est prêt : tu peux lancer !' : '🎧 Calage : ' + ok.length + ' / ' + n + ' prêt' + (ok.length > 1 ? 's' : '')}</b>${iBtn('calage')}<span class="sp"></span>${ok.length ? '<button class="mini b-ghost" data-calreset title="Remettre tout le monde à « pas prêt »">↺ Redemander</button>' : ''}</div>
     <div class="lrsbar"><i style="flex:${ok.length || 0};background:#22B573"></i><i style="flex:${no.length || (n ? 0 : 1)};background:#F5A623"></i></div>
-    <div class="calrows">${parts.slice().sort((x, y) => String(x.name || '').localeCompare(String(y.name || ''))).map(p => { const c = calQ(p), [lab, cl] = c ? CALQ_LAB[c.q] || CALQ_LAB.main : ['Pas encore tapé', 'rien']; return `<div class="calrow"><b>${esc(String(p.name || '?').split(' ')[0])}</b><span class="calchip ${cl}">${lab}</span><span class="small muted">${c && c.q !== 'non' && p.delay != null ? p.delay + ' ms' : ''}</span><span class="small">${p.cal === k ? 'Prêt' : ''}</span></div>`; }).join('')}</div></div>`;
+    <div class="calrows">${parts.slice().sort((x, y) => String(x.name || '').localeCompare(String(y.name || ''))).map(p => { const c = calQ(p), [lab, cl] = c ? CALQ_LAB[c.q] || CALQ_LAB.main : ['En attente', 'rien']; return `<div class="calrow"><b>${esc(String(p.name || '?').split(' ')[0])}</b><span class="calchip ${cl}">${lab}</span><span class="small muted">${c && c.q !== 'non' && p.delay != null ? p.delay + ' ms' : ''}</span><span class="small">${p.cal === k ? 'Prêt' : ''}</span></div>`; }).join('')}</div></div>`;
 }
 function calStatPaint(){ const el = $('#calstat'); if(el) el.innerHTML = calStatHTML(); }
 document.addEventListener('click', e => { if(e.target.closest('[data-calreset]') && IS_PROF){ pushState({ calR:Date.now() }); toast(T('Calage redemandé à tout le monde')); setTimeout(calStatPaint, 400); } });
 function setDelay(v){
   S.delay = Math.max(0, Math.min(2000, Math.round(v))); LS.set('bbx-delay', S.delay);
-  document.querySelectorAll('.dv').forEach(x => x.textContent = S.delay);
-  document.querySelectorAll('.dr').forEach(x => x.value = S.delay);
   schedKey = null;
 }
 let taps = [];
@@ -2704,7 +2802,7 @@ function onTap(){
   const ph = (((now - st.startAt) + st.beat0 * mpb) % bar + bar) % bar; // position du tap dans la mesure du prof (ms)
   taps.push({ t:now, ph }); if(taps.length > 8) taps.shift();
   const left = Math.max(0, 4 - taps.length);
-  document.querySelectorAll('.tapinfo').forEach(x => x.textContent = left ? `Encore ${left} tap${left > 1 ? 's' : ''}…` : 'Continue à taper pour affiner, ou arrête.');
+  document.querySelectorAll('.tapinfo').forEach(x => x.textContent = left ? `Encore ${left} tap${left > 1 ? 's' : ''}…` : 'C\'est bon, tu peux arrêter de taper.');
   if(left){ if(Sync.me && Sync.me.calq){ Sync.me.calq = null; calOkPaint(); } return; }
   const r = calMeasure(taps.map(x => x.ph), bar); let d = r.m;
   if(d > bar - 150) d = 0; // tap légèrement en avance : pas de retard
@@ -2712,8 +2810,6 @@ function onTap(){
   setDelay(d); calqSet('ok');
 }
 function bindCal(root){
-  const r = root.querySelector('.dr'); if(!r) return;
-  r.oninput = () => { setDelay(+r.value); calqSet('main'); };
   root.querySelectorAll('.dm').forEach(b => b.onclick = () => { setDelay(S.delay + +b.dataset.d); calqSet('main'); });
   const t = root.querySelector('.taps'); if(t) t.addEventListener('pointerdown', e => { e.preventDefault(); onTap(); });
 }
@@ -2741,7 +2837,7 @@ function frame(){
   const el = $('#stage');
   if(el && html !== lastHTML){ el.innerHTML = html; lastHTML = html; }
   ytSync();
-  if(!IS_PROF){ stuClockTick(); recapSeen(); btRenderBox(false); const cb = $('#calbar'); const ty = st && S.plan && S.plan.steps[st.step] && S.plan.steps[st.step].type; if(cb) cb.hidden = ty !== 'calage'; const dc = $('#delaychip'); if(dc) dc.hidden = ty !== 'calage'; /* réglage technique : visible seulement pendant le calage */ const rb = $('#rsbox'); if(rb){ const show = (ty === 'fin' || !!(st && st.closed && Sync.now() - st.closed < 6 * 3600e3)) && Sync.mode === 'firebase'; if(rb.hidden === show){ rb.hidden = !show; if(show){ const lv = rb.querySelector('.muted.small'); if(lv) lv.textContent = 'Tu étais en ' + lvlName(S.level) + '. Ton avis aide le prof à te proposer le bon niveau.'; } } if(show && !rb.querySelector('.vxbox') && arr((S.plan || {}).voeux).length && !rb.contains(document.activeElement)) rb.innerHTML = rsBoxHTML(); } }
+  if(!IS_PROF){ stuClockTick(); recapSeen(); btRenderBox(false); const cb = $('#calbar'); const ty = st && S.plan && S.plan.steps[st.step] && S.plan.steps[st.step].type; if(cb) cb.hidden = ty !== 'calage'; const rb = $('#rsbox'); if(rb){ const show = (ty === 'fin' || !!(st && st.closed && Sync.now() - st.closed < 6 * 3600e3)) && Sync.mode === 'firebase'; if(rb.hidden === show){ rb.hidden = !show; if(show){ const lv = rb.querySelector('.muted.small'); if(lv) lv.textContent = 'Tu étais en ' + lvlName(S.level) + '. Ton avis aide le prof à te proposer le bon niveau.'; } } if(show && !rb.querySelector('.vxbox') && arr((S.plan || {}).voeux).length && !rb.contains(document.activeElement)) rb.innerHTML = rsBoxHTML(); } }
   else {
     const c = $('#clock'); if(c) c.textContent = st && csFresh(st.courseStart) ? fmtSec((Sync.now() - st.courseStart) / 1000) : '0:00';
     if(!SCN.t || Date.now() - SCN.t > 700){ SCN.t = Date.now(); try{ renderScene(); }catch(err){} try{ grStepSync(); presStepSync(); }catch(err){} }
@@ -3057,7 +3153,7 @@ function profMain(){
   $('#app').innerHTML = `<div class="top">${LOGO.replace('</div>', '<small>PROF</small></div>')}<span class="chip" id="status"></span><span class="chip">Salle ${esc(ROOM)}</span>${TRY ? '<span class="chip trychip">Test, classe fermée</span>' : ''}<span class="chip">⏱ <span class="clock" id="clock">0:00</span></span><span class="sp"></span>
       <select id="proflang" class="chip" data-noi18n title="Langue / Language / 言語">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${I18N.lang === k ? ' selected' : ''}>${v}</option>`).join('')}</select><div class="ptabs"><button data-tab="pilot" class="on">Pilotage</button><button data-tab="prep">Préparer le cours</button><button data-tab="biblio">📚 Bibliothèque</button><button data-tab="eleves">École</button><button data-tab="statsv">📊 Stats</button><button data-tab="profilv">👤 Profil</button>${S.role === 'admin' ? '<button data-tab="profsv">Profs</button>' : ''}</div></div>
     <div id="pilot" class="profwrap">
-      <aside class="ctl"><div class="card hands" id="ctl-hands" hidden></div><div class="card sgcard" id="ctl-sg" hidden></div><div class="card suivi" id="ctl-suivi" hidden></div><div class="card bkp" id="ctl-bk" hidden></div><div class="card" id="ctl-main"></div><div class="card" id="ctl-rec" hidden></div><div class="card ryl" id="ctl-ryl" hidden></div><div class="card" id="ctl-scene" hidden></div><div class="card" id="ctl-parts"></div><div class="card" id="ctl-list"></div><div class="card" id="ctl-quick"></div><div class="card" id="ctl-rs" hidden></div><div class="card rybox" id="ctl-ry" hidden></div></aside>
+      <aside class="ctl"><div class="card hands" id="ctl-hands" hidden></div><div class="card sgcard" id="ctl-sg" hidden></div><div class="card suivi" id="ctl-suivi" hidden></div><div class="card bkp" id="ctl-bk" hidden></div><div class="hdslot" id="hdslot"></div><div class="card" id="ctl-main"></div><div class="card" id="ctl-rec" hidden></div><div class="card ryl" id="ctl-ryl" hidden></div><div class="card" id="ctl-scene" hidden></div><div class="card" id="ctl-parts"></div><div class="card" id="ctl-list"></div><div class="card" id="ctl-quick"></div><div class="card" id="ctl-rs" hidden></div><div class="card rybox" id="ctl-ry" hidden></div></aside>
       <section style="position:relative"><div class="card vis" id="visbox" hidden></div><div class="card ytdock" id="ytdock" hidden></div><div class="preview-note vuerow"><span>Ce que voient les élèves (aperçu des 3 niveaux)</span><button class="mini b-cyan" id="vue2" title="Ouvre l'écran des élèves dans une fenêtre à part, à poser sur ton 2e écran">Vue élève sur un 2e écran</button></div><div class="card stage" id="stage"></div><div id="rxlayer"></div></section>
     </div>
     <div id="prep" class="edwrap" hidden></div>
@@ -3611,7 +3707,7 @@ function dashTodoCount(dues){
 function renderDashList(){
   const el = $('#dlist'); if(!el) return;
   renderDashFilters();
-  const dp = $('#dvpend'); if(dp) dp.innerHTML = backupReminderHTML() + `<div id="anabox">${anaBoxHTML()}</div><div id="cleanbox">${cleanBoxHTML()}</div>` + dvPendingHTML() + demandesHTML() + inboxHTML();
+  const dp = $('#dvpend'); if(dp) dp.innerHTML = backupReminderHTML() + `<div id="anabox">${anaBoxHTML()}</div><div id="cleanbox">${cleanBoxHTML()}</div><div id="audbox">${audBoxHTML()}</div><div id="harbox">${harBoxHTML()}</div>` + dvPendingHTML() + demandesHTML() + inboxHTML();
   const dues = Object.entries(DASH.eleves || {}).filter(([c, e]) => e && !e.archive && ownStu(e) && essaiDue(c, e)), cnt = dashTodoCount(dues.length) + inscrNouv().length + achTodo().length + rapDue().length;
   const nv = inscrNouv(), td = $('#dtodo'); if(td) td.innerHTML = achTodoHTML() + inscrTodoHTML(nv) + (dues.length ? `<div class="card"><b class="f" style="font-size:1.1rem">🔔 Essais à relancer aujourd'hui (${dues.length})</b><div class="pick">${dues.map(([c, e]) => `<button class="pchip" data-gostu="${esc(c)}">${esc(e.nom)} <span class="small muted">${esc(MSG_LAB[essaiDue(c, e).msg] || '')}</span></button>`).join('')}</div></div>` : '') + rapCardHTML() + (cnt ? '' : '<div class="card todoempty">✅ Rien à traiter pour l\'instant.</div>');
   document.querySelectorAll('[data-dtabn="todo"]').forEach(x => { x.textContent = cnt || ''; });
@@ -4013,7 +4109,7 @@ function fieldsHTML(s, i){
   const clic = () => (DEMO_TYPES.has(s.type) ? demoSel(p, s) : '') + F.chk('Clic chez les élèves', p + 'clic', s.clic !== false);
   switch(s.type){
     case 'accueil': return F.txt('Titre', p + 'titre', s.titre) + F.area('Message', p + 'texte', s.texte) + `<div class="row">${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 30)}</div>`;
-    case 'calage': return `<div class="hint">Le prof fait un kick seulement sur le 1 (clic aigu). Chaque élève tape sur TAP à chaque kick, ou règle son curseur, pour que la voix du prof tombe pile sur son clic. À refaire si ça se décale.</div><div class="row">${bpm()}${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 10)}</div>`;
+    case 'calage': return `<div class="hint">Le prof fait un kick seulement sur le 1 (clic aigu). Dans la visio de l'appli, chaque élève se cale tout seul sur ce kick. Sans la visio, il tape sur TAP à chaque kick.</div><div class="row">${bpm()}${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 10)}</div>`;
     case 'echauffement': return arr(s.exercices).map((e, j) => `<div class="sub"><div class="row">${F.txt('Exercice', p + 'exercices.' + j + '.nom', e.nom)}${F.sel('Durée', p + 'exercices.' + j + '.duree', e.duree, DUREES)}<button class="mini b-ghost" data-act="delex" data-i="${i}" data-j="${j}" title="Retirer">✕</button></div>${F.txt('Consigne affichée', p + 'exercices.' + j + '.consigne', e.consigne)}</div>`).join('') + `<div><button class="mini" data-act="addex" data-i="${i}">+ Exercice</button></div>`;
     case 'tabata': return `<div class="palette tabpal"><div class="fld">Sons du jour (dans l'ordre)</div>${soundPickHTML(i, 'sons', false)}</div>` + tabZonesHTML(s) +
       `<div class="row">${bpm()}${F.sel('Durée par son', p + 'duree', s.duree, SON_DUREES)}</div>
@@ -6073,8 +6169,9 @@ function visErr(e){
   if(/permission|NotAllowed/i.test(m)) return 'Caméra ou micro refusés : autorise-les dans le navigateur.';
   return 'Impossible d\'entrer dans la visio : ' + m;
 }
-// clic coupé chez l'élève pendant qu'il tape le calage (il n'entend que le kick du prof), il revient tout seul après
-function visCalMute(step){ return !IS_PROF && VIS.joined && step && step.type === 'calage' && (taps.length < 4 || Sync.now() - taps[taps.length - 1].t < 2500); }
+// clic coupé chez l'élève tant qu'il n'est pas calé (il n'entend que le kick du prof), il revient tout seul après
+function visCalMute(step){ if(IS_PROF || !VIS.joined || !step || step.type !== 'calage') return false; const c = calQ(Sync.me); if(c && c.q === 'main') return false;
+  if(c && c.why === 'auto') return false; if(!c && calaListening()) return true; return taps.length < 4 || Sync.now() - taps[taps.length - 1].t < 2500; }
 
 /* --- boîte visio --- */
 function renderVis(force){
@@ -6219,7 +6316,7 @@ function visParAsk(){
   q = document.createElement('div'); q.id = 'vpar';
   q.innerHTML = `<div class="vpq" role="dialog" aria-modal="true"><h3>${esc(T_('Avant d\'allumer ta caméra'))}</h3>
     <p><b>${esc(T_(unk ? 'Si tu as moins de 18 ans, demande à tes parents si c\'est d\'accord de montrer ton image à la classe.' : 'Tu as moins de 18 ans : demande à tes parents si c\'est d\'accord de montrer ton image à la classe.'))}</b></p>
-    <p class="small">${esc(T_(camAge() >= RP_AGE ? 'Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. Elle n\'est jamais dans un replay, sauf si tu le choisis toi-même.' : 'Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. L\'école n\'enregistre pas ta vidéo et ne la transmet à personne.'))}</p>
+    <p class="small">${esc(T_(camAge() >= RP_AGE ? 'Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. Elle n\'est jamais dans un replay, sauf si tu le choisis toi-même.' : 'Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. Si le cours est enregistré pour le replay, ton image n\'y est jamais, et on te demande à part pour ta voix.'))}</p>
     <p class="small">${esc(T_('Tu peux suivre tout le cours sans caméra. Ta réponse est gardée sur ta fiche et ton prof la voit : on ne te la redemandera pas.'))}</p>
     <div class="vpb"><button class="b-pink" data-par="ok">${esc(T_('Mes parents sont d\'accord'))}</button><button class="b-ghost" data-par="no">${esc(T_('Pas maintenant'))}</button></div>
     ${unk ? `<button class="vpx" data-par="maj">${esc(T_('J\'ai 18 ans ou plus'))}</button>` : ''}</div>`;
@@ -6299,7 +6396,7 @@ async function rpDownload(id){
   }catch(e){ toast('Erreur : ' + (e.message || e)); }
 }
 
-/* --- v3.73 : le replay part tout seul sur le Drive du prof, et la classe le voit pendant deux mois (v3.84 ; un mois avant) ---
+/* --- v3.73 : le replay part tout seul sur le Drive du prof, et la classe le voit pendant deux mois (v3.87 ; un mois avant) ---
    - L'accès Google (gdToken, droit drive.file) est demandé au clic sur « Enregistrer le cours ». Chaque replay a son propre dossier dans GDR_NOM :
      le partage « toute personne qui a le lien » est posé sur ce dossier, donc retirer un replay ne touche pas les autres, et le fichier reste au prof.
    - L'envoi suit l'enregistrement, morceau par morceau (envoi « resumable » : l'adresse reçue au départ marche une semaine, sans nouvel accès).
@@ -6327,7 +6424,7 @@ async function rpSession(m, tok){ // dossier du replay + adresse d'envoi
   const u = i.headers.get('Location'); if(!u) throw new Error('Drive : adresse d\'envoi manquante');
   m.up = { u, dos, off:0, fin, share }; await rpPut(m);
 }
-const rpFin = x => Math.max(+x.fin || 0, (+x.t || 0) + RP_MOIS); // les replays d'avant la v3.84 (30 jours) durent aussi deux mois
+const rpFin = x => Math.max(+x.fin || 0, (+x.t || 0) + RP_MOIS); // les replays d'avant la v3.87 (30 jours) durent aussi deux mois
 const rpLive = m => RP.meta === m && (RP.on || RP.busy); // encore en train d'enregistrer dans cette page
 async function rpPump(m){
   if(!m.up || m.up.done || RP_UP[m.id]) return; RP_UP[m.id] = m;
@@ -6899,7 +6996,6 @@ function visTick(){
   if(IS_PROF && !VIS.url && !VIS.fetched && Sync.mode === 'firebase' && Sync.root && Sync.auth && Sync.auth.currentUser && !Sync.auth.currentUser.isAnonymous && S.profEmail){ VIS.fetched = true; Sync.root.child('visio/url').once('value').then(async s => { let v = s.val(); if(!v){ try{ v = (await Sync.root.child('plan/visio').once('value')).val(); }catch(e){} } if(v && !VIS.url && VIS_RE.test(v)){ VIS.url = v; LS.set('bbx-visio-' + ROOM, v); renderVis(true); } }).catch(() => { VIS.fetched = false; }); }
   const box = document.getElementById('visbox');
   if(box && box !== VIS.box) renderVis(true);
-  document.querySelectorAll('.vcalh').forEach(x => x.hidden = !VIS.joined);
   if(!VIS.joined) return;
   if(!box){ visLeave(); return; } // l'élève est retourné dans son espace : on quitte la visio
   const vs = visVs(), me = Sync.uid();
@@ -7447,6 +7543,91 @@ async function cleanRun(btn, auto){
 }
 function renderCleanBox(){ const el = document.getElementById('cleanbox'); if(el) el.innerHTML = cleanBoxHTML(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-clean]'); if(b && IS_PROF){ e.preventDefault(); cleanRun(b, false); } });
+/* ---------- v3.86 : anciens audios de BBX Hero → Drive ----------
+   Les parties envoyées pour analyse (analyse/{code}) et celles du défi amis (ami/{invitation}) gardent leur prise en WAV : environ 3 Mo chacune.
+   Seules celles de plus de 30 jours sont proposées, en deux temps, chacun lancé à la main par le responsable :
+   1) copie : chaque prise devient un vrai .wav dans le dossier « BBX Hero – parties » du Drive ; l'empreinte SHA-256 calculée ici doit être
+      celle que Google renvoie, sinon la prise n'est pas marquée copiée ; takes/{id}/arch = { f, o, h, j } ;
+   2) effacement : le fichier du Drive est revérifié (présent, pas à la corbeille, même empreinte), puis seulement l'audio est retiré de la base (arch.off).
+   Le résultat de la partie (score, précision, sons) reste toujours dans la base. */
+const HAR = { L:null, busy:false, stop:false, msg:'', done:'', dos:null };
+const HAR_NOM = 'BBX Hero – parties', HAR_AGE = 30 * 864e5;
+async function harCles(path){ // seulement les noms, sans télécharger les audios
+  const u = new URL(G(path).toString()), r = await fetch(u.origin + u.pathname + '.json?shallow=true&auth=' + encodeURIComponent(await Sync.auth.currentUser.getIdToken()));
+  if(!r.ok) throw new Error('lecture de la base : ' + r.status); return Object.keys((await r.json()) || {});
+}
+async function harLire(){
+  const lim = Date.now() - HAR_AGE, out = [];
+  for(const src of ['analyse', 'ami']) for(const k of await harCles(src)){
+    const base = src + '/' + k, ids = await harCles(base + '/audio'); if(!ids.length) continue;
+    const T0 = (await G(base + '/takes').once('value')).val() || {};
+    for(const id of ids){ const x = T0[id]; if(x && +x.t && +x.t < lim) out.push({ base, id, src, x }); } // audio sans partie, ou récent : on n'y touche pas
+  }
+  return out.sort((a, b) => a.x.t - b.x.t);
+}
+const harMo = l => Math.round(l.reduce((a, r) => a + (+r.x.audioChunks || 1), 0) * .6 - l.length * .3); // morceaux de 0,6 Mo, le dernier à moitié plein en moyenne
+const harTitre = r => [r.x.style || (r.x.ami && r.x.ami.tok ? 'son ' + r.x.ami.tok : ''), r.x.niv ? 'niv' + r.x.niv : '', r.x.bpm ? r.x.bpm + ' BPM' : ''].filter(Boolean).join(' ');
+const harNom = r => { const d = new Date(r.x.t); return `${dayKey(d)} ${String(d.getHours()).padStart(2, '0')}h${String(d.getMinutes()).padStart(2, '0')} ${r.src === 'ami' ? 'defi amis ' : ''}${harTitre(r)} ${r.id}.wav`.replace(/[\\/:*?"<>|]+/g, '-').replace(/ +/g, ' '); };
+const harHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function harDossier(tok){
+  if(HAR.dos) return HAR.dos; const par = await gdFolder(tok), q = encodeURIComponent(`name='${HAR_NOM}' and '${par}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const f = await gdJson(GDR + '?q=' + q + '&fields=files(id)', tok);
+  return HAR.dos = f.files && f.files[0] ? f.files[0].id : (await gdJson(GDR + '?fields=id', tok, 'POST', { name:HAR_NOM, mimeType:'application/vnd.google-apps.folder', parents:[par] })).id;
+}
+async function harCopier(r, tok){
+  if(r.x.v == null) return 'sans numéro de version'; // la base refuserait la marque « copiée »
+  let w = ''; const v = (await G(r.base + '/audio/' + r.id).once('value')).val() || {}, ks = Object.keys(v).sort((a, b) => a - b);
+  if(!ks.length || (r.x.audioChunks && ks.length !== +r.x.audioChunks)) return 'prise incomplète';
+  ks.forEach(k => { w += v[k]; }); const u8 = b64ToU8(w);
+  if(String.fromCharCode(...u8.slice(0, 4)) !== 'RIFF' || new DataView(u8.buffer).getUint32(4, true) + 8 !== u8.length) return 'prise illisible';
+  const h = harHex(await crypto.subtle.digest('SHA-256', u8));
+  const i = await gdFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,size,sha256Checksum', { method:'POST', headers:{ 'Content-Type':'application/json; charset=UTF-8', 'X-Upload-Content-Type':'audio/wav' }, body:JSON.stringify({ name:harNom(r), parents:[await harDossier(tok)], mimeType:'audio/wav' }) }, tok);
+  const loc = i.headers.get('Location'); if(!loc) throw new Error('Drive : adresse d\'envoi manquante');
+  const up = await (await gdFetch(loc, { method:'PUT', headers:{ 'Content-Type':'audio/wav' }, body:u8 }, tok)).json();
+  if(!up || !up.id || !(await harVerif(up.id, u8.length, h, tok))) return 'copie différente';
+  const arch = { f:up.id, o:u8.length, h, j:dayKey() }; await G(r.base + '/takes/' + r.id + '/arch').set(arch); r.x.arch = arch; return '';
+}
+async function harVerif(id, o, h, tok){ const f = await gdJson(GDR + '/' + id + '?fields=size,sha256Checksum,trashed', tok); return !!f && !f.trashed && +f.size === o && f.sha256Checksum === h; }
+async function harEffacer(r, tok){
+  const a = (await G(r.base + '/takes/' + r.id + '/arch').once('value')).val(); if(!a || !a.f || !a.h) return 'pas copiée';
+  let ok = false; try{ ok = await harVerif(a.f, a.o, a.h, tok); }catch(e){ if(!/Drive 404/.test(String(e && e.message))) throw e; }
+  if(!ok){ await G(r.base + '/takes/' + r.id + '/arch').remove(); delete r.x.arch; return 'copie introuvable sur le Drive'; } // à recopier : l'audio reste
+  await G(r.base + '/takes/' + r.id + '/arch/off').set(Date.now()); await G(r.base + '/audio/' + r.id).remove(); r.off = true; return '';
+}
+async function harRun(quoi){
+  if(!isAdmin() || HAR.busy || Sync.mode !== 'firebase' || !HAR.L) return; HAR.busy = true; HAR.stop = false; HAR.done = ''; HAR.msg = 'connexion au Drive…'; harRender();
+  const eff = quoi === 'eff', rate = {}; let n = 0;
+  try{
+    const tok = await gdToken(), L = HAR.L.filter(r => !!r.x.arch === eff);
+    for(const r of L){
+      if(HAR.stop) break; if(S.state && S.state.running){ HAR.done = 'arrêté : un cours tourne. '; break; }
+      if(!GDRIVE.tok || Date.now() > GDRIVE.exp){ HAR.done = 'accès Google expiré, relance pour continuer. '; break; }
+      HAR.msg = (eff ? 'effacement ' : 'copie ') + (n + 1) + ' / ' + L.length + '…'; const m = document.getElementById('harmsg'); if(m) m.textContent = HAR.msg; else harRender();
+      const pb = await (eff ? harEffacer : harCopier)(r, tok); if(pb) rate[pb] = (rate[pb] || 0) + 1; n++;
+    }
+    HAR.L = HAR.L.filter(r => !r.off); const ko = Object.entries(rate), nko = ko.reduce((a, x) => a + x[1], 0);
+    HAR.done += (n - nko) + (eff ? ' effacée' : ' copiée') + (n - nko > 1 ? 's' : '') + (ko.length ? ' · laissées en place : ' + ko.map(([k, v]) => v + ' ' + k).join(', ') : '');
+  }catch(e){ console.warn('parties BBX Hero', e); const m = String((e && (e.code || e.message)) || e); HAR.done = /popup-closed|cancelled-popup/i.test(m) ? 'annulé' : 'interrompu après ' + n + ' : ' + m + '. Relance pour continuer.'; HAR.L = HAR.L.filter(r => !r.off); }
+  finally{ HAR.busy = false; HAR.msg = ''; harRender(); }
+}
+function harBoxHTML(){
+  if(!isAdmin()) return ''; const L = HAR.L;
+  if(HAR.busy) return `<div class="small muted mailfoot">Audios de BBX Hero : <span id="harmsg">${esc(HAR.msg)}</span> <button class="mini b-yellow" data-har="stop">Stop</button></div>`;
+  if(!L) return `<div class="small muted mailfoot">Audios de BBX Hero de plus de 30 jours <button class="mini b-ghost" data-har="voir">Voir la liste</button>${HAR.done ? ' · ' + esc(HAR.done) : ''}</div>`;
+  const a = L.filter(r => !r.x.arch), c = L.filter(r => r.x.arch);
+  return `<div class="small muted mailfoot">Audios de BBX Hero de plus de 30 jours : ${L.length ? `<b>${L.length}</b> (environ ${harMo(L)} Mo), dont ${c.length} sur ton Drive` : 'rien à ranger'}${HAR.done ? ' · ' + esc(HAR.done) : ''}
+    ${a.length ? `<button class="mini b-cyan" data-har="cop">Copier ${a.length} sur mon Drive</button>` : ''} ${c.length ? `<button class="mini b-ghost" data-har="eff">Effacer les ${c.length} copiées</button>` : ''}
+    ${L.length ? `<details><summary>La liste</summary><div style="max-height:260px;overflow:auto">${L.map(r => `<div>${esc(fmtDay(dayKey(new Date(r.x.t))))} · ${r.src === 'ami' ? 'Défi amis' : esc(r.x.who || 'BBX Hero')} · ${esc(harTitre(r))}${r.x.live && r.x.live.acc != null ? ' · ' + r.x.live.acc + ' %' : ''}${r.x.prof ? ' · référence prof' : ''} · ${r.x.arch ? 'sur le Drive' : 'pas copiée'}</div>`).join('')}</div></details>` : ''}</div>`;
+}
+function harRender(){ const el = document.getElementById('harbox'); if(el) el.innerHTML = harBoxHTML(); }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-har]'); if(!b || !IS_PROF || !isAdmin()) return; e.preventDefault(); const k = b.dataset.har;
+  if(k === 'stop'){ HAR.stop = true; b.disabled = true; return; }
+  if(k === 'voir'){ b.disabled = true; b.textContent = 'Lecture…'; try{ HAR.L = await harLire(); HAR.done = ''; }catch(err){ HAR.done = 'lecture impossible : ' + (err.message || err); } return harRender(); }
+  if(k === 'cop') return harRun('cop');
+  if(k === 'eff' && armed(b, 'Effacer pour de bon ?')) return harRun('eff');
+});
+
 
 /* ---------- v2.59 : l'espace élève du prof ----------
    Le prof a son propre compte élève (eleves/CODE avec moi = sa clé), sans classe ni pack.
@@ -8714,7 +8895,7 @@ async function replaySave(){
   try{
     await Sync.db.ref('replay/' + ROOM + '/' + dayKey()).update(clean({ titre:S.plan.titre || 'Cours', plan:{ steps }, t:Date.now() })); // v3.72 : update, pour garder le lien du replay
     const all = (await Sync.db.ref('replay/' + ROOM).once('value')).val() || {};
-    const lim = dayKey(new Date(Date.now() - 62 * 864e5)), old = Object.keys(all).sort().slice(0, -10).filter(k => k < lim); // v3.73 : un replay reste visible (deux mois depuis la v3.84) for(const k of old) await Sync.db.ref('replay/' + ROOM + '/' + k).remove();
+    const lim = dayKey(new Date(Date.now() - 62 * 864e5)), old = Object.keys(all).sort().slice(0, -10).filter(k => k < lim); // v3.73 : un replay reste visible (deux mois depuis la v3.87) for(const k of old) await Sync.db.ref('replay/' + ROOM + '/' + k).remove();
   }catch(e){ console.warn('replay', e); }
 }
 
@@ -9017,12 +9198,12 @@ function jrSrc(code){
   return { jd:(typeof HOME !== 'undefined' && HOME.jardin) || {}, so:(typeof HOME !== 'undefined' && HOME.solo) || {}, dv:(typeof DV !== 'undefined' && DV.list) || {} };
 }
 const jrIsolated = d => !!(d && d.son && d.kind !== 'pattern');
-function jrList(code, n){
-  const { jd, so, dv } = jrSrc(code), out = [], seen = new Set();
+function jrList(code, n, src){
+  const { jd, so, dv } = src || jrSrc(code), out = [], seen = new Set();
   const add = (x, src) => { if(!x || !x.id || seen.has(x.id)) return; seen.add(x.id); out.push({ ...x, src }); };
   Object.values(((jd[n] || {}).hist) || {}).forEach(x => add({ ...x, etat:x.etat || 'fleur' }, 'prof'));
   // envois du son déjà validés (avant la v2.87 ou remplacés) : on les reprend, un tous les 3 mois au plus
-  Object.entries(dv || {}).filter(([id, d]) => jrIsolated(d) && d.son === n && d.statut === 'ok').map(([id, d]) => ({ id, t:d.vu || d.t || 0, jour:d.jour, dur:d.dur, bpm:d.bpm, par:d.prof, etat:d.etat || (d.kind === 'deblocage' ? 'pousse' : 'fleur') })).sort((a, b) => a.etat === 'graine' && b.etat === 'graine' ? a.t - b.t : b.t - a.t) // graine : on garde le plus ancien (le son du début)
+  Object.entries(dv || {}).filter(([id, d]) => jrIsolated(d) && d.son === n && d.statut === 'ok' && !d.aeff).map(([id, d]) => ({ id, t:d.vu || d.t || 0, jour:d.jour, dur:d.dur, bpm:d.bpm, par:d.prof, etat:d.etat || (d.kind === 'deblocage' ? 'pousse' : 'fleur') })).sort((a, b) => a.etat === 'graine' && b.etat === 'graine' ? a.t - b.t : b.t - a.t) // graine : on garde le plus ancien (le son du début)
     .forEach(x => { if(!out.some(y => y.id === x.id || (y.etat === x.etat && Math.abs((y.t || 0) - x.t) < JR_GAP))) add(x, 'prof'); });
   Object.values((((so || {}).jaud) || {})[n] || {}).forEach(x => add(x, 'eleve'));
   return out.sort((a, b) => (b.t || 0) - (a.t || 0));
@@ -9033,7 +9214,7 @@ function jrStage(l, k){ const m = l.map((x, i) => [x, i]).filter(([x]) => (x.eta
 const jrNext = l => l.length ? (l[0].t || 0) + JR_GAP : 0;
 // Le prof valide un envoi « son » : on le range sur le son (une validation dans les 3 mois remplace la précédente)
 async function jrKeep(k, d, id, etat, db, par){
-  if(!jrIsolated(d)) return; const R = p => db ? db.ref(p) : G(p);
+  if(!jrIsolated(d) || d.aeff) return; const R = p => db ? db.ref(p) : G(p);
   const r = R('jardin/' + k + '/' + d.son + '/hist'), h = (await r.once('value')).val() || {}, now = Date.now(); etat = etat || 'fleur';
   const mine = Object.entries(h).find(([, x]) => x && x.id === id); if(mine){ if((mine[1].etat || 'fleur') !== etat) await r.child(mine[0] + '/etat').set(etat); return; } // même envoi revalidé à un autre stade
   const same = Object.entries(h).filter(([, x]) => x && (x.etat || 'fleur') === etat).sort((a, b) => (b[1].t || 0) - (a[1].t || 0))[0]; // un par stade tous les 3 mois
@@ -9049,7 +9230,7 @@ function jrInner(){
   const who = x => x.src === 'eleve' ? (me ? 'Enregistré par toi' : 'Réenregistré par l\'élève') : 'Validé' + (x.par ? ' par ' + esc(x.par) : '');
   return `<div class="row"><span class="tag big" style="--c:${colorOf(JR.n) || '#9bb'}">${esc(JR.n)}</span><b class="h2" style="margin:0">Enregistrements</b><span class="sp"></span><button class="mini b-ghost" data-x>Fermer</button></div>
     ${l.length ? `<div class="small muted">Le son à chaque stade : la graine, c'est le son du début.</div><div class="jrstades">${JARDIN.map(([k, , lab]) => { const i = jrStage(l, k); return `<button class="mini jrst ${k}" data-jrc="${i}"${i < 0 ? ' disabled' : ''}>▶ ${lab}</button>`; }).join('')}</div>
-      <div class="jrlist">${l.map((x, i) => `<div class="jrrow"><button class="mini b-cyan" data-jrc="${i}">▶ Le son</button><button class="mini b-ghost" data-jra="${esc(x.id)}" title="Tout l'enregistrement envoyé">▶ Enregistrement complet</button><span class="small"><b>${esc(fmtDay(x.jour || dayKey(new Date(x.t || 0))))}</b>${i === 0 ? ' · le plus récent' : ''} · <span class="jrst ${x.etat || 'fleur'}">${(JMAP[x.etat || 'fleur'] || JMAP.fleur)[2]}</span> · ${who(x)}${x.dur ? ' · ' + x.dur + ' s' : ''}${x.bpm ? ' · ' + x.bpm + ' BPM' : ''}</span></div>`).join('')}</div>`
+      <div class="jrlist">${l.map((x, i) => `<div class="jrrow"><button class="mini b-cyan" data-jrc="${i}">▶ Le son</button><button class="mini b-ghost" data-jra="${esc(x.id)}" title="Tout l'enregistrement envoyé">▶ Enregistrement complet</button>${me ? `<button class="mini b-ghost" data-auddl="${esc(x.id)}" data-nom="Son ${esc(JR.n)} ${esc(x.jour || '')}">Télécharger</button>` : ''}<span class="small"><b>${esc(fmtDay(x.jour || dayKey(new Date(x.t || 0))))}</b>${i === 0 ? ' · le plus récent' : ''} · <span class="jrst ${x.etat || 'fleur'}">${(JMAP[x.etat || 'fleur'] || JMAP.fleur)[2]}</span> · ${who(x)}${x.dur ? ' · ' + x.dur + ' s' : ''}${x.bpm ? ' · ' + x.bpm + ' BPM' : ''}</span></div>`).join('')}</div>`
       : `<div class="small muted">${me ? 'Pas encore d\'enregistrement de ce son. Quand ton prof valide ton envoi de ce son, il est rangé ici.' : 'Pas encore d\'enregistrement : il arrive quand tu valides un envoi de ce son (son seul).'}</div>`}
     ${l.length > 1 ? `<div class="small muted">Écoute du plus ancien au plus récent pour entendre ta progression.</div>` : ''}
     ${me ? (can ? `<div class="sec dark">Réenregistrer ce son</div><div class="small muted">Joue le son seul, plusieurs fois, pas un enchaînement avec d'autres sons. ${JR_MAX} secondes maximum. Tu peux recommencer autant que tu veux avant de le garder. On en garde un tous les 3 mois pour suivre ta progression.</div>
@@ -9417,7 +9598,7 @@ INFO.voeux = { t:'Vœux des élèves', l:['À la fin du cours, chaque élève pe
 INFO.coffre = { t:'Coffre de la semaine', l:CF_INFO };
 INFO.pjardin = { t:'Mon jardin de prof', l:['Les sons que tu sais enseigner. Tes élèves ne voteront que pour ceux-là : on ne te demandera pas un laser si tu ne le fais pas.', 'Vide = tes élèves votent parmi les sons de base.', 'Il apparaît aussi sur ta carte de prof.'] };
 INFO.rangement = { t:'Ranger l\'onglet École', l:['📥 À traiter : devoirs à écouter, demandes de niveau, nouveaux messages, relances d\'essais du jour. Une fois traité, tout part dans les archives.', '👥 Élèves : une ligne courte par élève. Touche-la (▸) pour ouvrir sa fiche : réglages, jardin, devoirs, enregistrements, suivi.', '🏫 Classes : créer et régler les classes (horaire, fuseau, cours d\'essai).', '✉️ Modèles : tes messages de relance.', '☰ Tout : l\'ancienne vue, tout ouvert.'] };
-INFO.calage = { t:'Calage du son', l:['« Bien calé » : ses taps tombent toujours au même endroit. « Pas encore calé » : ils sont irréguliers, il doit retaper sur ton kick. Son écran lui dit la même chose.', 'Chaque élève règle son décalage (TAP sur ton kick, ou le curseur), puis touche « ✅ C\'est calé, je suis prêt ! ».', 'Tu vois combien sont prêts, qui ne l\'est pas encore, et le réglage de chacun (en ms). Quand tout le monde est prêt : « ✅ Tout le monde est prêt ».', '↺ Redemander remet tout le monde à « pas prêt » (par exemple si le son de Meet a changé).'] };
+INFO.calage = { t:'Calage du son', l:['Fais ton kick seulement sur le 1, sans parler, pendant 4 mesures. Dans la visio de l\'appli, chaque élève se cale tout seul et passe à « Prêt ».', 'Si l\'élève n\'est pas dans la visio, ou si ton kick n\'est pas reconnu, un gros bouton TAP apparaît chez lui : il tape 4 fois sur ton kick.', '« Bien calé » : le kick tombe toujours au même endroit. « Pas encore calé » : ses taps sont irréguliers, il doit retaper.', 'Tu vois combien sont prêts, qui ne l\'est pas encore, et le réglage de chacun (en ms). Quand tout le monde est prêt : « ✅ Tout le monde est prêt ».', '↺ Redemander remet tout le monde à « pas prêt » (par exemple si le son de Meet a changé).'] };
 INFO.devoirsProf = { t:'Comment marchent les devoirs ?', l:DV_INFO_PROF }; INFO.devoirsEleve = { t:'Comment marchent les devoirs ?', l:DV_INFO_ELEVE };
 function iBtn(k){ return `<button class="ibtn" data-info="${k}" title="Plus d'infos" aria-label="Plus d'infos">ⓘ</button>`; } // hissée : utilisable partout
 function infoOpen(k){
@@ -10146,6 +10327,7 @@ function inscrForm(m, dejaNoms){
       <div id="iminor" hidden><div class="hint">Moins de 16 ans : un parent doit être d'accord.</div>
         <label class="chk"><input type="checkbox" id="iparok"> Je suis le parent, ou mes parents sont d'accord</label>
         <label class="fld">Contact d'un parent (e-mail ou téléphone)<input id="iparc" maxlength="80" placeholder="Ex. parent@mail.com"></label></div></div>
+    <div class="hint" style="text-align:left">Les audios de devoirs et les retours audio du prof sont gardés 1 mois après la correction, puis effacés. L'élève peut les télécharger avant.</div>
     <button class="b-pink b-xl" id="igo">Créer mon espace</button>
     ${dejaNoms ? '<button class="mini b-ghost" id="iback">Retour</button>' : `<div class="hint" style="text-align:left">Tu es déjà élève ? Ton prof a peut-être un autre de tes e-mails (essaie celui de Lyrebird), ou ouvre une fois ton lien personnel et touche « Relier mon e-mail ».</div>
     <div class="small" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="${baseURL()}?gratuit&email=${encodeURIComponent(m)}">Je veux d'abord le cours d'essai gratuit</a></div>`}
@@ -11293,12 +11475,14 @@ const RY = (() => {
     if(a._best){ const h = a._best.hits, ton = h.filter(z => (z.o.ton || 0) >= 60).length, exp = h.length + a._best.miss.length;
       const res = hl != null ? h.filter(z => z.o.nr != null && z.o.nr < .25).length : 0; // il ne reste presque rien une fois le clic enlevé
       if((h.length >= 3 && res >= .4 * h.length) || (h.length >= 3 && a.reg <= 3) || (h.length >= 3 && ton >= .6 * h.length && a.reg <= 6) || (hl != null && h.length < 3 && exp >= 4)){ a.pct = null; a.off = null; a.dr = null; a.hits = 0; a.miss = exp; a.extra = 0; a.cells = null; } }
+    // v3.83 : sons vraiment entendus, calés ou pas (ni le clic, ni ce qui tombe pile dessus) : « on ne l'entend pas » n'est pas « il n'est pas dedans »
+    a.ent = (a._ons || []).filter(z => { if((z.ton || 0) >= 30 || z.db < -40) return false; if(hl == null) return true; const d = (((z.t - .3 - hl) % spb) + spb) % spb; return d > .06 && d < spb - .03; }).length;
     if(cl){ a.hpLat = +cl.lat.toFixed(3); } a.hp = hl != null ? 1 : 0; return a;
   }
   // Version légère à stocker (Firebase)
   function compact(a){
     if(!a) return null; const r = { v:a.v, n:a.n, dur:a.dur };
-    ['pct', 'hits', 'miss', 'extra', 'reg', 'off', 'sons', 'conf', 'cyc', 'dr', 'over', 'hp', 'hpLat'].forEach(k => { if(a[k] != null) r[k] = a[k]; });
+    ['pct', 'hits', 'miss', 'extra', 'reg', 'off', 'sons', 'conf', 'cyc', 'dr', 'over', 'hp', 'hpLat', 'ent'].forEach(k => { if(a[k] != null) r[k] = a[k]; });
     if(a.libre) r.libre = true; if(a.clic) r.clic = true; if(a.q) r.q = a.q;
     if(a.cells) r.cells = a.cells.map(c => c.h == null ? (c.x ? 'x' + c.x : '') : [c.h, c.m, c.x, c.r, c.f, c.fh ? c.fh[0] : ''].join(','));
     return r;
@@ -11385,22 +11569,54 @@ document.addEventListener('click', async e => {
 const RYL = { on:true, offCs:LS.get('bbx-ryoff', -1), mode:'casque', hp:null, latNow:0, now:null, H:[], cap:null, starting:false, err:'', done:{}, res:{}, map:'', mapT:0, jobs:0, peak:0, last:null, calib:'', html:'' };
 const RYL_TYPES = new Set(['tabata', 'qr']);
 const RY_WK = `class R extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;this.f=0;}send(){if(!this.n)return;const d=this.n<this.b.length?this.b.slice(0,this.n):this.b;this.port.postMessage({f:this.f,d:d},[d.buffer]);this.b=new Float32Array(2048);this.n=0;}process(i){const c=i[0];if(c&&c[0]){if(this.n&&currentFrame!==this.f+this.n)this.send();if(!this.n)this.f=currentFrame;const L=c[0].length;for(let j=0;j<L;j++){let s=0;for(let k=0;k<c.length;k++)s+=c[k][j];this.b[this.n++]=s/c.length;if(this.n>=this.b.length){this.send();this.f=currentFrame+j+1;}}}return true;}}registerProcessor('rec-ry-live',R);`;
-let rylWkOk = false;
+let rylWkP = null;
+function rylWk(){ return rylWkP = rylWkP || ac.audioWorklet.addModule(URL.createObjectURL(new Blob([RY_WK], { type:'application/javascript' }))).catch(e => { rylWkP = null; throw e; }); }
 async function rylCapStart(){
   if(RYL.cap || RYL.starting) return RYL.cap; RYL.starting = true; RYL.err = ''; RYL.errE = null;
   try{ ensureAudio(); if(!ac || !ac.audioWorklet || !window.AudioWorkletNode || !navigator.mediaDevices) throw new Error('navigateur trop ancien');
-    if(!rylWkOk){ await ac.audioWorklet.addModule(URL.createObjectURL(new Blob([RY_WK], { type:'application/javascript' }))); rylWkOk = true; }
-    const ms = await micGet();
+    await rylWk();
+    const vt = rylVisTrack(), ms = vt ? new MediaStream([vt]) : await micGet();
     const src = ac.createMediaStreamSource(ms), node = new AudioWorkletNode(ac, 'rec-ry-live'), mute = ac.createGain(); mute.gain.value = 0;
     src.connect(node); node.connect(mute); mute.connect(ac.destination);
-    const cap = { ms, src, node, mute, ch:[], sr:ac.sampleRate };
-    node.port.onmessage = e => { const d = e.data.d; cap.ch.push({ f:e.data.f, d }); let p = RYL.peak; for(let i = 0; i < d.length; i += 4){ const a = Math.abs(d[i]); if(a > p) p = a; } RYL.peak = p;
+    const cap = { ms, src, node, mute, ch:[], sr:ac.sampleRate, vis:!!vt, at:Date.now(), sig:Date.now() };
+    node.port.onmessage = e => { const d = e.data.d; cap.ch.push({ f:e.data.f, d }); let p = RYL.peak; for(let i = 0; i < d.length; i += 4){ const a = Math.abs(d[i]); if(a > p) p = a; if(a) cap.sig = Date.now(); } RYL.peak = p; cap.msg = Date.now();
       const keep = cap.sr * 50; while(cap.ch.length > 2 && e.data.f - cap.ch[0].f > keep) cap.ch.shift(); };
     RYL.cap = cap;
   }catch(e){ RYL.errE = e; RYL.err = e && e.name === 'NotAllowedError' ? 'Micro refusé : autorise le micro pour cette page, puis réactive.' : 'Micro indisponible sur cet appareil (' + ((e && (e.message || e.name)) || '?') + ').'; RYL.on = false; }
   RYL.starting = false; return RYL.cap;
 }
 function rylCapStop(){ const c = RYL.cap; if(!c) return; RYL.cap = null; try{ c.src.disconnect(); c.node.disconnect(); c.mute.disconnect(); }catch(e){} try{ c.ms.getTracks().forEach(t => t.stop()); }catch(e){} }
+/* v3.83 : le micro de l'analyse peut se couper en plein exercice sans rien dire (l'iPhone coupe le 1er micro ouvert quand la visio ouvre le sien,
+   casque débranché, appel…). Avant, la page affichait « Je t'écoute » et n'entendait plus rien jusqu'à la fin de l'étape.
+   Maintenant on le surveille et on le rouvre tout seul. */
+// iPhone dans la visio : ouvrir un 2e micro coupe l'autre → on écoute une copie de la piste de la visio, même si le prof n'a pas ouvert le micro de l'élève
+function rylVisTrack(){
+  if(IS_PROF || a2hsOS() !== 'ios' || !VIS.joined || !VIS.call) return null;
+  try{ const p = VIS.call.participants().local, t = p && p.tracks && p.tracks.audio && p.tracks.audio.persistentTrack; if(!t || t.readyState !== 'live' || t.muted) return null; const c = t.clone(); c.enabled = true; return c; }catch(e){ return null; }
+}
+const RYH = { n:0, next:0, muet:0, busy:false };
+function rylPanne(c){ // le micro ouvert est-il mort ? (rien quand l'élève se tait : un vrai micro laisse toujours passer un petit bruit)
+  const t = c.ms.getAudioTracks()[0], now = Date.now();
+  if(!t || t.readyState === 'ended') return 'fini';
+  if(t.muted){ if(!RYH.muet) RYH.muet = now; if(now - RYH.muet > 1200) return 'coupe'; } else RYH.muet = 0;
+  if(ac.state === 'running' && now - (c.msg || c.at) > 2500) return 'bloque';
+  if(!c.vis && RYH.n < 3 && now - c.sig > 8000) return 'vide';
+  return '';
+}
+function rylVeille(judged){ // vrai = micro en panne, on ne juge pas
+  const c = RYL.cap, now = Date.now(); if(!c || RYL.calib || GRP.st === 'rec' || GRP.st === 'work') return false;
+  if(ac.state !== 'running') ensureAudio();
+  const why = rylPanne(c);
+  if(!why){ if(now - c.at > 60000) RYH.n = 0; if(RYH.dit && c.msg){ RYH.dit = false; if(judged) rylNow({ s:'pret' }); } return false; }
+  if(!RYH.dit){ RYH.dit = true; if(judged) rylNow({ s:'coupe' }); }
+  if(now < RYH.next || RYH.busy) return true;
+  RYH.n++; RYH.next = now + Math.min(30000, 1500 * Math.pow(2, RYH.n)); RYH.muet = 0; RYH.busy = true;
+  console.warn('micro de l\'analyse coupé (' + why + ') : on le rouvre');
+  rylCapStop(); rylCapStart().then(k => { RYH.busy = false;
+    if(!k && RYL.errE && !['NotAllowedError', 'SecurityError'].includes(RYL.errE.name)){ RYL.on = true; RYL.err = ''; } // occupé un instant : on réessaie, sans demander à l'élève
+    rylBox(); });
+  return true;
+}
 // extrait [t0, t1] (horloge audio, s) du micro
 function rylClip(cap, t0, t1){
   const sr = cap.sr, f0 = Math.round(t0 * sr), f1 = Math.round(t1 * sr), ch = cap.ch; if(!ch.length || f1 <= f0 || ch[0].f > f0) return null;
@@ -11408,6 +11624,67 @@ function rylClip(cap, t0, t1){
   const x = new Float32Array(f1 - f0); for(const c of ch){ const a = Math.max(f0, c.f), b = Math.min(f1, c.f + c.d.length); if(b > a) x.set(c.d.subarray(a - c.f, b - c.f), a - f0); }
   return x;
 }
+// ---------- calage automatique (v3.84) ----------
+// Pendant l'étape « Calage du son », l'appli de l'élève écoute la voix du prof reçue par la visio et cherche son kick sur le 1.
+// L'écart entre ce kick et le 1 de l'horloge du cours = le retard de la visio chez cet élève. Rien n'est enregistré ni envoyé.
+const CALA = { cap:null, track:null, busy:false, bad:false, map:'', from:0, wait:0, last:0 };
+const CALA_WAIT = 25000; // sans kick reconnu au bout de ce temps, l'élève passe au TAP (l'appli continue d'écouter)
+function calaTrack(){ // la piste du prof, seulement si l'élève l'entend vraiment par cette visio
+  if(IS_PROF || VUE || S.solo || !S.joined || !VIS.joined || CALA.bad) return null;
+  const p = visParts().find(x => !x.local && x.id === VIS.profId); return p ? visTrack(p, 'audio') : null;
+}
+function calaListening(){ return !!CALA.cap && Date.now() - CALA.wait < CALA_WAIT && !(taps.length && Sync.now() - taps[taps.length - 1].t < 6000); }
+function calaStop(){ const c = CALA.cap; CALA.cap = null; CALA.track = null; CALA.map = ''; if(c) try{ c.src.disconnect(); c.node.disconnect(); c.mute.disconnect(); }catch(e){} }
+async function calaStart(tr){
+  CALA.busy = true;
+  try{ ensureAudio(); if(!ac || !ac.audioWorklet || !window.AudioWorkletNode) throw new Error('navigateur trop ancien'); await rylWk();
+    const src = ac.createMediaStreamSource(new MediaStream([tr])), node = new AudioWorkletNode(ac, 'rec-ry-live'), mute = ac.createGain(); mute.gain.value = 0;
+    src.connect(node); node.connect(mute); mute.connect(ac.destination);
+    const cap = { src, node, mute, ch:[], sr:ac.sampleRate };
+    node.port.onmessage = e => { cap.ch.push({ f:e.data.f, d:e.data.d }); while(cap.ch.length > 2 && e.data.f - cap.ch[0].f > cap.sr * 30) cap.ch.shift(); };
+    CALA.cap = cap; CALA.track = tr; CALA.map = '';
+  }catch(e){ console.warn('calage auto', e); CALA.bad = true; }
+  CALA.busy = false;
+}
+// attaques graves (kick) dans un extrait : le clic du prof (1000 et 1500 Hz) et les bruits aigus ne comptent pas. → [{ t (s), a }]
+function calaKicks(x, sr){
+  const w = 2 * Math.PI * 280 / sr, al = Math.sin(w) / 1.414, c = Math.cos(w), a0 = 1 + al, b0 = (1 - c) / 2 / a0, b1 = (1 - c) / a0, a1 = -2 * c / a0, a2 = (1 - al) / a0;
+  const hop = Math.round(sr * .002), n = Math.floor(x.length / hop), env = new Float32Array(n); const z = [0, 0, 0, 0, 0, 0];
+  for(let k = 0; k < n; k++){ let e = 0; for(let i = k * hop; i < (k + 1) * hop; i++){
+      let v = b0 * x[i] + z[0]; z[0] = b1 * x[i] - a1 * v + z[1]; z[1] = b0 * x[i] - a2 * v; const u = b0 * v + z[2]; z[2] = b1 * v - a1 * u + z[3]; z[3] = b0 * v - a2 * u; const q = b0 * u + z[4]; z[4] = b1 * u - a1 * q + z[5]; z[5] = b0 * u - a2 * q; e += q * q; }
+    env[k] = Math.sqrt(e / hop); }
+  let top = 0; for(const v of env) if(v > top) top = v; const out = []; if(top < .003) return out; // presque silence
+  for(let k = 25; k < n - 20; k++){ let pk = 0; for(let j = k; j < k + 20; j++) if(env[j] > pk) pk = env[j]; if(pk < .2 * top) continue;
+    let bg = 0; for(let j = k - 25; j < k - 3; j++) bg += env[j]; bg /= 22; if(pk < 4 * bg || env[k] < bg + .3 * (pk - bg)) continue;
+    out.push({ t:k * hop / sr, a:pk }); k += 75; }
+  return out;
+}
+// le kick du 1 : la même place dans au moins 3 mesures différentes, et presque rien ailleurs (sinon le prof parle, compte ou joue autre chose : on attend)
+function calaFind(ons, bar){ // ons : [{ p (ms depuis le 1), n (n° de mesure), a }]
+  const gap = (p, q) => { let d = p - q; if(d > bar / 2) d -= bar; if(d < -bar / 2) d += bar; return d; };
+  let best = null; ons.forEach(o => { const g = ons.filter(x => Math.abs(gap(x.p, o.p)) <= 45), nb = new Set(g.map(x => x.n)).size, s = g.reduce((a, x) => a + x.a, 0); if(!best || nb > best.nb || (nb === best.nb && s > best.s)) best = { o, g, nb, s }; });
+  if(!best || best.nb < 3 || best.s < .7 * ons.reduce((a, x) => a + x.a, 0)) return null;
+  const d = best.g.map(x => gap(x.p, best.o.p)).sort((a, b) => a - b), m = d.length % 2 ? d[(d.length - 1) / 2] : (d[d.length / 2 - 1] + d[d.length / 2]) / 2;
+  return ((best.o.p + m) % bar + bar) % bar;
+}
+function calaTick(){
+  const st = S.state, step = st && S.plan && S.plan.steps[st.step], on = !!step && step.type === 'calage' && st.running && !st.closed && !st.pause, tr = on ? calaTrack() : null;
+  if(!tr){ if(CALA.cap) calaStop(); return; }
+  if(CALA.busy) return;
+  if(!CALA.cap || CALA.track !== tr){ calaStop(); calaStart(tr); return; }
+  const map = [calKey(), st.startAt, st.beat0, st.bpm].join('|'); if(map !== CALA.map){ CALA.map = map; CALA.from = ac.currentTime + .2; CALA.wait = Date.now(); CALA.last = 0; }
+  const c = calQ(Sync.me); if(c && c.why !== 'auto') return; // l'élève a réglé lui-même : on n'y touche plus
+  if(Date.now() - CALA.last < 1000) return; CALA.last = Date.now();
+  const cap = CALA.cap, L = cap.ch[cap.ch.length - 1]; if(!L) return;
+  const mpb = 60000 / st.bpm, bar = 4 * mpb, t1 = (L.f + L.d.length) / cap.sr, t0 = Math.max(CALA.from, cap.ch[0].f / cap.sr, t1 - Math.min(28, 6 * bar / 1000)); if(t1 - t0 < 2 * bar / 1000) return;
+  const x = rylClip(cap, t0, t1); if(!x) return;
+  const at0 = Sync.now() - (ac.currentTime - t0) * 1000;
+  const ons = calaKicks(x, cap.sr).map(o => { const v = at0 + o.t * 1000 - st.startAt + st.beat0 * mpb; return { p:(v % bar + bar) % bar, n:Math.floor(v / bar), a:o.a }; });
+  let d = calaFind(ons, bar); if(d == null) return; if(d > bar - 150) d = 0; if(d > 2000) return;
+  if(c && Math.abs(d - S.delay) < 20) return;
+  setDelay(d); calqSet('ok', 'auto');
+}
+setInterval(() => { try{ calaTick(); }catch(e){ console.warn('calage auto', e); } }, 250);
 // l'analyse tourne dans un fil à part (même moteur que les devoirs, repris tel quel de cette page)
 let rylW = null, rylWid = 0; const rylWcb = {};
 function rylWorker(){
@@ -11440,7 +11717,7 @@ function rylHeard(cl){
 }
 // verdict d'un passage (le même mot chez l'élève et chez le prof)
 function rylVerdict(a){
-  if(!a || a.pct == null || !a.hits) return 'rien';
+  if(!a || a.pct == null || !a.hits) return a && a.ent >= 3 ? 'perdu' : 'rien'; // v3.83 : entendu mais aucun son au bon endroit = pas sur la phrase
   const tol = a.est ? 70 : 40;
   if(a.pct < 45) return 'perdu';
   const drift = a.dr != null && Math.abs(a.dr) > 2.2 * (a.reg || 0) ? a.dr : 0;
@@ -11461,7 +11738,7 @@ function rylNow(o){ // petit résultat en direct pour le prof (quelques chiffres
 function rylLiveAdd(a, step){
   if(!a || a.err) return; const v = rylVerdict(a), si = S.state.step; if(RYL.hSi !== si){ RYL.hSi = si; RYL.H = []; }
   RYL.H.push(v); if(RYL.H.length > 10) RYL.H.shift();
-  rylNow({ s:'on', v, h:RYL.H.join(','), p:a.pct, o:a.off, r:a.reg, ok:a.hits, m:a.miss, x:a.extra, hp:a.hp ? 1 : null, est:a.est ? 1 : null });
+  rylNow({ s:'on', v, h:RYL.H.join(','), p:a.pct, o:a.off, r:a.reg, ok:a.hits, m:a.miss, x:a.extra, hp:a.hp ? 1 : null, est:a.est ? 1 : null, e:a.ent || null });
 }
 function rylTick(){
   if(IS_PROF || VUE || S.solo || !S.joined) return;
@@ -11471,7 +11748,11 @@ function rylTick(){
   if(!cal) RYL.latOkStep = 0;
   if(judged && !st.closed && !st.pause && !wanted) rylNow({ s:RYL.err ? 'mic' : 'off' });
   if(!ok){ if(RYL.cap && !RYL.jobs && !RYL.calib && GRP.st !== 'rec' && GRP.st !== 'work') rylCapStop(); rylBox(); return; } // v3.05 : ne pas couper le micro pendant l'enregistrement d'une partie (Rythme ensemble)
-  if(!RYL.cap){ rylCapStart().then(() => rylBox()); rylBox(); return; }
+  if(!RYL.cap){ if(RYH.busy || (RYH.dit && Date.now() < RYH.next)){ rylBox(); return; }
+    if(RYH.dit){ RYH.n++; RYH.next = Date.now() + Math.min(30000, 1500 * Math.pow(2, RYH.n)); RYH.busy = true; rylCapStart().then(k => { RYH.busy = false; if(!k && RYL.errE && !['NotAllowedError', 'SecurityError'].includes(RYL.errE.name)){ RYL.on = true; RYL.err = ''; } rylBox(); }); }
+    else rylCapStart().then(() => rylBox());
+    rylBox(); return; }
+  if(rylVeille(judged)){ rylBox(); return; }
   if(judged && RYL.hSi !== st.step){ RYL.hSi = st.step; RYL.H = []; rylNow({ s:'pret' }); }
   const delay = S.delay, cs = rylCs(st), key = (cs || 'x') + '_' + st.step, map = [cs, st.step, st.running, st.startAt, st.beat0, st.bpm, delay, S.level].join('|');
   if(map !== RYL.map){ RYL.map = map; RYL.mapT = ac.currentTime; }
@@ -11480,6 +11761,7 @@ function rylTick(){
     const tl = getTL(step), bNow = beatAt(st, nowS), demo = step.type === 'tabata' && wantDemo(step);
     // une seule fois par passage, quand il est fini ; pause, saut ou changement pendant le passage : on ne juge pas
     const take = (id, bA, bB, tail) => { const dk = map + ':' + id; if(RYL.done[dk] || bNow < bB) return null; const t0 = acAt(bA), t1 = acAt(bB); if(acNow < t1 + .4 + tail) return null;
+      const lc = RYL.cap.ch[RYL.cap.ch.length - 1]; if(acNow - t1 < 3 + tail && (!lc || lc.f + lc.d.length < (t1 + .35 + tail) * RYL.cap.sr)) return null; // v3.83 : la fin du passage n'est pas encore arrivée du micro (casque Bluetooth, téléphone lent) : on attend au lieu de perdre le passage
       RYL.done[dk] = 1; if(t0 < RYL.mapT - .05 || acNow - t1 > 20) return null; return rylClip(RYL.cap, t0 - .3, t1 + .35 + tail); };
     const probe = (id, bA, bB, cb) => { const x = wantSound(step) && take(id, bA, bB, 0); if(!x) return; RYL.jobs++; rylAnalyze(x, RYL.cap.sr, { probe:1, bpm:st.bpm }).then(r => { RYL.jobs--; if(r && !r.err) cb(r.cl); rylBox(); }); };
     if(cal){ // calage : dès que le micro entend le clic (haut-parleur, ou casque approché du micro), le retard du micro est mesuré
@@ -11526,12 +11808,12 @@ function rylCellsMerge(A, B){
 // toutes les mesures d'une étape → un résultat (total + par son / par phrase)
 function rylAgg(R){
   const segs = Object.values(R.segs), ok = segs.filter(s => s.a && s.a.pct != null);
-  let h = 0, m = 0, x = 0, c = 0, rs = 0, rn = 0; const offs = [], items = {};
+  let h = 0, m = 0, x = 0, c = 0, rs = 0, rn = 0; const offs = [], items = {}, ent = segs.reduce((n, s) => n + ((s.a && s.a.ent) || 0), 0);
   ok.forEach(s => { const a = s.a; h += a.hits || 0; m += a.miss || 0; x += a.extra || 0; c += a.conf || 0; if(a.reg != null && a.hits){ rs += a.reg * a.hits; rn += a.hits; } if(a.off != null) offs.push(a.off);
     const ik = s.k + '|' + s.tok, it = items[ik] = items[ik] || { k:s.k, h:0, m:0, x:0, div:s.div, tok:s.tok, cells:null };
     it.h += a.hits || 0; it.m += a.miss || 0; it.x += a.extra || 0; if(R.ty === 'qr' && a.cells) it.cells = rylCellsMerge(it.cells, a.cells); });
   const pc = (a, b, z) => a + b + z ? Math.round(100 * a / (a + b + z)) : null;
-  return { ty:R.ty, nom:R.nom, si:R.si, pct:pc(h, m, x), hits:h, miss:m, extra:x, conf:c, reg:rn ? Math.round(rs / rn) : null, off:offs.length ? Math.round(rylMed(offs)) : null, est:ok.some(s => s.a.est) ? 1 : null, n:ok.length, nv:segs.length - ok.length, mode:RYL.mode,
+  return { ty:R.ty, nom:R.nom, si:R.si, pct:pc(h, m, x), hits:h, miss:m, extra:x, conf:c, reg:rn ? Math.round(rs / rn) : null, off:offs.length ? Math.round(rylMed(offs)) : null, est:ok.some(s => s.a.est) ? 1 : null, n:ok.length, nv:segs.length - ok.length, ent, mode:RYL.mode,
     items:Object.values(items).map(it => { const o = { k:it.k, pct:pc(it.h, it.m, it.x), hits:it.h, miss:it.m, extra:it.x }; if(it.cells){ o.div = it.div; o.tok = it.tok; o.cells = it.cells; } return o; }) };
 }
 function rylSave(key, R){
@@ -11563,6 +11845,7 @@ async function rylCalib(){
 const rylCol = p => p == null ? '' : p >= 85 ? 'ok' : p >= 65 ? 'mid' : 'low';
 function rylResHTML(ag){
   if(!ag) return '';
+  if(ag.pct == null && ag.ent >= 3) return `<div class="small muted">${T('On t\'entend, mais pas encore sur la phrase : écoute bien le clic.')}</div>`;
   if(ag.pct == null) return `<div class="small muted">${T('Rien entendu pour l\'instant. Vérifie que le micro de cette page est le bon.')}</div>`;
   const b = [`<span>${ag.hits} ${T(ag.hits > 1 ? 'bien placés' : 'bien placé')}</span>`];
   if(ag.miss) b.push(`<span>${ag.miss} ${T(ag.miss > 1 ? 'oubliés' : 'oublié')}</span>`);
@@ -11580,7 +11863,7 @@ function rylItemsHTML(ag){
 function rylBox(){
   const el = $('#rybox'); if(!el || IS_PROF) return;
   const st = S.state, step = st && S.plan && S.plan.steps[st.step], ty = step && step.type, mine = Object.values(RYL.res).filter(r => r.cs === rylCs(st) && r.ag);
-  const show = rylNet() && !S.solo && step && (RYL_TYPES.has(ty) || (ty === 'calage' && RYL.on && RYL.offCs !== (rylCs(st) || -2)) || (ty === 'fin' && mine.length));
+  const show = rylNet() && !S.solo && step && (RYL_TYPES.has(ty) || (ty === 'calage' && calQ(Sync.me) && (RYL.err || RYL.latNow) && RYL.on && RYL.offCs !== (rylCs(st) || -2)) || (ty === 'fin' && mine.length));
   if(!show){ if(!el.hidden){ el.hidden = true; el.innerHTML = ''; RYL.html = ''; } return; }
   const L = (() => { try{ return JSON.parse(localStorage.getItem('bbx-rylat') || 'null'); }catch(e){ return null; } })();
   let h;
@@ -11589,18 +11872,18 @@ function rylBox(){
     const key = (rylCs(st) || 'x') + '_' + st.step, R = RYL.res[key], last = RYL.last && RYL.last.key === key ? RYL.last : null;
     const latTxt = RYL.calib ? `<div class="small"><b>${T(RYL.calib)}</b></div>` : RYL.calibRes === 'fail' ? `<div class="small" style="color:#d33">${T('Clic pas entendu : approche ton casque du micro, monte le son et recommence.')}</div>` : '';
     const latLine = (RYL.hp ? `<div class="small muted">${T('Haut-parleur : ton micro entend le clic, le calage se fait tout seul.')}</div>`
-      : L && L.ms ? `<div class="small muted">${T('Casque : micro calé')} (${L.ms} ms) <button class="mini b-ghost" data-rycal>${T('Mesurer à nouveau')}</button></div>`
+      : L && L.ms ? `<div class="small muted">${T('Casque : micro calé')} <button class="mini b-ghost" data-rycal>${T('Mesurer à nouveau')}</button></div>`
       : `<div class="small">${T('Casque : pour un résultat exact, approche-le du micro et mesure.')} <button class="mini b-cyan" data-rycal>${T('Mesurer (6 s)')}</button></div>`) + latTxt;
     if(ty === 'calage'){
       h = `<div class="row"><b>${T('Calage du micro')}</b><span class="rylvl"><i id="rylvl"></i></span><span class="sp"></span></div>${RYL.err ? `<div class="small" style="color:#d33">${esc(T(RYL.err))} <button class="mini b-cyan" data-micaide>${T('Que faire ?')}</button></div>`
-        : RYL.latNow ? `<div class="ryres ok">${T('Micro calé')} (${Math.round(RYL.latNow * 1000)} ms)</div>` : `<div class="small">${T('Au casque : approche-le du micro quelques secondes, pour que le micro entende le clic. Au haut-parleur : rien à faire.')}</div>`}`;
+        : RYL.latNow ? `<div class="ryres ok">${T('Micro calé')}</div>` : `<div class="small">${T('Au casque : approche-le du micro quelques secondes, pour que le micro entende le clic. Au haut-parleur : rien à faire.')}</div>`}`;
       if(h !== RYL.html){ RYL.html = h; el.innerHTML = h; el.hidden = false; i18nWalk(el); }
       const lv = document.getElementById('rylvl'); if(lv){ lv.style.width = Math.min(100, RYL.peak * 140) + '%'; RYL.peak *= .6; } return;
     }
     if(!RYL.on || RYL.offCs === (rylCs(st) || -2)) h = `<div class="row"><b>${T('Analyser mon rythme')}</b><span class="sp"></span><button class="mini b-pink" data-ryon="1">${T('Activer')}</button></div>
       <div class="small muted">${T('Le micro de cette page écoute ce que tu joues. Rien n\'est enregistré ni envoyé : seulement ton score.')}</div>${latLine}${RYL.err ? `<div class="small" style="color:#d33">${esc(T(RYL.err))} <button class="mini b-cyan" data-micaide>${T('Que faire ?')}</button></div>` : ''}`;
     else {
-      const now = RYL.starting && !RYL.cap ? T('Autorise le micro si ta page le demande') : !RYL.cap ? T('Ouverture du micro…') : RYL.jobs ? T('Analyse…') : st.running ? T('Je t\'écoute') : T('En attente de l\'exercice');
+      const now = RYH.dit ? T('Micro coupé, je le rouvre…') : RYL.starting && !RYL.cap ? T('Autorise le micro si ta page le demande') : !RYL.cap ? T('Ouverture du micro…') : RYL.jobs ? T('Analyse…') : st.running ? T('Je t\'écoute') : T('En attente de l\'exercice');
       h = `<div class="row"><b>${T('Analyse de mon rythme')}</b><span class="rylvl"><i id="rylvl"></i></span><span class="small muted">${now}</span><span class="sp"></span><button class="mini b-ghost" data-ryon="0">${T('Arrêter')}</button></div>
         ${R && R.ag ? `<div class="small">${T('Cette étape')}</div>${rylResHTML(R.ag)}${ty === 'tabata' ? rylItemsHTML(R.ag) : ''}` : `<div class="small muted">${T(ty === 'tabata' ? 'Ton score s\'affiche après chaque palier.' : 'Ton score s\'affiche après chaque phrase.')}</div>`}
         ${last && ty === 'qr' && last.a && last.a.cells ? `<div class="small">${T('Dernière phrase')} : <b>${last.a.pct == null ? '–' : last.a.pct + ' %'}</b></div>${ryGridHTML([{ div:last.div, tok:last.tok }], last.a, true)}` : ''}
@@ -11620,7 +11903,7 @@ document.addEventListener('click', e => {
 const RYP = { subs:{}, data:{}, open:'', html:'', nsubs:{}, now:{}, lhtml:'', lopen:'' };
 // v3.60 : en direct, pendant le Tabata et le Workout — qui est calé, en avance, en retard (dernier passage + les 10 derniers)
 const RYV = { ok:['Calé', 'ok'], retard:['En retard', 'ret'], avance:['En avance', 'av'], ralentit:['Ralentit', 'ret'], accel:['Accélère', 'av'], irreg:['Irrégulier', 'mid'], oubli:['Oublie des sons', 'mid'], trop:['Sons en trop', 'mid'], over:['Déborde de la phrase', 'mid'], perdu:['Pas sur la phrase', 'low'], mes:['Casque à mesurer', 'off'], rien:['On ne l\'entend pas', 'off'] };
-const RYS = { mic:'Micro refusé', off:'Analyse arrêtée par l\'élève', pret:'Micro prêt' };
+const RYS = { mic:'Micro refusé', off:'Analyse arrêtée par l\'élève', pret:'Micro prêt', coupe:'Micro coupé, il se rouvre' };
 function rypLive(){
   const el = $('#ctl-ryl'); if(!el) return; const st = S.state || {}, step = S.plan && S.plan.steps[st.step], cs = rylCs(st);
   const parts = (S.parts || []).filter(p => p && p.id && p.code !== 'prof');
@@ -11631,7 +11914,7 @@ function rypLive(){
     if(!cur || cur.s !== 'on') return `<div class="rylr"><b>${nom}</b><span class="rylv off">${esc(cur && RYS[cur.s] || 'En attente')}</span></div>`;
     const [lab, c] = RYV[cur.v] || RYV.rien, o = cur.o, col = c === 'ok' ? 'ok' : c === 'ret' ? 'ret' : c === 'av' ? 'av' : c === 'off' ? 'off' : 'x'; cnt[col]++; if(cur.est) est = true;
     const pos = o == null || cur.v === 'rien' ? null : Math.max(2, Math.min(98, 50 + o / 3)), ms = o == null || cur.v === 'rien' ? '' : (cur.est ? '≈ ' : '') + (Math.abs(o) < 20 ? 'pile' : (o > 0 ? '+' : '−') + Math.round(Math.abs(o) / 5) * 5 + ' ms');
-    const det = RYP.lopen === p.id ? `<div class="ryld small">${cur.p == null ? 'Aucun son entendu sur ce passage.' : `${cur.ok || 0} bien placé${cur.ok > 1 ? 's' : ''} · ${cur.m || 0} oublié${cur.m > 1 ? 's' : ''} · ${cur.x || 0} en trop · régularité ± ${cur.r || 0} ms · ${cur.hp ? 'haut-parleur' : 'casque'}`}</div>` : '';
+    const det = RYP.lopen === p.id ? `<div class="ryld small">${cur.p == null ? (cur.e >= 3 ? `${cur.e} sons entendus, mais pas sur la phrase.` : 'Aucun son entendu sur ce passage.') : `${cur.ok || 0} bien placé${cur.ok > 1 ? 's' : ''} · ${cur.m || 0} oublié${cur.m > 1 ? 's' : ''} · ${cur.x || 0} en trop · régularité ± ${cur.r || 0} ms · ${cur.hp ? 'haut-parleur' : 'casque'}`}</div>` : '';
     return `<div class="rylr" data-rylu="${esc(p.id)}"><b>${nom}</b><span class="rylv ${c}">${esc(lab)}</span><span class="rylms">${ms}</span><span class="rylp">${cur.p == null ? '' : cur.p + ' %'}</span>
       <span class="rylg" title="Gauche : en avance · Droite : en retard"><i class="z"></i>${pos == null ? '' : `<i class="k ${c}" style="left:${pos}%"></i>`}</span><span class="rylh">${String(cur.h || '').split(',').filter(Boolean).map(v => `<i class="${(RYV[v] || RYV.rien)[1]}" title="${esc((RYV[v] || RYV.rien)[0])}"></i>`).join('')}</span>${det}</div>`; }).join('');
   const sum = [cnt.ok ? `${cnt.ok} calé${cnt.ok > 1 ? 's' : ''}` : '', cnt.ret ? `${cnt.ret} en retard` : '', cnt.av ? `${cnt.av} en avance` : '', cnt.x ? `${cnt.x} à aider` : '', cnt.off ? `${cnt.off} sans résultat` : ''].filter(Boolean).join(' · ');
@@ -11995,13 +12278,125 @@ async function audToggle(id, btn){
   if(AUD.a && AUD.id === id){ if(btn && btn !== AUD.btn && btn.isConnected){ AUD.btn = btn; }
     if(AUD.paused){ AUD.paused = false; try{ await AUD.a.play(); }catch(e){} } else { AUD.paused = true; try{ AUD.a.pause(); }catch(e){} } audLabel(); return; }
   if(typeof pvStop === 'function') pvStop(); audStop(); if(!id) return;
-  try{ const a = new Audio(AUDC[id] || (await Sync.db.ref('devoirsAudio/' + id).once('value')).val());
+  try{ const src = AUDC[id] || (await Sync.db.ref('devoirsAudio/' + id).once('value')).val(); if(!src){ toast('Cet audio a été effacé'); return; } const a = new Audio(src);
     AUD.a = a; AUD.id = id; AUD.paused = false;
     if(btn){ AUD.btn = btn; AUD.html = btn.innerHTML; const sb = document.createElement('button'); sb.className = 'mini'; sb.type = 'button'; sb.textContent = '⏹'; sb.title = 'Arrêter';
       sb.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); audStop(); }); btn.after(sb); AUD.stopB = sb; audLabel(); }
     a.onended = () => { if(AUD.a === a) audStop(); }; await a.play(); }catch(e){ audStop(); toast('Lecture impossible'); }
 }
 async function dvPlay(id, btn){ return audToggle(id, btn); }
+/* ---------- v3.86 : audios des devoirs gardés 1 mois, téléchargeables par l'élève ----------
+   Un devoir corrigé (validé, à refaire ou mis de côté) garde son audio et le retour audio du prof 1 mois après la correction, puis les deux
+   sont effacés de devoirsAudio. La note, le petit mot, les tags et l'analyse restent dans devoirs/{code}/{id}, avec aeff (envoi effacé le…)
+   et reff (retour effacé le…). Jamais effacés : un envoi pas encore écouté, les sons du jardin (graine, pousse, fleur), les validations
+   de niveau, les sons de la grille et du rythme ensemble. Les élèves sont prévenus à partir de AUD_DEBUT : rien ne part avant AUD_DEBUT + 1 mois. */
+const AUD_MOIS = 30 * 864e5, AUD_DEBUT = Date.UTC(2026, 11, 28);
+const audFin = d => { const t = d && ['ok', 'refaire', 'cote'].includes(d.statut) ? +d.vu || +d.coteT || 0 : 0; return t ? Math.max(t, AUD_DEBUT) + AUD_MOIS : 0; };
+const audEffTxt = t => 'Audio effacé le ' + fmtDay(dayKey(new Date(t)));
+// ids cités dans un bloc (sons du jardin, réenregistrements, sons retirés) : à garder
+function audCites(v, set){ if(typeof v === 'string') set.add(v); else if(v && typeof v === 'object') for(const x of Object.values(v)) audCites(x, set); return set; }
+// D = { devoirs, jardin, solo, eleves } → ce qui a fait son temps : [{ code, id, audio, retour }]
+function audVieux(D, now){
+  const out = [];
+  for(const [code, l] of Object.entries(D.devoirs || {})){
+    const src = { jd:(D.jardin || {})[code] || {}, so:(D.solo || {})[code] || {}, dv:l || {} };
+    const keep = audCites([src.jd, src.so, (D.eleves || {})[code]], new Set());
+    // sons validés avant la v2.87 : le jardin les reprend directement dans les devoirs
+    for(const n of new Set(Object.values(src.dv).filter(d => d && d.son).map(d => d.son))) jrList(code, n, src).forEach(x => { keep.add(x.id); if(x.clip) keep.add(x.clip); });
+    for(const [id, d] of Object.entries(src.dv)){
+      const fin = audFin(d); if(!fin || fin > now) continue;
+      const audio = !d.aeff && !keep.has(id), retour = d.retour && !d.reff && !keep.has(d.retour) ? d.retour : null;
+      if(audio || retour) out.push({ code, id, audio, retour, dur:(audio ? +d.dur || 0 : 0) + (retour ? +d.retourDur || 0 : 0) });
+    }
+  }
+  return out;
+}
+const AUM = { n:null, dur:0, auto:null, busy:false, msg:'', done:'', t:0 };
+async function audLire(){ const D = {}; for(const k of ['devoirs', 'jardin', 'solo', 'eleves']) D[k] = (await G(k).once('value')).val() || {}; return D; }
+const audLibre = () => isAdmin() && Sync.mode === 'firebase' && !HAS_SALLE && !(S.state && S.state.running); // responsable seulement, jamais pendant un cours
+// À l'ouverture par le responsable : compte ; efface tout seul une fois que le premier ménage a été lancé à la main
+async function audCompte(){
+  if(!audLibre() || AUM.busy) return; AUM.t = Date.now();
+  try{
+    AUM.auto = !!(await G('sauvegardes/audMenage/auto').once('value')).val();
+    const L = audVieux(await audLire(), Date.now()); AUM.n = L.length; AUM.dur = L.reduce((a, x) => a + x.dur, 0);
+    if(AUM.auto && L.length) await audMenage();
+  }catch(e){ console.warn('audios des devoirs', e); AUM.n = null; }
+  audBoxRender();
+}
+async function audMenage(){
+  if(!audLibre() || AUM.busy) return; AUM.busy = true; AUM.msg = 'ménage…'; audBoxRender();
+  let k = 0;
+  try{
+    const L = audVieux(await audLire(), Date.now()); // relu juste avant : un son rangé au jardin entre-temps est gardé
+    for(const x of L){
+      if(!audLibre()) break; // un cours démarre : on s'arrête, la suite partira la prochaine fois
+      const r = G('devoirs/' + x.code + '/' + x.id), d = (await r.once('value')).val();
+      if(!d || !audFin(d) || audFin(d) > Date.now()) continue; // corrigé à nouveau ou remis à écouter
+      // l'audio d'abord, la marque ensuite : si ça coupe entre les deux, le prochain passage repasse dessus
+      if(x.audio && !d.aeff){ await G('devoirsAudio/' + x.id).remove(); await r.child('aeff').set(Date.now()); }
+      if(x.retour && d.retour === x.retour && !d.reff){ await G('devoirsAudio/' + x.retour).remove(); await r.child('reff').set(Date.now()); }
+      k++; if(k % 10 === 0){ AUM.msg = 'ménage ' + k + ' / ' + L.length + '…'; audBoxRender(); }
+    }
+    await G('sauvegardes/audMenage').update({ auto:true, t:Date.now(), n:k }); AUM.auto = true; AUM.n = Math.max(0, L.length - k);
+    if(k) AUM.done = k + (k > 1 ? ' devoirs vidés' : ' devoir vidé') + ' de leurs audios aujourd\'hui';
+  }catch(e){ console.warn('ménage des devoirs', e); const m = String((e && (e.code || e.message)) || e); toast(/permission/i.test(m) ? 'Colle d\'abord les nouvelles règles Firebase (v68)' : 'Ménage interrompu : ' + m); }
+  finally{ AUM.busy = false; AUM.msg = ''; audBoxRender(); }
+}
+function audBoxHTML(){
+  if(!isAdmin()) return '';
+  if(AUM.n == null && !AUM.busy && Date.now() - AUM.t > 60000){ AUM.t = Date.now(); setTimeout(audCompte, 1500); }
+  const mo = Math.max(1, Math.round(AUM.dur * .008)); // 48 kb/s rangés en texte : environ 8 Ko par seconde
+  return `<div class="small muted mailfoot">Audios des devoirs corrigés depuis plus d'un mois : ${AUM.busy ? esc(AUM.msg) : AUM.n == null ? '…' : AUM.n ? `<b>${AUM.n}</b> à effacer (environ ${mo} Mo) <button class="mini b-cyan" data-audmen="1">Effacer</button>${AUM.auto ? '' : ' Ensuite, ça se fera tout seul.'}` : 'rien à effacer'}${AUM.done ? ' · ' + esc(AUM.done) : ''}</div>`;
+}
+function audBoxRender(){ const el = document.getElementById('audbox'); if(el) el.innerHTML = audBoxHTML(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-audmen]'); if(!b || !IS_PROF) return; e.preventDefault(); if(armed(b, 'Effacer pour de bon ?')) audMenage(); });
+// ----- téléchargement (élève) -----
+const audExt = m => /mp4|m4a|aac/.test(m) ? 'm4a' : /ogg/.test(m) ? 'ogg' : /wav/.test(m) ? 'wav' : 'webm';
+async function audFile(id){ // { u8, mime } ou null si l'audio n'est plus là
+  const v = AUDC[id] || (await Sync.db.ref('devoirsAudio/' + id).once('value')).val(), m = /^data:([^,]*),([\s\S]*)$/.exec(v || ''); if(!m) return null;
+  return { u8:b64ToU8(m[2]), mime:m[1].split(';')[0] || 'audio/webm' };
+}
+const audNom = (d, ret) => `${d.jour || dayKey(new Date(d.t || 0))} ${d.son ? 'Son ' + d.son : d.kind === 'pattern' ? 'Pattern' : 'Enregistrement'}${d.bpm ? ' ' + d.bpm + ' BPM' : ''}${ret ? ' - retour du prof' : ''}`.replace(/[\\/:*?"<>|~]+/g, '-');
+async function audSave(blob, name){
+  // appli ajoutée à l'écran d'accueil d'un iPhone : pas de téléchargement classique, on ouvre la feuille « Partager / Enregistrer »
+  if(navigator.standalone && navigator.canShare){ const f = new File([blob], name, { type:blob.type }); if(navigator.canShare({ files:[f] })){ try{ await navigator.share({ files:[f] }); return; }catch(e){ if(e && e.name === 'AbortError') return; } } }
+  const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+// Petit fichier zip sans compression (les audios le sont déjà) : L = [{ name, u8 }]
+function zipStore(L){
+  const T32 = zipStore.t || (zipStore.t = Array.from({ length:256 }, (_, n) => { for(let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }));
+  const parts = [], cen = [], te = new TextEncoder(), D = new Date(); let off = 0, cl = 0;
+  const dt = (D.getHours() << 11 | D.getMinutes() << 5 | D.getSeconds() >> 1) & 0xffff, dd = ((D.getFullYear() - 1980) << 9 | (D.getMonth() + 1) << 5 | D.getDate()) & 0xffff;
+  for(const f of L){
+    const nm = te.encode(f.name); let c = 0xffffffff; for(let i = 0; i < f.u8.length; i++) c = T32[(c ^ f.u8[i]) & 255] ^ (c >>> 8); c = (c ^ 0xffffffff) >>> 0;
+    const h = new DataView(new ArrayBuffer(26)); [[0, 20], [2, 0x800], [4, 0], [6, dt], [8, dd]].forEach(([o, v]) => h.setUint16(o, v, true)); h.setUint32(10, c, true); h.setUint32(14, f.u8.length, true); h.setUint32(18, f.u8.length, true); h.setUint16(22, nm.length, true);
+    const hb = new Uint8Array(h.buffer), a = new Uint8Array(14); new DataView(a.buffer).setUint32(10, off, true);
+    parts.push(new Uint8Array([80, 75, 3, 4]), hb, nm, f.u8);
+    cen.push(new Uint8Array([80, 75, 1, 2, 20, 0]), hb, a, nm); // 6 + 26 + 14 = 46 octets d'en-tête
+    off += 30 + nm.length + f.u8.length; cl += 46 + nm.length;
+  }
+  const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, L.length, true); e.setUint16(10, L.length, true); e.setUint32(12, cl, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type:'application/zip' });
+}
+const dvHasAud = l => l.some(([, d]) => d && (!d.aeff || (d.retour && !d.reff)));
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-auddl]'); if(!b || IS_PROF) return; e.preventDefault(); e.stopPropagation(); if(b.disabled) return;
+  const old = b.innerHTML; b.disabled = true; b.textContent = T('Préparation…');
+  try{
+    if(b.dataset.auddl === 'tout'){
+      const L = [], vus = new Set(), add = async (id, nom) => { const f = await audFile(id); if(!f) return; let n = nom, i = 2; while(vus.has(n)) n = nom + ' (' + i++ + ')'; vus.add(n); L.push({ name:n + '.' + audExt(f.mime), u8:f.u8 }); };
+      for(const [id, d] of Object.entries(DV.list || {}).sort((x, y) => (x[1].t || 0) - (y[1].t || 0))){ if(!d.aeff) await add(id, audNom(d)); if(d.retour && !d.reff) await add(d.retour, audNom(d, true)); }
+      if(!L.length){ toast('Aucun audio à télécharger'); return; }
+      await audSave(zipStore(L), 'Classroom - mes audios ' + dayKey() + '.zip');
+    } else {
+      const f = await audFile(b.dataset.auddl); if(!f){ toast('Cet audio a été effacé'); return; }
+      const d = (DV.list || {})[b.dataset.dv]; await audSave(new Blob([f.u8], { type:f.mime }), (d ? audNom(d, b.dataset.ret === '1') : 'Classroom - ' + (b.dataset.nom || 'audio')) + '.' + audExt(f.mime));
+    }
+  }catch(err){ toast('Téléchargement impossible, réessaie'); }
+  finally{ b.disabled = false; b.innerHTML = old; }
+});
+const AUD_INFO = 'Tes audios de devoirs et les retours audio de ton prof sont gardés 1 mois après la correction, puis effacés. Télécharge ceux que tu veux garder.';
 document.addEventListener('click', e => { if(e.target.closest('summary button')) e.preventDefault(); }, true); // un bouton dans un titre repliable ne replie pas
 // Classement des enregistrements pour suivre les progrès : par son (ou Pattern / Libre), du plus ancien au plus récent
 function dvGroups(list){
@@ -12010,14 +12405,19 @@ function dvGroups(list){
   return Object.entries(g).map(([k, l]) => ({ k, son:k.startsWith('s:') ? k.slice(2) : '', l:l.sort((a, b) => (a[1].t || 0) - (b[1].t || 0)), last:Math.max(...l.map(x => x[1].t || 0)) })).sort((a, b) => b.last - a.last);
 }
 function dvGroupHead(G0){
-  const first = G0.l[0], last = G0.l[G0.l.length - 1], ok = G0.l.filter(x => x[1].statut === 'ok').length, best = Math.max(0, ...G0.l.filter(x => x[1].statut === 'ok').map(x => +x[1].bpm || 0));
+  const la = G0.l.filter(x => !x[1].aeff), first = la[0], last = la[la.length - 1], ok = G0.l.filter(x => x[1].statut === 'ok').length, best = Math.max(0, ...G0.l.filter(x => x[1].statut === 'ok').map(x => +x[1].bpm || 0));
   return `<span class="dvglab">${G0.son ? tagHTML(G0.son) + (libSoundByNota(G0.son) ? ' <span class="small">' + esc(libSoundByNota(G0.son).nom || '') + '</span>' : '') : G0.k === 'pattern' ? '🥁 <b>Pattern</b>' : '🎤 <b>Libre</b>'}</span>
     <span class="ctag">${G0.l.length} 🎤</span>${ok ? `<span class="ctag">${ok} ✅</span>` : ''}${best ? `<span class="ctag">⚡ ${best} BPM</span>` : ''}${(() => { const r = G0.l.filter(x => x[1].ana && x[1].ana.pct != null); if(!r.length) return ''; const f = r[0][1].ana.pct, l = r[r.length - 1][1].ana.pct; return `<span class="ctag" title="Précision rythmique (analyse automatique) : premier → dernier envoi">🎯 ${r.length > 1 ? f + ' → ' : ''}${l} %</span>`; })()}
-    ${G0.l.length >= 2 ? `<span class="dvab"><button class="mini" data-dv="play" data-id="${first[0]}" title="Premier enregistrement">▶ ${esc(fmtDay(first[1].jour))}</button>→<button class="mini" data-dv="play" data-id="${last[0]}" title="Dernier enregistrement">▶ ${esc(fmtDay(last[1].jour))}</button></span>` : ''}`;
+    ${la.length >= 2 ? `<span class="dvab"><button class="mini" data-dv="play" data-id="${first[0]}" title="Premier enregistrement">▶ ${esc(fmtDay(first[1].jour))}</button>→<button class="mini" data-dv="play" data-id="${last[0]}" title="Dernier enregistrement">▶ ${esc(fmtDay(last[1].jour))}</button></span>` : ''}`;
 }
+function dvDlHTML(id, d){ // v3.86 : télécharger, et jusqu'à quand
+  const fin = audFin(d), a = !d.aeff, r = d.retour && !d.reff;
+  return `<div class="small row dvdl" style="gap:6px;flex-wrap:wrap">${a ? `<button class="mini b-ghost" data-auddl="${esc(id)}" data-dv="${esc(id)}">Télécharger</button>` : `<span class="muted">${audEffTxt(d.aeff)}</span>`}${r ? `<button class="mini b-ghost" data-auddl="${esc(d.retour)}" data-dv="${esc(id)}" data-ret="1">Télécharger le retour</button>` : d.retour ? '<span class="muted">Retour audio effacé</span>' : ''}${fin > Date.now() && (a || r) && !audAuJardin(id, d) ? `<span class="muted">Gardé jusqu'au ${esc(fmtDay(dayKey(new Date(fin))))}</span>` : ''}</div>`;
+}
+const audAuJardin = (id, d) => !!(d.son && !d.retour && jrList(CODE, d.son).some(x => x.id === id)); // rangé au jardin : pas de date de fin
 function dvRecRow(id, d){
-  return `<div class="dvrow ${d.statut}"><button class="mini" data-dv="play" data-id="${id}">▶</button><div><b>${esc(fmtDay(d.jour))}</b>${d.lvl ? ' ' + nChip(d.lvl) : ''}${d.bpm ? ` <span class="small">🥁 ${d.bpm} BPM${d.bpmDemande ? ' (demandé : ' + d.bpmDemande + ')' : ''}</span>` : ''}${d.kind === 'deblocage' ? ' <span class="small">🔓</span>' : ''} ${ryResumeHTML(d.ana, true)}${d.consigne ? ` · <span class="small">${esc(d.consigne)}</span>` : ''}
-    <div class="small">${d.statut === 'ok' ? '✅ Validé' : d.statut === 'refaire' ? '↺ À refaire' : d.statut === 'cote' ? 'Écouté par ton prof' : '⏳ En attente d\'écoute'}${d.com ? ` · <span class="rsmsg">« ${esc(d.com)} »</span>` : ''}${d.retour ? ` <button class="mini b-cyan" data-dv="play" data-ret="1" data-id="${esc(d.retour)}" title="Retour audio de ton prof">🎧 Retour du prof</button>` : ''}</div>${ptagsStuHTML(d)}</div></div>`;
+  return `<div class="dvrow ${d.statut}">${d.aeff ? '' : `<button class="mini" data-dv="play" data-id="${id}">▶</button>`}<div><b>${esc(fmtDay(d.jour))}</b>${d.lvl ? ' ' + nChip(d.lvl) : ''}${d.bpm ? ` <span class="small">🥁 ${d.bpm} BPM${d.bpmDemande ? ' (demandé : ' + d.bpmDemande + ')' : ''}</span>` : ''}${d.kind === 'deblocage' ? ' <span class="small">🔓</span>' : ''} ${ryResumeHTML(d.ana, true)}${d.consigne ? ` · <span class="small">${esc(d.consigne)}</span>` : ''}
+    <div class="small">${d.statut === 'ok' ? '✅ Validé' : d.statut === 'refaire' ? '↺ À refaire' : d.statut === 'cote' ? 'Écouté par ton prof' : '⏳ En attente d\'écoute'}${d.com ? ` · <span class="rsmsg">« ${esc(d.com)} »</span>` : ''}${d.retour && !d.reff ? ` <button class="mini b-cyan" data-dv="play" data-ret="1" data-id="${esc(d.retour)}" title="Retour audio de ton prof">🎧 Retour du prof</button>` : ''}</div>${dvDlHTML(id, d)}${ptagsStuHTML(d)}</div></div>`;
 }
 const ST_LAB = { afaire:['À faire', ''], encours:['En cours', 'wait'], attente:['⏳ Envoyé : ton prof va écouter', 'wait'], refaire:['↺ À refaire', 'redo'], ok:['✅ Réussi', 'ok'], lock:['🔒 Son à débloquer', 'lock'] };
 function patHTML(p){ return `<div class="dvpat">${parseGrid(p).map(x => x === '.' ? '<span class="dvsil">·</span>' : tagHTML(x)).join('')}</div>`; }
@@ -12042,12 +12442,12 @@ function dvTaskHTML(dv, t, i){
     if(t.type === 'tabata') acts.push(`<button class="mini b-pink" data-dvtab="${esc(dv.id)}|${i}">▶ Lancer ce Tabata</button>`);
     else { if(t.type === 'pattern') acts.push(`<button class="mini b-cyan" data-dvpat="${esc(dv.id)}|${i}">▶ S'entraîner</button>`);
       acts.push(`<button class="mini${sel ? ' b-pink' : ''}" data-dvsel="${esc(dv.id)}|${i}">${sel ? '🎤 Tu enregistres celui-ci ↓' : st.k === 'attente' ? 'Renvoyer une meilleure version' : '🎤 Enregistrer ce devoir'}</button>`); }
-    if(st.d && st.d._id) acts.push(`<button class="mini b-ghost" data-dv="play" data-id="${esc(st.d._id)}">▶ Écouter mon envoi</button>${ryResumeHTML(st.d.ana, true)}`);
+    if(st.d && st.d._id && !st.d.aeff) acts.push(`<button class="mini b-ghost" data-dv="play" data-id="${esc(st.d._id)}">▶ Écouter mon envoi</button>${ryResumeHTML(st.d.ana, true)}`);
   }
   return `<div class="dvtask ${lab[1]}${sel ? ' sel' : ''}"><div class="row" style="gap:6px"><b>${DV_TYPES[t.type][0]} ${esc(DV_TYPES[t.type][1])}</b><span class="sp"></span><span class="dvst ${lab[1]}">${lab[0]}</span></div>
     ${tCons(t) ? `<div class="dvcons">${esc(tCons(t))}</div>` : ''}
     <div class="row" style="gap:6px;flex-wrap:wrap">${body}</div>${tempoUI}
-    ${st.d && (st.d.com || st.d.retour) && (st.k === 'ok' || st.k === 'refaire') ? `<div class="small row" style="gap:6px">${st.d.com ? `💬 <span class="rsmsg">« ${esc(st.d.com)} »</span>` : ''}${st.d.prof ? ' · ' + esc(st.d.prof) : ''}${st.d.retour ? `<button class="mini b-cyan" data-dv="play" data-ret="1" data-id="${esc(st.d.retour)}">🎧 Écoute le retour de ton prof</button>` : ''}</div>` : ''}
+    ${st.d && (st.d.com || st.d.retour) && (st.k === 'ok' || st.k === 'refaire') ? `<div class="small row" style="gap:6px">${st.d.com ? `💬 <span class="rsmsg">« ${esc(st.d.com)} »</span>` : ''}${st.d.prof ? ' · ' + esc(st.d.prof) : ''}${st.d.retour && !st.d.reff ? `<button class="mini b-cyan" data-dv="play" data-ret="1" data-id="${esc(st.d.retour)}">🎧 Écoute le retour de ton prof</button>` : ''}</div>` : ''}
     ${st.d && (st.k === 'ok' || st.k === 'refaire') ? ptagsStuHTML(st.d) : ''}
     ${st.k === 'attente' ? `<div class="small"><b>Bien envoyé à ton prof</b>${st.d && st.d.t ? ' le ' + esc(fmtDay(dayKey(new Date(st.d.t)))) + ' à ' + new Date(st.d.t).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : ''}. Il va l'écouter.</div><div class="small muted">Tu peux encore renvoyer une meilleure version si tu veux.</div>` : ''}
     ${acts.length ? `<div class="row" style="gap:6px">${acts.join('')}</div>` : ''}
@@ -12110,7 +12510,7 @@ function dvRender(){
   el.innerHTML = `<div class="row"><div class="h2" style="margin:0">🎧 Mes devoirs</div><span class="sp"></span>${iBtn('devoirsEleve')}</div>${rtStuHTML()}
     ${canRec && (!DV.cur || !DV.cur.dv) ? `<div class="dvrec">${DV.cur ? `<div class="small"><b>🎤 ${DV.cur.unlock ? '🔓 ' : ''}${esc(DV.cur.texte)}</b>${DV.cur.bpm ? ' · ' + DV.cur.bpm + ' BPM' : ''}</div>${DV.cur.unlock || DV.cur.kind === 'son' ? '<div class="small muted">Pas de clic : fais juste ton son, seul, une fois ou quelques fois, tranquillement. Pas d\'enchaînement avec d\'autres sons.</div>' : ''}` : ''}${dvRecInner()}</div>` : ''}
     ${dvCurHTML()}
-    ${list.length ? `<div class="sec dark" style="margin-top:8px">📈 Mes progrès <span class="lock">tous mes enregistrements, rangés par son, du premier au dernier</span></div>${dvGroups(list).map((G0, n) => `<details class="dvgrp"${n === 0 ? ' open' : ''}><summary>${dvGroupHead(G0)}</summary>${G0.l.map(([id, d]) => dvRecRow(id, d)).join('')}</details>`).join('')}` : ''}`;
+    ${list.length ? `<div class="sec dark" style="margin-top:8px">📈 Mes progrès <span class="lock">tous mes enregistrements, rangés par son, du premier au dernier</span></div><div class="rtbox small"><span>${esc(AUD_INFO)}</span> <span>Les notes, les petits mots et les sons de ton jardin restent.</span>${dvHasAud(list) ? '<div style="margin-top:6px"><button class="mini b-cyan" data-auddl="tout">Tout télécharger</button></div>' : ''}</div>${dvGroups(list).map((G0, n) => `<details class="dvgrp"${n === 0 ? ' open' : ''}><summary>${dvGroupHead(G0)}</summary>${G0.l.map(([id, d]) => dvRecRow(id, d)).join('')}</details>`).join('')}` : ''}`;
   homeBadges();
 }
 // actions élève : choisir la tâche, s'entraîner sur un pattern, lancer le Tabata d'un devoir, débloquer un son
@@ -12154,7 +12554,7 @@ function prRowHTML(id, d){
   const pr = PR.list[id], on = PR.cur === id;
   return `<div class="row prrow" style="gap:6px">${on ? `<button class="mini b-yellow" data-prr="stop" data-id="${id}">■ Stop <span class="prtime">${fmtClock(DV_MAX)}</span></button>` : `<button class="mini" data-prr="rec" data-id="${id}" title="Enregistre un retour audio pour l'élève (60 s max)">🎤 ${pr ? 'Refaire le retour audio' : 'Retour audio'}</button>`}
     ${pr && pr.url && !on ? `<audio controls src="${pr.url}"></audio><button class="mini b-ghost" data-prr="del" data-id="${id}" title="Supprimer ce retour audio">✕</button><span class="small muted">Envoyé avec « Valider » ou « À refaire »</span>` : ''}
-    ${d && d.retour ? `<button class="mini b-cyan" data-dvp="playr" data-id="${id}" data-r="${esc(d.retour)}">🎧 Retour envoyé</button>${ecouteTxt(prCode(id), d)}` : ''}</div>`;
+    ${d && d.retour && !d.reff ? `<button class="mini b-cyan" data-dvp="playr" data-id="${id}" data-r="${esc(d.retour)}">🎧 Retour envoyé</button>${ecouteTxt(prCode(id), d)}` : ''}</div>`;
 }
 const prCode = id => { for(const [k, l] of Object.entries(DASH.devoirs || {})) if(l && l[id]) return k; return ''; };
 function prRefresh(id){ document.querySelectorAll(`.prrow [data-id="${CSS.escape(id)}"]`).forEach(b => { const row = b.closest('.prrow'); if(row){ const k = row.closest('.dvrow'); const code = (k && k.querySelector('[data-dvp="ok"]') || {}).dataset; const d = code ? (((DASH.devoirs || {})[code.k] || {})[id]) : null; row.outerHTML = prRowHTML(id, d); } }); }
@@ -12212,7 +12612,7 @@ function dvProfSonAnaHTML(code, id, d){
   return d.bpm ? `<button class="mini b-ghost" data-ryana="${esc(id)}" data-k="${esc(code)}">🎯 Analyser le rythme</button>` : '';
 }
 function dvProfRow(code, id, d, withName, dups){
-  return `<div class="dvrow ${d.statut}"><button class="mini b-cyan" data-dvp="play" data-id="${id}">▶</button>
+  return `<div class="dvrow ${d.statut}">${d.aeff ? `<span class="ctag">${audEffTxt(d.aeff)}</span>` : `<button class="mini b-cyan" data-dvp="play" data-id="${id}">▶</button>`}
     <div class="dvmid">${withName ? `<b>${esc((DASH.eleves[code] || {}).nom || d.nom || '?')}</b> · ` : ''}${dups && dups.length ? `<span class="dvdup" title="L'élève a appuyé plusieurs fois sur Envoyer : c'est le même enregistrement">Reçu ${dups.length + 1} fois</span> <button class="mini b-ghost" data-dvdup="${esc(dups.join(','))}" data-k="${esc(code)}" title="Garde cette ligne et met les ${dups.length} autres de côté (rien n'est effacé)">Mettre les ${dups.length} doubles de côté</button> ` : ''}${d.statut === 'cote' ? `<span class="ctag">Mis de côté${d.cotePar ? ' par ' + esc(d.cotePar) : ''}${d.coteT ? ' le ' + esc(fmtDay(dayKey(new Date(d.coteT)))) : ''}</span> ` : ''}<span class="small">${esc(fmtDay(d.jour))}${d.dur ? ' · ' + d.dur + ' s' : ''}${d.lvl ? ` · <span class="lvtag" style="--c:${(LVL[d.lvl] || LVL[1]).c};--t:${LVL_INK}">N${d.lvl}</span>` : ''}${d.bpm ? ' · 🥁 ' + d.bpm + ' BPM' + (d.bpmDemande ? ' (demandé : ' + d.bpmDemande + ')' : '') : ''}${d.perso ? ' · ⭐ perso' : ''}${d.kind === 'deblocage' ? ' · 🔓 <b>Déblocage du son ' + esc(d.son || '') + '</b>' : d.kind === 'pattern' ? ' · 🥁 Pattern' : d.son ? ' · 🌸 ' + esc(d.son) : ''}${d.consigne ? ' · ' + esc(d.consigne) : ''}</span>
       ${dvProfPatHTML(code, { ...d, _id:id })}${dvProfSonAnaHTML(code, id, d)}<input class="dnote" data-dvcom="${id}" data-k="${code}" value="${esc(d.com || '')}" placeholder="Ton retour (facultatif), puis Valider ou À refaire">${dvTagsHTML(id, d)}${prRowHTML(id, d)}</div>
     ${d.son ? `<span class="dvstage"><span class="small muted">Valider en :</span>${[['fleur','🌸 Fleur'],['pousse','🌱 Pousse'],['graine','🌰 Graine']].map(([k, l]) => `<button class="mini${d.statut === 'ok' && d.etat === k ? ' b-pink' : ''}" data-dvp="ok" data-etat="${k}" data-id="${id}" data-k="${code}" title="Valider (+10 💎) : ${esc(d.son)} passe en ${k} dans son jardin">${l}</button>`).join('')}</span>` : `<button class="mini${d.statut === 'ok' ? ' b-pink' : ''}" data-dvp="ok" data-id="${id}" data-k="${code}" title="Valider (+10 💎)">✅ Valider</button>`}<button class="mini${d.statut === 'refaire' ? ' b-yellow' : ''}" data-dvp="refaire" data-id="${id}" data-k="${code}">↺ À refaire</button>${d.statut === 'cote' ? `<button class="mini b-ghost" data-dvcote="remettre" data-id="${id}" data-k="${code}" title="Remet cet envoi dans les devoirs à écouter">Remettre à écouter</button>` : d.statut === 'attente' ? `<button class="mini b-ghost" data-dvcote="cote" data-id="${id}" data-k="${code}" title="Ni validé ni à refaire (ex. l'élève explique qu'il n'y arrive pas). L'envoi quitte la liste à écouter, l'audio est gardé et ne compte pas dans ses retours du mois.">Mettre de côté</button>` : ''}</div>`;
@@ -12244,7 +12644,7 @@ document.addEventListener('click', async e => {
     if(a === 'play' || a === 'playr'){ return audToggle(a === 'playr' ? b.dataset.r : id, b); }
     const d = ((DASH.devoirs || {})[k] || {})[id] || {}; const com = (document.querySelector(`[data-dvcom="${id}"]`) || {}).value || '';
     let retour = {}; const pr = PR.list[id];
-    if(pr && pr.blob){ const data = await blobToDataURL(pr.blob); if(data.length > 900000){ toast('Retour audio trop long, fais plus court'); return; } const rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); await G('devoirsAudio/' + rid).set(data); retour = { retour:rid, retourDur:pr.dur || 0 }; delete PR.list[id]; }
+    if(pr && pr.blob){ const data = await blobToDataURL(pr.blob); if(data.length > 900000){ toast('Retour audio trop long, fais plus court'); return; } const rid = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); await G('devoirsAudio/' + rid).set(data); retour = { retour:rid, retourDur:pr.dur || 0, reff:null }; delete PR.list[id]; }
     const etat = a === 'ok' && d.son ? (b.dataset.etat || (d.kind === 'deblocage' ? 'pousse' : 'fleur')) : null;
     await G('devoirs/' + k + '/' + id).set(clean({ ...d, statut:a, com:com.trim(), prof:profName(), profK:myKey(), vu:Date.now(), ...retour, etat, ...ptOut(id) }));
     if(etat && b.dataset.etat){ const jr = G('jardin/' + k + '/' + d.son), jc = (await jr.once('value')).val() || {}; const better = etat === 'fleur' && d.bpm && (!jc.bpm || d.bpm > jc.bpm); // le prof choisit le stade
