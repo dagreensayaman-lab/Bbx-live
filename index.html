@@ -1127,6 +1127,7 @@ async function heroOpen(defi, si){
 }
 function heroClose(){
   const d = HERO.el; if(!d) return; if(HERO.k){ heroOn(0); HERO.k = null; } HERO.el = null; HERO.fr = null; HERO.defi = null; HERO.si = null; HERO.live = ''; d.remove(); document.body.classList.remove('herolock');
+  setTimeout(visReveil, 300); // la visio reprend tout de suite
   heroSave().then(() => { if($('#home') && !S.soloRun) renderHome(); }); lastHTML = '';
 }
 window.addEventListener('message', e => {
@@ -6162,6 +6163,23 @@ async function visLeave(){
 }
 addEventListener('pagehide', () => { if(VIS.call) try{ VIS.call.leave(); }catch(e){} });
 function visMic(on, by){ VIS.mic = on; VIS.mutedBy = on ? null : (by || null); try{ VIS.call.setLocalAudio(on); }catch(e){} visBar(); }
+/* v3.82 : le son de la visio revient tout seul (jeu, autre micro ouvert, appel reçu… peuvent le couper, surtout sur iPhone). Toutes les secondes, chez tout le monde :
+   - voix reçues mises en pause par l'appareil → relancées ;
+   - micro censé être ouvert mais mort, muet ou fermé depuis 3 s → rouvert, 3 essais au plus (remis à zéro dès qu'il remarche). Un micro fermé exprès n'est jamais touché. */
+function visReveil(){
+  if(!VIS.joined || !VIS.call) return;
+  if(ac && ac.state !== 'running' && ac.state !== 'closed') ac.resume().catch(() => {});
+  Object.values(VIS.auds).forEach(a => { if(a.srcObject && a.paused) a.play().catch(visUnlock); });
+  if(!VIS.mic){ VIS.micKo = 0; VIS.micTry = 0; return; }
+  const p = VIS.call.participants().local, x = p && p.tracks && p.tracks.audio; if(!x || x.state === 'loading' || x.state === 'blocked') return;
+  const t = x.persistentTrack, ok = x.state !== 'off' && x.state !== 'interrupted' && t && t.readyState === 'live' && !t.muted;
+  if(ok){ VIS.micKo = 0; VIS.micTry = 0; return; }
+  VIS.micKo = (VIS.micKo || 0) + 1; if(VIS.micKo < 3 || (VIS.micTry || 0) >= 3) return;
+  VIS.micKo = 0; VIS.micTry = (VIS.micTry || 0) + 1; const c = VIS.call; console.warn('visio : micro rouvert', x.state, t && t.readyState, t && t.muted);
+  try{ if(x.state !== 'off') c.setLocalAudio(false, { forceDiscardTrack:true }); }catch(e){}
+  setTimeout(() => { if(VIS.call === c && VIS.mic) try{ c.setLocalAudio(true); }catch(e){} }, 300);
+}
+setInterval(() => { try{ visReveil(); }catch(e){ console.warn('visio', e); } }, 1000);
 
 
 // v2.48 : l'élève monté sur scène (ou à qui le prof demande) peut allumer sa caméra en un appui
