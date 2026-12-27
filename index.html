@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.82"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.83"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -11275,7 +11275,7 @@ const RY = (() => {
     if(a._best){ const h = a._best.hits, ton = h.filter(z => (z.o.ton || 0) >= 60).length, exp = h.length + a._best.miss.length;
       const res = hl != null ? h.filter(z => z.o.nr != null && z.o.nr < .25).length : 0; // il ne reste presque rien une fois le clic enlevé
       if((h.length >= 3 && res >= .4 * h.length) || (h.length >= 3 && a.reg <= 3) || (h.length >= 3 && ton >= .6 * h.length && a.reg <= 6) || (hl != null && h.length < 3 && exp >= 4)){ a.pct = null; a.off = null; a.dr = null; a.hits = 0; a.miss = exp; a.extra = 0; a.cells = null; } }
-    // v3.82 : sons vraiment entendus, calés ou pas (ni le clic, ni ce qui tombe pile dessus) : « on ne l'entend pas » n'est pas « il n'est pas dedans »
+    // v3.83 : sons vraiment entendus, calés ou pas (ni le clic, ni ce qui tombe pile dessus) : « on ne l'entend pas » n'est pas « il n'est pas dedans »
     a.ent = (a._ons || []).filter(z => { if((z.ton || 0) >= 30 || z.db < -40) return false; if(hl == null) return true; const d = (((z.t - .3 - hl) % spb) + spb) % spb; return d > .06 && d < spb - .03; }).length;
     if(cl){ a.hpLat = +cl.lat.toFixed(3); } a.hp = hl != null ? 1 : 0; return a;
   }
@@ -11385,7 +11385,7 @@ async function rylCapStart(){
   RYL.starting = false; return RYL.cap;
 }
 function rylCapStop(){ const c = RYL.cap; if(!c) return; RYL.cap = null; try{ c.src.disconnect(); c.node.disconnect(); c.mute.disconnect(); }catch(e){} try{ c.ms.getTracks().forEach(t => t.stop()); }catch(e){} }
-/* v3.82 : le micro de l'analyse peut se couper en plein exercice sans rien dire (l'iPhone coupe le 1er micro ouvert quand la visio ouvre le sien,
+/* v3.83 : le micro de l'analyse peut se couper en plein exercice sans rien dire (l'iPhone coupe le 1er micro ouvert quand la visio ouvre le sien,
    casque débranché, appel…). Avant, la page affichait « Je t'écoute » et n'entendait plus rien jusqu'à la fin de l'étape.
    Maintenant on le surveille et on le rouvre tout seul. */
 // iPhone dans la visio : ouvrir un 2e micro coupe l'autre → on écoute une copie de la piste de la visio, même si le prof n'a pas ouvert le micro de l'élève
@@ -11455,7 +11455,7 @@ function rylHeard(cl){
 }
 // verdict d'un passage (le même mot chez l'élève et chez le prof)
 function rylVerdict(a){
-  if(!a || a.pct == null || !a.hits) return a && a.ent >= 3 ? 'perdu' : 'rien'; // v3.82 : entendu mais aucun son au bon endroit = pas sur la phrase
+  if(!a || a.pct == null || !a.hits) return a && a.ent >= 3 ? 'perdu' : 'rien'; // v3.83 : entendu mais aucun son au bon endroit = pas sur la phrase
   const tol = a.est ? 70 : 40;
   if(a.pct < 45) return 'perdu';
   const drift = a.dr != null && Math.abs(a.dr) > 2.2 * (a.reg || 0) ? a.dr : 0;
@@ -11499,7 +11499,7 @@ function rylTick(){
     const tl = getTL(step), bNow = beatAt(st, nowS), demo = step.type === 'tabata' && wantDemo(step);
     // une seule fois par passage, quand il est fini ; pause, saut ou changement pendant le passage : on ne juge pas
     const take = (id, bA, bB, tail) => { const dk = map + ':' + id; if(RYL.done[dk] || bNow < bB) return null; const t0 = acAt(bA), t1 = acAt(bB); if(acNow < t1 + .4 + tail) return null;
-      const lc = RYL.cap.ch[RYL.cap.ch.length - 1]; if(acNow - t1 < 3 + tail && (!lc || lc.f + lc.d.length < (t1 + .35 + tail) * RYL.cap.sr)) return null; // v3.82 : la fin du passage n'est pas encore arrivée du micro (casque Bluetooth, téléphone lent) : on attend au lieu de perdre le passage
+      const lc = RYL.cap.ch[RYL.cap.ch.length - 1]; if(acNow - t1 < 3 + tail && (!lc || lc.f + lc.d.length < (t1 + .35 + tail) * RYL.cap.sr)) return null; // v3.83 : la fin du passage n'est pas encore arrivée du micro (casque Bluetooth, téléphone lent) : on attend au lieu de perdre le passage
       RYL.done[dk] = 1; if(t0 < RYL.mapT - .05 || acNow - t1 > 20) return null; return rylClip(RYL.cap, t0 - .3, t1 + .35 + tail); };
     const probe = (id, bA, bB, cb) => { const x = wantSound(step) && take(id, bA, bB, 0); if(!x) return; RYL.jobs++; rylAnalyze(x, RYL.cap.sr, { probe:1, bpm:st.bpm }).then(r => { RYL.jobs--; if(r && !r.err) cb(r.cl); rylBox(); }); };
     if(cal){ // calage : dès que le micro entend le clic (haut-parleur, ou casque approché du micro), le retard du micro est mesuré
