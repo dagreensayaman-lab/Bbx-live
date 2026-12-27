@@ -12501,7 +12501,7 @@ function audBoxHTML(){
   if(!isAdmin()) return '';
   if(AUM.n == null && !AUM.busy && Date.now() - AUM.t > 60000){ AUM.t = Date.now(); setTimeout(audCompte, 1500); }
   const mo = Math.max(1, Math.round(AUM.dur * .008)); // 48 kb/s rangés en texte : environ 8 Ko par seconde
-  return `<div class="small muted mailfoot">Audios des devoirs corrigés depuis plus d'un mois : ${AUM.busy ? esc(AUM.msg) : AUM.n == null ? '…' : AUM.n ? `<b>${AUM.n}</b> à effacer (environ ${mo} Mo) <button class="mini b-cyan" data-audmen="1">Effacer</button>${AUM.auto ? '' : ' Ensuite, ça se fera tout seul.'}` : 'rien à effacer'}${AUM.done ? ' · ' + esc(AUM.done) : ''}</div>`;
+  return `<div class="small muted mailfoot">Audios des devoirs corrigés depuis plus d'un mois : ${AUM.busy ? esc(AUM.msg) : HAS_SALLE ? 'le compte et le ménage se font quand aucune classe n\'est ouverte <a class="mini b-ghost" href="?prof">Ouvrir sans classe</a>' : AUM.n == null ? '…' : AUM.n ? `<b>${AUM.n}</b> à effacer (environ ${mo} Mo) <button class="mini b-cyan" data-audmen="1">Effacer</button>${AUM.auto ? '' : ' Ensuite, ça se fera tout seul.'}` : 'rien à effacer'}${AUM.done ? ' · ' + esc(AUM.done) : ''}</div>`;
 }
 function audBoxRender(){ const el = document.getElementById('audbox'); if(el) el.innerHTML = audBoxHTML(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-audmen]'); if(!b || !IS_PROF) return; e.preventDefault(); if(armed(b, 'Effacer pour de bon ?')) audMenage(); });
