@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.82"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.83"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -2646,7 +2646,7 @@ function lvlAskSheet(){
   };
 }
 function setLevel(l){ if(lvlFixed()){ lvlAskSheet(); return; } S.level = l; LS.set('bbx-level', l); updateLvlChip(); Sync.join({ name:S.name, level:l, v:APP_VERSION, code:S.myCode || 'invité' }); toast(lvlName(l)); }
-// v3.82 : l'élève ne voit plus de millisecondes. Dans la visio, l'appli se cale toute seule sur le kick du prof (CALA, plus bas) ; sinon l'élève tape sur le kick ; à la main en dernier recours.
+// v3.83 : l'élève ne voit plus de millisecondes. Dans la visio, l'appli se cale toute seule sur le kick du prof (CALA, plus bas) ; sinon l'élève tape sur le kick ; à la main en dernier recours.
 function calageHTML(step){
   const main = `<div class="hint">Écoute le kick de ton prof et ton clic aigu. Touche jusqu'à ce que les deux tombent ensemble.</div>
     <div class="row"><button class="mini dm" data-d="-30">Le kick arrive avant mon clic</button><button class="mini dm" data-d="30">Le kick arrive après mon clic</button></div>`;
@@ -11395,7 +11395,7 @@ function rylClip(cap, t0, t1){
   const x = new Float32Array(f1 - f0); for(const c of ch){ const a = Math.max(f0, c.f), b = Math.min(f1, c.f + c.d.length); if(b > a) x.set(c.d.subarray(a - c.f, b - c.f), a - f0); }
   return x;
 }
-// ---------- calage automatique (v3.82) ----------
+// ---------- calage automatique (v3.83) ----------
 // Pendant l'étape « Calage du son », l'appli de l'élève écoute la voix du prof reçue par la visio et cherche son kick sur le 1.
 // L'écart entre ce kick et le 1 de l'horloge du cours = le retard de la visio chez cet élève. Rien n'est enregistré ni envoyé.
 const CALA = { cap:null, track:null, busy:false, bad:false, map:'', from:0, wait:0, last:0 };
