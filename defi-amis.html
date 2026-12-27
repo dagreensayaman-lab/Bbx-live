@@ -762,6 +762,16 @@ const HERO = (() => {
       this.pend = []; this.recent = []; this.onOnset = o.onOnset || null; this.out = [];
       this.col = o.collect ? { F:[[], [], []], E:[[], [], []], R:[] } : null;
       this.peak = 0;
+      this.auto = o.auto ? { n:Math.round(1.6 * sr / this.H), R:[], E:[[], [], []], F:[[], [], []], dyn, dyn2, floor:0, efl:[0, 0, 0], rmax:0, emax:[0, 0, 0] } : null;
+    }
+    // sans test de sons (v67) : le bruit de fond est mesuré au début du décompte, puis les seuils suivent la force des sons entendus
+    _auto(rms, eb, fb){
+      const A = this.auto;
+      if(A.R.length < A.n){ A.R.push(rms); for(let b = 0; b < 3; b++){ A.E[b].push(eb[b]); A.F[b].push(fb[b]); }
+        if(A.R.length === A.n){ A.floor = pct(A.R, .4); A.efl = A.E.map(a => pct(a, .4)); this.q0 = this.q0.map((q, b) => Math.max(q, pct(A.F[b], .6) * 2.5)); this.q = this.q0.slice(); } }
+      else { A.rmax = Math.max(rms, A.rmax * this.decay); for(let b = 0; b < 3; b++) A.emax[b] = Math.max(eb[b], A.emax[b] * this.decay); }
+      this.gate = Math.max(A.floor * 2.5, A.rmax * Math.pow(10, -A.dyn2 / 20), .0004);
+      for(let b = 0; b < 3; b++) this.gB[b] = Math.max(A.efl[b] * 3, A.emax[b] * Math.pow(10, -A.dyn / 20));
     }
     // d : bloc mono ; frame : indice (horloge audio) de son premier échantillon
     feed(d, frame){
@@ -786,6 +796,7 @@ const HERO = (() => {
         fb[b] = fl; eb[b] = Math.sqrt(en); }
       this.cur = prev; this.prev = cur;
       if(this.col){ for(let b = 0; b < 3; b++){ this.col.F[b].push(fb[b]); this.col.E[b].push(eb[b]); } this.col.R.push(rms); }
+      if(this.auto) this._auto(rms, eb, fb);
       let best = 0, wb = 0;
       for(let b = 0; b < 3; b++){ const v = fb[b] / this.q[b]; if(v > best){ best = v; wb = b; }
         let q = Math.max(this.q0[b] * .4, this.q[b] * this.decay); if(fb[b] > q) q += .3 * (fb[b] - q); this.q[b] = q; }
@@ -955,11 +966,12 @@ const HERO = (() => {
       this.cnt = { perfect:0, good:0, miss:0, wrong:0, extra:0 }; this.learned = {}; this.log = []; this.lastHit = null; this.hitDb = []; this.by = {};
       if(o.fp) Object.keys(o.fp).forEach(f => { this.by[f] = o.fp[f].slice(); });
       this.lvl = typeof o.lvl === 'number' ? o.lvl : null; // niveau (dB) de tes vrais sons au test de calibration
+      this.auto = o.auto || null; // sans test de sons (v67) : { db } = niveau supposé tant qu'aucun son n'est compté
       this.cint = o.cint || null; this.dyn = notes.some(n => n.int != null); this.icnt = { ok:0, hi:0, lo:0 }; // intensité : niveaux calibrés par famille {w, n, s} = faible / normal / fort
       this.gLog = this.by.grave && this.by.grave.length ? median(this.by.grave.map(v => v[0])) : Math.log2(300); // centre (log2 Hz) de ton kick
     }
     // niveau de référence des vrais sons : calibration + sons joués jusque-là
-    ref(){ const h = this.hitDb.slice(-16); if(this.lvl == null) return h.length >= 4 ? median(h) : -20; return median(Array(6).fill(this.lvl).concat(h)); }
+    ref(){ const h = this.hitDb.slice(-16); if(this.auto) return h.length ? median(h) : this.auto.db; if(this.lvl == null) return h.length >= 4 ? median(h) : -20; return median(Array(6).fill(this.lvl).concat(h)); }
     // bruit de fond / grondement : bien plus faible que tes vrais sons, ou très grave (sous ton kick) et faible. Ne doit jamais prendre la place d'une case.
     // niveaux (dB) d'un son faible / normal / fort pour une famille : calibration « Intensité », sinon écarts moyens autour du niveau normal
     lev(lane){ const I = this.cint && this.cint[lane] || {}, n = I.n != null ? I.n : this.lvl != null ? this.lvl : -20; return { w:Math.min(I.w != null ? I.w : n - 9, n - 5), n, s:Math.max(I.s != null ? I.s : n + 5, n + 4) }; }
@@ -1033,6 +1045,18 @@ const HERO = (() => {
       return ev;
     }
     accuracy(){ const h = this.cnt.perfect + this.cnt.good, t = h + this.cnt.miss + this.cnt.wrong + this.cnt.extra; return t ? Math.round(100 * h / t) : 0; }
+  }
+
+  // ---------- Latence trouvée en jouant (v67) ----------
+  // on : heures des sons entendus ; tc : heures des cases (sans latence) ; lat0 : latence supposée. Cherche le retard commun à tous les sons.
+  // Renvoie null tant que ce n'est pas net : trop peu de sons, sons irréguliers, ou plusieurs retards possibles.
+  function findLat(on, tc, lat0){
+    if(on.length < 6) return null;
+    const at = L => { let sc = 0, i = 0; const d = []; for(const t of on){ const x = t - L; while(i < tc.length - 1 && Math.abs(tc[i + 1] - x) <= Math.abs(tc[i] - x)) i++; const e = x - tc[i]; if(Math.abs(e) < .09){ sc += Math.exp(-e * e / .0018); d.push(e); } } return { sc, d }; };
+    const P = []; for(let L = .01; L <= .42; L += .005) P.push({ L, sc:at(L).sc - on.length * .25 * Math.abs(L - lat0) });
+    const b = P.reduce((a, x) => x.sc > a.sc ? x : a), o = P.filter(x => Math.abs(x.L - b.L) > .08).reduce((m, x) => Math.max(m, x.sc), 0);
+    const { d } = at(b.L); if(d.length < 6 || d.length < on.length * .7 || std(d) > .045 || o > b.sc * .93) return null;
+    return Math.max(0, b.L + median(d));
   }
 
   // ---------- divers ----------
@@ -1144,7 +1168,7 @@ const HERO = (() => {
     let dur = 300; for(let t = 5; t < 300; t += 5){ if(db(rms(ms(t), ms(t + 5))) < -20){ dur = t; break; } }
     return A.map(v => v - ref).concat(B.map(v => v - ref), env, [z / n30 * 100, dur]).map(v => +v.toFixed(1)); }
 
-  return { stripInt, intOf, soundVec, PitchTracker, PitchJudge, stemNotes, circ, LEVELS, crossCheck, tune, LANES, laneOf, buildNotes, LiveDetector, clickWave, ClickCanceller, Judge, toWav, fingerprints, median, mean, std, pct };
+  return { findLat, stripInt, intOf, soundVec, PitchTracker, PitchJudge, stemNotes, circ, LEVELS, crossCheck, tune, LANES, laneOf, buildNotes, LiveDetector, clickWave, ClickCanceller, Judge, toWav, fingerprints, median, mean, std, pct };
 })();
 
 </script>
@@ -3239,14 +3263,29 @@ function clsStart(d){ if(d.nom && !LS.get('bbx-hero-name', '')) LS.set('bbx-hero
   if(!d.defi) return; let P; try{ P = crsNormPhrase(d.defi.phrase, 1); }catch(e){ alert('Ce défi est illisible : ' + (e.message || e)); return; }
   P.id = String(d.defi.id); let C = CRS.courses.find(c => c.id === CLS_ID); if(!C){ C = { id:CLS_ID, nom:'Défis de la classe', niv:1, phrases:[] }; CRS.courses.push(C); }
   C.phrases = C.phrases.filter(p => p.id !== P.id).concat(P).slice(-CLS_MAX); crsSave(); CLS.defi = P; clsShow(); }
-function clsShow(){ const P = CLS.defi, B = $('#clsB'); if(!P) return; CLS.pend = false; show('clsS'); const sn = [...new Set(P.m.map(z => z[1]).join(' ').split(' ').filter(x => x !== '.').map(stripInt))], bb = CRS.b[CLS_ID + ':' + P.id], ok = clsReady();
+function clsShow(){ const P = CLS.defi, B = $('#clsB'); if(!P) return; CLS.pend = false; show('clsS'); const sn = [...new Set(P.m.map(z => z[1]).join(' ').split(' ').filter(x => x !== '.').map(stripInt))], bb = CRS.b[CLS_ID + ':' + P.id], ok = clsReady(), lv = Math.max(1, Math.min(3, P.niv || 1)); // niveau 1 : les sons ne sont jamais vérifiés, le test ne servirait à rien
   B.innerHTML = `<div class="card"><h2 style="margin:0">${escH(P.n)}</h2>${P.t ? `<div class="small" style="margin-top:4px">${escH(P.t)}</div>` : ''}<div class="d" style="margin:10px 0">${sn.map(t => `<span class="tk" style="--c:${tokCol(t, HERO.laneOf(t))}">${escH(t)}</span>`).join(' ')} <b>${P.bpm} BPM</b></div>
-    ${bb != null ? `<div class="small" style="font-weight:800">Ton record : ${bb} %</div>` : ''}<div class="small muted" style="margin:8px 0">🎧 Mets ton casque si tu en as un : le jeu entend mieux tes sons.${ok ? '' : ' Avant de jouer, le jeu écoute tes sons : environ 30 secondes, une seule fois.'}</div>
-    <div class="row"><button class="b-pink big" id="clsGo">${ok ? '▶ Jouer' : '▶ Tester mes sons et jouer'}</button>${ok ? '<button class="b-ghost" id="clsCal">🎚 Refaire le test de sons</button>' : ''}<button class="b-ghost" id="clsX">Retour au cours</button></div></div>`;
-  $('#clsGo').onclick = () => { ensure(); if(ok) clsGo(); else clsCal(); }; $('#clsX').onclick = () => clsPost({ bbxHero:'fermer' }); const c = $('#clsCal'); if(c) c.onclick = clsCal; }
-const clsReady = () => { const c = getCal(); return !!c && Date.now() - c.t < CLS_CAL && !(ac && c.sr && c.sr !== ac.sampleRate); };
+    ${bb != null ? `<div class="small" style="font-weight:800">Ton record : ${bb} %</div>` : ''}<div class="small muted" style="margin:8px 0">🎧 Mets ton casque si tu en as un : le jeu entend mieux tes sons.</div>
+    <div class="row"><button class="b-pink big" id="clsGo">▶ Jouer</button><button class="b-ghost" id="clsX">Retour au cours</button></div>
+    <div class="small muted" style="margin-top:12px">${lv < 2 ? 'Le jeu vérifie ton rythme.' : (ok ? 'Le jeu connaît tes sons : il vérifie le rythme et le son.' : 'Le jeu vérifie ton rythme.') + ` <button class="b-ghost" id="clsCal" style="font-size:.85em">${ok ? 'Refaire le test de sons' : 'Vérifier aussi mes sons (facultatif, 30 s)'}</button>`}</div></div>`;
+  $('#clsGo').onclick = () => { ensure(); clsGo(); }; $('#clsX').onclick = () => clsPost({ bbxHero:'fermer' }); const c = $('#clsCal'); if(c) c.onclick = clsCal; }
+const clsCalGood = c => !!c && Date.now() - c.t < CLS_CAL && !(ac && c.sr && c.sr !== ac.sampleRate);
+const clsReady = () => !getCal().auto;
+/* JOUER TOUT DE SUITE (v67) : aucun réglage demandé à l'élève.
+   - Pas de test de sons récent → niveaux de départ très sensibles, le détecteur mesure le bruit de fond pendant le décompte puis suit la voix ; seul le rythme est jugé (sep nul).
+   - Latence : exacte dès que le micro entend le clic (haut-parleur) ; au casque, déduite des premiers sons joués. Les sons déjà joués sont alors rejugés. */
+const CLS_AUTO = { auto:1, refs:{ q:[2, 8, 14], emax:[1, 1, 1], efl:[0, 0, 0], floor:0, rmax:1 }, det:{ auto:1, sens:.07, dynDb:38 }, fp:null, lvl:null, sep:null, t:0 };
+const clsCalOr = c => clsCalGood(c) || (c && calBusy) ? c : CLS_AUTO;
+function clsLat0(){ const a = LS.get('bbx-hero-latauto', null), L = getLat(); return a && (!L || a.t > L.t) ? a.ms - getAdj() : L ? L.ms : CLS_LAT; } // la plus récente : trouvée en jouant, ou mesurée
+function clsLatInit(g, mk){ g.al = { mk, by:'', die:g.J.lifeDie, tc:g.B.notes.map(n => n.tc) }; g.J.lifeDie = false; } // pas de « plus de cœurs » tant que la latence n'est pas vérifiée
+function clsLatOnset(g){ const A = g.al, on = A.by === 'clic' ? [] : g.J.log.filter(z => z.verdict !== 'pre' && z.verdict !== 'noise' && z.verdict !== 'tail' && z.verdict !== 'post').map(z => z.t);
+  if(on.length && on.length <= 24){ const L = HERO.findLat(on, A.tc, g.lat); if(L != null) clsLatSet(g, L, 'jeu'); }
+  if(A.die && (A.by === 'clic' || on.length >= 12)){ g.J.lifeDie = true; if(g.J.life < 30) g.J.life = 30; A.die = false; } }
+function clsLatSet(g, L, by){ const A = g.al; if(!A || A.by === 'clic' || !(L >= 0 && L < .5)) return; A.by = by; LS.set('bbx-hero-latauto', { ms:Math.round(L * 1000), t:Date.now(), via:by });
+  if(Math.abs(L - g.lat) < .02) return; const old = g.J, log = old.log; g.lat = L; g.endAt = g.T0 + g.B.endBeat * g.spb + L + 1.6; g.J = A.mk(L); g.J.lifeDie = false;
+  g.B.notes.forEach(n => { n.grade = n.ihint = null; }); log.forEach(z => { g.J.advance(z.t - .05); g.J.onset(z); }); if(!A.die) g.J.lifeDie = old.lifeDie; }
 const clsCalOn = () => CLS.on && !!CLS.defi && CLS.pend && $('#cal').classList.contains('on');
-/* réglage rapide (v63) : un seul appui → test de sons, puis 8 « P » sur le clic si la latence n'est pas connue. Rien ne bloque : au pire, le jeu juge seulement le rythme. */
+/* réglage rapide (v63) : un seul appui → test de sons, puis 8 « P » sur le clic si la latence n'est pas connue. Rien ne bloque : au pire, le jeu juge seulement le rythme. Facultatif depuis la v67. */
 function clsCal(){ CLS.pend = true; calStep = 2; renderCal(); show('cal'); CLS.pend = true;
   $('#calSub').textContent = 'Une seule fois, environ 30 secondes'; $('#calbody h2').textContent = 'Le jeu apprend tes sons'; $('#calbody p').innerHTML = '<b>Mets ton casque.</b> Reste silencieux 2 secondes, puis fais 4 fois le son affiché, à ton rythme.';
   $('#cPrev').style.display = $('#cNext').style.display = 'none'; soundCheck(); }
@@ -3532,9 +3571,9 @@ async function startHear(){
 const getLat = () => LS.get('bbx-rylat', null);       // { ms, t, n } : partagé avec le labo et l'appli
 /* bilan d'intensité (écran de fin) */
 const intLine = g => { const J = g.J; if(!J || !J.dyn) return ''; const c = J.icnt; return `<div class="small" style="color:#fff;font-weight:800;margin-top:4px">🎚 Intensité : ${c.ok} juste${c.ok > 1 ? 's' : ''}${c.hi ? ' · ' + c.hi + ' trop fort' : ''}${c.lo ? ' · ' + c.lo + ' trop faible' : ''}</div>`; };
-const getCal = () => { const c = LS.get('bbx-hero-cal', null); return c && c.refs ? c : null; };
+const getCal = () => { const c = LS.get('bbx-hero-cal', null), ok = c && c.refs ? c : null; return CLS.on ? clsCalOr(ok) : ok; }; // dans Classroom : sans test de sons, on joue quand même (v67)
 const getAdj = () => +LS.get('bbx-hero-adj', 0) || 0;  // décalage fin (ms), ajouté à la latence
-const latEffMs = () => (getLat() ? getLat().ms : CLS.on ? CLS_LAT : 0) + getAdj();
+const latEffMs = () => (CLS.on ? clsLat0() : getLat() ? getLat().ms : 0) + getAdj();
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'à l\'instant' : m < 60 ? 'il y a ' + m + ' min' : m < 1440 ? 'il y a ' + Math.round(m / 60) + ' h' : 'il y a ' + Math.round(m / 1440) + ' j'; };
 function calOk(){ const c = getCal(); return !!c && Date.now() - c.t < 1000 * 3600 * 12; }
 function refreshStatus(){
@@ -3859,7 +3898,7 @@ async function startGame0(){
   const nClk = (ADV ? ADV.clk : CFG.clk !== false) ? B.endBeat : 4, sr = ac.sampleRate, clks = []; // sans clic : décompte seulement
   for(let b = 0; b < nClk; b++) clks.push({ f:Math.round((g.T0 + b * spb) * sr), acc:b % 4 === 0 });
   clks.forEach(c => clickAt(c.f / sr, c.acc, g.bus));
-  g.CC = new HERO.ClickCanceller(sr, clks, { maxLag:Math.min(.38, .9 * spb), onLock:() => { g.unclk = 1; g.D.q = g.D.q0.slice(); } }); g.leakF = Math.round((g.T0 + 3.95 * spb + lat) * sr);
+  g.CC = new HERO.ClickCanceller(sr, clks, { maxLag:Math.min(.38, .9 * spb), onLock:() => { g.unclk = 1; g.D.q = g.D.q0.slice(); if(g.al) clsLatSet(g, g.CC.lag / sr, 'clic'); } }); g.leakF = Math.round((g.T0 + 3.95 * spb + lat) * sr);
   g.mus = null; g.evs = null; g.ep = 0;
   if(sd){ g.mus = ac.createGain(); g.mus.gain.value = CFG.mvol; g.mus.connect(ac.destination); AUD.add(g.mus); g.srcs = []; const rate = bpm / sd.bpm, st = g.T0 + 4 * spb, en = g.T0 + (4 + cycles * sd.loopBeats) * spb;
     sd.parts.forEach(p => { if(p.id === CFG.part && CFG.guide === false) return; const src = ac.createBufferSource(); src.buffer = stretched(STEMBUF[sd.stemKey[p.id]], rate, true, sd.stemKey[p.id]); src.loop = true; src.connect(g.mus); src.start(st); src.stop(en + .1); g.srcs.push(src); AUD.add(src); }); }
@@ -3867,7 +3906,8 @@ async function startGame0(){
   else if(CFG.style === 'song'){ const F = songFlat(); g.mus = ac.createGain(); g.mus.gain.value = CFG.mvol; g.mus.connect(ac.destination);
     if(CFG.mus && F.ev.length){ g.evs = []; for(let c = 0; c < cycles; c++) F.ev.forEach(e => g.evs.push({ trk:e.trk, fr:e.fr, dur:e.dur, beat:4 + c * B.P + e.beat })); }
     if(USERAUD && CFG.audOn){ const src = ac.createBufferSource(); const rate = CFG.audBpm > 0 ? bpm / CFG.audBpm : 1; src.buffer = stretched(USERAUD.buf, rate, false, 'user' + (USERAUD.name || USERAUD.buf.length)); src.connect(g.mus); const off = +CFG.audOff || 0, st = g.T0 + 4 * spb; if(off >= 0) src.start(st, off / rate); else src.start(st - off * -1 / rate, 0); g.src = src; } }
-  g.J = new (pitch ? HERO.PitchJudge : HERO.Judge)(B.notes, g.T0, lat, { strict:CFG.strict && cal.sep != null && cal.sep >= 1.2 && !(ADV && ADV.lv === 1), soft:!!(ADV && ADV.lv === 1), lifeDie:ADV ? true : CFG.die || BOSS, boss:BOSS, lifeK:ADV ? ADV.lifeK : 1, fp:cal.fp, lvl:cal.lvl, cint:cal.int });
+  const mkJ = lt => new (pitch ? HERO.PitchJudge : HERO.Judge)(B.notes, g.T0, lt, { auto:cal.auto ? { db:-60 } : null, strict:CFG.strict && cal.sep != null && cal.sep >= 1.2 && !(ADV && ADV.lv === 1), soft:!!(ADV && ADV.lv === 1), lifeDie:ADV ? true : CFG.die || BOSS, boss:BOSS, lifeK:ADV ? ADV.lifeK : 1, fp:cal.fp, lvl:cal.lvl, cint:cal.int });
+  g.J = mkJ(lat); if(CLS.on && !pitch && !(ADV && ADV.duel)) clsLatInit(g, mkJ);
   g.endAt = g.T0 + B.endBeat * spb + lat + 1.6; g.last = null; musicSchedule(g);
   try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { g.wl = w; }).catch(() => {}); }catch(e){}
   g.raf = requestAnimationFrame(frame);
@@ -3880,7 +3920,7 @@ function onOnset(z){
     const k = Math.round((z.t - g.lat - g.T0) / g.spb), dd = Math.abs(z.t - g.lat - g.T0 - k * g.spb); if(k >= 0 && k < 4 && dd < .03){ g.leak++; } }
   if(g.jinAt && z.t > g.jinAt + (g.CC && g.CC.locked ? g.CC.lag / ac.sampleRate : g.lat) - .02){ z.verdict = 'post'; return; } // la petite musique de fin, réentendue par le micro
   if(g.CC && g.CC.isClick(z)){ z.verdict = 'clic'; return; } // reste du clic : ce n'est pas un son de l'élève
-  g.J.onset(z).forEach(fx);
+  g.J.onset(z).forEach(fx); if(g.al) clsLatOnset(g);
   if(g.flat && z.verdict === 'hit' && z.note != null){ const nt = g.B.notes[z.note]; if(nt && SMODEL.labels.includes(nt.tok)) g.pend.push({ z, note:nt, tok:nt.tok }); }
 }
 function fx(e){
@@ -4160,7 +4200,7 @@ async function arcade(R){
   ARC_KEY = key; document.addEventListener('keydown', key); draw(); $('#arc').classList.add('on'); }
 $('#bTop').onclick = () => showBoard(boardKey(), null);
 
-const VERSION = 'v66', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
+const VERSION = 'v68', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
 const FB_CFG = { apiKey:'AIzaSyDe0lJLmnTlRLORBzVpBDjt3KHEEECqCys', authDomain:'bbx-live.firebaseapp.com', databaseURL:'https://bbx-live-default-rtdb.europe-west1.firebasedatabase.app', projectId:'bbx-live', appId:'1:559192276580:web:7820ed3825b8dc3add6971' };
 /* compte Google : le même code d'analyse est retrouvé sur tous les appareils et dans les autres applis (comptes/{uid}/codeAnalyse) */
 async function gLink(){ const st = $('#gSt'); try{ st.textContent = '…';
