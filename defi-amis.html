@@ -3312,6 +3312,32 @@ function clsResult(){ const R = LASTRES; if(!CLS.on || !R || R.cls) return; R.cl
   const P = a && a.crs && CRS.courses[a.crs[0]] && CRS.courses[a.crs[0]].id === CLS_ID ? CRS.courses[a.crs[0]].phrases[a.crs[1]] : null;
   clsPost({ bbxHero:'resultat', defi:P ? P.id : null, pct, stars:a ? Math.min(3, advStars(J, R.why, a.lv)) : 0, score:J.score, miss:cn.miss, extra:cn.extra, leak:R.g.leak >= 2 && !R.g.unclk ? 1 : 0, dead:R.why === 'dead' ? 1 : 0 }); }
 
+/* =====================================================================
+   EN DIRECT POUR LE PROF (dans Classroom) — le jeu raconte la partie à la page Classroom de l'élève, qui l'envoie au prof.
+   Ce fichier observe seulement (G, LASTRES, l'écran affiché) : il ne change rien au jeu.
+     jeu → Classroom : { bbxHero:'direct', g?, s }
+       g (une fois par partie) = { id, bpm, fin (temps), n:'temps/son/piste/tour|…' }   piste : 0 grave, 1 medium, 2 aigu
+       s = { id, e:'joue'|'pause'|'fin'|'cal'|'menu', p (secondes depuis le 1er clic), r (une réponse par note), x (sons en trop : 'secondes/piste|…'), sc, co, vie, pct, mort }
+       r : '' pas encore jouée · p parfait · g bien · m raté · w mauvais son, suivi de l'écart en ms (« g-45 » = 45 ms en avance)
+   ===================================================================== */
+const DIR = { g:null, id:'', s:null, js:'', t:0, p:0 };
+const dirRep = n => n.state === 0 ? '' : (n.state === 2 ? 'm' : n.state === 3 ? 'w' : n.grade === 'perfect' ? 'p' : 'g') + (n.res && n.res.d != null && n.state !== 2 ? Math.round(n.res.d * 1000) : '');
+function dirMeta(g){ const L = ['grave', 'medium', 'aigu'];
+  return { id:DIR.id, bpm:g.bpm, fin:g.B.endBeat, n:g.B.notes.map(n => [+n.beat.toFixed(3), n.tok || '', Math.max(0, L.indexOf(n.lane)), n.cyc || 0].join('/')).join('|') }; }
+function dirEtat(g, e){ const J = g.J;
+  return { id:DIR.id, e, p:+DIR.p.toFixed(2), r:g.B.notes.map(dirRep).join(','), x:(J.log || []).filter(z => z.verdict === 'extra').slice(-60).map(z => (z.t - g.lat - g.T0).toFixed(2) + '/' + (z.band | 0)).join('|'), sc:J.score, co:J.combo, vie:Math.round(J.life), pct:J.accuracy(), mort:J.dead ? 1 : 0 }; }
+function dirTick(){ if(!CLS.on) return; const g = G, now = Date.now(); let m = null, s;
+  if(g && g.J && !g.done){
+    if(DIR.g !== g){ DIR.g = g; DIR.id = now.toString(36); m = dirMeta(g); }
+    if(!g.paused) DIR.p = heardNow(g.lat) - g.T0;
+    s = dirEtat(g, g.paused ? 'pause' : 'joue');
+  } else if(g && g.done && DIR.g === g && LASTRES && LASTRES.g === g && $('#end').classList.contains('on')) s = dirEtat(g, 'fin');
+  else { const c = $('.scr.on'); s = { ...(DIR.s && DIR.s.id ? DIR.s : {}), e:c && c.id === 'cal' ? 'cal' : 'menu' }; if(g && !g.done) return; } // entre deux écrans : on attend
+  const js = JSON.stringify({ ...s, p:0 }), ch = js !== DIR.js;
+  if(!m && !(ch && now - DIR.t >= 200) && !(s.e === 'joue' && now - DIR.t >= 800)) return;
+  DIR.js = js; DIR.t = now; DIR.s = s; clsPost({ bbxHero:'direct', ...(m ? { g:m } : {}), s }); }
+if(CLS.on) setInterval(() => { try{ dirTick(); }catch(e){ console.warn('direct', e); } }, 100);
+
 const CFG = Object.assign({ style:'rock', niv:1, len:'long', speed:1, bpm:null, cycles:2, die:true, boss:false, unlock:false, prof:false, songId:'bj120', kck:'P', snr:'K', hat:'T', part:'beat', guide:true, mus:true, clk:true, mvol:.55, audOff:0, audBpm:0, strict:true, ptok:'P . K . P P K .', pdiv:2 }, LS.get('bbx-hero-cfg', {}));
 const saveCfg = () => LS.set('bbx-hero-cfg', CFG);
 if(CFG.dv !== 15){ CFG.die = true; CFG.dv = 15; saveCfg(); } // v15 : cœurs, game over activé par défaut
@@ -4174,7 +4200,7 @@ async function arcade(R){
   ARC_KEY = key; document.addEventListener('keydown', key); draw(); $('#arc').classList.add('on'); }
 $('#bTop').onclick = () => showBoard(boardKey(), null);
 
-const VERSION = 'v67', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
+const VERSION = 'v68', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
 const FB_CFG = { apiKey:'AIzaSyDe0lJLmnTlRLORBzVpBDjt3KHEEECqCys', authDomain:'bbx-live.firebaseapp.com', databaseURL:'https://bbx-live-default-rtdb.europe-west1.firebasedatabase.app', projectId:'bbx-live', appId:'1:559192276580:web:7820ed3825b8dc3add6971' };
 /* compte Google : le même code d'analyse est retrouvé sur tous les appareils et dans les autres applis (comptes/{uid}/codeAnalyse) */
 async function gLink(){ const st = $('#gSt'); try{ st.textContent = '…';
