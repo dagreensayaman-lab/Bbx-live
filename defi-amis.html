@@ -3262,6 +3262,8 @@ async function clsLat(){ if(getLat()){ clsShow(); return; }
     if(v.length >= 5 && HERO.std(v) <= 60){ LS.set('bbx-rylat', { ms:Math.max(0, Math.min(400, Math.round(HERO.median(v)))), t:Date.now(), n:v.length, via:'voix' }); LS.set('bbx-hero-adj', 0); }
   }catch(e){ console.warn('latence', e); }
   stop(); if(SES === s0 && clsCalOn()) clsShow(); }
+/* v65 : copie de la piste micro de la visio (page Classroom), ou null → le jeu ouvre son propre micro. Arrêter la copie ne coupe pas la visio. */
+function clsTrack(){ if(!CLS.on) return null; try{ const f = window.parent.heroMicTrack, t = f && f(); return t && t.readyState === 'live' ? t : null; }catch(e){ return null; } }
 /* micro refusé ou occupé : l'aide de Classroom s'affiche par-dessus le jeu */
 function clsMic(e){ if(!CLS.on) return false; clsPost({ bbxHero:'micro', name:String((e && e.name) || ''), message:String((e && e.message) || '').slice(0, 120) }); return true; }
 /* bouton « Retour » du réglage, en défi : retour au défi */
@@ -3430,6 +3432,7 @@ const ensure = () => { if(!ac) ac = new AC({ latencyHint:'interactive' }); if(ac
 const WK = `class R extends AudioWorkletProcessor{process(i){const c=i[0];if(c&&c[0]){const m=new Float32Array(c[0].length);for(let k=0;k<c.length;k++){const d=c[k];for(let j=0;j<d.length;j++)m[j]+=d[j]/c.length;}this.port.postMessage({f:currentFrame,d:m},[m.buffer]);}return true;}}registerProcessor('rec-ry',R);`;
 /* v63 : micro occupé un instant (visio…) → 2e essai, puis réglages par défaut de l'appareil ; un refus n'est pas réessayé */
 async function micStream(){
+  const vt = clsTrack(); if(vt) return new MediaStream([vt]); // v65 : élève sur scène dans la visio → même micro, il reste entendu
   const md = navigator.mediaDevices; if(!md || !md.getUserMedia) throw Object.assign(new Error('ce navigateur ne donne pas le micro'), { name:'PasDeMicro' });
   const raw = { echoCancellation:false, noiseSuppression:false, autoGainControl:false }, stop = e => ['NotAllowedError', 'SecurityError', 'NotFoundError', 'TypeError'].includes(e && e.name);
   try{ return await md.getUserMedia({ audio:raw }); }catch(e){ if(stop(e)) throw e; await sleep(500); }
@@ -4131,7 +4134,7 @@ async function arcade(R){
   ARC_KEY = key; document.addEventListener('keydown', key); draw(); $('#arc').classList.add('on'); }
 $('#bTop').onclick = () => showBoard(boardKey(), null);
 
-const VERSION = 'v64', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
+const VERSION = 'v65', CH = 600000, RECANT = false; // RECANT : passer à true quand le modèle de sons sera assez fiable pour juger en direct
 const FB_CFG = { apiKey:'AIzaSyDe0lJLmnTlRLORBzVpBDjt3KHEEECqCys', authDomain:'bbx-live.firebaseapp.com', databaseURL:'https://bbx-live-default-rtdb.europe-west1.firebasedatabase.app', projectId:'bbx-live', appId:'1:559192276580:web:7820ed3825b8dc3add6971' };
 /* compte Google : le même code d'analyse est retrouvé sur tous les appareils et dans les autres applis (comptes/{uid}/codeAnalyse) */
 async function gLink(){ const st = $('#gSt'); try{ st.textContent = '…';
