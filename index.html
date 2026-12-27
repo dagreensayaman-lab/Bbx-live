@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.86"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.89"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -306,6 +306,7 @@ select.ctag{padding:0 6px;height:20px}
 .fld{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.8rem;color:var(--muted);flex:1;min-width:140px}
 .fld.sm{flex:0 1 150px;min-width:110px}
 .fld input,.fld select,.fld textarea{border:2px solid var(--border);border-radius:12px;padding:8px 11px;font-weight:700;color:var(--dark);background:#fff;font-size:.95rem;width:100%}
+.nspr{display:flex;gap:6px}.nspr select{flex:1;min-width:0}.nspr select:nth-child(2){flex:1.5}.nsf{display:flex;flex-direction:column;gap:6px}.nse{gap:6px;align-items:center}.nse .nsp{flex:0 1 340px}.ctag.nsm{background:#fff1d6;color:#7a4a00}.ctag.nsw{background:#ffe1e1;color:#a01818}#nscard .nsp{margin-top:8px}
 .fld textarea{resize:vertical}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--cyan)}
 .lvlpick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
@@ -808,6 +809,8 @@ Object.assign(I18N_DICT, {"Inscrire un autre élève": {"en": "Sign up another s
 Object.assign(I18N_DICT, {"Connexion à ton espace": {"en": "Log in to your space", "ja": "自分のスペースにログイン"}, "Écris ton e-mail : tu reçois un lien pour entrer, sans mot de passe. Prends le même e-mail que sur Lyrebird. Un parent peut mettre le sien pour son enfant.": {"en": "Enter your email: you'll get a link to log in, no password needed. Use the same email as on Lyrebird. A parent can use their own email for their child.", "ja": "メールアドレスを入力してね。パスワードなしでログインできるリンクが届くよ。Lyrebird と同じメールを使ってね。保護者のメールでもOK。"}, "Recevoir mon lien": {"en": "Send me my link", "ja": "リンクを受け取る"}, "Ensuite, cet appareil se souvient de toi : le lien de Classroom t'ouvre directement ton espace.": {"en": "After that, this device remembers you: the Classroom link opens your space straight away.", "ja": "次からはこの端末が覚えているので、Classroom のリンクからすぐ自分のスペースが開くよ。"}, "Pas encore élève ? Cours d'essai gratuit": {"en": "Not a student yet? Free trial class", "ja": "まだ生徒じゃない？無料体験レッスン"}, "Espace prof": {"en": "Teacher area", "ja": "先生用スペース"}, "Regarde ta boîte mail": {"en": "Check your inbox", "ja": "メールを確認してね"}, "On a envoyé un lien de connexion à {0}.": {"en": "We sent a login link to {0}.", "ja": "{0} にログイン用リンクを送ったよ。"}, "Ouvre le mail sur cet appareil et touche le lien. Il peut mettre jusqu'à 15 minutes à arriver, surtout sur Hotmail et Outlook. Regarde aussi dans les courriers indésirables (spams) et les promotions. Tu l'as trouvé là ? Marque-le « Pas un spam » : les prochains arriveront normalement.": {"en": "Open the email on this device and tap the link. It can take up to 15 minutes to arrive, especially on Hotmail and Outlook. Also check your junk (spam) and promotions folders. Found it there? Mark it as “Not spam”: the next ones will arrive normally.", "ja": "この端末でメールを開いてリンクをタップしてね。届くまで最大15分かかることがあるよ（特に Hotmail や Outlook）。迷惑メール（スパム）やプロモーションも確認してね。そこにあったら「迷惑メールではない」にしておくと、次からは普通に届くよ。"}, "Renvoyer le lien": {"en": "Send the link again", "ja": "リンクを再送"}, "Changer d'e-mail": {"en": "Use another email", "ja": "別のメールにする"}, "Confirme ton e-mail": {"en": "Confirm your email", "ja": "メールアドレスを確認"}, "Tu as ouvert le lien sur un autre appareil. Écris le même e-mail pour finir la connexion.": {"en": "You opened the link on another device. Enter the same email to finish logging in.", "ja": "別の端末でリンクを開いたみたい。同じメールアドレスを入力してログインを完了してね。"}, "Continuer": {"en": "Continue", "ja": "続ける"}, "Connexion…": {"en": "Logging in…", "ja": "ログイン中…"}, "Bonjour !": {"en": "Hello!", "ja": "こんにちは！"}, "Connecté avec {0}": {"en": "Logged in as {0}", "ja": "{0} でログイン中"}, "Choisis l'espace à ouvrir :": {"en": "Choose the space to open:", "ja": "開くスペースを選んでね："}, "Où veux-tu aller ?": {"en": "Where do you want to go?", "ja": "どこに行く？"}, "Se déconnecter de cet appareil": {"en": "Log out on this device", "ja": "この端末からログアウト"}, "Se déconnecter": {"en": "Log out", "ja": "ログアウト"}, "Aucun espace avec cet e-mail": {"en": "No space with this email", "ja": "このメールのスペースはありません"}, "Je suis nouveau : cours d'essai gratuit": {"en": "I'm new: free trial class", "ja": "はじめて：無料体験レッスン"}, "Utiliser un autre e-mail": {"en": "Use another email", "ja": "別のメールを使う"}, "Écris ton e-mail": {"en": "Enter your email", "ja": "メールアドレスを入力してね"}, "Relie ton e-mail à ton espace": {"en": "Link your email to your space", "ja": "メールをスペースにつなげよう"}, "Tu pourras te connecter depuis n'importe quel appareil avec le lien de Classroom, sans chercher ton lien perso. Prends le même e-mail que sur Lyrebird (un parent peut mettre le sien).": {"en": "You'll be able to log in from any device with the Classroom link, without looking for your personal link. Use the same email as on Lyrebird (a parent can use their own).", "ja": "Classroom のリンクから、どの端末でもログインできるようになるよ。自分専用リンクを探さなくていい。Lyrebird と同じメールを使ってね（保護者のメールでもOK）。"}, "Relier mon e-mail": {"en": "Link my email", "ja": "メールをつなげる"}, "Ton e-mail est relié à ton espace": {"en": "Your email is linked to your space", "ja": "メールがスペースにつながったよ"}, "Lien renvoyé": {"en": "Link sent again", "ja": "リンクを再送したよ"}, "Attends encore un peu : le mail peut mettre du temps à arriver": {"en": "Wait a little longer: the email can take a while to arrive", "ja": "もう少し待ってね：メールが届くまで時間がかかることがあるよ"}, "Ton e-mail (ou celui d'un parent)": {"en": "Your email (or a parent's)", "ja": "メールアドレス（保護者のものでもOK）"}, "WhatsApp (facultatif)": {"en": "WhatsApp (optional)", "ja": "WhatsApp（任意）"}, "Déjà élève ?": {"en": "Already a student?", "ja": "もう生徒？"}, "Connecte-toi avec ton e-mail": {"en": "Log in with your email", "ja": "メールでログイン"}, "Tu as déjà un compte": {"en": "You already have an account", "ja": "もうアカウントがあるよ"}, "Ouvrir mon espace": {"en": "Open my space", "ja": "自分のスペースを開く"}, "Écris ton e-mail (ou celui d'un parent)": {"en": "Enter your email (or a parent's)", "ja": "メールアドレスを入力してね（保護者のものでもOK）"}});
 // v3.65 : BBX Hero
 Object.assign(I18N_DICT, {"L'étape a changé : le jeu se ferme": {"en": "The step changed: the game closes", "ja": "ステップが変わったのでゲームを閉じます"}, "Vue élève : on joue depuis l'écran prof ou depuis l'appareil d'un élève.": {"en": "Student view: play from the teacher screen or from a student's device.", "ja": "生徒ビュー：先生の画面か生徒の端末からプレイします。"}, "▶ Essayer dans le jeu": {"en": "▶ Try it in the game", "ja": "▶ ゲームで試す"}, "Les élèves ont le même bouton sur leur écran.": {"en": "Students have the same button on their screen.", "ja": "生徒の画面にも同じボタンがあります。"}, "Écris d'abord une phrase": {"en": "Write a phrase first", "ja": "先にフレーズを入力してください"}, "Phrase copiée": {"en": "Copied phrase", "ja": "コピーしたフレーズ"}, "📚 Depuis la bibliothèque": {"en": "📚 From the library", "ja": "📚 ライブラリから"}, "📋 Copier": {"en": "📋 Copy", "ja": "📋 コピー"}, "📋 Coller ici": {"en": "📋 Paste here", "ja": "📋 ここに貼り付け"}, "➕ Coller à la suite": {"en": "➕ Paste after", "ja": "➕ 後ろに追加"}, "Phrase collée": {"en": "Phrase pasted", "ja": "フレーズを貼り付けました"}, "📋 Phrase copiée. Colle-la dans une étape BBX Hero": {"en": "📋 Phrase copied. Paste it into a BBX Hero step", "ja": "📋 コピーしました。BBX Heroのステップに貼り付けてください"}, "Ou choisir une phrase du Workout de ce cours": {"en": "Or pick a phrase from this class's Workout", "ja": "またはこのレッスンのワークアウトから選ぶ"}, "Écrire ou corriger la phrase à la main": {"en": "Write or edit the phrase by hand", "ja": "フレーズを手で入力・修正する"}, "Pour reprendre une phrase déjà travaillée : ouvre un Workout (de ce cours ou d'un autre), touche « 📋 Copier » à côté de la phrase, puis reviens la coller ici.": {"en": "To reuse a phrase you already worked on: open a Workout (from this class or another), tap “📋 Copy” next to the phrase, then come back and paste it here.", "ja": "前に練習したフレーズを使うには、ワークアウト(このレッスンでも別のレッスンでも)を開き、フレーズの横の「📋 コピー」を押してから、ここに貼り付けてください。"}, "🎮 Jeu": {"en": "🎮 Game", "ja": "🎮 ゲーム"}, "BBX Hero": {"en": "BBX Hero", "ja": "BBX Hero"}, "✕ Fermer le jeu": {"en": "✕ Close the game", "ja": "✕ ゲームを閉じる"}, "Le jeu se charge…": {"en": "Loading the game…", "ja": "ゲームを読み込み中…"}, "Le jeu qui écoute ton beatbox : les notes défilent, tu fais les sons au micro, en rythme. Apprends les sons de planète en planète, puis pars à l'aventure.": {"en": "The game that listens to your beatbox: notes scroll by and you make the sounds into the mic, in rhythm. Learn the sounds planet by planet, then set off on an adventure.", "ja": "君のビートボックスを聴くゲーム。流れてくるノートに合わせて、マイクに向かって音を出そう。惑星をめぐって音を覚えたら、冒険に出発！"}, "étoiles gagnées": {"en": "stars earned", "ja": "獲得した星"}, "Jouer ▶": {"en": "Play ▶", "ja": "プレイ ▶"}, "Rejouer ▶": {"en": "Play again ▶", "ja": "もう一度プレイ ▶"}, "Mets ton casque. La première fois, le jeu règle ton micro (1 à 2 minutes).": {"en": "Put on your headphones. The first time, the game sets up your mic (1 to 2 minutes).", "ja": "ヘッドホンをつけてね。初回はマイクの設定をするよ（1〜2分）。"}, "Mets ton casque. Ton prof voit ton meilleur essai.": {"en": "Put on your headphones. Your teacher sees your best try.", "ja": "ヘッドホンをつけてね。先生には君のベスト記録が見えるよ。"}, "Joue la phrase dans le jeu et vise les 3 étoiles !": {"en": "Play the phrase in the game and go for 3 stars!", "ja": "ゲームでフレーズを演奏して、星3つを目指そう！"}, "Le prof prépare la phrase…": {"en": "The teacher is preparing the phrase…", "ja": "先生がフレーズを準備中…"}, "Le prof passe à la suite": {"en": "The teacher is moving on", "ja": "先生が次に進むよ"}, "Ton micro de la visio est coupé pendant le jeu": {"en": "Your video call mic is muted during the game", "ja": "ゲーム中はビデオ通話のマイクがオフになるよ"}, "Ton cours commence !": {"en": "Your class is starting!", "ja": "レッスンが始まるよ！"}, "pas encore joué": {"en": "not played yet", "ja": "まだプレイしていない"}, "sans casque ?": {"en": "no headphones?", "ja": "ヘッドホンなし？"}, "{0} essai": {"en": "{0} try", "ja": "{0}回"}, "{0} essais": {"en": "{0} tries", "ja": "{0}回"}, "Les résultats des élèves arrivent ici.": {"en": "Student results show up here.", "ja": "生徒の結果はここに表示されます。"}, "Chaque élève joue cette phrase dans BBX Hero, à son rythme, autant de fois qu'il veut. Tu vois le meilleur essai de chacun sur ton écran. Passe à l'étape suivante pour refermer le jeu chez tout le monde.": {"en": "Each student plays this phrase in BBX Hero, at their own pace, as many times as they like. You see everyone's best try on your screen. Go to the next step to close the game for everyone.", "ja": "生徒はそれぞれ自分のペースで、何度でもこのフレーズをBBX Heroで演奏できます。全員のベスト記録が先生の画面に表示されます。次のステップに進むと、全員のゲームが閉じます。"}, "Phrase (2 cases par temps ; « | » sépare les mesures ; « 4: » au début = 4 cases par temps)": {"en": "Phrase (2 cells per beat; “|” separates bars; “4:” at the start = 4 cells per beat)", "ja": "フレーズ（1拍2マス、「|」で小節区切り、先頭の「4:」は1拍4マス）"}, "Reprendre une phrase du Workout de ce cours": {"en": "Reuse a Workout phrase from this lesson", "ja": "このレッスンのワークアウトのフレーズを使う"}, "Exigence": {"en": "Strictness", "ja": "判定の厳しさ"}, "Niveau 1 (souple)": {"en": "Level 1 (lenient)", "ja": "レベル1（やさしい）"}, "Niveau 3 (strict)": {"en": "Level 3 (strict)", "ja": "レベル3（厳しい）"}, "Cases par temps : 1, 2, 3, 4 ou 8.": {"en": "Cells per beat: 1, 2, 3, 4 or 8.", "ja": "1拍のマス数は1、2、3、4、8のどれかです。"}, "Son que le jeu ne connaît pas : {0}": {"en": "Sound the game doesn't know: {0}", "ja": "ゲームにない音：{0}"}, "Écris une phrase, par exemple : P . K . P P K .": {"en": "Write a phrase, for example: P . K . P P K .", "ja": "フレーズを書いてください。例：P . K . P P K ."}});
+// v3.89 : date de naissance
+Object.assign(I18N_DICT, {"Jour": {"en": "Day", "ja": "日"}, "Mois": {"en": "Month", "ja": "月"}, "Année": {"en": "Year", "ja": "年"}, "Ta date de naissance": {"en": "Your date of birth", "ja": "生年月日"}, "Date de naissance de l'élève": {"en": "Student's date of birth", "ja": "生徒の生年月日"}, "Ton prof en a besoin pour savoir si tu es majeur ou mineur. Les autres élèves ne la voient pas dans l'appli.": {"en": "Your teacher needs it to know whether you are over or under 18. Other students don't see it in the app.", "ja": "18歳以上かどうかを先生が確認するために使います。アプリの中で他の生徒には見えません。"}, "Choisis ta date de naissance (jour, mois, année)": {"en": "Choose your date of birth (day, month, year)", "ja": "生年月日（年・月・日）を選んでね"}, "Choisis la date de naissance (jour, mois, année)": {"en": "Choose the date of birth (day, month, year)", "ja": "生年月日（年・月・日）を選んでね"}, "Merci, c'est noté. Si tu t'es trompé, dis-le à ton prof.": {"en": "Thanks, got it. If you made a mistake, tell your teacher.", "ja": "ありがとう、登録したよ。まちがえたら先生に伝えてね。"}, "Enregistrer": {"en": "Save", "ja": "保存"}, "Plus tard": {"en": "Later", "ja": "あとで"}});
 // v3.80 : nouvelle version
 Object.assign(I18N_DICT, {"Bonne nouvelle, il y a une nouvelle version ! Recharge ta page pour en profiter.":{"en":"Good news, there's a new version! Reload your page to enjoy it.","ja":"新しいバージョンが出たよ！ページを再読み込みして使ってみてね。"},"Recharger":{"en":"Reload","ja":"再読み込み"}});
 // v3.85 : BBX Hero en direct
@@ -2390,7 +2393,7 @@ function profcCard(c, e){
   const bd = Object.keys(st.badges || {}).filter(k => BADGES[k]).map(k => `<span class="ctag">${esc(BADGES[k].nom)}</span>`).join('');
   const on = (S.parts || []).find(p => p.code === c), tr = (typeof TRACK !== 'undefined' && TRACK[c]) || null;
   const line = (k, v) => `<div class="pcl"><span class="muted">${k}</span><b>${v}</b></div>`;
-  return `<div class="pcard"><div class="row" style="gap:10px;align-items:center">${profcAv(c, e.nom, 56)}<div class="f"><b style="font-size:1.05rem">${esc(e.nom || c)}</b> ${typeTag(e)}<div class="small muted">${e.age ? esc(e.age) + ' ans · ' : ''}${e.niveau ? esc(e.niveau) + ' · ' : ''}arrivé le ${fmtDay(e.cree ? dayKey(new Date(e.cree)) : '')}</div></div><button class="mini b-ghost" data-act="pcopen" data-c="${esc(c)}">Fermer</button></div>
+  return `<div class="pcard"><div class="row" style="gap:10px;align-items:center">${profcAv(c, e.nom, 56)}<div class="f"><b style="font-size:1.05rem">${esc(e.nom || c)}</b> ${typeTag(e)}<div class="small muted">${ageTxt(e) ? esc(ageTxt(e)) + ' · ' : ''}${e.niveau ? esc(e.niveau) + ' · ' : ''}arrivé le ${fmtDay(e.cree ? dayKey(new Date(e.cree)) : '')}</div></div><button class="mini b-ghost" data-act="pcopen" data-c="${esc(c)}">Fermer</button></div>
     <div class="pcgrid">
       ${line('Statut', `<span style="color:${T[3]}">${esc(T[1])}</span> · ${d.g} XP${N ? ` <span class="muted small">(${esc(N[1])} à ${N[0]})</span>` : ''}`)}
       ${line('Grade', g >= 0 ? `${esc(GRADES[g])} · ${st.n} cours suivi${st.n > 1 ? 's' : ''}${nextG ? ` <span class="muted small">(${esc(GRADES[g + 1])} à ${nextG})</span>` : ''}` : 'Premier cours')}
@@ -3392,7 +3395,7 @@ async function profAction(act, t){
 }
 /* ---------- Tableau de bord « Élèves » : élèves (globaux), classes, packs, export ---------- */
 const PACKS = [[4, '4 cours'], [8, '8 cours'], [1, '1 cours'], [10, '10 cours'], [0, 'Illimité']];
-const DASH = { classes:{}, eleves:{}, stats:{}, filtre:'*', q:'', open:null, inited:false, f:{ niv:'*', prof:'*', st:'*', per:'*', tri:'nom', type:'*', rel:'*' } };
+const DASH = { classes:{}, eleves:{}, stats:{}, filtre:'*', q:'', open:null, inited:false, f:{ niv:'*', prof:'*', st:'*', per:'*', tri:'nom', type:'*', rel:'*', age:'*' } };
 try{ Object.assign(DASH.f, JSON.parse(localStorage.getItem('bbx-dash-f') || '{}')); const ff = localStorage.getItem('bbx-dash-cls'); if(ff) DASH.filtre = ff; }catch(e){}
 const NIVEAUX = ['Essai','Débutant','Débutant 2','Intermédiaire','Avancé','Confirmé'];
 const clsN = c => ((DASH.classes || {})[c] || {}).nom || c;
@@ -3665,6 +3668,7 @@ function dashRows(){
     .filter(r => f === '*' || (f === '-' ? !Object.keys(r.e.classes || {}).length : inClass(r.e, f)))
     .filter(r => F.niv === '*' || (F.niv === '-' ? !r.e.niveau : r.e.niveau === F.niv))
     .filter(r => (F.type || '*') === '*' || stuType(r.e) === F.type)
+    .filter(r => { const a = F.age || '*', n = ageOf(r.e); return a === '*' || (a === 'min' ? n > 0 && n < 18 : a === 'maj' ? n >= 18 : !n); }) // v3.89
     .filter(r => (F.rel || '*') === '*' || essaiState(r.code, r.e) === F.rel)
     .filter(r => F.prof === '*' || !isAdmin() || (F.prof === 'me' ? r.e.prof === me : F.prof === '-' ? !r.e.prof : r.e.prof === F.prof))
     .filter(r => { const s2 = stuSt(r.e); if(F.st === 'arch') return s2 === 'arch'; if(s2 === 'arch') return false;
@@ -3687,6 +3691,7 @@ function renderDashFilters(){
     sel('rel', [['*', 'Suivi des essais : tout'], ['a_relancer', '🔔 À relancer'], ['relance', '📨 Relancés'], ['converti', '✅ Convertis'], ['pas_interesse', '🚫 Pas intéressés'], ['absent', '💤 Inscrits absents']]) +
     sel('niv', [['*', 'Tous les niveaux'], ...NIVEAUX.map(n => [n, n]), ['-', 'Sans niveau']]) +
     sel('st', [['*', 'Tous (sauf archivés)'], ['on', 'Actifs'], ['new', 'Nouveaux (- de 30 j)'], ['absent', 'Absents depuis + de 30 j'], ['jamais', 'Jamais venus'], ['sug', '💡 Suggestions de niveau'], ['rs', '💬 Ont donné leur ressenti'], ['solo', '🏋️ S\'entraînent seuls (7 j)'], ['pack', 'Pack terminé'], ['off', 'Désactivés'], ['arch', '📦 Archivés']]) +
+    sel('age', [['*', 'Tous les âges'], ['min', 'Mineurs'], ['maj', 'Majeurs'], ['?', 'Âge inconnu']]) +
     sel('per', [['*', 'Arrivés : toutes périodes'], ['m', 'Arrivés ce mois-ci'], ['q', 'Arrivés ce trimestre'], ...seasons.map(y => ['S' + y, 'Saison ' + y + '-' + String(y + 1).slice(2)]), ['?', 'Date d\'arrivée inconnue']]) +
     (isAdmin() ? sel('prof', [['*', 'Tous les profs'], ['me', 'Mes élèves'], ...Object.entries(profs).filter(([k]) => k !== emailKey(S.profEmail || '')).map(([k, n]) => [k, n]), ['-', 'Sans prof']]) : '') +
     sel('tri', [['nom', 'Tri : nom'], ['recent', 'Tri : arrivée récente'], ['last', 'Tri : dernier cours'], ['n', 'Tri : cours suivis']]) +
@@ -3702,6 +3707,7 @@ function dashTodoCount(dues){
 }
 function renderDashList(){
   const el = $('#dlist'); if(!el) return;
+  naissRange();
   renderDashFilters();
   const dp = $('#dvpend'); if(dp) dp.innerHTML = backupReminderHTML() + `<div id="anabox">${anaBoxHTML()}</div><div id="cleanbox">${cleanBoxHTML()}</div><div id="audbox">${audBoxHTML()}</div><div id="harbox">${harBoxHTML()}</div>` + dvPendingHTML() + demandesHTML() + inboxHTML();
   const dues = Object.entries(DASH.eleves || {}).filter(([c, e]) => e && !e.archive && ownStu(e) && essaiDue(c, e)), cnt = dashTodoCount(dues.length) + inscrNouv().length + achTodo().length + rapDue().length;
@@ -3720,7 +3726,7 @@ function renderDashList(){
       const badge = e.archive ? '<span class="sbadge off">📦 Archivé</span>' : status === 'on' ? '<span class="sbadge on">Actif</span>' : status === 'pack' ? '<span class="sbadge pack">Pack terminé</span>' : '<span class="sbadge off">Désactivé</span>';
       return `<div class="drow ${status}${isOpen ? ' open' : ''}">
         <div class="dhead" data-dash="det" data-k="${code}" title="${isOpen ? 'Fermer la fiche' : 'Ouvrir la fiche'}">${avatarHTML((DASH.profil || {})[code], e.nom, gemTier(((DASH.solo || {})[code] || {}).gems || 0), 34)}
-          <div class="dmeta"><b>${esc(e.nom)}</b>${e.moi ? '' : ' ' + vxTag(code)}${e.moi ? ' <span class="ctag">compte élève de ' + esc(profLabel(e.moi)) + '</span>' : ''} ${typeTag(e)}${inscrTagHTML(code, e)} ${gradeTag(st, true)}<div class="small muted">${e.niveau ? esc(e.niveau) + ' · ' : ''}${e.lvlFixe ? nChip(e.lvl) + ' 🔒 · ' : ''}${esc(mine.map(clsN).join(', ') || 'sans classe')} · <span class="${cr != null && cr <= 1 ? 'warn' : ''}">${credTxt}</span> · dernier cours : ${fmtDay(st.last)}</div></div>
+          <div class="dmeta"><b>${esc(e.nom)}</b>${e.moi ? '' : ' ' + vxTag(code)}${e.moi ? ' <span class="ctag">compte élève de ' + esc(profLabel(e.moi)) + '</span>' : ''} ${typeTag(e)}${inscrTagHTML(code, e)}${naissTagHTML(code, e)} ${gradeTag(st, true)}<div class="small muted">${e.niveau ? esc(e.niveau) + ' · ' : ''}${e.lvlFixe ? nChip(e.lvl) + ' 🔒 · ' : ''}${esc(mine.map(clsN).join(', ') || 'sans classe')} · <span class="${cr != null && cr <= 1 ? 'warn' : ''}">${credTxt}</span> · dernier cours : ${fmtDay(st.last)}</div></div>
           ${pend ? `<span class="dflag" title="Devoirs à écouter">🎧 ${pend}</span>` : ''}${dem ? '<span class="dflag" title="Demande de changement de niveau">🙋</span>' : ''}${due ? '<span class="dflag" title="Relance à faire aujourd\'hui">🔔</span>' : ''}${DASH.mdOk && !e.archive && !e.moi && !mailHas(code) ? '<span class="dflag nomail" title="Pas d\'e-mail de connexion : ajoute-le sur sa fiche">sans e-mail</span>' : ''}
           ${badge}<button class="mini b-ghost dexp" data-dash="det" data-k="${code}">${isOpen ? '▾' : '▸'}</button></div>
         ${show ? `<div class="dbody"><div class="dmain">
@@ -3773,7 +3779,7 @@ async function dashClick(e){
       case 'rsapply': await ref('niveau').set(t.dataset.v); await ref('rsVu').set(dayKey()); toast('Niveau : ' + t.dataset.v); break;
       case 'rsvu': await ref('rsVu').set(t.dataset.v); break;
       case 'arch': { const ar = !(DASH.eleves[k] || {}).archive; await ref('archive').set(ar || null); toast(ar ? 'Élève archivé' : 'Élève sorti des archives'); break; }
-      case 'resetf': DASH.f = { niv:'*', prof:'*', st:'*', per:'*', tri:'nom', type:'*', rel:'*' }; DASH.filtre = '*'; dashSaveF(); renderDashClasses(); renderDashList(); break;
+      case 'resetf': DASH.f = { niv:'*', prof:'*', st:'*', per:'*', tri:'nom', type:'*', rel:'*', age:'*' }; DASH.filtre = '*'; dashSaveF(); renderDashClasses(); renderDashList(); break;
       case 'migrate': await migrateOld(true); break;
       case 'backup': await backupAll(); break;
     }
@@ -3795,8 +3801,8 @@ function dashDetailHTML(code, e, st){
   const jd = (DASH.jardin || {})[code] || {}, nF = Object.values(jd).filter(j => j && j.etat === 'fleur').length;
   const persoN = Object.keys(e.devoirs || {}).length;
   return `<div class="ddet">
-    ${camAccordHTML(code, e, so)}${voixAccordHTML(code, so)}
-    ${isMinor(e) ? `<div class="full small">👪 Élève mineur (${esc(e.age)} ans) : photo de profil désactivée${isAdmin() ? ` · <label class="chk" style="display:inline-flex"><input type="checkbox" data-photoauto="${esc(code)}"${e.photoAuto ? ' checked' : ''}> Autoriser la photo (accord des parents)</label>` : e.photoAuto ? ' (autorisée par le responsable)' : ''}</div>` : ''}
+    ${naissFicheHTML(code, e, so)}${camAccordHTML(code, e, so)}${voixAccordHTML(code, so)}
+    ${isMinor(e) ? `<div class="full small">👪 Élève mineur (${esc(ageTxt(e))}) : photo de profil désactivée${isAdmin() ? ` · <label class="chk" style="display:inline-flex"><input type="checkbox" data-photoauto="${esc(code)}"${e.photoAuto ? ' checked' : ''}> Autoriser la photo (accord des parents)</label>` : e.photoAuto ? ' (autorisée par le responsable)' : ''}</div>` : ''}
     ${dsec(code, 'dvst', dvStuTitle(code, e), dvStuHTML(code, e), true)}
     ${dsec(code, 'cal', 'Calendrier du mois', calHTML(code, e), true)}
     ${pend.length ? dsec(code, 'pend', `⏳ Enregistrements à écouter (${pend.length})`, dvDupGroups(pend.sort((a, b) => a[1].t - b[1].t).map(([id, d]) => ({ code, id, d }))).map(g => dvProfRow(code, g.id, g.d, false, g.dups)).join(''), true) : ''}
@@ -3928,10 +3934,10 @@ function ecouteMark(rid, fin){
 function ecoSync(){ const on = ((HOME.solo || {}).ecoutes) || {}; Object.entries(ecoLocal()).forEach(([rid, x]) => { const c = on[rid]; if(!c || (x.fin && !c.fin) || (x.n || 0) > (c.n || 0)) ecoPush(rid, x); }); }
 function dashCSV(){
   const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const lines = [['Nom', 'Cours', 'Niveau', 'Prof', 'Statut', 'Arrivée', 'Cours suivis', 'Cours restants', 'Dernier cours', 'Grade', 'Solo (min)', 'Tabata (min)', 'Workout (min)', 'Échauffement (min)', 'Gemmes', 'Dernier solo', 'Sons les plus travaillés', 'Jardin (fleurs)', 'Devoirs validés', 'Passages (scène)', 'Battles V-N-D', 'Note', 'Lien personnel', 'Type', 'Langue', 'Âge', 'Source', 'Statut de relance', 'Date d\'essai', 'Date de conversion'].map(cell).join(';')];
+  const lines = [['Nom', 'Cours', 'Niveau', 'Prof', 'Statut', 'Arrivée', 'Cours suivis', 'Cours restants', 'Dernier cours', 'Grade', 'Solo (min)', 'Tabata (min)', 'Workout (min)', 'Échauffement (min)', 'Gemmes', 'Dernier solo', 'Sons les plus travaillés', 'Jardin (fleurs)', 'Devoirs validés', 'Passages (scène)', 'Battles V-N-D', 'Note', 'Lien personnel', 'Type', 'Langue', 'Âge', 'Date de naissance', 'Source', 'Statut de relance', 'Date d\'essai', 'Date de conversion'].map(cell).join(';')];
   dashRows().map(r => [r.code, r.e]).forEach(([code, e]) => {
     const st = DASH.stats[code] || {}, s2 = stuStatus(e);
-    lines.push([e.nom, Object.keys(e.classes || {}).map(clsN).join(', '), e.niveau || '', e.profNom || '', e.archive ? 'Archivé' : s2 === 'on' ? 'Actif' : s2 === 'pack' ? 'Pack terminé' : 'Désactivé', e.cree ? fmtDay(dayKey(new Date(e.cree))) : '', st.n || 0, e.credits == null ? 'Illimité' : e.credits, fmtDay(st.last), st.n ? GRADES[Math.max(0, st.g)] : '', ((DASH.solo || {})[code] || {}).min || 0, ...['tabata', 'qr', 'echauffement'].map(t => Math.round((((DASH.solo || {})[code] || {}).types || {})[t] / 60) || 0), ((DASH.solo || {})[code] || {}).gems || 0, fmtDay(((DASH.solo || {})[code] || {}).last), Object.entries((((DASH.solo || {})[code] || {}).sons) || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => n + ' ' + Math.round(v / 60) + 'min').join(', '), Object.entries((DASH.jardin || {})[code] || {}).filter(([n, j]) => j.etat === 'fleur').map(([n, j]) => n + (j.bpm ? ' (' + j.bpm + ' BPM)' : '')).join(', '), Object.values((DASH.devoirs || {})[code] || {}).filter(d => d.statut === 'ok').length, sceneSum((DASH.scene || {})[code]).total, (r => r.V + '-' + r.N + '-' + r.D)(sceneSum((DASH.scene || {})[code])), e.note || '', stuLink(code), stuType(e) === 'essai' ? 'Essai' : 'Payant', e.langue || '', e.age || '', ((DASH.contacts || {})[code] || {}).source || '', (REL_ST[essaiState(code, e)] || [''])[0], e.essaiLe ? fmtDay(e.essaiLe) : '', e.convertiLe ? fmtDay(dayKey(new Date(e.convertiLe))) : ''].map(cell).join(';'));
+    lines.push([e.nom, Object.keys(e.classes || {}).map(clsN).join(', '), e.niveau || '', e.profNom || '', e.archive ? 'Archivé' : s2 === 'on' ? 'Actif' : s2 === 'pack' ? 'Pack terminé' : 'Désactivé', e.cree ? fmtDay(dayKey(new Date(e.cree))) : '', st.n || 0, e.credits == null ? 'Illimité' : e.credits, fmtDay(st.last), st.n ? GRADES[Math.max(0, st.g)] : '', ((DASH.solo || {})[code] || {}).min || 0, ...['tabata', 'qr', 'echauffement'].map(t => Math.round((((DASH.solo || {})[code] || {}).types || {})[t] / 60) || 0), ((DASH.solo || {})[code] || {}).gems || 0, fmtDay(((DASH.solo || {})[code] || {}).last), Object.entries((((DASH.solo || {})[code] || {}).sons) || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => n + ' ' + Math.round(v / 60) + 'min').join(', '), Object.entries((DASH.jardin || {})[code] || {}).filter(([n, j]) => j.etat === 'fleur').map(([n, j]) => n + (j.bpm ? ' (' + j.bpm + ' BPM)' : '')).join(', '), Object.values((DASH.devoirs || {})[code] || {}).filter(d => d.statut === 'ok').length, sceneSum((DASH.scene || {})[code]).total, (r => r.V + '-' + r.N + '-' + r.D)(sceneSum((DASH.scene || {})[code])), e.note || '', stuLink(code), stuType(e) === 'essai' ? 'Essai' : 'Payant', e.langue || '', ageOf(e) || '', naissFr(e.naiss), ((DASH.contacts || {})[code] || {}).source || '', (REL_ST[essaiState(code, e)] || [''])[0], e.essaiLe ? fmtDay(e.essaiLe) : '', e.convertiLe ? fmtDay(dayKey(new Date(e.convertiLe))) : ''].map(cell).join(';'));
   });
   const blob = new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'eleves-bbx-live-' + dayKey() + '.csv'; a.click();
@@ -5408,6 +5414,7 @@ async function studentHome(el, mine){
   await loadHomeProfs();
   try{ HOME.stats = (await db.ref('stats/' + CODE).once('value')).val(); }catch(e){}
   try{ HOME.solo = (await db.ref('solo/' + CODE).once('value')).val() || {}; }catch(e){ HOME.solo = {}; }
+  naissMoi();
   try{ await soloRecover(); }catch(e){ console.warn('reprise solo', e); }
   if(!IS_PROF && !VUE && HOME.solo.vu !== dayKey()){ HOME.solo.vu = dayKey(); db.ref('solo/' + CODE + '/vu').set(HOME.solo.vu).catch(() => {}); } // v3.78 : dernière visite (rappel par mail si l'élève ne vient plus)
   try{ ecoSync(); }catch(e){}
@@ -5466,7 +5473,7 @@ function renderHome(){
         <div class="row" style="gap:6px;margin-top:4px">${st.n ? gradeTag(st) : '<span class="gtag">Débutant</span>'}<span class="ctag">⭐ ${st.n || 0} cours</span>${sceneSum(HOME.scene).total ? `<span class="ctag">${sceneTxt(sceneSum(HOME.scene))}</span>` : ''}${Object.keys(st.badges || {}).length ? `<span class="ctag">🏅 ${Object.keys(st.badges).length} badge${Object.keys(st.badges).length > 1 ? 's' : ''}</span>` : ''}</div></div>
       ${hgemsHTML()}
     </div>
-    ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}${a2hsHTML()}${mailHomeHTML()}
+    ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}${a2hsHTML()}${mailHomeHTML()}${naissHomeHTML()}
     <div class="htabs">${HTABS.filter(([k]) => k !== 'jeu' || heroVisible()).map(([k, l]) => `<button class="htab${HOME.tab === k ? ' on' : ''}" data-htabgo="${k}">${l}<span class="dtabn" data-htabn="${k}"></span></button>`).join('')}</div>
     <div data-htab="accueil"><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}
     ${profsHomeHTML()}
@@ -6290,7 +6297,7 @@ document.addEventListener('click', e => {
 // Réponse gardée dans solo/{code}/camAccord = { ok, t, maj? } (lu par le prof sur la fiche élève, aucune règle changée).
 // Pas de question si le responsable a déjà coché l'accord image des parents (photoAuto) ou si l'élève est majeur.
 function visCamSet(on){ VIS.cam = !!on; try{ VIS.call.setLocalVideo(VIS.cam); }catch(err){} visBar(); }
-const camAge = () => +((S.elv || {}).age) || 0;
+const camAge = () => ageOf(S.elv);
 const camMinor = () => !IS_PROF && !(S.elv && S.elv.moi) && !(camAge() >= 18);
 async function camAccordGet(){
   if(VIS.acc !== undefined) return VIS.acc;
@@ -6303,7 +6310,7 @@ async function visCamOn(){
   if(!VIS.call || VIS.cam) return;
   if(!camMinor() || (S.elv && S.elv.photoAuto)){ visCamSet(true); return; }
   const a = await camAccordGet();
-  if(a && (a.ok || a.maj)){ visCamSet(true); return; }
+  if(a && (a.ok || (a.maj && !(camAge() && camAge() < 18)))){ visCamSet(true); return; } // v3.89 : « 18 ans ou plus » ne compte plus si la date de naissance dit mineur
   visParAsk();
 }
 function visParAsk(){
@@ -6333,14 +6340,14 @@ document.addEventListener('click', e => {
 });
 // Fiche élève (prof) : où en est l'accord des parents pour la caméra
 function camAccordHTML(code, e, so){
-  if(e && +e.age >= 18) return '';
+  if(ageOf(e) >= 18) return '';
   const a = (so || {}).camAccord, d = a && a.t ? fmtDay(dayKey(new Date(a.t))) : '';
   const txt = e && e.photoAuto ? 'accord image des parents déjà coché (photo autorisée) : pas de question'
     : !a ? 'pas encore demandé (la question s\'affiche quand l\'élève allume sa caméra)'
     : a.ok ? `l'élève a indiqué que ses parents sont d'accord, le ${d}`
     : a.maj ? `l'élève a indiqué avoir 18 ans ou plus, le ${d}`
     : `« Pas maintenant » le ${d} (caméra coupée, on redemandera)`;
-  return `<div class="full small">Caméra en cours${e && e.age ? '' : ' (âge inconnu : traité comme mineur)'} : ${esc(txt)}${a ? ` <button class="mini b-ghost" data-camreset="${esc(code)}">Redemander</button>` : ''}</div>`;
+  return `<div class="full small">Caméra en cours${ageOf(e) ? '' : ' (âge inconnu : traité comme mineur)'} : ${esc(txt)}${a ? ` <button class="mini b-ghost" data-camreset="${esc(code)}">Redemander</button>` : ''}</div>`;
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-camreset]'); if(!b || !IS_PROF) return;
@@ -6366,7 +6373,7 @@ const rpOK = () => !!(window.RestrictionTarget && window.MediaRecorder && window
 const rpGuest = u => !!(u && u.r !== 'p' && !u.code && u.iv && CLS_INV && u.iv === CLS_INV); // intervenant : entré par le lien invité de la classe
 const rpAdult = p => p.ud.r === 'p' || rpGuest(p.ud); // prof ou intervenant : filmé et enregistré
 const RP_AGE = 16; // âge à partir duquel l'élève décide lui-même d'apparaître
-const rpImg = p => p.ud.r !== 'p' && p.ud.im === 1 && !!p.ud.code && +profcEl(p.ud.code).age >= RP_AGE && !!visStage()[p.ud.uid]; // l'âge est revérifié ici, sur la fiche
+const rpImg = p => p.ud.r !== 'p' && p.ud.im === 1 && !!p.ud.code && ageOf(profcEl(p.ud.code)) >= RP_AGE && !!visStage()[p.ud.uid]; // l'âge est revérifié ici, sur la fiche
 const rpSize = b => b > 1e9 ? (b / 1e9).toFixed(1).replace('.', ',') + ' Go' : Math.max(1, Math.round(b / 1e6)) + ' Mo';
 
 /* --- fichier sur l'appareil, par morceaux : un plantage ne perd que les dernières secondes --- */
@@ -6726,7 +6733,7 @@ document.addEventListener('click', async e => {
 
 /* --- chez l'élève : il sait que le cours est enregistré, et choisit pour sa voix --- */
 const VX_A = { v:undefined, im:null, asked:0 };
-const vxOui = () => !!(VX_A.v && (VX_A.v.ok || VX_A.v.maj));
+const vxOui = () => !!(VX_A.v && (VX_A.v.ok || (VX_A.v.maj && !(camAge() && camAge() < 18))));
 function vxLoad(){
   if(VX_A.v !== undefined) return; VX_A.v = null;
   if(Sync.mode === 'firebase' && S.myCode) Sync.db.ref('solo/' + S.myCode + '/imgAccord').on('value', s => { VX_A.im = s.val(); visUser(); }, () => {});
@@ -6749,13 +6756,13 @@ function vxAsk(){
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-vx]'); if(!b) return; const k = b.dataset.vx, t = Sync.now(); { const q = document.getElementById('vxask'); if(q) q.remove(); }
   if(k === 'im0' || k === 'im1') imSave(k === 'im1');
-  else { if((camAge() || +((HOME.el || {}).age) || 0) >= RP_AGE || k === 'im') imSave(k === 'im' || (k === 'voix' && !!b.closest('#vxhome') && !!(((HOME.solo || {}).imgAccord || {}).ok))); // « Non » retire aussi l'image ; dans l'espace, la voix ne change pas le choix de l'image
+  else { if((camAge() || ageOf(HOME.el)) >= RP_AGE || k === 'im') imSave(k === 'im' || (k === 'voix' && !!b.closest('#vxhome') && !!(((HOME.solo || {}).imgAccord || {}).ok))); // « Non » retire aussi l'image ; dans l'espace, la voix ne change pas le choix de l'image
   vxSave(k === 'im' || k === 'voix' ? clean({ ok:true, soi:true, t, age:camAge() || null }) : k === 'ok' ? clean({ ok:true, t, age:camAge() || null }) : k === 'maj' ? { maj:true, t } : { ok:false, t }); }
   toast(k === 'no' ? 'D\'accord : ta voix ne sera pas dans le replay' : k === 'im' || k === 'im1' ? 'Merci ! On pourra te voir dans le replay' : k === 'im0' ? 'D\'accord : ton image ne sera pas dans le replay' : 'Merci ! Ta voix pourra être dans le replay');
   if(b.closest('#vxhome')){ HOME.solo = { ...(HOME.solo || {}), ...(VX_A.v ? { voixAccord:VX_A.v } : {}), ...(VX_A.im ? { imgAccord:VX_A.im } : {}) }; b.closest('#vxhome').outerHTML = vxHomeHTML(); } });
 // espace élève, « Mes cours » : son choix, qu'il peut changer quand il veut
 function vxHomeHTML(){
-  const a = (HOME.solo || {}).voixAccord, oui = !!(a && (a.ok || a.maj)), maj = +((HOME.el || {}).age) >= RP_AGE, im = !!(((HOME.solo || {}).imgAccord || {}).ok);
+  const a = (HOME.solo || {}).voixAccord, oui = !!(a && (a.ok || a.maj)), maj = ageOf(HOME.el) >= RP_AGE, im = !!(((HOME.solo || {}).imgAccord || {}).ok);
   return `<div id="vxhome" class="row small" style="gap:6px;margin:6px 0">${vxIcon(!a ? '' : oui ? 'oui' : 'non')}<span>${!a ? 'Ma voix dans les replays : pas encore choisi' : oui ? 'Ma voix dans les replays : oui' : 'Ma voix dans les replays : non'}</span><span class="sp"></span>${oui ? '' : `<button class="mini b-cyan" data-vx="${maj ? 'voix' : 'ok'}">${maj ? 'Oui, garde ma voix' : 'Mes parents sont d\'accord'}</button>`}${a && !oui ? '' : '<button class="mini b-ghost" data-vx="no">Non, coupe ma voix</button>'}${maj ? `<span style="flex-basis:100%"></span>${im ? vxCam : ''}<span>${im ? 'Mon image dans les replays : oui' : 'Mon image dans les replays : non'}</span><span class="sp"></span><button class="mini ${im ? 'b-ghost' : 'b-cyan'}" data-vx="${im ? 'im0' : 'im1'}">${im ? 'Non, retire mon image' : 'Oui, montre mon image'}</button>` : ''}</div>`;
 }
 const vxCam = '<span class="vxi" title="Replay : image acceptée (16 ans et plus)" role="img" aria-label="Replay : image acceptée (16 ans et plus)"><svg viewBox="0 0 24 24" fill="none" stroke="#13804b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg></span>';
@@ -6771,7 +6778,7 @@ function vxState(c){ // réponse en direct de la visio d'abord, sinon celle de l
   return vxKind(PROFC.d[c] ? PROFC.d[c].vx : ((DASH.solo || {})[c] || {}).voixAccord);
 }
 function vxImgOk(c){ // image acceptée : 16 ans et plus sur la fiche, et oui de l'élève
-  if(!(+profcEl(c).age >= RP_AGE || +((DASH.eleves || {})[c] || {}).age >= RP_AGE)) return false;
+  if(!(ageOf(profcEl(c)) >= RP_AGE || ageOf((DASH.eleves || {})[c]) >= RP_AGE)) return false;
   const p = VIS.joined && visParts().find(x => x.ud.code === c); if(p) return p.ud.im === 1;
   const a = PROFC.d[c] ? PROFC.d[c].im : ((DASH.solo || {})[c] || {}).imgAccord; return !!(a && a.ok);
 }
@@ -6790,7 +6797,7 @@ setInterval(() => {
 }, 700);
 // fiche élève (prof)
 function voixAccordHTML(code, so){
-  const a = (so || {}).voixAccord, d = a && a.t ? fmtDay(dayKey(new Date(a.t))) : '', im = (so || {}).imgAccord, age = +(((DASH.eleves || {})[code] || profcEl(code)).age) || 0;
+  const a = (so || {}).voixAccord, d = a && a.t ? fmtDay(dayKey(new Date(a.t))) : '', im = (so || {}).imgAccord, age = ageOf((DASH.eleves || {})[code] || profcEl(code));
   const itxt = !age ? 'jamais (âge pas noté sur la fiche)' : age < RP_AGE ? 'jamais (moins de 16 ans)' : !im ? 'pas encore demandé, il n\'est pas filmé' : (im.ok ? 'a choisi d\'apparaître, le ' : 'a choisi de ne pas apparaître, le ') + fmtDay(dayKey(new Date(im.t)));
   const txt = !a ? 'pas encore demandé, sa voix est coupée' : a.prof ? `accord des parents noté par le prof, le ${d}` : a.soi ? `l'élève a dit oui (16 ans ou plus), le ${d}` : a.ok ? `l'élève a indiqué que ses parents sont d'accord, le ${d}` : a.maj ? `oui, le ${d} (a indiqué avoir 18 ans ou plus)` : `non, le ${d} : sa voix est coupée`;
   return `<div class="full small">${vxIcon(vxKind(a))} <b>Voix dans les replays</b> : ${esc(txt)} ${a && (a.ok || a.maj) ? '' : `<button class="mini b-ghost" data-vxset="${esc(code)}">Les parents m'ont dit oui</button>`}${a ? ` <button class="mini b-ghost" data-vxset="${esc(code)}" data-v="0">Redemander</button>` : ''}<br>${age >= RP_AGE && im && im.ok ? vxCam + ' ' : ''}<b>Image dans les replays</b> : ${esc(itxt)}${age >= RP_AGE && im && im.ok ? ` <button class="mini b-ghost" data-vxset="${esc(code)}" data-v="im0">Ne pas filmer</button>` : ''}</div>`;
@@ -9572,7 +9579,7 @@ INFO.profil = { t:'Mon profil de prof', l:['Ton profil est visible par tes élè
 INFO.mesprofs = { t:'Mes profs', l:['Touche la carte de ton prof pour voir sa présentation, ses liens et les sons qu\'il enseigne.'] };
 INFO.testc = { t:'Tester le cours, classe fermée', l:['Tout le Pilotage marche comme en vrai, mais tes élèves restent dans leur espace : ils ne voient rien et ne peuvent pas entrer.', '3 élèves fictifs (un par niveau) sont dans la classe, pour essayer les passages, les battles et le choix d\'un élève.', 'Ouvrir une fenêtre élève : tu entres toi-même comme un élève (micro, main levée, réactions, votes).', 'Rien n\'est compté : ni présence, ni crédit, ni devoir, ni jardin. Ce que tu changes dans la préparation du cours est gardé.', 'Ouvrir aux élèves : le test s\'arrête et le vrai cours s\'ouvre, au début.'] };
 INFO.live = { t:'Ouvrir, mettre en pause, terminer', l:['⚪ Quand tu te connectes, le cours est fermé : tes élèves restent dans leur espace (Tabata, devoirs…). Tu peux préparer tranquillement.', '🟢 Ouvrir le cours : les élèves connectés entrent tout seuls, les autres entrent dès qu\'ils ouvrent leur lien. Si tu lances un exercice alors que le cours est fermé, l\'appli te demande si tu veux ouvrir ou seulement tester.', '⏸ Pause : l\'exercice s\'arrête et les élèves voient « Petite pause ». ▶ Reprendre pour continuer.', '⏹ Terminer le cours : présences enregistrées, devoir envoyé, sons ajoutés au jardin, les élèves retournent dans leur espace.', 'Si tu recharges la page pendant un cours ouvert, il reste ouvert.'] };
-INFO.essais = { t:'Cours d\'essai et relances', l:['🎟 Lien d\'inscription à l\'essai (onglet École, classe marquée « Cours d\'essai ») : l\'élève remplit prénom, âge, langue, contact et, s\'il a moins de 16 ans, l\'accord et le contact d\'un parent.', 'Quand tu l\'acceptes, sa fiche est créée (type Essai) avec son lien perso : il entre dans le cours avec son identité, reçoit ses sons au jardin et garde son espace.', 'Les contacts sont rangés à part : seuls son prof référent et le responsable les voient.', 'Relances J+1, J+3, J+7 : 📋 copie le message prêt (FR ou EN selon l\'élève), envoie-le, puis ✓ Fait. Pour un mineur, le message est adressé au parent.', 'Dès que tu ajoutes un pack (+4, +1, ∞), l\'élève passe en Payant (converti) avec la date.', 'Inscrit absent : admis mais pas resté au moins la moitié du cours. Il a son propre message.', 'Cours gratuit du funnel : un seul lien fixe (Copier le lien fixe du funnel) pour tous les mails. Il envoie l\'élève dans la classe d\'essai prévue aujourd\'hui (dates de la classe, ou chaque semaine le jour de son horaire). S\'il n\'y en a pas aujourd\'hui, il voit la prochaine date.', 'Entrée automatique : dès que ton appli est ouverte (n\'importe quelle page prof), l\'élève qui a rempli le formulaire entre tout seul, avec sa fiche Essai et son lien perso. Même contact déjà venu ou cours complet : il reste dans la salle d\'attente avec une étiquette, tu décides.', 'Places par séance : vide = sans limite. Seuls les nouveaux de la séance comptent ; un élève déjà venu une autre semaine ne peut pas reprendre un cours gratuit (même e-mail ou téléphone).', 'Pour pré-remplir le formulaire depuis le mail : ajoute &prenom=…&email=… au lien.'] };
+INFO.essais = { t:'Cours d\'essai et relances', l:['🎟 Lien d\'inscription à l\'essai (onglet École, classe marquée « Cours d\'essai ») : l\'élève remplit prénom, date de naissance, langue, contact et, s\'il a moins de 16 ans, l\'accord et le contact d\'un parent.', 'Quand tu l\'acceptes, sa fiche est créée (type Essai) avec son lien perso : il entre dans le cours avec son identité, reçoit ses sons au jardin et garde son espace.', 'Les contacts sont rangés à part : seuls son prof référent et le responsable les voient.', 'Relances J+1, J+3, J+7 : 📋 copie le message prêt (FR ou EN selon l\'élève), envoie-le, puis ✓ Fait. Pour un mineur, le message est adressé au parent.', 'Dès que tu ajoutes un pack (+4, +1, ∞), l\'élève passe en Payant (converti) avec la date.', 'Inscrit absent : admis mais pas resté au moins la moitié du cours. Il a son propre message.', 'Cours gratuit du funnel : un seul lien fixe (Copier le lien fixe du funnel) pour tous les mails. Il envoie l\'élève dans la classe d\'essai prévue aujourd\'hui (dates de la classe, ou chaque semaine le jour de son horaire). S\'il n\'y en a pas aujourd\'hui, il voit la prochaine date.', 'Entrée automatique : dès que ton appli est ouverte (n\'importe quelle page prof), l\'élève qui a rempli le formulaire entre tout seul, avec sa fiche Essai et son lien perso. Même contact déjà venu ou cours complet : il reste dans la salle d\'attente avec une étiquette, tu décides.', 'Places par séance : vide = sans limite. Seuls les nouveaux de la séance comptent ; un élève déjà venu une autre semaine ne peut pas reprendre un cours gratuit (même e-mail ou téléphone).', 'Pour pré-remplir le formulaire depuis le mail : ajoute &prenom=…&email=… au lien.'] };
 INFO.messages = { t:'Modèles de messages', l:['Chaque prof peut réécrire ses messages en FR et en EN. Vide = texte par défaut.', 'Variables remplacées automatiquement : {prenom}, {niveau} (suggestion du ressenti), {classe} (classe conseillée), {prochain} (prochain cours à l\'heure de l\'élève), {lien} (son lien perso), {offre} (lien de l\'offre de la classe), {credits}, {jours} (jours sans travail seul), {prof}.'] };
 INFO.liveRs = { t:'Ressenti en direct', l:['À la fin de chaque module (Tabata, tuto, Workout, échauffement, freestyle), chaque élève répond : 😌 trop facile, 👌 ça va ou 🥵 trop dur pour moi. Les émojis s\'affichent sur ton aperçu.', 'La barre montre, pour le dernier module terminé, le pourcentage d\'élèves largués et de ceux pour qui c\'était trop facile. Pendant l\'exercice, les élèves peuvent aussi envoyer la réaction 🥵.', '⚠ Trop dur dès 35 % de « trop dur » ; trop facile dès 50 % de « trop facile ».', 'À la fin : le verdict du cours étape par étape et les élèves à regarder, avec leur niveau. En 1 clic : fixer leur niveau ou les changer de classe.', 'À la fin de chaque module (s\'il y est resté au moins 20 s), l\'élève doit répondre : trop facile, ok ou trop dur pour moi. Cette réponse compte plus que la réaction pendant l\'exercice.', 'Fiabilité : on compare ce que l\'élève dit avec ses devoirs validés ou à refaire. Pas de changement de classe automatique tant qu\'on ne sait pas si les élèves se jugent juste.'] };
 INFO.voeux = { t:'Vœux des élèves', l:['À la fin du cours, chaque élève peut choisir jusqu\'à 2 sons qu\'il aimerait apprendre au prochain cours, parmi les sons de TON jardin de prof (onglet 👤 Profil). Il peut aussi écrire une autre idée.', 'Tu vois le classement en direct. « ✅ majorité » = plus de la moitié des élèves qui ont voté.', 'À la fin du cours (ou avec 📌 Garder), le résultat est gardé dans la classe. Dans « Préparer le cours », un bouton ajoute une étape Tuto avec le ou les sons choisis.'] };
@@ -9707,9 +9714,96 @@ const IS_ESSAI_LINK = params.has('essai');
 const TYPE_C = { essai:['🎟 Essai', '#F5A623'], payant:['💳 Payant', '#6c7a89'] }; // couleurs ≠ N1 vert / N2 bleu / N3 rose
 const stuType = e => (e && e.type === 'essai') ? 'essai' : 'payant'; // pas de champ = payant (élèves d'avant la v2.36)
 const isEssai = e => stuType(e) === 'essai';
-const isMinor = e => !!e && +e.age > 0 && +e.age < 18;
+/* ---------- v3.89 : DATE DE NAISSANCE ----------
+   eleves/{code}/naiss = 'AAAA-MM-JJ' (ou 'AAAA-MM', ou 'AAAA' si on n'a que l'année) + naissPar ('eleve' | 'prof'). L'âge est toujours recalculé.
+   Date incomplète : on compte l'âge le plus bas possible, donc mineur tant qu'on n'est pas sûr.
+   Fiche d'avant (seulement « age ») : âge noté + années entières passées depuis la création de la fiche.
+   Un élève déjà inscrit ne peut pas écrire sur sa fiche : il donne sa date dans solo/{code}/naiss, et l'appli du prof la range sur la fiche.
+   Si elle contredit l'âge déjà noté, elle n'est pas prise en compte tant que le prof ne l'a pas gardée. */
+const naissParts = n => { const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(typeof n === 'string' ? n : ''); return m ? [+m[1], +m[2] || 0, +m[3] || 0] : null; };
+const moisJours = (y, m) => new Date(y, m, 0).getDate();
+// âge à la date t ; tot = au plus tôt (date incomplète : né le 1er jour possible), sinon au plus tard
+function ageNaiss(n, t, tot){
+  const p = naissParts(n); if(!p) return 0;
+  const m = p[1] || (tot ? 1 : 12), j = p[2] || (tot ? 1 : moisJours(p[0], m)), d = t ? new Date(t) : new Date();
+  return Math.max(0, d.getFullYear() - p[0] - ((d.getMonth() + 1) * 100 + d.getDate() < m * 100 + j ? 1 : 0));
+}
+function naissOk(n){ const p = naissParts(n); if(!p || p[1] > 12 || (p[2] && p[2] > moisJours(p[0], p[1]))) return false; const a = ageNaiss(n); return a >= 3 && a <= 99; }
+function ageOf(e){
+  if(!e) return 0; if(naissOk(e.naiss)) return ageNaiss(e.naiss);
+  const a = +e.age || 0; if(!(a > 0)) return 0;
+  const c = e.cree ? new Date(e.cree) : null; return a + (c ? ageNaiss(dayKey(c)) : 0);
+}
+function ageTxt(e){ const a = ageOf(e); if(!a) return ''; const b = naissOk(e.naiss) ? ageNaiss(e.naiss, 0, true) : a; return b > a ? a + ' ou ' + b + ' ans' : a + ' ans'; }
+const naissFr = n => { const p = naissParts(n); return p ? String(n).split('-').reverse().join('.') : ''; };
+// jour où l'élève est sûrement majeur
+function naissMajLe(n){ const p = naissParts(n); if(!p) return ''; const y = p[0] + 18; if(!p[1]) return '01.01.' + (y + 1); if(!p[2]) return naissFr(dayKey(new Date(y, p[1], 1))); return naissFr(dayKey(new Date(y, p[1] - 1, p[2]))); }
+// la date donnée par l'élève colle-t-elle avec l'âge déjà noté sur sa fiche ? (à un an près)
+const naissColle = (e, n) => naissOk(n) && (!(+(e || {}).age > 0) || Math.abs(ageNaiss(n, e.cree || 0) - e.age) <= 1);
+// trois listes jour / mois / année, plus simples qu'un calendrier sur téléphone
+function naissPick(id, n, lab, data){
+  const p = naissParts(n) || [0, 0, 0], y0 = new Date().getFullYear(), lg = I18N.lang === 'fr' ? 'fr-FR' : I18N.lang === 'ja' ? 'ja-JP' : 'en-GB';
+  const opt = (v, l, on) => `<option value="${v}"${on ? ' selected' : ''} data-noi18n>${esc(l)}</option>`, at = data ? ' ' + data : '';
+  return `<div class="fld nsp" role="group"${lab ? ` aria-label="${esc(T_(lab))}"` : ''}>${lab ? `<span>${esc(lab)}</span>` : ''}<div class="nspr">
+    <select id="${id}j" aria-label="${esc(T_('Jour'))}"${at}><option value="">Jour</option>${Array.from({ length:31 }, (_, i) => opt(i + 1, i + 1, p[2] === i + 1)).join('')}</select>
+    <select id="${id}m" aria-label="${esc(T_('Mois'))}"${at}><option value="">Mois</option>${Array.from({ length:12 }, (_, i) => opt(i + 1, new Date(2000, i, 1).toLocaleDateString(lg, { month:'long' }), p[1] === i + 1)).join('')}</select>
+    <select id="${id}a" aria-label="${esc(T_('Année'))}"${at}><option value="">Année</option>${Array.from({ length:96 }, (_, i) => opt(y0 - 3 - i, y0 - 3 - i, p[0] === y0 - 3 - i)).join('')}</select></div></div>`;
+}
+function naissRead(id){
+  const g = k => +(($('#' + id + k) || {}).value) || 0, y = g('a'), m = g('m'), j = g('j'), z = x => String(x).padStart(2, '0'); if(!y) return '';
+  const n = y + (m ? '-' + z(m) + (j ? '-' + z(j) : '') : ''); return naissOk(n) ? n : '';
+}
+function naissBind(id, f){ ['j', 'm', 'a'].forEach(k => { const x = $('#' + id + k); if(x) x.onchange = () => f(naissRead(id)); }); }
+// ---------- élève déjà inscrit : il donne sa date dans son espace ----------
+function naissMoi(){ const n = ((HOME.solo || {}).naiss || {}).d; if(HOME.el && !HOME.el.naiss && naissColle(HOME.el, n)) HOME.el = { ...HOME.el, naiss:n }; }
+function naissHomeHTML(){
+  const e = HOME.el || {}; if(Sync.mode !== 'firebase' || IS_PROF || VUE || SELF.on || e.moi || e.naiss || (HOME.solo || {}).naiss || Date.now() < LS.get('bbx-naiss-tard', 0)) return '';
+  return `<div class="card" id="nscard"><b>Ta date de naissance</b><div class="small">Ton prof en a besoin pour savoir si tu es majeur ou mineur. Les autres élèves ne la voient pas dans l'appli.</div>
+    ${naissPick('hn', '', '')}<div class="row" style="gap:6px;margin-top:8px"><button class="b-pink" data-nsh="ok">Enregistrer</button><button class="mini b-ghost" data-nsh="tard">Plus tard</button></div></div>`;
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-nsh]'); if(!b) return; const card = $('#nscard');
+  if(b.dataset.nsh === 'tard'){ LS.set('bbx-naiss-tard', Date.now() + 7 * 864e5); if(card) card.remove(); return; }
+  const d = naissRead('hn'); if(d.length !== 10){ toast('Choisis ta date de naissance (jour, mois, année)'); return; }
+  b.disabled = true;
+  try{ const v = { d, t:Sync.now() }; await Sync.db.ref('solo/' + CODE + '/naiss').set(v); HOME.solo = { ...(HOME.solo || {}), naiss:v }; naissMoi(); if(card) card.remove(); toast('Merci, c\'est noté. Si tu t\'es trompé, dis-le à ton prof.'); }
+  catch(e){ b.disabled = false; toast('Erreur : ' + (e.code || e.message)); }
+});
+// ---------- prof ----------
+const NAISS = { fait:{}, edit:{} }; // edit : date en cours de choix, gardée si la liste se redessine
+const naissDite = code => { const n = (((DASH.solo || {})[code] || {}).naiss || {}).d; return naissOk(n) ? n : ''; };
+const naissDoute = (code, e) => !!e && !e.naiss && !!naissDite(code) && !naissColle(e, naissDite(code));
+function naissRange(){ // date donnée par l'élève → sa fiche
+  if(!IS_PROF || VUE || Sync.mode !== 'firebase') return;
+  Object.entries(DASH.eleves || {}).forEach(([c, e]) => { const n = naissDite(c); if(!e || e.naiss || e.moi || !n || NAISS.fait[c] || !ownStu(e) || !naissColle(e, n)) return;
+    NAISS.fait[c] = 1; G('eleves/' + c).update({ naiss:n, naissPar:'eleve' }).catch(err => { console.warn('naissance', c, err && err.code); }); });
+}
+function naissTagHTML(code, e){
+  if(e.moi) return ''; if(naissDoute(code, e)) return ' <span class="ctag nsw">Date de naissance à vérifier</span>';
+  const a = ageOf(e); return a ? ` <span class="ctag${a < 18 ? ' nsm' : ''}">${esc(ageTxt(e))}${a < 18 ? ', mineur' : ''}</span>` : '';
+}
+function naissFicheHTML(code, e, so){
+  if(e.moi) return ''; const a = ageOf(e), own = ownStu(e), ed = NAISS.edit[code], ok = naissOk(e.naiss), dt = naissDoute(code, e) ? naissDite(code) : '';
+  const st = !a ? 'pas encore notée, on ne sait pas s\'il est majeur' : `<b>${esc(ageTxt(e))}, ${a >= 18 ? 'majeur' : 'mineur'}</b>${ok && a < 18 ? ' jusqu\'au ' + naissMajLe(e.naiss) : ''}${ok ? '' : ' (d\'après l\'âge donné à l\'inscription)'}`;
+  return `<div class="full small nsf"><div><b>Date de naissance</b> : ${ok ? naissFr(e.naiss) + ' · ' : a ? 'pas notée · ' : ''}${st}${ok && e.naissPar === 'eleve' ? ' <span class="muted">· donnée par l\'élève</span>' : ''}</div>
+    ${dt ? `<div class="hint">L'élève a indiqué le ${naissFr(dt)} (${ageNaiss(dt)} ans), mais sa fiche dit ${esc(ageTxt(e))}. ${own ? `<button class="mini b-cyan" data-nsp="garde" data-k="${esc(code)}">Garder cette date</button>` : ''}</div>` : ''}
+    ${own ? `<div class="row nse">${naissPick('ns', ed != null ? ed : e.naiss, '', `data-nsk="${esc(code)}"`)}<button class="mini b-pink" data-nsp="ok" data-k="${esc(code)}">Enregistrer</button>${e.naiss ? `<button class="mini b-ghost" data-nsp="del" data-k="${esc(code)}">Effacer</button>` : ''}</div><div class="muted">L'année seule suffit : il reste alors compté mineur jusqu'à la fin de l'année de ses 18 ans.</div>` : ''}</div>`;
+}
+document.addEventListener('change', ev => { const t = ev.target; if(!t.dataset || !t.dataset.nsk) return; const g = k => ($('#ns' + k) || {}).value || '', z = x => x.padStart(2, '0'); NAISS.edit[t.dataset.nsk] = g('a') ? g('a') + (g('m') ? '-' + z(g('m')) + (g('j') ? '-' + z(g('j')) : '') : '') : null; });
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-nsp]'); if(!b || !IS_PROF) return; const k = b.dataset.k, a = b.dataset.nsp, e = (DASH.eleves || {})[k]; if(!e || !ownStu(e)) return;
+  if(a === 'del' && !armed(b, 'Effacer ?')) return;
+  const n = a === 'del' ? null : a === 'garde' ? naissDite(k) : naissRead('ns');
+  if(a !== 'del' && !n){ toast('Choisis au moins une année, et une date qui existe'); return; }
+  if(a === 'ok' && !(+$('#nsm').value) && +$('#nsj').value){ toast('Choisis aussi le mois'); return; }
+  try{ NAISS.fait[k] = 1; await G('eleves/' + k).update({ naiss:n, naissPar:n ? (a === 'garde' ? 'eleve' : 'prof') : null });
+    if(a === 'del' && ((DASH.solo || {})[k] || {}).naiss) await G('solo/' + k + '/naiss').remove(); // sinon l'ancienne date reviendrait ; l'élève pourra la redonner
+    delete NAISS.edit[k]; if(a === 'del') delete NAISS.fait[k]; toast(n ? 'Date de naissance enregistrée' : 'Date de naissance effacée'); renderDashList(); }
+  catch(err){ toast('Erreur : ' + (err.code || err.message)); }
+});
+const isMinor = e => ageOf(e) > 0 && ageOf(e) < 18;
 const AGE_PARENT = 16; // v2.90 : comme le funnel, sous 16 ans c'est le parent qui inscrit (avec son contact)
-const isParentCase = e => !!e && +e.age > 0 && +e.age < AGE_PARENT;
+const isParentCase = e => ageOf(e) > 0 && ageOf(e) < AGE_PARENT;
 const typeTag = e => { const ty = stuType(e), t = TYPE_C[ty]; return ty === 'payant' ? '' : `<span class="tytag" style="--c:${t[1]}">${t[0]}</span>`; }; // « Payant » = cas normal : seul « Essai » est signalé
 const ESSAI_SOURCES = [['', '—'], ['funnel', 'Mail / site de l\'école'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['ami', 'Un·e ami·e'], ['ecole', 'École / autre cours'], ['event', 'Battle / événement'], ['site', 'Site internet'], ['autre', 'Autre']];
 const REL_ST = { a_relancer:['🔔 À relancer', '#F5A623'], relance:['📨 Relancé', '#29AADC'], converti:['✅ Converti', '#22B573'], pas_interesse:['🚫 Pas intéressé', '#9aa7b2'], absent:['💤 Inscrit absent', '#c0392b'] };
@@ -9739,8 +9833,8 @@ function essaiFormHTML(){
   const pv = k => String(params.get(k) || '').replace(/^(\{\{.*\}\}|%.*%)$/, '').slice(0, 80), src = params.get('src') || '';
   return `<div class="essaiform"><div class="hint">🎟 Cours d'essai gratuit : remplis ces infos pour entrer dans la classe.</div><div class="small">Déjà élève ? <a href="${baseURL()}">Connecte-toi avec ton e-mail</a></div><div class="hint" id="jessh" hidden></div>
     <label class="fld">Ton prénom<input id="jname" maxlength="30" value="${esc(S.name || pv('prenom'))}" placeholder="Ex. Léa"></label>
-    <div class="row" style="gap:8px"><label class="fld" style="flex:1">Ton âge<input id="jage" type="number" min="5" max="99" inputmode="numeric" placeholder="Ex. 16"></label>
-      <label class="fld" style="flex:1">Langue du cours<select id="jlang"><option value="fr"${lg === 'fr' ? ' selected' : ''}>Français</option><option value="en"${lg === 'en' ? ' selected' : ''}>English</option></select></label></div>
+    <div class="row" style="gap:8px">${naissPick('jn', '', 'Ta date de naissance')}</div>
+    <div class="row" style="gap:8px"><label class="fld" style="flex:1">Langue du cours<select id="jlang"><option value="fr"${lg === 'fr' ? ' selected' : ''}>Français</option><option value="en"${lg === 'en' ? ' selected' : ''}>English</option></select></label></div>
     <label class="fld">Ton e-mail (ou celui d'un parent)<input id="jcontact" type="email" inputmode="email" autocomplete="email" maxlength="80" value="${esc(pv('email') || (mailUser() ? mailUser().email : ''))}" placeholder="Ex. lea@mail.com"></label>
     <label class="fld">WhatsApp (facultatif)<input id="jtel" type="tel" inputmode="tel" maxlength="30" value="${esc(pv('tel'))}" placeholder="Ex. +41 79 123 45 67"></label>
     <label class="fld">Comment nous as-tu connus ? (facultatif)<select id="jsrc">${ESSAI_SOURCES.map(([v, l]) => `<option value="${v}"${v && v === src ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
@@ -9748,14 +9842,14 @@ function essaiFormHTML(){
       <label class="chk"><input type="checkbox" id="jparok"> Mes parents sont d'accord</label>
       <label class="fld">Contact d'un parent (e-mail ou téléphone)<input id="jparc" maxlength="80" placeholder="Ex. parent@mail.com"></label></div></div>`;
 }
-function essaiFormBind(){ const a = $('#jage'); if(a) a.oninput = () => { const v = +a.value; $('#jminor').hidden = !(v > 0 && v < AGE_PARENT); };
+function essaiFormBind(){ naissBind('jn', n => { const v = ageNaiss(n); $('#jminor').hidden = !(v > 0 && v < AGE_PARENT); });
   const h = $('#jessh'); if(h && Sync.mode === 'firebase') Sync.db.ref('classes/' + ROOM).once('value').then(s => { const n = essaiNext(s.val() || {}); if(n && n.today && $('#jessh')){ h.textContent = 'Cours gratuit aujourd\'hui à ' + essaiHeureTxt(n.t) + ' (heure de chez toi). Une fois inscrit, garde cette page ouverte : tu entres dans la classe tout seul.'; h.hidden = false; } }).catch(() => {}); }
 function essaiFormRead(){
-  const nom = ($('#jname').value || '').trim(), age = Math.round(+($('#jage').value || 0)), contact = mailNorm($('#jcontact').value), tel = (($('#jtel') || {}).value || '').trim(); // v3.26 : e-mail obligatoire (il sert ensuite à se connecter)
+  const nom = ($('#jname').value || '').trim(), naiss = naissRead('jn'), age = ageNaiss(naiss), contact = mailNorm($('#jcontact').value), tel = (($('#jtel') || {}).value || '').trim(); // v3.26 : e-mail obligatoire (il sert ensuite à se connecter)
   if(nom.length < 2){ toast('Écris ton prénom'); return null; }
-  if(!(age >= 5 && age <= 99)){ toast('Écris ton âge'); return null; }
+  if(!(naiss.length === 10 && age >= 5 && age <= 99)){ toast('Choisis ta date de naissance (jour, mois, année)'); return null; }
   if(!mailOk(contact)){ toast('Écris ton e-mail (ou celui d\'un parent)'); return null; }
-  const out = { essai:true, age, langue:$('#jlang').value === 'en' ? 'en' : 'fr', contact:contact.slice(0, 80), tel:tel ? tel.slice(0, 30) : null, source:($('#jsrc').value || '').slice(0, 20) || null, tz:String(myTZ() || '').slice(0, 40) || null };
+  const out = { essai:true, age, naiss, langue:$('#jlang').value === 'en' ? 'en' : 'fr', contact:contact.slice(0, 80), tel:tel ? tel.slice(0, 30) : null, source:($('#jsrc').value || '').slice(0, 20) || null, tz:String(myTZ() || '').slice(0, 40) || null };
   if(age < AGE_PARENT){ const ok = $('#jparok').checked, pc = ($('#jparc').value || '').trim(); if(!ok){ toast('Il faut l\'accord d\'un parent'); return null; } if(pc.length < 5){ toast('Écris le contact d\'un parent'); return null; } out.parentOk = true; out.parentContact = pc.slice(0, 80); }
   return { nom:nom.slice(0, 30), extra:out };
 }
@@ -9775,7 +9869,7 @@ async function essaiAdmitTo(c, u, a, o){
     const code = genCode(), me = myKey(), C = o.cls || ((await G('classes/' + c).once('value').catch(() => null)) || { val:() => ({}) }).val() || {};
     const prof = o.manuel ? me : (C.prof || me), profNom = prof === me ? profName() : (profsMap()[prof] || null);
     let nomE = String(a.nom || '').trim().slice(0, 27) || 'Élève'; { if(await nomPris(nomE)){ let i = 2; while(await nomPris(nomE + ' ' + i)) i++; nomE = nomE + ' ' + i; } } // v2.83 : nom unique
-    const fiche = p => clean({ nom:nomE, actif:true, cree:Date.now(), classes:{ [c]:true }, type:'essai', essaiLe:o.dk || dayKey(), niveau:'Essai', prof:p, profNom:p === me ? profName() : profNom, langue:a.langue || C.essaiLang || null, age:+a.age || null, tz:a.tz || null, relance:{ statut:'a_relancer' }, essaiAuto:o.manuel ? null : true });
+    const fiche = p => clean({ nom:nomE, actif:true, cree:Date.now(), classes:{ [c]:true }, type:'essai', essaiLe:o.dk || dayKey(), niveau:'Essai', prof:p, profNom:p === me ? profName() : profNom, langue:a.langue || C.essaiLang || null, age:+a.age || null, naiss:naissOk(a.naiss) ? a.naiss : null, naissPar:naissOk(a.naiss) ? 'eleve' : null, tz:a.tz || null, relance:{ statut:'a_relancer' }, essaiAuto:o.manuel ? null : true });
     try{ await G('eleves/' + code).set(fiche(prof)); }catch(err){ if(prof === me) throw err; await G('eleves/' + code).set(fiche(me)); } // v3.13 : un remplaçant ne crée une fiche qu'à son nom
     nomsMaj(null, nomE);
     await G('contacts/' + code).set(clean({ contact:a.contact || null, tel:a.tel ? String(a.tel).slice(0, 30) : null, parentContact:a.parentContact || null, parentOk:a.parentOk || null, source:a.source || null, t:Date.now() }));
@@ -9929,7 +10023,7 @@ function essaiRowHTML(code, e){
   return `<div class="essrow"><div class="row" style="gap:4px;flex-wrap:wrap">
       ${own ? `<select class="ctag" data-relst="${code}" title="Statut de la relance">${['a_relancer', 'relance', 'pas_interesse'].map(k => `<option value="${k}"${(rl.statut || 'a_relancer') === k ? ' selected' : ''}>${esc(REL_ST[k][0])}</option>`).join('')}</select>` : `<span class="ctag">${esc(REL_ST[s] ? REL_ST[s][0] : '')}</span>`}
       ${s === 'absent' ? `<span class="tytag" style="--c:#c0392b">💤 Inscrit absent</span>` : ''}
-      ${e.essaiLe ? `<span class="small muted">essai le ${fmtDay(e.essaiLe)}${e.age ? ' · ' + e.age + ' ans' : ''}${e.langue ? ' · ' + String(e.langue).toUpperCase() : ''}</span>` : ''}
+      ${e.essaiLe ? `<span class="small muted">essai le ${fmtDay(e.essaiLe)}${ageTxt(e) ? ' · ' + ageTxt(e) : ''}${e.langue ? ' · ' + String(e.langue).toUpperCase() : ''}</span>` : ''}
       ${sg && sg.to ? `<span class="small">💡 ${esc(sg.to)}</span>` : ''}</div>
     ${s !== 'absent' ? `<div class="row" style="gap:4px;flex-wrap:wrap">${REL_STEPS.map(([k, n, l]) => { const d = addDays(e.essaiLe || dayKey(), n), done = rl[k], late = !done && d <= dayKey();
       return `<span class="relstep${done ? ' done' : late ? ' due' : ''}"><b>${l}</b> ${fmtDay(d)} ${done ? '✓' : own ? `<button class="mini" data-relok="${k}" data-k="${code}" title="Relance faite">✓ Fait</button>` : ''}</span>`; }).join('')}</div>` : ''}
@@ -10290,8 +10384,8 @@ async function mailAccueil(m){
   return inscrForm(m); // v3.57 : mail inconnu → l'élève crée son espace lui-même
 }
 /* ---------- v3.57 : INSCRIPTION SEULE d'un nouvel élève (lien générique, mail vérifié par le lien reçu) ----------
-   Mail inconnu → formulaire (prénom + nom, âge, langue, accord parent sous 16 ans) → l'élève crée lui-même sa fiche :
-   eleves/{code} = { nom, actif:true, credits:0, inscritSeul:t, inscritPar:emailKey, age, langue, tz, parentOk, inscritCours, inscription:{ parentContact, tel } }
+   Mail inconnu → formulaire (prénom + nom, date de naissance, langue, accord parent sous 16 ans) → l'élève crée lui-même sa fiche :
+   eleves/{code} = { nom, actif:true, credits:0, inscritSeul:t, inscritPar:emailKey, age, naiss, naissPar, langue, tz, parentOk, inscritCours, inscription:{ parentContact, tel } }
    puis mails/ + mailDe/ (règles v65). Règles v67 : création seulement avec 0 crédit, sans classe ni prof. Pas de doublon :
    un mail qui a déjà un espace l'ouvre directement ; un parent peut inscrire un 2e enfant (nom différent).
    L'appli du responsable range ensuite le contact parent dans contacts/, rend le nom unique et liste les « nouveaux inscrits ». */
@@ -10302,8 +10396,8 @@ function inscrForm(m, dejaNoms){
     <div class="consigne" style="font-size:1rem">${dejaNoms ? 'Il aura son propre espace, ouvert avec le même mail.' : 'Aucun espace n\'est encore relié à ce mail. Crée ton espace élève en 30 secondes : ton prof te met ensuite dans ta classe.'}</div>
     <div class="essaiform" style="text-align:left">
       <label class="fld">Prénom et nom de l'élève<input id="inom" maxlength="30" autocomplete="name" placeholder="Ex. Léa Martin"></label>
-      <div class="row" style="gap:8px"><label class="fld" style="flex:1">Âge de l'élève<input id="iage" type="number" min="5" max="99" inputmode="numeric" placeholder="Ex. 16"></label>
-        <label class="fld" style="flex:1">Langue du cours<select id="ilang"><option value="fr"${lg === 'fr' ? ' selected' : ''}>Français</option><option value="en"${lg === 'en' ? ' selected' : ''}>English</option></select></label></div>
+      <div class="row" style="gap:8px">${naissPick('in', '', 'Date de naissance de l\'élève')}</div>
+      <div class="row" style="gap:8px"><label class="fld" style="flex:1">Langue du cours<select id="ilang"><option value="fr"${lg === 'fr' ? ' selected' : ''}>Français</option><option value="en"${lg === 'en' ? ' selected' : ''}>English</option></select></label></div>
       <label class="fld">WhatsApp (facultatif)<input id="itel" type="tel" inputmode="tel" maxlength="30" placeholder="Ex. +41 79 123 45 67"></label>
       <div id="iminor" hidden><div class="hint">Moins de 16 ans : un parent doit être d'accord.</div>
         <label class="chk"><input type="checkbox" id="iparok"> Je suis le parent, ou mes parents sont d'accord</label>
@@ -10314,18 +10408,18 @@ function inscrForm(m, dejaNoms){
     <div class="small" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="${baseURL()}?gratuit&email=${encodeURIComponent(m)}">Je veux d'abord le cours d'essai gratuit</a></div>`}
     <button class="mini b-ghost" id="mlout">Utiliser un autre e-mail</button>`);
   mailOutBind();
-  const a = $('#iage'); a.oninput = () => { const v = +a.value; $('#iminor').hidden = !(v > 0 && v < AGE_PARENT); if(!$('#iminor').hidden && !$('#iparc').value) $('#iparc').value = m; };
+  naissBind('in', n => { const v = ageNaiss(n); $('#iminor').hidden = !(v > 0 && v < AGE_PARENT); if(!$('#iminor').hidden && !$('#iparc').value) $('#iparc').value = m; });
   const bk = $('#iback'); if(bk) bk.onclick = () => mailAccueil(m);
   $('#igo').onclick = async () => {
-    const nom = ($('#inom').value || '').trim().replace(/\s+/g, ' '), age = Math.round(+($('#iage').value || 0)), tel = ($('#itel').value || '').trim();
+    const nom = ($('#inom').value || '').trim().replace(/\s+/g, ' '), naiss = naissRead('in'), age = ageNaiss(naiss), tel = ($('#itel').value || '').trim();
     if(nom.length < 2){ toast('Écris le prénom et le nom'); return; }
-    if(!(age >= 5 && age <= 99)){ toast('Écris l\'âge'); return; }
+    if(!(naiss.length === 10 && age >= 5 && age <= 99)){ toast('Choisis la date de naissance (jour, mois, année)'); return; }
     const minor = age < AGE_PARENT, pc = minor ? ($('#iparc').value || '').trim() : '';
     if(minor && !$('#iparok').checked){ toast('Il faut l\'accord d\'un parent'); return; }
     if(minor && pc.length < 5){ toast('Écris le contact d\'un parent'); return; }
     if((dejaNoms || []).some(n => nomKey(n) === nomKey(nom))){ toast('Cet élève a déjà un espace avec ce mail'); return; }
     const b = $('#igo'); b.disabled = true; b.textContent = 'Création…';
-    try{ const code = await inscrCreate(m, { nom, age, langue:$('#ilang').value === 'en' ? 'en' : 'fr', tel, parentContact:pc, minor }); mailGoHome(code); }
+    try{ const code = await inscrCreate(m, { nom, age, naiss, langue:$('#ilang').value === 'en' ? 'en' : 'fr', tel, parentContact:pc, minor }); mailGoHome(code); }
     catch(e){ b.disabled = false; b.textContent = 'Créer mon espace'; toast(e && e.code === 'PERMISSION_DENIED' || /permission/i.test((e && e.message) || '') ? 'L\'inscription n\'est pas encore ouverte. Écris à ton prof : il crée ton espace.' : mailErr(e)); }
   };
 }
@@ -10336,7 +10430,7 @@ async function inscrCreate(m, f){
   const deja = await mailCodes(m);
   for(const c of deja || []){ try{ const v = (await Sync.db.ref('eleves/' + c).once('value')).val(); if(v && !v.archive && nomKey(v.nom) === nomKey(f.nom)) return c; }catch(e){} }
   await Sync.db.ref('eleves/' + code).set(clean({ nom:f.nom.slice(0, 30), actif:true, cree:Date.now(), credits:0, inscritSeul:Date.now(), inscritPar:k,
-    age:f.age, langue:f.langue, tz:String(myTZ() || '').slice(0, 40) || null, parentOk:f.minor ? true : null, inscritCours:cours === 'solo' || cours === 'collectif' ? cours : null,
+    age:f.age, naiss:f.naiss, naissPar:'eleve', langue:f.langue, tz:String(myTZ() || '').slice(0, 40) || null, parentOk:f.minor ? true : null, inscritCours:cours === 'solo' || cours === 'collectif' ? cours : null,
     inscription:(f.parentContact || f.tel) ? clean({ parentContact:f.parentContact ? f.parentContact.slice(0, 80) : null, tel:f.tel ? f.tel.slice(0, 30) : null }) : null }));
   await mailLier(code, m);
   try{ localStorage.removeItem('bbx-inscr-cours'); }catch(e){}
@@ -10486,7 +10580,7 @@ async function rapSheet(code){
   const mail = src.find(mailOk) || connus[0] || '', tel = src.map(rapTel).find(Boolean) || '';
   const d = document.createElement('div'); d.className = 'sheet'; d.id = 'rapsheet';
   d.innerHTML = `<div class="card"><div class="row"><b class="f" style="font-size:1.15rem">Rappel pour <span data-noi18n>${esc(e.nom || '?')}</span></b><span class="sp"></span><button class="mini b-ghost" data-x>Fermer</button></div>
-    ${par ? '<div class="hint">Moins de 16 ans : le message s\'adresse au parent.</div>' : !+e.age ? '<div class="hint">Âge inconnu : si c\'est un enfant, écris plutôt au parent.</div>' : ''}
+    ${par ? '<div class="hint">Moins de 16 ans : le message s\'adresse au parent.</div>' : !ageOf(e) ? '<div class="hint">Âge inconnu : si c\'est un enfant, écris plutôt au parent.</div>' : ''}
     <div class="small" style="margin:6px 0">${mail || tel ? `Pour : <b data-noi18n>${esc([mail, tel && '+' + tel].filter(Boolean).join(' · '))}</b>${mail && !src.includes(mail) ? ' (son e-mail de connexion)' : ''}` : 'Pas de contact enregistré : choisis la personne dans WhatsApp ou copie le message.'}</div>
     <textarea data-noi18n rows="7" maxlength="1200" style="width:100%">${esc(essaiMsg('solo', code, e))}</textarea>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${mail ? '<button class="mini b-cyan" data-rv="mail">Ouvrir dans mes e-mails</button>' : ''}<button class="mini b-cyan" data-rv="wa">Ouvrir dans WhatsApp</button><button class="mini" data-rv="cp">Copier</button><span class="sp"></span><button class="b-pink" data-rv="ok">C'est envoyé</button></div>
@@ -10585,7 +10679,7 @@ const inscrCoursTxt = e => e.inscritCours === 'solo' ? 'cours individuel' : e.in
 function inscrTodoHTML(nv){
   if(!nv.length) return '';
   return `<div class="card"><b class="f" style="font-size:1.1rem">Nouveaux inscrits (${nv.length})</b><div class="small muted">Ils ont créé leur espace eux-mêmes avec leur e-mail. Mets-les dans une classe. Un achat fait sur Lyrebird avec ce mail est déjà compté (« cours payés ») ; sinon, ajoute leurs cours depuis leur fiche.</div>
-    <div class="pick">${nv.map(([c, e]) => `<span class="pchip"><button class="mini b-ghost" data-gostu="${esc(c)}" style="border:none;padding:0;background:none"><b>${esc(e.nom)}</b> <span class="small muted">${esc([fmtDay(dayKey(new Date(e.inscritSeul))), e.age ? e.age + ' ans' : '', inscrCoursTxt(e), e.achats && e.credits ? e.credits + ' cours payés' : ''].filter(Boolean).join(' · '))}</span></button> <button class="mini" data-inscvu="${esc(c)}" title="Le retirer de cette liste">C'est noté</button></span>`).join('')}</div></div>`;
+    <div class="pick">${nv.map(([c, e]) => `<span class="pchip"><button class="mini b-ghost" data-gostu="${esc(c)}" style="border:none;padding:0;background:none"><b>${esc(e.nom)}</b> <span class="small muted">${esc([fmtDay(dayKey(new Date(e.inscritSeul))), ageTxt(e), inscrCoursTxt(e), e.achats && e.credits ? e.credits + ' cours payés' : ''].filter(Boolean).join(' · '))}</span></button> <button class="mini" data-inscvu="${esc(c)}" title="Le retirer de cette liste">C'est noté</button></span>`).join('')}</div></div>`;
 }
 function inscrBtnHTML(){
   if(!isAdmin()) return ''; const n = inscrNouv().length;
@@ -12070,7 +12164,7 @@ async function dvSend(){
 async function dvSend0(){
   if(!DV.blob) return;
   // v2.91 : retours comptés (abonnement) : on relit la fiche pour avoir le dernier solde
-  try{ if(!(typeof SELF !== 'undefined' && SELF.db)){ const ev = (await Sync.db.ref('eleves/' + CODE).once('value')).val(); if(ev) HOME.el = ev; } }catch(e){}
+  try{ if(!(typeof SELF !== 'undefined' && SELF.db)){ const ev = (await Sync.db.ref('eleves/' + CODE).once('value')).val(); if(ev){ HOME.el = ev; naissMoi(); } } }catch(e){}
   const rs = rtStuState(); if(rs.lim && rs.total <= 0){ toast('Plus de retour disponible ce mois'); dvRender(); return; }
   const data = await blobToDataURL(DV.blob);
   if(data.length > 900000){ toast('Enregistrement trop long, fais plus court'); return; }
@@ -13247,7 +13341,7 @@ function statsCompute(per, scope){
   Object.entries(E).forEach(([c, e]) => { if(!e || !e.essaiLe || !inR(e.essaiLe) || !(scope === 'all' || e.prof === who)) return; ES.list.push(c);
     const venu = !!(S2[c] || {}).n || Object.keys((STATS.pres || {})[c] || {}).length > 0; if(venu) ES.venus++;
     if(e.convertiLe){ ES.conv++; ES.delais.push(Math.max(0, (e.convertiLe - new Date(e.essaiLe + 'T12:00:00').getTime()) / 864e5)); }
-    bump(ES.lang, String(e.langue || '?').toUpperCase()); bump(ES.age, !e.age ? '?' : e.age < 14 ? '- de 14' : e.age < 18 ? '14-17' : e.age <= 24 ? '18-24' : '25 +'); bump(ES.prof, e.prof || '-'); Object.keys(e.classes || {}).forEach(x => bump(ES.cls, x)); });
+    bump(ES.lang, String(e.langue || '?').toUpperCase()); { const ag = ageOf(e); bump(ES.age, !ag ? '?' : ag < 14 ? '- de 14' : ag < 18 ? '14-17' : ag <= 24 ? '18-24' : '25 +'); } bump(ES.prof, e.prof || '-'); Object.keys(e.classes || {}).forEach(x => bump(ES.cls, x)); });
   mine.forEach(c => { const e = E[c], st = S2[c] || {}, s2 = stuStatus(e);
     if(isEssai(e)){ if(essaiDue(c, e)) A.essRel.push(c); if(essaiState(c, e) === 'absent') A.essAbs.push(c); return; } // les essais ne sont ni des packs ni des absents
     if(s2 === 'on' && e.credits != null && e.credits <= 1) A.packBas.push(c);
@@ -13440,7 +13534,7 @@ function statsCSV(){
 }
 function statsGoStudent(code){
   const e = (DASH.eleves || {})[code]; if(!e) return;
-  DASH.filtre = '*'; DASH.f = { niv:'*', prof:'*', st:e.archive ? 'arch' : '*', per:'*', tri:'nom', type:'*', rel:'*' }; DASH.q = String(e.nom || '').toLowerCase(); DASH.det = code; dashSaveF();
+  DASH.filtre = '*'; DASH.f = { niv:'*', prof:'*', st:e.archive ? 'arch' : '*', per:'*', tri:'nom', type:'*', rel:'*', age:'*' }; DASH.q = String(e.nom || '').toLowerCase(); DASH.det = code; dashSaveF();
   const b = document.querySelector('.ptabs button[data-tab="eleves"]'); if(b) b.click();
   const q = $('#dq'); if(q) q.value = e.nom || ''; renderDashClasses(); renderDashList();
   setTimeout(() => { const r = document.querySelector('.ddet'); if(r) r.scrollIntoView({ behavior:'smooth', block:'center' }); }, 120);
