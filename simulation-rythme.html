@@ -82,7 +82,7 @@ if(DIRECT){
   document.title = 'Simulation · Calés ou pas, en direct'; document.querySelector('header ol').innerHTML = ['Autorise le micro. Le même micro sert aux 3 élèves : clique dans la fenêtre d\'un élève pour l\'entendre, lui.', 'Prof (à gauche) : lance le « Calage du son » quelques secondes. Au casque, approche-le du micro.', 'Passe au Workout, lance, et fais la phrase quand c\'est « À vous ».', 'Prof : « Calés ou pas, en direct » se remplit après chaque passage.', 'Essaie exprès : pile, en retard, en avance, un son oublié, silence.', 'Rien n\'est envoyé en ligne.'].map(t => '<li>' + t + '</li>').join('');
 }
 if(JEU){
-  document.title = 'Simulation · BBX Hero'; document.querySelector('header ol').innerHTML = ['Mets un casque et autorise le micro.', 'Élève (à droite) : « Jouer », fais le test de sons, puis joue la phrase.', 'Prof (à gauche) : le meilleur essai de chaque élève arrive sur ton écran.', 'Prof : « Étape suivante » referme le jeu chez l\'élève.', 'Rien n\'est envoyé en ligne.'].map(t => '<li>' + t + '</li>').join('');
+  document.title = 'Simulation · BBX Hero'; document.querySelector('header ol').innerHTML = ['Mets un casque et autorise le micro.', 'Élève (à droite) : « Jouer », fais le test de sons, puis joue la phrase.', 'Prof (à gauche) : tu vois la partie en direct, puis le meilleur essai de chaque élève.', 'Prof : « Étape suivante » referme le jeu chez l\'élève.', 'Rien n\'est envoyé en ligne.'].map(t => '<li>' + t + '</li>').join('');
 }
 const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(plan)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const room = 'SIMU' + Math.random().toString(36).slice(2, 6).toUpperCase();
