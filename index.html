@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.90"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.91"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -4497,7 +4497,7 @@ function switchToProf(){
       let live = false; const force = new URLSearchParams(location.search).has('go');
       if(HAS_SALLE && mine.includes(ROOM)){ try{ const lv = (await Sync.db.ref('salles/' + ROOM + '/live').once('value')).val(); live = !!(lv && lv.on); }catch(e){} }
       if(!(HAS_SALLE && mine.includes(ROOM) && (live || force))) return studentHome(el, mine);
-      if(!live){ // v3.90 : lien direct (&go=1) vers un cours déjà fini : l'élève va dans son espace, et entre tout seul au prochain cours
+      if(!live){ // v3.91 : lien direct (&go=1) vers un cours déjà fini : l'élève va dans son espace, et entre tout seul au prochain cours
         try{ await Sync.claimCode(CODE); if(coursFini((await Sync.ref('state').once('value')).val())) return studentHome(el, mine); }catch(e){}
       }
     }
@@ -8915,7 +8915,7 @@ function liveWrite(){
   if(PL.on){ r.set({ on:true, pause:PL.pause || null, t:Date.now() }).catch(() => {}); try{ r.onDisconnect().remove(); }catch(e){} if(!PL.hooked){ PL.hooked = true; addEventListener('pagehide', () => { try{ if(!PILOT.passive) r.remove(); }catch(e){} }); } }
   else { try{ r.onDisconnect().cancel(); }catch(e){} r.remove().catch(() => {}); }
 }
-// v3.90 : une coupure réseau du prof efface « live » (onDisconnect) : on le remet au retour, sauf après une longue absence (ordinateur en veille)
+// v3.91 : une coupure réseau du prof efface « live » (onDisconnect) : on le remet au retour, sauf après une longue absence (ordinateur en veille)
 const VEILLE = { vu:Date.now(), long:false };
 setInterval(() => { if(!IS_PROF) return; const n = Date.now(); if(n - VEILLE.vu > ABSENT_MS) VEILLE.long = true; if(Sync.connected) VEILLE.vu = n; }, 5000);
 function liveRetour(){
@@ -13093,7 +13093,7 @@ async function endCourse(){
 function reopenIfClosed(){ if(IS_PROF && S.state && S.state.closed){ S.state.closed = 0; } }
 // élève : quand le cours est fini, retour automatique à l'espace
 const FIN_MS = 90000, ABSENT_MS = 10 * 60000; // temps laissé pour donner son avis ; temps laissé au prof pour revenir au milieu d'un cours
-// v3.90 : cours fini alors qu'il n'est plus ouvert (salles/{classe}/live absent) : terminé par le prof, resté sur l'étape Fin, ou laissé en plan un autre jour
+// v3.91 : cours fini alors qu'il n'est plus ouvert (salles/{classe}/live absent) : terminé par le prof, resté sur l'étape Fin, ou laissé en plan un autre jour
 const coursFini = st => !!st && !!(st.closed || (st.step > 0 && (st.ty === 'fin' || !csFresh(st.courseStart))));
 const FERME = { on:false, live:null, t:0, rev:null }; // chez l'élève : depuis quand le cours n'est plus ouvert
 const visAvecProf = () => VIS.joined && visParts().some(p => !p.local && p.ud.r === 'p');
@@ -13108,7 +13108,7 @@ setInterval(() => {
     if((typing && age < FIN_MS) || ($('#lrsq') && age < 20000)) return; // la question de fin de module ne bloque plus le retour
     return goHomeFini(true);
   }
-  // v3.90 : le prof est parti sans « Terminer le cours » : l'élève ne reste pas bloqué sur la dernière étape
+  // v3.91 : le prof est parti sans « Terminer le cours » : l'élève ne reste pas bloqué sur la dernière étape
   const main = SG.main || st; if(FERME.rev !== main.rev){ FERME.rev = main.rev; FERME.t = Date.now(); } // le prof change quelque chose : on repart de zéro
   if(FERME.live !== false || !Sync.connected || visAvecProf()){ FERME.t = Date.now(); return; }
   if(!coursFini(main) && !csFresh(main.courseStart)) return; // cours pas encore commencé : l'élève attend le prof
