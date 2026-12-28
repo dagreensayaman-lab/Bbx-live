@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.92"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.94"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -492,7 +492,7 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 .rxfloat:has(.cfrxi){margin-left:-40px}.rxfloat .cfrxi{width:92px;height:92px;display:block}
 @media (max-width:560px){.actbar .cfrx{position:absolute;right:10px;bottom:calc(100% + 10px);width:52px;height:52px;box-shadow:0 3px 10px rgba(0,0,0,.25)}#cftray{bottom:calc(100% + 72px)}.cfcard{grid-template-columns:76px 1fr}.cfimg{width:76px;height:78px}.cfbt{grid-column:1/-1;flex-direction:row;justify-content:center}.cfgi{width:210px;height:210px}}
 @media (prefers-reduced-motion:reduce){.cfcard .cfimg,.cfcof,.cfrays,.cfgift{animation:none!important}}
-/* v3.92 : défi de classe et encouragements */
+/* v3.94 : défi de classe et encouragements */
 .dfc{display:flex;flex-direction:column;gap:9px;color:#17324a}#dfcard{display:flex;flex-direction:column;gap:12px}#dfcard:empty{display:none}.dftx{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between}.dfok{color:#0b7a4b}
 .dfbar{position:relative;height:28px;background:var(--soft);border-radius:16px;overflow:hidden}.dfbar i{position:absolute;left:0;top:0;bottom:0;background:#ffe27a;border-radius:16px;transition:width .6s}.dfbar b{position:relative;display:flex;height:100%;align-items:center;justify-content:center;font:900 .95rem 'Nunito',sans-serif;color:#17324a}
 .dfre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff6d6;border-radius:16px;padding:8px 12px}.dfre>span{display:flex;align-items:center;gap:4px;font-weight:800}.dfre img{width:46px;height:46px;display:block}.dfre em{font-style:normal}
@@ -834,7 +834,7 @@ Object.assign(I18N_DICT, {"Classement du défi":{"en":"Challenge ranking","ja":"
 // v3.66 : aide micro
 Object.assign(I18N_DICT, {"Touche la petite icône à gauche de l'adresse du site, puis « Autorisations ».": {"en": "Tap the small icon to the left of the site address, then “Permissions”.", "ja": "サイトのアドレス左の小さなアイコン、次に「権限」をタップ。"}, "Descends le volet du haut de l'écran, deux fois : si « Accès au micro » est éteint, allume-le.": {"en": "Swipe down twice from the top of the screen: if “Mic access” is off, turn it on.", "ja": "画面の上から2回スワイプし、「マイクのアクセス」がオフならオンにする。"}, "On n'entend rien": {"en": "We can't hear anything", "ja": "何も聞こえません"}, "L'enregistrement est complètement vide : le micro de l'appareil est sans doute coupé.": {"en": "The recording is completely empty: the device's mic is probably off.", "ja": "録音が完全に無音です。端末のマイクがオフになっているかも。"}, "Débranche ton casque, ou vérifie que son micro n'est pas coupé.": {"en": "Unplug your headset, or check that its mic isn't muted.", "ja": "ヘッドセットを抜くか、マイクがミュートになっていないか確認。"}, "Ferme cette fenêtre et recommence ton enregistrement.": {"en": "Close this window and record again.", "ja": "この画面を閉じて、もう一度録音してね。"}}); // v3.67
 Object.assign(I18N_DICT, {"Réessayer": {"en": "Try again", "ja": "もう一度試す"}, "Copier le lien": {"en": "Copy link", "ja": "リンクをコピー"}, "Que faire ?": {"en": "What can I do?", "ja": "どうすればいい？"}, "Le micro marche : tu peux recommencer": {"en": "The mic works: you can start again", "ja": "マイクが使えるよ：もう一度始めてね"}, "Pour ton prof :": {"en": "For your teacher:", "ja": "先生用の情報："}, "Ouvre ton lien dans le vrai navigateur": {"en": "Open your link in the real browser", "ja": "リンクを普通のブラウザで開いてね"}, "Tu es dans le navigateur d'une autre appli (WhatsApp, mail, Instagram…), et il bloque le micro.": {"en": "You are in another app's browser (WhatsApp, mail, Instagram…), and it blocks the mic.", "ja": "別のアプリ（WhatsApp、メール、Instagram など）の中のブラウザなので、マイクが使えません。"}, "Ce navigateur ne donne pas le micro": {"en": "This browser can't use the mic", "ja": "このブラウザではマイクが使えません"}, "Il est trop ancien ou ne sait pas enregistrer.": {"en": "It is too old or can't record.", "ja": "古すぎるか、録音に対応していません。"}, "Le micro est bloqué": {"en": "The mic is blocked", "ja": "マイクがブロックされています"}, "Le téléphone ou le navigateur a gardé la réponse « Non » pour cette page. Il faut la changer une fois.": {"en": "The phone or browser remembered “No” for this page. You need to change it once.", "ja": "このページへの「許可しない」が保存されています。一度だけ変更してください。"}, "Le micro est bloqué dans les réglages": {"en": "The mic is blocked in the settings", "ja": "設定でマイクがブロックされています"}, "Ton navigateur n'a pas le droit d'utiliser le micro de l'appareil.": {"en": "Your browser is not allowed to use the device's mic.", "ja": "ブラウザに端末のマイクを使う許可がありません。"}, "Il faut autoriser le micro": {"en": "You need to allow the mic", "ja": "マイクを許可してね"}, "La question s'est fermée sans réponse. Touche « Réessayer », puis « Autoriser ».": {"en": "The question closed without an answer. Tap “Try again”, then “Allow”.", "ja": "確認画面が答えないまま閉じました。「もう一度試す」、次に「許可」をタップしてね。"}, "Le micro est déjà pris": {"en": "The mic is already in use", "ja": "マイクは使用中です"}, "Une autre appli utilise le micro en ce moment.": {"en": "Another app is using the mic right now.", "ja": "今、別のアプリがマイクを使っています。"}, "Aucun micro trouvé": {"en": "No mic found", "ja": "マイクが見つかりません"}, "L'appareil ne voit pas de micro.": {"en": "The device can't see a mic.", "ja": "端末がマイクを認識していません。"}, "Le micro n'a pas démarré": {"en": "The mic didn't start", "ja": "マイクを開始できませんでした"}, "L'appareil a répondu une erreur inattendue.": {"en": "The device returned an unexpected error.", "ja": "端末で予期しないエラーが起きました。"}, "Touche « Copier le lien » ci-dessous.": {"en": "Tap “Copy link” below.", "ja": "下の「リンクをコピー」をタップ。"}, "Ouvre Safari et colle le lien dans la barre d'adresse.": {"en": "Open Safari and paste the link in the address bar.", "ja": "Safari を開き、アドレスバーにリンクを貼り付け。"}, "Ouvre Chrome et colle le lien dans la barre d'adresse.": {"en": "Open Chrome and paste the link in the address bar.", "ja": "Chrome を開き、アドレスバーにリンクを貼り付け。"}, "Quand la question s'affiche, touche « Autoriser ».": {"en": "When the question appears, tap “Allow”.", "ja": "確認が出たら「許可」をタップ。"}, "Mets à jour ton iPhone ou ton iPad (Réglages, Général, Mise à jour logicielle).": {"en": "Update your iPhone or iPad (Settings, General, Software Update).", "ja": "iPhone / iPad をアップデート（設定、一般、ソフトウェアアップデート）。"}, "Mets Chrome à jour, ou installe-le.": {"en": "Update Chrome, or install it.", "ja": "Chrome を更新するか、インストール。"}, "Rouvre ton lien.": {"en": "Open your link again.", "ja": "リンクをもう一度開く。"}, "Termine les appels en cours (téléphone, WhatsApp, visio) et ferme les applis qui enregistrent.": {"en": "End any calls (phone, WhatsApp, video) and close apps that record.", "ja": "通話（電話、WhatsApp、ビデオ）を終え、録音中のアプリを閉じる。"}, "Touche « Réessayer ».": {"en": "Tap “Try again”.", "ja": "「もう一度試す」をタップ。"}, "Si ça ne change rien, redémarre l'appareil.": {"en": "If that doesn't help, restart the device.", "ja": "直らなければ端末を再起動。"}, "Débranche puis rebranche ton casque ou ton micro.": {"en": "Unplug your headset or mic, then plug it back in.", "ja": "ヘッドセットやマイクを抜いて、もう一度つなぐ。"}, "Ferme cette page, rouvre ton lien et réessaie.": {"en": "Close this page, open your link again and retry.", "ja": "このページを閉じ、リンクを開き直して試す。"}, "Si ça ne change rien, envoie une capture de cette fenêtre à ton prof.": {"en": "If that doesn't help, send your teacher a screenshot of this window.", "ja": "直らなければ、この画面のスクリーンショットを先生に送ってね。"}, "Ouvre les Réglages de l'iPhone, puis Apps, et choisis ton navigateur (Chrome…).": {"en": "Open iPhone Settings, then Apps, and pick your browser (Chrome…).", "ja": "iPhone の設定、アプリを開き、ブラウザ（Chrome など）を選ぶ。"}, "Active « Micro ».": {"en": "Turn on “Microphone”.", "ja": "「マイク」をオンにする。"}, "Reviens ici et touche « Réessayer ».": {"en": "Come back here and tap “Try again”.", "ja": "ここに戻って「もう一度試す」をタップ。"}, "Ouvre les Réglages de l'iPhone, puis Apps, Safari, Micro : choisis « Demander » ou « Autoriser ».": {"en": "Open iPhone Settings, then Apps, Safari, Microphone: choose “Ask” or “Allow”.", "ja": "iPhone の設定、アプリ、Safari、マイクを開き、「確認」か「許可」を選ぶ。"}, "Reviens ici et recharge la page.": {"en": "Come back here and reload the page.", "ja": "ここに戻ってページを再読み込み。"}, "Touche la petite icône à gauche de l'adresse, en haut, puis « Autorisations ».": {"en": "Tap the small icon to the left of the address, at the top, then “Permissions”.", "ja": "上のアドレス左の小さなアイコン、次に「権限」をタップ。"}, "Mets « Micro » sur « Autoriser », puis touche « Réessayer ».": {"en": "Set “Microphone” to “Allow”, then tap “Try again”.", "ja": "「マイク」を「許可」にして、「もう一度試す」をタップ。"}, "Ouvre les Réglages du téléphone, puis Applications, ton navigateur (Chrome ou Samsung Internet), Autorisations, Micro : choisis « Autoriser ».": {"en": "Open the phone Settings, then Apps, your browser (Chrome or Samsung Internet), Permissions, Microphone: choose “Allow”.", "ja": "スマホの設定、アプリ、ブラウザ（Chrome か Samsung Internet）、権限、マイクを開き、「許可」を選ぶ。"}, "Toujours bloqué ? Ouvre les Réglages du téléphone, puis Applications, ton navigateur (Chrome ou Samsung Internet), Autorisations, Micro : choisis « Autoriser ».": {"en": "Still blocked? Open the phone Settings, then Apps, your browser (Chrome or Samsung Internet), Permissions, Microphone: choose “Allow”.", "ja": "まだ使えない？スマホの設定、アプリ、ブラウザ（Chrome か Samsung Internet）、権限、マイクを開き、「許可」を選ぶ。"}, "Ouvre les réglages de confidentialité de l'ordinateur, puis Microphone, et autorise ton navigateur.": {"en": "Open the computer's privacy settings, then Microphone, and allow your browser.", "ja": "パソコンのプライバシー設定、マイクを開き、ブラウザを許可。"}, "Clique sur la petite icône à gauche de l'adresse, en haut.": {"en": "Click the small icon to the left of the address, at the top.", "ja": "上のアドレス左の小さなアイコンをクリック。"}, "Mets « Micro » sur « Autoriser », puis clique sur « Réessayer ».": {"en": "Set “Microphone” to “Allow”, then click “Try again”.", "ja": "「マイク」を「許可」にして、「もう一度試す」をクリック。"}});
-// v3.92 : défi de classe
+// v3.94 : défi de classe
 Object.assign(I18N_DICT, {"Défi de la classe":{"en":"Class challenge","ja":"クラスチャレンジ"},"Défi réussi, bravo la classe !":{"en":"Challenge complete, well done everyone!","ja":"チャレンジ達成！みんなよくがんばったね！"},"Encore {0} min tous ensemble, et chacun gagne un coffre.":{"en":"{0} more min all together, and everyone wins a chest.","ja":"みんなであと{0}分で、全員が宝箱をもらえるよ。"},"Ta part : {0} min cette semaine.":{"en":"Your share: {0} min this week.","ja":"今週のきみの分：{0}分"},"Encore {0} min pour participer.":{"en":"{0} more min to take part.","ja":"あと{0}分で参加できるよ。"},"Entraîne-toi {0} min pour participer.":{"en":"Practise {0} min to take part.","ja":"{0}分練習すると参加できるよ。"},"Ton coffre du défi est prêt !":{"en":"Your challenge chest is ready!","ja":"チャレンジの宝箱の準備ができたよ！"},"Ton coffre du défi de la semaine dernière t'attend !":{"en":"Last week's challenge chest is waiting for you!","ja":"先週のチャレンジの宝箱が待ってるよ！"},"Tu as reçu":{"en":"You received","ja":"もらった応援"},"Encourage un camarade :":{"en":"Cheer on a classmate:","ja":"クラスメイトを応援しよう："},"touche son perso.":{"en":"tap their character.","ja":"キャラをタップ。"},"Défi de la classe réussi !":{"en":"Class challenge complete!","ja":"クラスチャレンジ達成！"},"+{0} min pour le défi de ta classe":{"en":"+{0} min for your class challenge","ja":"クラスチャレンジに+{0}分"},"Tu lui as déjà envoyé une bulle aujourd'hui":{"en":"You already sent them a bubble today","ja":"今日はもう送ったよ"},"{0} bulles par jour : reviens demain !":{"en":"{0} bubbles a day: come back tomorrow!","ja":"1日{0}個まで。また明日！"},"Encourager":{"en":"Cheer on","ja":"応援する："},"Choisis une bulle. Une par camarade et par jour.":{"en":"Pick a bubble. One per classmate per day.","ja":"ふきだしを選んでね。1人に1日1個まで。"},"Bulle envoyée !":{"en":"Bubble sent!","ja":"送ったよ！"},"Bulle pas envoyée":{"en":"Bubble not sent","ja":"送れなかったよ"},"Coffre du défi":{"en":"Challenge chest","ja":"チャレンジの宝箱"},"Objectif de la semaine":{"en":"Weekly goal","ja":"今週の目標"},"Bulles entre élèves":{"en":"Bubbles between students","ja":"生徒どうしのふきだし"},"Une jauge commune : tous s'entraînent, et chacun gagne un coffre.":{"en":"A shared gauge: everyone practises, and everyone wins a chest.","ja":"みんなで1つのゲージ。全員で練習して、全員が宝箱をもらえます。"},"Le défi ne marche pas encore : il faut coller les règles Firebase v69.":{"en":"The challenge does not work yet: the Firebase rules v69 must be pasted.","ja":"チャレンジはまだ動きません。Firebaseルールv69を貼り付けてください。"},"Personne n'a encore participé cette semaine.":{"en":"Nobody has taken part yet this week.","ja":"今週はまだ誰も参加していません。"},"{0} bulles envoyées cette semaine":{"en":"{0} bubbles sent this week","ja":"今週送られたふきだし：{0}個"},"1 bulle envoyée cette semaine":{"en":"1 bubble sent this week","ja":"今週送られたふきだし：1個"},"Défi allumé pour cette classe":{"en":"Challenge switched on for this class","ja":"このクラスのチャレンジをオンにしました"},"Défi arrêté pour cette classe":{"en":"Challenge switched off for this class","ja":"このクラスのチャレンジをオフにしました"},"C'est enregistré":{"en":"Saved","ja":"保存しました"},"Toute la classe remplit la même jauge, du lundi au dimanche, en s'entraînant entre les cours.":{"en":"The whole class fills the same gauge, Monday to Sunday, by practising between lessons.","ja":"月曜から日曜まで、レッスンの間の練習でクラス全員が同じゲージをためます。"},"On compte 30 minutes par jour au plus pour chacun : mieux vaut un peu tous les jours.":{"en":"Up to 30 minutes a day count for each person: a little every day is better.","ja":"1人1日30分まで数えます。毎日少しずつがいちばん。"},"Jauge pleine : chaque élève qui a fait au moins 10 minutes gagne un coffre.":{"en":"Full gauge: every student who did at least 10 minutes wins a chest.","ja":"ゲージがいっぱいになると、10分以上練習した全員が宝箱をもらえます。"},"Touche le perso d'un camarade pour lui envoyer une bulle : 5 par jour, une par camarade.":{"en":"Tap a classmate's character to send a bubble: 5 a day, one per classmate.","ja":"クラスメイトのキャラをタップしてふきだしを送ろう。1日5個、1人1個まで。"},"Les autres voient ton prénom et ton perso. Tes minutes s'affichent seulement chez toi et chez ton prof.":{"en":"Others see your first name and your character. Your minutes are shown only to you and your teacher.","ja":"ほかの人には名前とキャラが見えます。練習時間が表示されるのは自分と先生だけです。"},"Les minutes comptées sont celles du travail seul (Tabata, exercices refaits, fiches des sons), pas le cours.":{"en":"Minutes counted are solo practice (Tabata, replayed exercises, sound sheets), not the lesson.","ja":"数えるのは自主練習（タバタ、復習、音のカード）で、レッスンは含みません。"},"L'objectif conseillé est de 30 minutes par élève. Tu peux le changer quand tu veux.":{"en":"The suggested goal is 30 minutes per student. You can change it any time.","ja":"目標の目安は生徒1人30分。いつでも変えられます。"},"L'appli ne montre jamais aux élèves qui n'a rien fait. Les minutes de chacun s'affichent seulement chez toi.":{"en":"The app never shows students who did nothing. Each person's minutes are shown only to you.","ja":"やっていない人が生徒に見えることはありません。各自の時間が見えるのは先生だけです。"},"Pas de texte libre : seulement des bulles toutes prêtes. Tu peux les couper avec « Bulles entre élèves ».":{"en":"No free text: only ready-made bubbles. You can switch them off with “Bubbles between students”.","ja":"自由な文章は送れません。用意されたふきだしだけです。「生徒どうしのふきだし」でオフにできます。"}});
 // v3.76 : coffre cadeau de la semaine
 Object.assign(I18N_DICT, {"Micro coupé, il se rouvre":{"en":"Mic dropped, reopening","ja":"マイクが切れました。再接続中"},"Micro coupé, je le rouvre…":{"en":"Mic dropped, reopening it…","ja":"マイクが切れました。再接続しています…"},"On t'entend, mais pas encore sur la phrase : écoute bien le clic.":{"en":"We can hear you, but not on the phrase yet: listen closely to the click.","ja":"音は聞こえていますが、まだフレーズに合っていません。クリックをよく聞いてね。"},"{0} sons entendus, mais pas sur la phrase.":{"en":"{0} sounds heard, but not on the phrase.","ja":"{0}個の音が聞こえましたが、フレーズに合っていません。"}});
@@ -852,6 +852,8 @@ Object.assign(I18N_DICT, {
   'Cet audio a été effacé':{ en:'This audio has been deleted', ja:'この音声は削除されました' }, 'Aucun audio à télécharger':{ en:'No audio to download', ja:'ダウンロードできる音声がありません' }, 'Téléchargement impossible, réessaie':{ en:'Download failed, try again', ja:'ダウンロードできませんでした。もう一度試してね' } });
 Object.assign(I18N_DICT, {"Écoute le kick de ton prof et ton clic aigu. Touche jusqu'à ce que les deux tombent ensemble.": {"en": "Listen to your teacher's kick and your high click. Tap until both land together.", "ja": "先生のキックと自分の高いクリックを聞いて、ぴったり重なるまでボタンを押してね。"}, "En attente": {"en": "Waiting", "ja": "待機中"}, "Le kick arrive avant mon clic": {"en": "The kick comes before my click", "ja": "キックがクリックより早い"}, "Le kick arrive après mon clic": {"en": "The kick comes after my click", "ja": "キックがクリックより遅い"}, "J'écoute le kick de ton prof…": {"en": "Listening for your teacher's kick…", "ja": "先生のキックを聞いているよ…"}, "Ne touche à rien, ton clic se règle tout seul.": {"en": "Don't touch anything, your click adjusts by itself.", "ja": "何も押さなくてOK。クリックは自動で合うよ。"}, "Tape 4 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.": {"en": "Tap 4 times, right when you hear the teacher's kick on the 1. It adjusts by itself.", "ja": "1拍目の先生のキックが聞こえた瞬間に4回タップしてね。調整は自動だよ。"}, "Ça ne tombe pas ensemble ?": {"en": "Not landing together?", "ja": "ぴったり重ならない？"}, "Ton prof sait que tu es prêt. Tu n'as plus rien à faire.": {"en": "Your teacher knows you're ready. Nothing else to do.", "ja": "準備OKだと先生に伝わったよ。もう何もしなくて大丈夫。"}, "C'est bon, tu peux arrêter de taper.": {"en": "Done, you can stop tapping.", "ja": "OK！もうタップしなくていいよ。"}, "Regarde juste en dessous.": {"en": "Look just below.", "ja": "すぐ下を見てね。"}, "Ton clic se calera sur sa voix.": {"en": "Your click will match their voice.", "ja": "クリックが先生の声に合うよ。"}, ". Ton clic se calera sur sa voix.": {"en": ". Your click will match their voice.", "ja": "。クリックが先生の声に合うよ。"}, "(le clic aigu), sans parler.": {"en": "(the high click), without talking.", "ja": "（高いクリック）。話さないでね。"}, ", sans parler.": {"en": ", without talking.", "ja": "。話さないでね。"}, "Le prof fait un kick seulement sur le 1 (clic aigu). Dans la visio de l'appli, chaque élève se cale tout seul sur ce kick. Sans la visio, il tape sur TAP à chaque kick.": {"en": "The teacher does a kick only on the 1 (high click). In the app's video call, each student syncs automatically to that kick. Without the video call, they tap TAP on every kick.", "ja": "先生は1拍目（高いクリック）だけキックを打ちます。アプリのビデオ通話では、生徒は自動でそのキックに合います。ビデオ通話なしの場合は、キックのたびにTAPを押します。"}, "Fais ton kick seulement sur le 1, sans parler, pendant 4 mesures. Dans la visio de l'appli, chaque élève se cale tout seul et passe à « Prêt ».": {"en": "Do your kick only on the 1, without talking, for 4 bars. In the app's video call, each student syncs automatically and turns to “Ready”.", "ja": "話さずに、1拍目だけキックを4小節続けてください。アプリのビデオ通話では、生徒は自動で合い、「準備OK」になります。"}, "Si l'élève n'est pas dans la visio, ou si ton kick n'est pas reconnu, un gros bouton TAP apparaît chez lui : il tape 4 fois sur ton kick.": {"en": "If the student isn't in the video call, or your kick isn't recognised, a big TAP button appears for them: they tap 4 times on your kick.", "ja": "生徒がビデオ通話にいない場合や、キックが認識されない場合は、大きなTAPボタンが表示されます。キックに合わせて4回タップします。"}, "« Bien calé » : le kick tombe toujours au même endroit. « Pas encore calé » : ses taps sont irréguliers, il doit retaper.": {"en": "“Well synced”: the kick always lands in the same place. “Not synced yet”: their taps are irregular, they need to tap again.", "ja": "「ぴったり合っている」：キックがいつも同じ位置に来ています。「まだ合っていない」：タップが不規則なので、もう一度タップが必要です。"}});
 Object.assign(I18N_DICT, {"Langue de l'élève": {"en": "Student's language", "ja": "生徒の言語"}, "Langue enregistrée": {"en": "Language saved", "ja": "言語を保存しました"}, "Voir en français": {"en": "See in French", "ja": "フランス語で見る"}, "Le message est écrit en français.": {"en": "The message is written in French.", "ja": "メッセージはフランス語です。"}, "Le message est écrit en anglais.": {"en": "The message is written in English.", "ja": "メッセージは英語です。"}, "Le message est écrit en japonais.": {"en": "The message is written in Japanese.", "ja": "メッセージは日本語です。"}, "Message copié en français : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in French: paste it into WhatsApp or your email", "ja": "フランス語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en anglais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in English: paste it into WhatsApp or your email", "ja": "英語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en japonais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in Japanese: paste it into WhatsApp or your email", "ja": "日本語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Choisie par l'élève": {"en": "Chosen by the student", "ja": "生徒が選択"}, "Choisie par le prof": {"en": "Chosen by the teacher", "ja": "先生が選択"}, "Donnée à l'inscription": {"en": "Given at sign-up", "ja": "登録時に入力"}, "Langue de son appareil, il n'a pas encore choisi": {"en": "Their device's language, not chosen yet", "ja": "端末の言語（まだ選択していません）"}, "Langue de sa classe d'essai": {"en": "Language of their trial class", "ja": "体験クラスの言語"}, "Pas encore connue : français par défaut": {"en": "Not known yet: French by default", "ja": "まだ不明：初期設定はフランス語"}}); // v3.88
+// v3.93 : inscription au cours gratuit n'importe quel jour
+Object.assign(I18N_DICT, {"Cours de beatbox gratuit": {"en": "Free beatbox lesson", "ja": "無料ビートボックスレッスン"}, "Prochain cours gratuit :": {"en": "Next free lesson:", "ja": "次の無料レッスン："}, "(heure de chez toi)": {"en": "(your local time)", "ja": "（あなたの地域の時間）"}, "Inscris-toi maintenant avec ton e-mail : tu as ton espace tout de suite pour commencer à jouer, et tu entres tout seul dans le cours le jour venu. Un parent peut mettre son e-mail pour son enfant.": {"en": "Sign up now with your email: you get your space right away so you can start playing, and you go into the lesson automatically on the day. A parent can use their own email for their child.", "ja": "今すぐメールアドレスで登録しよう。自分のスペースがすぐ使えて練習を始められるよ。当日は自動でレッスンに入れるよ。保護者のメールアドレスでも大丈夫。"}, "Déjà élève ? Connecte-toi": {"en": "Already a student? Log in", "ja": "もう生徒の人はログイン"}, "Le cours commence et tu n'as toujours rien reçu ? Rouvre le lien du cours gratuit dans l'heure qui précède le cours : tu peux entrer sans attendre le mail.": {"en": "Lesson about to start and still no email? Open the free lesson link again within the hour before the lesson: you can get in without waiting for the email.", "ja": "レッスン直前なのにメールが届かない？開始前の1時間以内に無料レッスンのリンクをもう一度開くと、メールを待たずに入れるよ。"}, "Crée ton espace en 30 secondes : tu peux jouer tout de suite, et tu entres tout seul dans le cours gratuit le jour venu.": {"en": "Create your space in 30 seconds: you can play right away, and you go into the free lesson automatically on the day.", "ja": "30秒で自分のスペースを作ろう。すぐに練習できて、当日は自動で無料レッスンに入れるよ。"}, "Tu es inscrit au cours gratuit": {"en": "You're signed up for the free lesson", "ja": "無料レッスンに登録済みだよ"}, "Ton cours :": {"en": "Your lesson:", "ja": "きみのレッスン："}, "Ce jour-là, ouvre ton espace quelques minutes avant : tu entres tout seul dès que le prof ouvre le cours. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "On that day, open your space a few minutes early: you go in automatically as soon as the teacher opens the lesson. Until then, practise with today's Tabata.", "ja": "当日は数分前に自分のスペースを開いてね。先生がレッスンを開くと自動で入れるよ。それまでは今日のタバタで練習しよう。"}, "La prochaine date arrive bientôt : elle s'affichera ici. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "The next date is coming soon: it will show here. Until then, practise with today's Tabata.", "ja": "次の日程はもうすぐここに表示されるよ。それまでは今日のタバタで練習しよう。"}, "Le cours est ouvert : tu entres dans un instant, garde cette page ouverte.": {"en": "The lesson is open: you'll be in shortly, keep this page open.", "ja": "レッスンが始まったよ。もうすぐ入れるから、このページを開いたままにしてね。"}, "Tu as déjà eu un cours gratuit avec cet e-mail. Le prof a ta demande : il peut quand même te faire entrer.": {"en": "You've already had a free lesson with this email. The teacher has your request and can still let you in.", "ja": "このメールアドレスでは無料レッスンを受講済みだよ。先生にリクエストは届いているので、入れてもらえることもあるよ。"}, "Ce cours gratuit est complet. Ta place reste valable pour le prochain : reviens dans ton espace ce jour-là.": {"en": "This free lesson is full. You can still join the next one: come back to your space that day.", "ja": "この無料レッスンは満員だよ。次回は参加できるので、その日に自分のスペースを開いてね。"}, "L'entrée du cours est fermée pour le moment. Écris à ton prof.": {"en": "Entry to the lesson is closed right now. Message your teacher.", "ja": "今はレッスンに入れないよ。先生に連絡してね。"}, "Tu as déjà un espace avec cet e-mail. Connecte-toi avec ton e-mail : tu entres dans le cours depuis ton espace. Le prof peut aussi te faire entrer.": {"en": "You already have a space with this email. Log in with your email: you go into the lesson from your space. The teacher can also let you in.", "ja": "このメールアドレスのスペースがもうあるよ。メールでログインすると、自分のスペースからレッスンに入れるよ。先生に入れてもらうこともできるよ。"}, "Trois sons pour commencer. Les autres arrivent avec tes cours. Touche un son pour voir comment le faire :": {"en": "Three sounds to start with. The others come with your lessons. Tap a sound to see how to do it:", "ja": "まずは3つの音から。ほかの音はレッスンで増えるよ。音をタップするとやり方が見られるよ："}});
 /* ---------- langues (FR / EN / JA) : traduction automatique de l'interface ---------- */
 const LANGS = { fr:'🇫🇷 FR', en:'🇬🇧 EN', ja:'🇯🇵 日本語' };
 const I18N = { lang:'fr', classLang:'', exact:{}, pats:[], frags:[], cache:new Map(), orig:new WeakMap(), oattr:new WeakMap(), obs:null };
@@ -2653,7 +2655,7 @@ function renderStatus(){
 }
 const LOGO = `<div class="logo"><img class="logoav" src="${IMG.keumart}" alt=""><span><span class="p">B</span><span class="t">BX</span> <span class="k">CLASSROOM</span></span></div>`;
 function studentJoin(){
-  const coded = S.access === 'ok' && S.myCode, guest = Sync.mode === 'firebase' && !coded;
+  const coded = S.access === 'ok' && (S.myCode || S.inv), guest = Sync.mode === 'firebase' && !coded;
   $('#app').innerHTML = `<div class="join"><img class="esh" src="${IMG.esh}" alt="">${LOGO}<div class="sec" style="text-align:center">Cours collectif de beatbox${HAS_SALLE ? ' · salle ' + esc(ROOM) : ''}</div>
     <div class="card">
       ${S.codeError === 'pack' ? `<div class="hint" style="color:#d33">Ton pack de cours est terminé 🙏 Pour continuer, rachète des cours${S.packOffre ? '' : ' sur la plateforme'} ou vois avec ton prof : ton lien remarchera tout de suite.</div>${S.packOffre ? `<a class="b-pink btn packbuy" href="${esc(S.packOffre)}" target="_blank" rel="noopener">🎟 Racheter des cours</a>` : ''}` : S.codeError ? `<div class="hint" style="color:#d33">Ce lien personnel n'est pas valide ou a été désactivé. Tu peux demander au prof de te laisser entrer.</div>` : ''}
@@ -2663,7 +2665,7 @@ function studentJoin(){
       <button class="b-pink b-xl" id="jgo">${guest ? 'Demander à entrer ▶' : 'Rejoindre le cours ▶'}</button>
       <div class="hint">${guest ? 'Tu n\'as pas de lien personnel : le prof doit t\'accepter. ' : ''}Mets ton casque et coupe ton micro dans Meet. Le son du clic vient de cette page.</div>
     </div>
-    ${coded && Sync.mode === 'firebase' ? `<a class="chip" style="text-decoration:none" href="${baseURL()}?code=${encodeURIComponent(S.myCode)}&home=1">← Mon espace</a>` : ''}<button class="chip" id="toprof" style="border:none">Espace prof</button></div>`;
+    ${coded && S.myCode && Sync.mode === 'firebase' ? `<a class="chip" style="text-decoration:none" href="${baseURL()}?code=${encodeURIComponent(S.myCode)}&home=1">← Mon espace</a>` : ''}<button class="chip" id="toprof" style="border:none">Espace prof</button></div>`;
   $('#toprof').onclick = () => { location.href = baseURL() + '?prof&salle=' + encodeURIComponent(ROOM); };
   bindLvlPick(document.querySelector('.lvlpickwrap')); essaiFormBind();
   $('#jgo').onclick = async () => {
@@ -2681,6 +2683,7 @@ function studentJoin(){
       let was = false;
       Sync.watchAdmis((ok, v) => { const am = $('#attmsg');
         if(am && v === 'deja') am.textContent = 'Tu as déjà eu ton cours d\'essai gratuit avec ce contact. Le prof a ta demande : il peut quand même te faire entrer.';
+        if(am && v === 'compte') am.textContent = 'Tu as déjà un espace avec cet e-mail. Connecte-toi avec ton e-mail : tu entres dans le cours depuis ton espace. Le prof peut aussi te faire entrer.';
         if(am && v === 'complet') am.textContent = 'Ce cours gratuit est complet. Le prof a ta demande : il peut quand même te faire entrer, sinon reviens par le même lien au prochain cours gratuit.';
         if(ok && !was){ was = true; S.access = 'ok'; enterCourse(); } else if(!ok && was) studentBlocked('Le prof t\'a retiré l\'accès à ce cours.'); });
       return;
@@ -3363,7 +3366,7 @@ function renderParts(){
   const guests = parts.filter(p => p.code === 'invité');
   const roster = Object.entries(eleves).sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom)));
   el.innerHTML = head +
-    (att.length ? `<div class="alertbox"><b>Salle d'attente (${att.length})</b>${att.map(([uid, a]) => `<div class="row"><span>${esc(a.nom || '?')}${a.essai ? ` <span class="tytag" style="--c:#F5A623">🎟 Essai</span> <span class="small">${a.age ? esc(a.age) + ' ans' : ''}${a.langue ? ' · ' + esc(String(a.langue).toUpperCase()) : ''}${+a.age < AGE_PARENT ? ' · 👪' : ''}</span>${a.auto === 'deja' ? ' <span class="tytag" style="--c:#c0392b">Déjà venu (même contact)</span>' : a.auto === 'complet' ? ' <span class="tytag" style="--c:#c0392b">Cours complet</span>' : ''}` : ''}</span><span class="sp"></span><button class="mini b-pink" data-act="${a.essai ? 'admitessai' : 'admit'}" data-u="${uid}">Accepter</button><button class="mini b-ghost" data-act="refuse" data-u="${uid}">Refuser</button><button class="mini b-del" data-act="block" data-u="${uid}" data-n="${esc(a.nom || '')}" title="Refuser et empêcher de redemander">Bloquer</button></div>`).join('')}</div>` : '') +
+    (att.length ? `<div class="alertbox"><b>Salle d'attente (${att.length})</b>${att.map(([uid, a]) => `<div class="row"><span>${esc(a.nom || '?')}${a.essai ? ` <span class="tytag" style="--c:#F5A623">🎟 Essai</span> <span class="small">${a.age ? esc(a.age) + ' ans' : ''}${a.langue ? ' · ' + esc(String(a.langue).toUpperCase()) : ''}${+a.age < AGE_PARENT ? ' · 👪' : ''}</span>${a.auto === 'deja' ? ' <span class="tytag" style="--c:#c0392b">Déjà venu (même contact)</span>' : a.auto === 'compte' ? ' <span class="tytag" style="--c:#c0392b">A déjà un espace avec ce mail</span>' : a.auto === 'complet' ? ' <span class="tytag" style="--c:#c0392b">Cours complet</span>' : ''}` : ''}</span><span class="sp"></span><button class="mini b-pink" data-act="${a.essai ? 'admitessai' : 'admit'}" data-u="${uid}">Accepter</button><button class="mini b-ghost" data-act="refuse" data-u="${uid}">Refuser</button><button class="mini b-del" data-act="block" data-u="${uid}" data-n="${esc(a.nom || '')}" title="Refuser et empêcher de redemander">Bloquer</button></div>`).join('')}</div>` : '') +
     doubles.map(([c, l]) => `<div class="alertbox red">⚠ Le lien de <b>${esc((eleves[c] || {}).nom || c)}</b> est utilisé sur ${l.length} appareils (${l.map(p => esc(p.name)).join(', ')}). Il a peut-être été partagé.<div class="row" style="margin-top:6px"><button class="mini b-del" data-act="revoke" data-c="${c}">Exclure et désactiver ce lien</button></div></div>`).join('') +
     profsClsHTML() +
     `<div class="row" style="margin-top:8px"><div class="sec dark f" style="margin:0">Élèves de ${esc(CLS_NOM || ROOM)} (${roster.length})</div><button class="mini b-ghost" data-act="histcls" title="Chaque séance : qui était là, combien de temps, les étapes jouées, le devoir">Historique</button><button class="mini${PARTS_UI.pick ? ' b-pink' : ''}" data-act="pickstu">${PARTS_UI.pick ? 'Terminé' : 'Choisir les élèves'}</button></div>
@@ -4522,6 +4525,9 @@ function switchToProf(){
     }
     if(S.codeError === 'pack'){ for(const c of mine){ try{ const o = safeUrl((await Sync.db.ref('classes/' + c + '/offre').once('value')).val()); if(o){ S.packOffre = o; break; } }catch(e){} } }
   }
+  if(HAS_SALLE && !CODE && params.has('inv')){ // v3.93 : inscrit au cours gratuit, accepté comme invité (voir graVu)
+    try{ if((await Sync.root.child('admis/' + Sync.uid()).once('value')).val() === true){ S.inv = true; S.access = 'ok'; Sync.watchKick(); } }catch(e){}
+  }
   studentJoin();
 })();
 /* =====================================================================
@@ -5453,6 +5459,10 @@ const GEM_TIERS = [[0,'Bois','🪵','#c8a27a'],[20,'Bronze','🥉','#cd7f32'],[6
 const SOLO_BPM = [[70,'🐢 Lent (70)'],[90,'🚶 Moyen (90)'],[110,'🏃 Rapide (110)']];
 const SOLO_SOUNDS = ['P','Ts','T','K~','K','Pch','Pf','Fsh','Spt','Ts~','Th~','L'];
 const HOME = { el:null, mine:[], classes:{}, live:{}, replay:{}, stats:null, solo:{}, pick:[], bpm:90, watching:false };
+// v3.93 : un élève qui vient de s'inscrire seul a 3 sons de départ pour jouer tout de suite (son jardin, lui, reste vide jusqu'à son premier cours)
+const SONS_DEPART = ['P', 'Ts', 'K~'];
+const homeDepart = () => !Object.keys(HOME.jardin || {}).length && !!(HOME.el || {}).inscritSeul && !SELF.on;
+const homeSons = () => homeDepart() ? SONS_DEPART : Object.keys(HOME.jardin || {});
 function gemTier(g){ let k = 0; GEM_TIERS.forEach((t, i) => { if((g || 0) >= t[0]) k = i; }); return k; }
 const soloKey = () => 'bbx-solo-pick';
 async function studentHome(el, mine){
@@ -5478,6 +5488,7 @@ async function studentHome(el, mine){
   await dvLoad();
   try{ await loadPubSounds([...Object.keys(HOME.jardin || {}), ...dvAll().flatMap(dvAllSons)]); }catch(e){}
   await Promise.all(mine.map(async c => { try{ HOME.replay[c] = (await db.ref('replay/' + c).once('value')).val() || {}; }catch(e){ HOME.replay[c] = {}; } }));
+  await graStart();
   if(!HOME.watching){ HOME.watching = true; mine.forEach(c => db.ref('salles/' + c + '/live').on('value', s => { const v = s.val(); HOME.live[c] = !!(v && v.on); onLiveChange(c); }, () => {})); }
   renderHome(); dfInit().catch(e => console.warn('défi', e));
 }
@@ -5509,7 +5520,7 @@ function replayExercises(r){
   return out;
 }
 function renderHome(){
-  { const own = Object.keys(HOME.jardin || {}); HOME.pick = (HOME.pick || []).filter(n => own.includes(n)); }
+  { const own = homeSons(); HOME.pick = (HOME.pick || []).filter(n => own.includes(n)); }
   const st = HOME.stats || {}, so = HOME.solo || {}, g = so.gems || 0, ti = gemTier(g), T = GEM_TIERS[ti], N = GEM_TIERS[ti + 1];
   const pct = N ? Math.round(100 * (g - T[0]) / (N[0] - T[0])) : 100, today = so.jours && so.jours[dayKey()];
   const lives = HOME.mine.filter(c => HOME.live[c]);
@@ -5529,12 +5540,12 @@ function renderHome(){
     <div data-htab="accueil"><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}${dfCardHTML()}
     ${profsHomeHTML()}
     ${homePackFini() ? '' : lives.map(c => `<div class="card hlive"><b>🔴 Ton cours ${esc(HOME.classes[c].nom || c)} commence !</b><span class="sp"></span><button class="b-pink" data-home="enter" data-c="${esc(c)}">Entrer dans le cours ▶</button></div>`).join('')}
-    ${!homePackFini() && !lives.length && !(SELF.on && !HOME.mine.length) ? `<div class="card hnext"><div><b>Pas de cours en direct pour l'instant.</b><div class="small muted">Dès que ton prof lance le cours, tu y entres automatiquement. En attendant, entraîne-toi !</div></div>
+    ${!homePackFini() && !lives.length && !homeEssai() && !(SELF.on && !HOME.mine.length) ? `<div class="card hnext"><div><b>Pas de cours en direct pour l'instant.</b><div class="small muted">Dès que ton prof lance le cours, tu y entres automatiquement. En attendant, entraîne-toi !</div></div>
       <div class="hcls">${HOME.mine.map(c => `<button class="mini" data-home="enter" data-c="${esc(c)}" title="Entrer quand même">📅 ${esc(HOME.classes[c].nom || c)}${HOME.classes[c].horaire ? ' · ' + esc(HOME.classes[c].horaire) + horaireChezToi(HOME.classes[c]) : ''}</button>`).join('')}</div></div>` : ''}
     <div class="card">
       <div class="row"><div class="h2" style="margin:0">💪 Mon Tabata du jour ${iBtn('tabataJour')}</div><span class="sp"></span>${today ? `<span class="sbadge on">✓ Fait aujourd'hui (${today} min)</span>` : ''}</div>
       <div class="muted small">Choisis de 1 à 10 sons : 3 tours (Contrôle, Puissance, Rapidité), 1 minute par son. 3 sons ≈ 10 minutes. 1 💎 par minute + bonus.</div>
-      ${(() => { const own = Object.keys(HOME.jardin || {}); return own.length ? `<div class="hpick">${[...new Set([...own, ...SOLO_SOUNDS])].map(n => own.includes(n) ? `<button class="pal${HOME.pick.includes(n) ? ' on' : ''}" style="--c:${colorOf(n)}" data-home="pick" data-n="${esc(n)}">${esc(n)}</button>` : `<button class="pal lockd" disabled title="Ce son arrive avec un cours">${esc(n)}</button>`).join('')}</div>` : '<div class="hint">🌱 Ton jardin est vide : tes sons arrivent après ton premier cours. Ensuite, tu pourras les travailler ici.</div>'; })()}
+      ${(() => { const own = homeSons(); return own.length ? `${homeDepart() ? `<div class="hint">Trois sons pour commencer. Les autres arrivent avec tes cours. Touche un son pour voir comment le faire : ${own.map(n => `<button class="mini" data-snd="${esc(n)}">${esc(n)}</button>`).join(' ')}</div>` : ''}<div class="hpick">${[...new Set([...own, ...SOLO_SOUNDS])].map(n => own.includes(n) ? `<button class="pal${HOME.pick.includes(n) ? ' on' : ''}" style="--c:${colorOf(n)}" data-home="pick" data-n="${esc(n)}">${esc(n)}</button>` : `<button class="pal lockd" disabled title="Ce son arrive avec un cours">${esc(n)}</button>`).join('')}</div>` : '<div class="hint">🌱 Ton jardin est vide : tes sons arrivent après ton premier cours. Ensuite, tu pourras les travailler ici.</div>'; })()}
       <div class="row"><span class="small"><b>${HOME.pick.length}/10</b> : ${HOME.pick.map(tagHTML).join(' ') || '—'}</span><span class="sp"></span>
         <select class="dsearch" id="hbpm" style="flex:0 1 160px">${SOLO_BPM.map(([v, l]) => `<option value="${v}"${HOME.bpm === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
         <button class="b-pink" data-home="tabata"${HOME.pick.length >= 1 ? '' : ' disabled'}>▶ C'est parti !</button></div>
@@ -5777,7 +5788,7 @@ async function cfBarInit(send){
     d.addEventListener('click', e => { const x = e.target.closest('[data-e]'); if(x && part(x.dataset.e, x)) shut(); }); };
   document.addEventListener('pointerdown', e => { if(!e.target.closest('#cftray,#cfrx,#cfvers')) shut(); });
 }
-/* ---------- v3.92 : défi de classe et encouragements ----------
+/* ---------- v3.94 : défi de classe et encouragements ----------
    Le prof allume le défi par classe : classes/{c}/defi = { on, obj (minutes par semaine), bul:false si les bulles sont coupées }.
    Chaque élève additionne son travail seul de la semaine (séances solo + fiches), DF_CAP minutes par jour au plus, dans une jauge commune.
    Jauge pleine = un coffre pour chaque élève qui a fait au moins DF_PART minutes ; il reste ouvrable la semaine suivante.
@@ -7465,7 +7476,8 @@ document.addEventListener('click', e => {
 function packOffreOf(cs){ for(const c of cs || []){ const o = safeUrl(((typeof HOME !== 'undefined' && HOME.classes && HOME.classes[c]) || {}).offre); if(o) return o; } return ''; }
 function packHomeHTML(){
   const e = HOME.el || {}, fini = homePackFini();
-  if(e.inscritSeul && !(HOME.mine || []).length && !fini) return `<div class="card inscrok"><b>Ton inscription est bien reçue</b><div class="small">Ton prof va te mettre dans ta classe : ton prochain cours apparaîtra ici, et tu y entreras directement. En attendant, ton espace est ouvert : entraîne-toi avec le Tabata du jour.</div></div>`; // v3.57
+  if(homeEssai()) return graCardHTML(); // v3.93 : inscrit au cours gratuit
+  if(e.inscritSeul && !(HOME.mine || []).length && !fini && !isEssai(e)) return `<div class="card inscrok"><b>Ton inscription est bien reçue</b><div class="small">Ton prof va te mettre dans ta classe : ton prochain cours apparaîtra ici, et tu y entreras directement. En attendant, ton espace est ouvert : entraîne-toi avec le Tabata du jour.</div></div>`; // v3.57
   if(!fini && (e.credits == null || e.credits > 1)) return '';
   const o = packOffreOf(HOME.mine);
   if(fini || e.credits <= 0) return `<div class="card packend"><b>🎟 Ton pack de cours est terminé</b><div class="small">Merci d'avoir suivi tous tes cours ! Ton espace reste ouvert : jardin des sons, devoirs et entraînement. Pour revenir aux cours en direct, rachète des cours${o ? '' : ' sur la plateforme'} ou vois avec ton prof.</div>${o ? `<a class="b-pink btn packbuy" href="${esc(o)}" target="_blank" rel="noopener">🎟 Racheter des cours</a>` : ''}</div>`;
@@ -9768,7 +9780,7 @@ INFO.profil = { t:'Mon profil de prof', l:['Ton profil est visible par tes élè
 INFO.mesprofs = { t:'Mes profs', l:['Touche la carte de ton prof pour voir sa présentation, ses liens et les sons qu\'il enseigne.'] };
 INFO.testc = { t:'Tester le cours, classe fermée', l:['Tout le Pilotage marche comme en vrai, mais tes élèves restent dans leur espace : ils ne voient rien et ne peuvent pas entrer.', '3 élèves fictifs (un par niveau) sont dans la classe, pour essayer les passages, les battles et le choix d\'un élève.', 'Ouvrir une fenêtre élève : tu entres toi-même comme un élève (micro, main levée, réactions, votes).', 'Rien n\'est compté : ni présence, ni crédit, ni devoir, ni jardin. Ce que tu changes dans la préparation du cours est gardé.', 'Ouvrir aux élèves : le test s\'arrête et le vrai cours s\'ouvre, au début.'] };
 INFO.live = { t:'Ouvrir, mettre en pause, terminer', l:['⚪ Quand tu te connectes, le cours est fermé : tes élèves restent dans leur espace (Tabata, devoirs…). Tu peux préparer tranquillement.', '🟢 Ouvrir le cours : les élèves connectés entrent tout seuls, les autres entrent dès qu\'ils ouvrent leur lien. Si tu lances un exercice alors que le cours est fermé, l\'appli te demande si tu veux ouvrir ou seulement tester.', '⏸ Pause : l\'exercice s\'arrête et les élèves voient « Petite pause ». ▶ Reprendre pour continuer.', '⏹ Terminer le cours : présences enregistrées, devoir envoyé, sons ajoutés au jardin, les élèves retournent dans leur espace.', 'Si tu recharges la page pendant un cours ouvert, il reste ouvert.'] };
-INFO.essais = { t:'Cours d\'essai et relances', l:['🎟 Lien d\'inscription à l\'essai (onglet École, classe marquée « Cours d\'essai ») : l\'élève remplit prénom, date de naissance, langue, contact et, s\'il a moins de 16 ans, l\'accord et le contact d\'un parent.', 'Quand tu l\'acceptes, sa fiche est créée (type Essai) avec son lien perso : il entre dans le cours avec son identité, reçoit ses sons au jardin et garde son espace.', 'Les contacts sont rangés à part : seuls son prof référent et le responsable les voient.', 'Relances J+1, J+3, J+7 : 📋 copie le message prêt (FR ou EN selon l\'élève), envoie-le, puis ✓ Fait. Pour un mineur, le message est adressé au parent.', 'Dès que tu ajoutes un pack (+4, +1, ∞), l\'élève passe en Payant (converti) avec la date.', 'Inscrit absent : admis mais pas resté au moins la moitié du cours. Il a son propre message.', 'Cours gratuit du funnel : un seul lien fixe (Copier le lien fixe du funnel) pour tous les mails. Il envoie l\'élève dans la classe d\'essai prévue aujourd\'hui (dates de la classe, ou chaque semaine le jour de son horaire). S\'il n\'y en a pas aujourd\'hui, il voit la prochaine date.', 'Entrée automatique : dès que ton appli est ouverte (n\'importe quelle page prof), l\'élève qui a rempli le formulaire entre tout seul, avec sa fiche Essai et son lien perso. Même contact déjà venu ou cours complet : il reste dans la salle d\'attente avec une étiquette, tu décides.', 'Places par séance : vide = sans limite. Seuls les nouveaux de la séance comptent ; un élève déjà venu une autre semaine ne peut pas reprendre un cours gratuit (même e-mail ou téléphone).', 'Pour pré-remplir le formulaire depuis le mail : ajoute &prenom=…&email=… au lien.'] };
+INFO.essais = { t:'Cours d\'essai et relances', l:['Lien du cours gratuit (?gratuit) : la personne s\'inscrit avec son e-mail n\'importe quel jour, a son espace et joue tout de suite. Le jour du cours, elle entre toute seule quand tu ouvres le cours (ton appli doit être ouverte). Si elle est absente, elle garde son cours gratuit pour la fois d\'après.', '🎟 Lien d\'inscription à l\'essai (onglet École, classe marquée « Cours d\'essai ») : l\'élève remplit prénom, date de naissance, langue, contact et, s\'il a moins de 16 ans, l\'accord et le contact d\'un parent.', 'Quand tu l\'acceptes, sa fiche est créée (type Essai) avec son lien perso : il entre dans le cours avec son identité, reçoit ses sons au jardin et garde son espace.', 'Les contacts sont rangés à part : seuls son prof référent et le responsable les voient.', 'Relances J+1, J+3, J+7 : 📋 copie le message prêt (FR ou EN selon l\'élève), envoie-le, puis ✓ Fait. Pour un mineur, le message est adressé au parent.', 'Dès que tu ajoutes un pack (+4, +1, ∞), l\'élève passe en Payant (converti) avec la date.', 'Inscrit absent : admis mais pas resté au moins la moitié du cours. Il a son propre message.', 'Cours gratuit du funnel : un seul lien fixe (Copier le lien fixe du funnel) pour tous les mails. Il envoie l\'élève dans la classe d\'essai prévue aujourd\'hui (dates de la classe, ou chaque semaine le jour de son horaire). S\'il n\'y en a pas aujourd\'hui, il voit la prochaine date.', 'Entrée automatique : dès que ton appli est ouverte (n\'importe quelle page prof), l\'élève qui a rempli le formulaire entre tout seul, avec sa fiche Essai et son lien perso. Même contact déjà venu ou cours complet : il reste dans la salle d\'attente avec une étiquette, tu décides.', 'Places par séance : vide = sans limite. Seuls les nouveaux de la séance comptent ; un élève déjà venu une autre semaine ne peut pas reprendre un cours gratuit (même e-mail ou téléphone).', 'Pour pré-remplir le formulaire depuis le mail : ajoute &prenom=…&email=… au lien.'] };
 INFO.messages = { t:'Modèles de messages', l:['Chaque prof peut réécrire ses messages en FR et en EN. Vide = texte par défaut.', 'Variables remplacées automatiquement : {prenom}, {niveau} (suggestion du ressenti), {classe} (classe conseillée), {prochain} (prochain cours à l\'heure de l\'élève), {lien} (son lien perso), {offre} (lien de l\'offre de la classe), {credits}, {jours} (jours sans travail seul), {prof}.'] };
 INFO.liveRs = { t:'Ressenti en direct', l:['À la fin de chaque module (Tabata, tuto, Workout, échauffement, freestyle), chaque élève répond : 😌 trop facile, 👌 ça va ou 🥵 trop dur pour moi. Les émojis s\'affichent sur ton aperçu.', 'La barre montre, pour le dernier module terminé, le pourcentage d\'élèves largués et de ceux pour qui c\'était trop facile. Pendant l\'exercice, les élèves peuvent aussi envoyer la réaction 🥵.', '⚠ Trop dur dès 35 % de « trop dur » ; trop facile dès 50 % de « trop facile ».', 'À la fin : le verdict du cours étape par étape et les élèves à regarder, avec leur niveau. En 1 clic : fixer leur niveau ou les changer de classe.', 'À la fin de chaque module (s\'il y est resté au moins 20 s), l\'élève doit répondre : trop facile, ok ou trop dur pour moi. Cette réponse compte plus que la réaction pendant l\'exercice.', 'Fiabilité : on compare ce que l\'élève dit avec ses devoirs validés ou à refaire. Pas de changement de classe automatique tant qu\'on ne sait pas si les élèves se jugent juste.'] };
 INFO.voeux = { t:'Vœux des élèves', l:['À la fin du cours, chaque élève peut choisir jusqu\'à 2 sons qu\'il aimerait apprendre au prochain cours, parmi les sons de TON jardin de prof (onglet 👤 Profil). Il peut aussi écrire une autre idée.', 'Tu vois le classement en direct. « ✅ majorité » = plus de la moitié des élèves qui ont voté.', 'À la fin du cours (ou avec 📌 Garder), le résultat est gardé dans la classe. Dans « Préparer le cours », un bouton ajoute une étape Tuto avec le ou les sons choisis.'] };
@@ -10055,9 +10067,10 @@ async function essaiAdmit(u){
 // v2.89 : admission d'un essai dans la classe c (à la main ou automatiquement). Un verrou (admis/{uid} = 'wait') évite deux fiches si deux profs sont en ligne.
 async function essaiAdmitTo(c, u, a, o){
   o = o || {}; const base = 'salles/' + c + '/';
-  const tx = await G(base + 'admis/' + u).transaction(cur => (cur == null || (o.manuel && (cur === 'deja' || cur === 'complet'))) ? 'wait' : undefined).catch(() => null);
+  const tx = await G(base + 'admis/' + u).transaction(cur => (cur == null || cur === 'complet' || (a.code && cur !== 'wait' && cur !== a.code) || (o.manuel && (cur === 'deja' || cur === 'compte'))) ? 'wait' : undefined).catch(() => null);
   if(!tx || !tx.committed) return 'pris';
   try{
+    if(a.code) return await essaiAdmitInscrit(c, u, a, o);
     const code = genCode(), me = myKey(), C = o.cls || ((await G('classes/' + c).once('value').catch(() => null)) || { val:() => ({}) }).val() || {};
     const prof = o.manuel ? me : (C.prof || me), profNom = prof === me ? profName() : (profsMap()[prof] || null);
     let nomE = String(a.nom || '').trim().slice(0, 27) || 'Élève'; { if(await nomPris(nomE)){ let i = 2; while(await nomPris(nomE + ' ' + i)) i++; nomE = nomE + ' ' + i; } } // v2.83 : nom unique
@@ -10070,8 +10083,26 @@ async function essaiAdmitTo(c, u, a, o){
     return 'ok';
   }catch(err){ await G(base + 'admis/' + u).remove().catch(() => {}); if(o.manuel) toast('Erreur : ' + (err.code || err.message)); return 'err'; }
 }
+// v3.93 : l'élève a déjà créé son espace (lien ?gratuit) : sa fiche devient une fiche d'essai et rejoint la classe, sans en créer une deuxième
+async function essaiAdmitInscrit(c, u, a, o){
+  const base = 'salles/' + c + '/', code = String(a.code), me = myKey(), dk = o.dk || dayKey(), e = (await G('eleves/' + code).once('value')).val();
+  if(!e || e.archive || e.moi) throw new Error('espace introuvable');
+  let v = code;
+  if(isAdmin()){
+    const C = o.cls || (await G('classes/' + c).once('value')).val() || {}, prof = C.prof || me;
+    const paye = e.credits > 0 || e.achats || e.convertiLe || (!isEssai(e) && Object.keys(e.classes || {}).length); // déjà client : il rejoint seulement la classe
+    await G('eleves/' + code).update({ ['classes/' + c]:true, ...(paye ? {} : { type:'essai', essaiLe:dk, essaiT:Date.now(), niveau:'Essai', credits:null, prof, profNom:(prof === me ? profName() : profsMap()[prof]) || null, relance:{ statut:'a_relancer' }, essaiAuto:o.manuel ? null : true }) });
+    try{ const ct = (await G('contacts/' + code).once('value')).val() || {}, m = Object.values((await G('mailDe/' + code).once('value')).val() || {}).find(mailOk);
+      if(!ct.contact && m) await G('contacts/' + code).update({ contact:mailNorm(m).slice(0, 80), t:ct.t || Date.now() }); }catch(err){ console.warn('contact essai', err && err.code); }
+    accesFix(code, [c]);
+  } else { v = true; await G('solo/' + code + '/essaiFait').set(dk); } // seul le responsable peut changer cette fiche : avec un autre prof, l'élève entre comme invité
+  await G(base + 'kick/' + u).remove(); await G(base + 'admis/' + u).set(v); await G(base + 'attente/' + u).remove();
+  return 'ok';
+}
 /* ---------- v2.89 : cours gratuit du funnel ----------
-   Un seul lien fixe (?gratuit) à mettre dans les mails : il envoie l'élève dans la classe « Cours d'essai » prévue aujourd'hui.
+   Un seul lien fixe (?gratuit) à mettre dans les mails. v3.93 : n'importe quel jour, l'élève s'inscrit avec son e-mail, a son espace et joue tout de suite ;
+   le jour du cours, son espace le fait entrer tout seul dès que le prof ouvre le cours. Pendant le cours et l'heure d'avant (ESSAI_AVANT), un nouveau
+   peut aussi entrer sans attendre de mail, avec le formulaire direct (l'appli du prof crée alors sa fiche).
    Une classe d'essai a soit des dates (classes/$c/essaiDates/{AAAA-MM-JJ}), soit, sans dates, le jour de son horaire chaque semaine.
    L'heure vient de l'horaire de la classe (« mardi 18h »). Places : classes/$c/essaiPlaces. Entrée automatique sauf essaiAuto === false :
    l'appli d'un prof de la classe (ou du responsable) ouverte fait entrer l'élève tout seul, une seule fois par contact. */
@@ -10122,27 +10153,94 @@ const essaiDatesTxt = k => essaiDays(k).filter(d => d >= addDays(dayKey(), -1)).
 const gratuitLink = () => baseURL() + '?gratuit';
 // --- côté élève : le lien fixe ?gratuit ---
 const IS_GRATUIT = params.has('gratuit');
+const ESSAI_AVANT = 60 * 60e3;
+// parcours « cours gratuit » : le lien ?gratuit, et le retour du mail de connexion demandé depuis ce lien
+const graOn = () => IS_GRATUIT || (IS_CONNEXION && params.get('cours') === 'gratuit');
+const graParam = k => { const v = String(params.get(k) || '').trim(); return /^(\{\{.*\}\}|%.*%)$/.test(v) ? '' : v.slice(0, 80); };
+const graLang = l => (l || I18N.lang) === 'en' ? 'en' : 'fr';
+// peut encore avoir son cours gratuit : inscrit seul, jamais venu, rien acheté, dans aucune classe
+const essaiLibre = (e, so, st) => !!(e && e.inscritSeul && !e.archive && !e.moi && e.actif !== false && !isEssai(e) && !e.essaiLe && !e.convertiLe && !(e.credits > 0) && !e.achats && !Object.keys(e.classes || {}).length && !(so && so.essaiFait) && !(st && st.n));
+const essaiVeut = (e, so) => !!(e && (e.inscritCours === 'gratuit' || (so && so.essaiDem)));
 async function essaiRoute(){
   const lg = (navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr', fait = LS.get('bbx-essai-fait', null);
-  const box = h => { $('#app').innerHTML = `<div class="join"><img class="esh" src="${IMG.esh}" alt="">${LOGO}<div class="card" style="text-align:center">${h}</div></div>`; };
-  { const u = mailUser(); if(u && !params.has('autre')){ const cs = await mailCodes(u.email); if(cs && cs.length){ // v3.26 : déjà un compte avec ce mail → pas de doublon
-    box(`<div class="h2">Tu as déjà un compte</div><div class="consigne">Tu es connecté avec ${esc(u.email)}. Ton espace t'attend avec ton jardin des sons et ton Tabata du jour.</div><a href="${baseURL()}"><button class="b-pink b-xl">Ouvrir mon espace</button></a><div class="small" style="margin-top:10px"><a href="${baseURL()}?gratuit&autre=1">Ce n'est pas moi</a></div>`); return; } } }
-  if(fait && fait.code && !params.has('autre')){
-    box(`<div class="h2">Tu as déjà eu ton cours gratuit</div><div class="consigne">Ton espace t'attend avec ton jardin des sons et ton Tabata du jour.</div>
-      <a href="${baseURL()}?code=${encodeURIComponent(fait.code)}&home=1"><button class="b-pink b-xl">Ouvrir mon espace</button></a>
-      <div id="essdejaoffre"></div><div class="small" style="margin-top:10px"><a href="${baseURL()}?gratuit&autre=1">Ce n'est pas moi</a></div>`);
-    Sync.db.ref('classes').once('value').then(sn => { const o = Object.values(sn.val() || {}).map(k => k && k.essai && safeUrl(k.offre)).find(Boolean), d = $('#essdejaoffre'); if(o && d) d.innerHTML = essaiOffreHTML(o, (fait.t || 0) + OFFRE_H * 3600e3); }).catch(() => {}); // v3.20
-    return;
-  }
+  { const u = mailUser(); if(u && !params.has('autre')) return mailAccueil(u.email); } // déjà connecté : son espace, ou l'inscription s'il n'en a pas
+  if(fait && fait.code && !params.has('autre')) return graDeja(fait.code, fait.t);
   let C = {}; try{ C = (await Sync.db.ref('classes').once('value')).val() || {}; }catch(e){ return studentBlocked('Connexion impossible pour le moment. Réessaie dans un instant.'); }
   const P = essaiPick(C, lg);
-  if(P.today){
+  if(P.today && Date.now() > P.today.t - ESSAI_AVANT){
     const q = new URLSearchParams(); q.set('salle', P.today.c); q.set('essai', '1'); q.set('src', 'funnel');
-    ['prenom', 'email', 'tel'].forEach(k => { const v = params.get(k); if(v && !/^(\{\{.*\}\}|%.*%)$/.test(v)) q.set(k, v.slice(0, 80)); });
+    ['prenom', 'email', 'tel'].forEach(k => { const v = graParam(k); if(v) q.set(k, v); });
     location.replace(baseURL() + '?' + q.toString()); return;
   }
-  box(`<div class="h2">Pas de cours gratuit aujourd'hui</div>
-    ${P.next ? `<div class="consigne">Le prochain cours gratuit a lieu <b>${esc(essaiQuand(P.next.t, lg))}</b> (heure de chez toi).</div><div class="hint">Reviens par ce même lien ce jour-là, quelques minutes avant le début : tu entreras directement dans la classe.</div>` : `<div class="consigne">Les prochaines dates arrivent bientôt. Reviens par ce même lien un peu plus tard.</div>`}`);
+  mailForm();
+}
+// date du prochain cours gratuit, écrite dans les écrans d'inscription
+async function graDates(){
+  if(!graOn() || !document.querySelector('[data-grq]')) return;
+  try{ const P = essaiPick((await Sync.db.ref('classes').once('value')).val() || {}, graLang()), n = P.today || P.next; if(!n) return;
+    document.querySelectorAll('[data-grq]').forEach(d => { d.innerHTML = `<span>Prochain cours gratuit :</span> <b data-noi18n>${esc(essaiQuand(n.t, graLang()))}</b> <span>(heure de chez toi)</span>`; d.hidden = false; }); }catch(e){}
+}
+function graDeja(code, t){
+  mailBox(`<div class="h2">Tu as déjà eu ton cours gratuit</div><div class="consigne">Ton espace t'attend avec ton jardin des sons et ton Tabata du jour.</div>
+    <a href="${baseURL()}?code=${encodeURIComponent(code)}&home=1"><button class="b-pink b-xl">Ouvrir mon espace</button></a>
+    <div id="essdejaoffre"></div><div class="small" style="margin-top:10px"><a href="${baseURL()}?gratuit&autre=1">Ce n'est pas moi</a></div>`);
+  Sync.db.ref('classes').once('value').then(sn => { const o = Object.values(sn.val() || {}).map(k => k && k.essai && safeUrl(k.offre)).find(Boolean), d = $('#essdejaoffre'); if(o && d) d.innerHTML = essaiOffreHTML(o, (t || 0) + OFFRE_H * 3600e3); }).catch(() => {}); // v3.20
+}
+// un élève connecté ouvre le lien du cours gratuit : s'il y a droit, on le note et il va dans son espace, qui le fera entrer
+async function graAller(code, e){
+  const lu = async p => { try{ return (await Sync.db.ref(p).once('value')).val(); }catch(x){ return null; } };
+  const [so, st] = await Promise.all([lu('solo/' + code), lu('stats/' + code)]);
+  if(essaiLibre(e, so, st)){ if(!essaiVeut(e, so)) await Sync.db.ref('solo/' + code + '/essaiDem').set(Date.now()).catch(() => {}); return mailGoHome(code); }
+  if(isEssai(e) && e.essaiLe >= dayKey()) return mailGoHome(code); // son cours gratuit est aujourd'hui
+  if(isEssai(e) || (so && so.essaiFait)) return graDeja(code, e.essaiT || e.cree);
+  const u = mailUser() || {};
+  mailBox(`<div class="h2">Tu as déjà un compte</div><div class="consigne">Tu es connecté avec ${esc(u.email || '')}. Ton espace t'attend avec ton jardin des sons et ton Tabata du jour.</div><a href="${baseURL()}?code=${encodeURIComponent(code)}&home=1"><button class="b-pink b-xl">Ouvrir mon espace</button></a><div class="small" style="margin-top:10px"><a href="${baseURL()}?gratuit&autre=1">Ce n'est pas moi</a></div>`);
+}
+/* v3.93 : espace d'un élève inscrit au cours gratuit. Il joue ; quand le prof ouvre le cours (salles/{c}/live), son espace demande à entrer
+   (attente/{uid} avec son code), l'appli du prof l'accepte et il entre. Rien n'est réservé avant : un élève absent garde son cours gratuit. */
+const GRA = { C:null, P:null, c:'', ref:null, live:false, dem:'', etat:'', tm:0 };
+const homeEssai = () => !IS_PROF && !SELF.on && !GRA.fini && essaiLibre(HOME.el, HOME.solo, HOME.stats) && essaiVeut(HOME.el, HOME.solo);
+async function graStart(){
+  if(!homeEssai() || GRA.tm) return;
+  try{ GRA.C = (await Sync.db.ref('classes').once('value')).val() || {}; }catch(e){ GRA.C = {}; }
+  GRA.tm = setInterval(graTick, 60e3); graTick();
+  Sync.db.ref('.info/connected').on('value', s => { if(s.val() && GRA.live && GRA.dem) graDemande(GRA.dem); }); // retour de veille : la demande avait été retirée
+}
+function graTick(){
+  if(!homeEssai()) return graStop();
+  GRA.P = essaiPick(GRA.C, graLang((HOME.el || {}).langue)); const n = GRA.P.today, c = n && Date.now() > n.t - ESSAI_AVANT ? n.c : '';
+  if(c !== GRA.c){
+    if(GRA.ref) GRA.ref.off(); GRA.ref = null; GRA.c = c; GRA.live = false; GRA.etat = '';
+    if(c){ GRA.ref = Sync.db.ref('salles/' + c + '/live'); GRA.ref.on('value', s => { const v = s.val(); GRA.live = !!(v && v.on); if(GRA.live) graDemande(c); graPaint(); }, () => {}); }
+  }
+  graPaint();
+}
+function graStop(){ clearInterval(GRA.tm); if(GRA.ref) GRA.ref.off(); GRA.ref = null; GRA.live = false; }
+async function graDemande(c){
+  const u = Sync.uid(), e = HOME.el || {}, R = Sync.db.ref('salles/' + c), neuf = GRA.dem !== c; GRA.dem = c;
+  try{ const r = R.child('attente/' + u); await r.set(clean({ nom:String(e.nom || S.name || 'Élève').slice(0, 30), t:Date.now(), essai:true, code:CODE, age:+e.age || null, langue:e.langue || null, tz:String(myTZ() || '').slice(0, 40) || null })); r.onDisconnect().remove(); }
+  catch(err){ GRA.etat = 'ferme'; graPaint(); return; }
+  if(neuf) R.child('admis/' + u).on('value', s => graVu(c, s.val()), () => {});
+}
+function graVu(c, v){
+  if(GRA.fini) return;
+  if(v === 'deja' || v === 'complet'){ GRA.etat = v; return graPaint(); }
+  if(v === true){ GRA.fini = true; graStop(); LS.set('bbx-name', S.name); location.href = baseURL() + '?salle=' + encodeURIComponent(c) + '&essai=1&inv=1'; return; } // accepté comme invité (prof sans accès à la fiche)
+  if(v !== CODE) return;
+  GRA.fini = true; graStop(); HOME.mine = [c]; HOME.classes[c] = GRA.C[c] || {}; HOME.live[c] = true; HOME.autoDone = true;
+  Sync.db.ref('salles/' + c + '/live').on('value', s => { const l = s.val(); HOME.live[c] = !!(l && l.on); onLiveChange(c); }, () => {}); // en plein exercice : bandeau « Ton cours commence »
+  if(!S.soloRun && !HERO.el){ toast('Ton cours commence : on y va !'); setTimeout(() => { if($('#home') && HOME.live[c]) goClass(c); }, 2500); }
+}
+function graPaint(){ const d = $('#gracard'); if(d) d.outerHTML = graCardHTML(); }
+function graCardHTML(){
+  const P = GRA.P || {}, n = P.today || P.next, date = n ? `<b data-noi18n>${esc(essaiQuand(n.t, graLang()))}</b>` : '';
+  const txt = GRA.etat === 'deja' ? '<div>Tu as déjà eu un cours gratuit avec cet e-mail. Le prof a ta demande : il peut quand même te faire entrer.</div>'
+    : GRA.etat === 'complet' ? '<div>Ce cours gratuit est complet. Ta place reste valable pour le prochain : reviens dans ton espace ce jour-là.</div>'
+    : GRA.etat === 'ferme' ? '<div>L\'entrée du cours est fermée pour le moment. Écris à ton prof.</div>'
+    : GRA.live ? '<div>Le cours est ouvert : tu entres dans un instant, garde cette page ouverte.</div>'
+    : n ? `<div><span>Ton cours :</span> ${date} <span>(heure de chez toi)</span></div><div>Ce jour-là, ouvre ton espace quelques minutes avant : tu entres tout seul dès que le prof ouvre le cours. En attendant, entraîne-toi avec le Tabata du jour.</div>`
+    : '<div>La prochaine date arrive bientôt : elle s\'affichera ici. En attendant, entraîne-toi avec le Tabata du jour.</div>';
+  return `<div class="card inscrok" id="gracard"><b>Tu es inscrit au cours gratuit</b><div class="small">${txt}</div></div>`;
 }
 // --- côté prof : entrée automatique dans la classe gratuite du jour ---
 const EAUTO = { on:0, C:{}, subs:{}, busy:{}, att:{} };
@@ -10161,27 +10259,45 @@ function essaiAutoSync(){
     if(EAUTO.subs[c]) return; const r = G('salles/' + c + '/attente'); r.slot = n; EAUTO.subs[c] = r;
     r.on('value', s => { const v = s.val() || {}; Object.entries(v).forEach(([u, a]) => { if(a && a.essai && !a.auto && !EAUTO.busy[c + '|' + u]) essaiAutoOne(c, u, a, r.slot).catch(e => console.warn('essai auto', e)); }); }, () => {}); });
 }
-async function essaiDejaVenu(a){
-  const key = ctKey(a.contact); if(!key) return null;
-  if(mailOk(a.contact) && isAdmin()){ try{ const m = Object.keys((await G('mails/' + emailKey(mailNorm(a.contact))).once('value')).val() || {}); if(m.length) return m[0]; }catch(e){} } // v3.26
-  let CT = {}; try{ CT = await scopedOnce('contacts'); }catch(e){} // un prof (pas le responsable) ne lit que les contacts de ses élèves
-  const hit = Object.entries(CT).find(([, x]) => x && ctKey(x.contact) === key); return hit ? hit[0] : null;
+// qui demande à entrer ? '' = nouveau · { code } = déjà inscrit, a droit à son cours · 'deja' = déjà venu · 'compte' = a un espace, à ouvrir avec son mail
+async function essaiQui(a){
+  const lu = async p => { try{ return (await G(p).once('value')).val(); }catch(e){ return null; } };
+  const libre = async (c, e) => essaiLibre(e, await lu('solo/' + c), await lu('stats/' + c));
+  let CT = {}; const ctHit = async (m, sauf) => { const key = ctKey(m); if(!key) return false; try{ CT = await scopedOnce('contacts'); }catch(e){} return Object.entries(CT).some(([c, x]) => c !== sauf && x && ctKey(x.contact) === key); }; // un prof (pas le responsable) ne lit que les contacts de ses élèves
+  if(a.code){
+    const code = String(a.code), e = await lu('eleves/' + code); if(!(await libre(code, e))) return 'deja';
+    if(isAdmin() && e.inscritPar){ // un seul cours gratuit par contact : un autre espace du même mail est-il déjà venu ?
+      for(const c of Object.keys(await lu('mails/' + e.inscritPar) || {})){ if(c === code) continue; const x = await lu('eleves/' + c); if(x && !x.moi && !(await libre(c, x))) return 'deja'; }
+      if(await ctHit((await lu('mailDe/' + code) || {})[e.inscritPar], code)) return 'deja';
+    }
+    return { code };
+  }
+  if(mailOk(a.contact) && isAdmin()){
+    const L = Object.keys(await lu('mails/' + emailKey(mailNorm(a.contact))) || {});
+    if(L.length){ let deja = false;
+      for(const c of L){ const e = await lu('eleves/' + c); if(!(await libre(c, e))) deja = true; else if(e.naiss && e.naiss === a.naiss) return essaiQui({ code:c }); } // même mail et même date de naissance : c'est lui, sur un autre appareil
+      return deja ? 'deja' : 'compte'; }
+  }
+  return await ctHit(a.contact) ? 'deja' : '';
 }
 async function essaiAutoOne(c, u, a, slot){
   const id = c + '|' + u; EAUTO.busy[id] = 1; const base = 'salles/' + c + '/';
   try{
-    if((await G(base + 'admis/' + u).once('value')).exists()) return;
+    if(a.code && !isAdmin()) await new Promise(ok => setTimeout(ok, 6000)); // v3.93 : l'appli du responsable d'abord, elle seule peut compléter la fiche
+    { const cur = (await G(base + 'admis/' + u).once('value')).val(); if(cur != null && cur !== 'complet' && (!a.code || cur === 'wait' || cur === a.code || (cur === true && !(await G(base + 'attente/' + u).once('value')).exists()))) return; }
     if((await G(base + 'bloques/' + u).once('value')).exists()) return;
     const k = EAUTO.C[c] || {}, dk = (slot && slot.dk) || dayKey();
-    const deja = await essaiDejaVenu(a);
-    if(deja){ await G(base + 'attente/' + u + '/auto').set('deja'); await G(base + 'admis/' + u).set('deja'); return; }
+    const qui = await essaiQui(a);
+    if(typeof qui === 'string' && qui){ await G(base + 'attente/' + u + '/auto').set(qui); await G(base + 'admis/' + u).set(qui); return; }
+    if(qui) a = { ...a, code:qui.code };
     const places = +k.essaiPlaces > 0 ? +k.essaiPlaces : ESSAI_PLACES; // compte seulement les nouveaux de cette séance
-    const all = ((await G('eleves').once('value')).val()) || {};
+    const all = places > 0 ? await scopedOnce('eleves') : {}; // v3.93 : un prof (pas le responsable) ne lit pas toute l'école
     const n = Object.values(all).filter(e => e && e.essaiLe === dk && (e.classes || {})[c]).length;
     if(places > 0 && n >= places){ await G(base + 'attente/' + u + '/auto').set('complet'); await G(base + 'admis/' + u).set('complet'); return; }
     const r = await essaiAdmitTo(c, u, a, { cls:k, dk });
     if(r === 'ok') toast('Cours gratuit : ' + (a.nom || 'un élève') + ' est entré dans ' + (k.nom || c));
-  } finally { setTimeout(() => { delete EAUTO.busy[id]; }, 4000); }
+  } finally { setTimeout(async () => { delete EAUTO.busy[id]; // v3.93 : l'élève a redemandé entre-temps (page rechargée) : on regarde sa nouvelle demande
+    try{ const v = (await G(base + 'attente/' + u).once('value')).val(); if(v && v.essai && !v.auto && v.t !== a.t && EAUTO.subs[c] && !EAUTO.busy[id]) await essaiAutoOne(c, u, v, slot); }catch(e){} }, 4000); }
 }
 // ---------- onglet Élèves : compteurs, suivi de relance, messages ----------
 DASH.contacts = {}; DASH.msgs = null;
@@ -10316,15 +10432,17 @@ function essaiFunnelHTML(c, k){
   const n = essaiNext(k), places = +k.essaiPlaces > 0 ? +k.essaiPlaces : ESSAI_PLACES;
   const E = Object.values(DASH.allE || DASH.eleves || {}).filter(e => e && (e.classes || {})[c] && e.essaiLe), ins = n ? E.filter(e => e.essaiLe === n.dk).length : 0;
   const par = {}; E.forEach(e => { par[e.essaiLe] = (par[e.essaiLe] || 0) + 1; }); const hist = Object.entries(par).filter(([d]) => !n || d !== n.dk).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 8);
+  const lg = k.essaiLang === 'en' ? 'en' : 'fr', av = isAdmin() ? Object.entries(DASH.allE || DASH.eleves || {}).filter(([, e]) => { if(!inscrGratuit(e)) return false; const P = essaiPick(DASH.allC, graLang(e.langue || 'fr')), x = P.today || P.next; return x ? x.c === c : lg === graLang(e.langue || 'fr'); }) : []; // v3.93 : inscrits d'avance
   const sansH = !essaiHeure(k), sansJ = !essaiDays(k).length && essaiWd(k) < 0;
   return `<div class="essfun" style="width:100%;border:1px solid #f3d28a;background:#fffaf0;border-radius:10px;padding:8px 10px;margin:4px 0">
-    <div class="row" style="gap:6px;flex-wrap:wrap"><b>Cours gratuit du funnel</b><span class="sp"></span><button class="mini b-pink" data-dash="copy" data-u="${esc(gratuitLink())}" title="Le même lien pour tous les mails : il envoie dans la classe gratuite du jour">Copier le lien fixe du funnel</button></div>
-    <div class="small">${n ? 'Prochain : <b>' + esc(essaiQuand(n.t, 'fr')) + '</b>' + (n.today ? ' (aujourd\'hui)' : '') + ' · ' + ins + (places ? ' / ' + places : '') + ' inscrit' + (ins > 1 ? 's' : '') + (places ? '' : ' (sans limite)') : '<span style="color:#c0392b">Aucune date à venir</span>'}</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap"><b>Cours gratuit du funnel</b><span class="sp"></span><button class="mini b-pink" data-dash="copy" data-u="${esc(gratuitLink())}" title="Le même lien partout : inscription n'importe quel jour, puis entrée toute seule dans le cours gratuit">Copier le lien fixe du funnel</button></div>
+    <div class="small">${n ? 'Prochain : <b>' + esc(essaiQuand(n.t, 'fr')) + '</b>' + (n.today ? ' (aujourd\'hui)' : '') + ' · ' + ins + (places ? ' / ' + places : '') + ' déjà entré' + (ins > 1 ? 's' : '') + (places ? '' : ' (sans limite)') : '<span style="color:#c0392b">Aucune date à venir</span>'}</div>
     ${sansJ ? '<div class="small" style="color:#c0392b">Mets des dates ci-dessous, ou un jour dans l\'horaire de la classe (ex. mardi 18h).</div>' : sansH ? '<div class="small" style="color:#c0392b">Ajoute l\'heure dans l\'horaire de la classe (ex. mardi 18h), sinon 18h par défaut.</div>' : ''}
     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">
       <input class="dsearch" data-essdates="${esc(c)}" value="${esc(essaiDatesTxt(k))}" placeholder="Dates (ex. 12.12, 19.12) · vide = chaque semaine" title="Jours du cours gratuit. Vide : le jour de l'horaire, chaque semaine." style="flex:1;min-width:200px">
       <label class="small">Places par séance <input class="dsearch" type="number" min="1" max="99" data-essplaces="${esc(c)}" value="${esc(k.essaiPlaces || '')}" placeholder="sans limite" title="Nouveaux élèves maximum par séance (ceux des semaines d'avant ne comptent pas). Vide = sans limite." style="width:96px"></label>
       <label class="chk small"><input type="checkbox" data-essauto="${esc(c)}"${k.essaiAuto !== false ? ' checked' : ''}> Entrée automatique</label></div>
+    ${av.length ? `<div class="small" style="margin-top:4px">Inscrits d'avance, avec leur espace : <b>${av.length}</b> <span class="pick" style="display:inline-flex">${av.slice(0, 30).map(([x, e]) => `<button class="pchip" data-gostu="${esc(x)}">${esc(e.nom)}</button>`).join('')}</span><div class="muted">Ils entrent tout seuls quand tu ouvres le cours. Un absent garde son cours gratuit pour la fois d'après.</div></div>` : ''}
     ${hist.length ? `<div class="small" style="margin-top:4px">Nouveaux par séance : ${hist.map(([d, x]) => esc(d.slice(8) + '.' + d.slice(5, 7)) + ' <b>' + x + '</b>').join(' · ')}</div>` : ''}
     <div class="small muted">Visio Daily : 10 000 minutes-participant gratuites par mois (toutes les classes), puis environ 0,004 $ la minute-participant. Une heure à 20 personnes = 1 200 minutes.</div></div>`;
 }
@@ -10347,7 +10465,7 @@ function essaiEndHTML(plan){
   if(IS_PROF || !S.elv || !isEssai(S.elv)) return '';
   if(!ESS.cls && !ESS.loading && Sync.mode === 'firebase'){ ESS.loading = true; Sync.db.ref('classes/' + ROOM).once('value').then(async s => { ESS.cls = s.val() || {}; if(ESS.cls.suite){ try{ ESS.suite = (await Sync.db.ref('classes/' + ESS.cls.suite).once('value')).val() || null; }catch(e){} } }).catch(() => { ESS.cls = {}; }); }
   const C = ESS.cls || {}, lg = I18N.lang === 'en' ? 'en' : 'fr', txt = (C.essaiTxt || {})[lg] || (C.essaiTxt || {}).fr || '', ds = daySounds(plan);
-  const fin = (S.elv.cree || Date.now()) + OFFRE_H * 3600e3, offre = safeUrl(C.offre), su = ESS.suite;
+  const fin = (S.elv.essaiT || S.elv.cree || Date.now()) + OFFRE_H * 3600e3, offre = safeUrl(C.offre), su = ESS.suite;
   return `<div class="essend">${txt ? `<div class="h2" data-noi18n>${esc(txt)}</div>` : `<div class="h2">${esc(ESSAI_END_DEF.fr)}</div>`}
     ${ds.length ? `<div class="small">🌰 Ces sons arrivent dans ton jardin : ${ds.map(tagHTML).join(' ')}</div>` : ''}
     <div class="essprev"><div>🌸<b>Ton jardin des sons</b></div><div>💪<b>Ton Tabata du jour</b></div><div>🎧<b>Tes devoirs</b></div></div>
@@ -10367,7 +10485,7 @@ function essaiOffreHTML(offre, fin){
 function essaiHomeHTML(){
   const e = HOME.el || {}; if(!isEssai(e) || e.convertiLe) return '';
   const o = packOffreOf(HOME.mine) || S.packOffre || ''; if(!o) return '';
-  return `<div class="card">${essaiOffreHTML(o, (e.cree || 0) + OFFRE_H * 3600e3)}</div>`;
+  return `<div class="card">${essaiOffreHTML(o, (e.essaiT || e.cree || 0) + OFFRE_H * 3600e3)}</div>`;
 }
 /* v3.20 : « Ajouter à l'écran d'accueil » (espace de l'élève). Android / Chrome : vraie installation (manifeste) ;
    iPhone : explication du bouton Partager ; ordinateur : favoris. On garde l'adresse de l'espace sur l'appareil (bbx-app-home). */
@@ -10520,8 +10638,9 @@ function mailErr(e){
   return 'Impossible pour le moment (' + (c || (e && e.message) || 'erreur') + ').';
 }
 const mailBox = h => { $('#app').innerHTML = `<div class="join"><img class="esh" src="${IMG.esh}" alt="">${LOGO}<div class="card mailbox" style="text-align:center">${h}</div></div>`; };
-const mailLinks = () => `<div class="small" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="${baseURL()}?gratuit">Pas encore élève ? Cours d'essai gratuit</a><a href="${baseURL()}?prof">Espace prof</a></div>`;
+const mailLinks = () => `<div class="small" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">${graOn() ? `<a href="${baseURL()}">Déjà élève ? Connecte-toi</a>` : `<a href="${baseURL()}?gratuit">Pas encore élève ? Cours d'essai gratuit</a>`}<a href="${baseURL()}?prof">Espace prof</a></div>`;
 const mailGoHome = code => { LS.set('bbx-app-home', baseURL() + '?code=' + encodeURIComponent(code) + '&home=1'); location.replace(baseURL() + '?code=' + encodeURIComponent(code) + '&home=1'); };
+const mailSuite = () => { if(graOn()) return clean({ cours:'gratuit', prenom:graParam('prenom') || null }); const cv = LS.get('bbx-inscr-cours', null); return cv ? { cours:cv } : null; }; // ce que le lien reçu par mail doit retenir
 // lien générique (pas de code, pas de classe) et retour du lien reçu par mail
 async function mailRoute(){
   if(IS_CONNEXION && Sync.auth.isSignInWithEmailLink(location.href)) return mailRetour();
@@ -10536,17 +10655,18 @@ async function mailRoute(){
 }
 function mailForm(msg, pre){
   const p = LS.get(MAIL_LS, null);
-  mailBox(`<div class="h2">Connexion à ton espace</div>
-    <div class="consigne" style="font-size:1rem">Écris ton e-mail : tu reçois un lien pour entrer, sans mot de passe. Prends le même e-mail que sur Lyrebird. Un parent peut mettre le sien pour son enfant.</div>
+  mailBox(`${graOn() ? `<div class="h2">Cours de beatbox gratuit</div><div class="hint" style="color:#17324a" data-grq hidden></div>
+    <div class="consigne" style="font-size:1rem">Inscris-toi maintenant avec ton e-mail : tu as ton espace tout de suite pour commencer à jouer, et tu entres tout seul dans le cours le jour venu. Un parent peut mettre son e-mail pour son enfant.</div>` : `<div class="h2">Connexion à ton espace</div>
+    <div class="consigne" style="font-size:1rem">Écris ton e-mail : tu reçois un lien pour entrer, sans mot de passe. Prends le même e-mail que sur Lyrebird. Un parent peut mettre le sien pour son enfant.</div>`}
     ${msg ? `<div class="hint" style="color:#d33">${esc(msg)}</div>` : ''}
-    <input id="mlmail" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="ton.email@exemple.com" value="${esc(pre || (p && p.m) || params.get('email') || '')}" style="text-align:center">
+    <input id="mlmail" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="ton.email@exemple.com" value="${esc(pre || (p && p.m) || graParam('email'))}" style="text-align:center">
     <button class="b-pink b-xl" id="mlgo">Recevoir mon lien</button>
     <div class="hint">Ensuite, cet appareil se souvient de toi : le lien de Classroom t'ouvre directement ton espace.</div>
-    ${mailLinks()}`);
+    ${mailLinks()}`); graDates();
   const go = async () => {
     const m = mailNorm($('#mlmail').value); if(!mailOk(m)){ toast('Écris ton e-mail'); return; }
     const b = $('#mlgo'); b.disabled = true; b.textContent = 'Envoi…';
-    try{ const cv = LS.get('bbx-inscr-cours', null); await mailEnvoyer(m, cv ? { cours:cv } : null); mailEnvoye(m); }catch(e){ mailForm(mailErr(e), m); }
+    try{ await mailEnvoyer(m, mailSuite()); mailEnvoye(m); }catch(e){ mailForm(mailErr(e), m); }
   };
   $('#mlgo').onclick = go; $('#mlmail').onkeydown = e => { if(e.key === 'Enter') go(); };
 }
@@ -10554,8 +10674,9 @@ function mailEnvoye(m, lier){
   mailBox(`<div class="h2">Regarde ta boîte mail</div>
     <div class="consigne" style="font-size:1rem">On a envoyé un lien de connexion à <b>${esc(m)}</b>.</div>
     <div class="hint">Ouvre le mail sur cet appareil et touche le lien. Il peut mettre jusqu'à 15 minutes à arriver, surtout sur Hotmail et Outlook. Regarde aussi dans les courriers indésirables (spams) et les promotions. Tu l'as trouvé là ? Marque-le « Pas un spam » : les prochains arriveront normalement.</div>
+    ${graOn() && !lier ? '<div class="hint">Le cours commence et tu n\'as toujours rien reçu ? Rouvre le lien du cours gratuit dans l\'heure qui précède le cours : tu peux entrer sans attendre le mail.</div>' : ''}
     <div class="row" style="justify-content:center;gap:8px"><button class="mini" id="mlre">Renvoyer le lien</button><button class="mini b-ghost" id="mlch">Changer d'e-mail</button></div>`);
-  $('#mlre').onclick = async () => { const t = (LS.get(MAIL_LS, null) || {}).t || 0; if(Date.now() - t < 120e3){ toast('Attends encore un peu : le mail peut mettre du temps à arriver'); return; } try{ const cv = LS.get('bbx-inscr-cours', null); await mailEnvoyer(m, lier ? { lier } : cv ? { cours:cv } : null); toast('Lien renvoyé'); }catch(e){ toast(mailErr(e)); } }; // v3.62 : pas de renvoi en rafale (2 min)
+  $('#mlre').onclick = async () => { const t = (LS.get(MAIL_LS, null) || {}).t || 0; if(Date.now() - t < 120e3){ toast('Attends encore un peu : le mail peut mettre du temps à arriver'); return; } try{ await mailEnvoyer(m, lier ? { lier } : mailSuite()); toast('Lien renvoyé'); }catch(e){ toast(mailErr(e)); } }; // v3.62 : pas de renvoi en rafale (2 min)
   $('#mlch').onclick = () => lier ? location.replace(baseURL() + '?code=' + encodeURIComponent(lier) + '&home=1') : mailForm('', '');
 }
 async function mailRetour(){
@@ -10570,7 +10691,7 @@ async function mailRetour(){
   catch(e){ if(/invalid-email|user-mismatch/.test(e.code || '')){ try{ localStorage.removeItem(MAIL_LS); }catch(x){} } return mailForm(mailErr(e), m); }
   try{ localStorage.removeItem(MAIL_LS); }catch(e){}
   const lier = String(params.get('lier') || (p && p.lier) || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  try{ history.replaceState(null, '', baseURL() + '?connexion=1'); }catch(e){}
+  try{ history.replaceState(null, '', baseURL() + '?' + new URLSearchParams({ connexion:'1', ...(graOn() ? mailSuite() : {}) })); }catch(e){}
   if(lier){
     try{ await mailLier(lier, m); toast('Ton e-mail est relié à ton espace'); return mailGoHome(lier); }
     catch(e){ console.warn('relier mail', e && e.code); }
@@ -10585,7 +10706,7 @@ async function mailAccueil(m){
   if(codes == null && !prof) return mailBox(`<div class="h2">Presque prêt</div><div class="consigne" style="font-size:1rem">Tu es bien connecté avec <b>${esc(m)}</b>, mais la connexion par e-mail n'est pas encore ouverte sur Classroom. En attendant, ouvre ton lien personnel.</div><button class="mini b-ghost" id="mlout">Se déconnecter</button>`), mailOutBind();
   const E = {}; await Promise.all((codes || []).map(async c => { try{ const v = (await Sync.db.ref('eleves/' + c).once('value')).val(); if(v && !v.archive) E[c] = v; }catch(e){} }));
   const list = Object.entries(E);
-  if(list.length === 1 && !prof) return mailGoHome(list[0][0]);
+  if(list.length === 1 && !prof) return graOn() ? graAller(...list[0]) : mailGoHome(list[0][0]);
   if(list.length || prof){
     mailBox(`<div class="h2">Bonjour !</div><div class="small muted">Connecté avec ${esc(m)}</div>
       <div class="consigne" style="font-size:1rem">${list.length > 1 ? 'Choisis l\'espace à ouvrir :' : 'Où veux-tu aller ?'}</div>
@@ -10593,7 +10714,7 @@ async function mailAccueil(m){
         ${prof ? `<a href="${baseURL()}?prof"><button class="b-cyan" style="width:100%">Espace prof</button></a>` : ''}</div>
       ${list.length && !prof ? '<button class="mini" id="mlplus">Inscrire un autre élève avec ce mail (frère, sœur…)</button>' : ''}
       <button class="mini b-ghost" id="mlout">Se déconnecter de cet appareil</button>`);
-    document.querySelectorAll('[data-mlgo]').forEach(b => b.onclick = () => mailGoHome(b.dataset.mlgo));
+    document.querySelectorAll('[data-mlgo]').forEach(b => b.onclick = () => graOn() ? graAller(b.dataset.mlgo, E[b.dataset.mlgo]) : mailGoHome(b.dataset.mlgo));
     { const pl = $('#mlplus'); if(pl) pl.onclick = () => inscrForm(m, list.map(([, e]) => e.nom)); }
     return mailOutBind();
   }
@@ -10609,21 +10730,23 @@ function inscrForm(m, dejaNoms){
   const lg = I18N.lang;
   mailBox(`<div class="h2">${dejaNoms ? 'Inscrire un autre élève' : 'Bienvenue sur Classroom'}</div>
     <div class="small muted">Connecté avec ${esc(m)}</div>
-    <div class="consigne" style="font-size:1rem">${dejaNoms ? 'Il aura son propre espace, ouvert avec le même mail.' : 'Aucun espace n\'est encore relié à ce mail. Crée ton espace élève en 30 secondes : ton prof te met ensuite dans ta classe.'}</div>
+    <div class="consigne" style="font-size:1rem">${dejaNoms ? 'Il aura son propre espace, ouvert avec le même mail.' : graOn() ? 'Crée ton espace en 30 secondes : tu peux jouer tout de suite, et tu entres tout seul dans le cours gratuit le jour venu.' : 'Aucun espace n\'est encore relié à ce mail. Crée ton espace élève en 30 secondes : ton prof te met ensuite dans ta classe.'}</div>
+    <div class="hint" style="color:#17324a" data-grq hidden></div>
     <div class="essaiform" style="text-align:left">
-      <label class="fld">Prénom et nom de l'élève<input id="inom" maxlength="30" autocomplete="name" placeholder="Ex. Léa Martin"></label>
+      <label class="fld">Prénom et nom de l'élève<input id="inom" maxlength="30" autocomplete="name" placeholder="Ex. Léa Martin" value="${esc(dejaNoms ? '' : graParam('prenom').slice(0, 30))}"></label>
       <div class="row" style="gap:8px">${naissPick('in', '', 'Date de naissance de l\'élève')}</div>
       <div class="row" style="gap:8px"><label class="fld" style="flex:1">Langue de l'élève<select id="ilang" data-noi18n>${langOpts(lg)}</select></label></div>
       <label class="fld">WhatsApp (facultatif)<input id="itel" type="tel" inputmode="tel" maxlength="30" placeholder="Ex. +41 79 123 45 67"></label>
+      ${graOn() ? `<label class="fld">Comment nous as-tu connus ? (facultatif)<select id="isrc">${ESSAI_SOURCES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>` : ''}
       <div id="iminor" hidden><div class="hint">Moins de 16 ans : un parent doit être d'accord.</div>
         <label class="chk"><input type="checkbox" id="iparok"> Je suis le parent, ou mes parents sont d'accord</label>
         <label class="fld">Contact d'un parent (e-mail ou téléphone)<input id="iparc" maxlength="80" placeholder="Ex. parent@mail.com"></label></div></div>
     <div class="hint" style="text-align:left">Les audios de devoirs et les retours audio du prof sont gardés 1 mois après la correction, puis effacés. L'élève peut les télécharger avant.</div>
     <button class="b-pink b-xl" id="igo">Créer mon espace</button>
     ${dejaNoms ? '<button class="mini b-ghost" id="iback">Retour</button>' : `<div class="hint" style="text-align:left">Tu es déjà élève ? Ton prof a peut-être un autre de tes e-mails (essaie celui de Lyrebird), ou ouvre une fois ton lien personnel et touche « Relier mon e-mail ».</div>
-    <div class="small" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="${baseURL()}?gratuit&email=${encodeURIComponent(m)}">Je veux d'abord le cours d'essai gratuit</a></div>`}
+    ${graOn() ? '' : `<div class="small" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="${baseURL()}?gratuit&email=${encodeURIComponent(m)}">Je veux d'abord le cours d'essai gratuit</a></div>`}`}
     <button class="mini b-ghost" id="mlout">Utiliser un autre e-mail</button>`);
-  mailOutBind();
+  mailOutBind(); graDates();
   naissBind('in', n => { const v = ageNaiss(n); $('#iminor').hidden = !(v > 0 && v < AGE_PARENT); if(!$('#iminor').hidden && !$('#iparc').value) $('#iparc').value = m; });
   const bk = $('#iback'); if(bk) bk.onclick = () => mailAccueil(m);
   $('#igo').onclick = async () => {
@@ -10636,19 +10759,19 @@ function inscrForm(m, dejaNoms){
     if((dejaNoms || []).some(n => nomKey(n) === nomKey(nom))){ toast('Cet élève a déjà un espace avec ce mail'); return; }
     const b = $('#igo'); b.disabled = true; b.textContent = 'Création…';
     const lgE = LANGS[$('#ilang').value] ? $('#ilang').value : 'fr';
-    try{ const code = await inscrCreate(m, { nom, age, naiss, langue:lgE, tel, parentContact:pc, minor }); langChoix(lgE); mailGoHome(code); }
+    try{ const code = await inscrCreate(m, { nom, age, naiss, langue:lgE, tel, parentContact:pc, minor, source:(($('#isrc') || {}).value || '').slice(0, 20) }); langChoix(lgE); mailGoHome(code); }
     catch(e){ b.disabled = false; b.textContent = 'Créer mon espace'; toast(e && e.code === 'PERMISSION_DENIED' || /permission/i.test((e && e.message) || '') ? 'L\'inscription n\'est pas encore ouverte. Écris à ton prof : il crée ton espace.' : mailErr(e)); }
   };
 }
 async function inscrCreate(m, f){
   const u = mailUser(); if(!u || mailNorm(u.email) !== mailNorm(m)) throw { code:'auth/user-mismatch' };
-  const k = emailKey(mailNorm(m)), code = genCode(), cours = LS.get('bbx-inscr-cours', null);
+  const k = emailKey(mailNorm(m)), code = genCode(), cours = graOn() ? 'gratuit' : LS.get('bbx-inscr-cours', null);
   // un seul clic, même deux onglets : si une fiche est déjà là pour ce nom et ce mail, on l'ouvre
   const deja = await mailCodes(m);
   for(const c of deja || []){ try{ const v = (await Sync.db.ref('eleves/' + c).once('value')).val(); if(v && !v.archive && nomKey(v.nom) === nomKey(f.nom)) return c; }catch(e){} }
   await Sync.db.ref('eleves/' + code).set(clean({ nom:f.nom.slice(0, 30), actif:true, cree:Date.now(), credits:0, inscritSeul:Date.now(), inscritPar:k,
-    age:f.age, naiss:f.naiss, naissPar:'eleve', langue:f.langue, tz:String(myTZ() || '').slice(0, 40) || null, parentOk:f.minor ? true : null, inscritCours:cours === 'solo' || cours === 'collectif' ? cours : null,
-    inscription:(f.parentContact || f.tel) ? clean({ parentContact:f.parentContact ? f.parentContact.slice(0, 80) : null, tel:f.tel ? f.tel.slice(0, 30) : null }) : null }));
+    age:f.age, naiss:f.naiss, naissPar:'eleve', langue:f.langue, tz:String(myTZ() || '').slice(0, 40) || null, parentOk:f.minor ? true : null, inscritCours:['solo', 'collectif', 'gratuit'].includes(cours) ? cours : null,
+    inscription:(f.parentContact || f.tel || f.source) ? clean({ source:f.source || null, parentContact:f.parentContact ? f.parentContact.slice(0, 80) : null, tel:f.tel ? f.tel.slice(0, 30) : null }) : null }));
   await mailLier(code, m);
   try{ localStorage.removeItem('bbx-inscr-cours'); }catch(e){}
   return code;
@@ -10893,9 +11016,11 @@ function rapHomeHTML(){
 function rapGo(){ const so = rapSons(); if(!so.length) return; HOME.pick = so; saveHomePick(); soloStart({ ...DEF.tabata(), sons:so.join(' '), bpm:HOME.bpm, duree:60, demo:'app', clic:true, nom:'Mon Tabata du jour' }, 'tabata'); }
 
 /* v3.57 : côté responsable, les élèves qui se sont inscrits seuls (lien de connexion par e-mail) */
-const inscrEstNouv = e => !!(e && e.inscritSeul && !e.inscritVu && !e.archive && !Object.keys(e.classes || {}).length);
+// v3.93 : inscrit au cours gratuit, pas encore venu : il entre tout seul le jour du cours, rien à faire pour le prof
+const inscrGratuit = e => !!(e && e.inscritCours === 'gratuit' && essaiLibre(e));
+const inscrEstNouv = e => !!(e && e.inscritSeul && !inscrGratuit(e) && !e.inscritVu && !e.archive && !Object.keys(e.classes || {}).length);
 const inscrNouv = () => isAdmin() ? Object.entries(DASH.eleves || {}).filter(([, e]) => inscrEstNouv(e)).sort((a, b) => (b[1].inscritSeul || 0) - (a[1].inscritSeul || 0)) : [];
-const inscrCoursTxt = e => e.inscritCours === 'solo' ? 'cours individuel' : e.inscritCours === 'collectif' ? 'cours collectif' : '';
+const inscrCoursTxt = e => e.inscritCours === 'solo' ? 'cours individuel' : e.inscritCours === 'collectif' ? 'cours collectif' : e.inscritCours === 'gratuit' ? 'cours gratuit' : '';
 function inscrTodoHTML(nv){
   if(!nv.length) return '';
   return `<div class="card"><b class="f" style="font-size:1.1rem">Nouveaux inscrits (${nv.length})</b><div class="small muted">Ils ont créé leur espace eux-mêmes avec leur e-mail. Mets-les dans une classe. Un achat fait sur Lyrebird avec ce mail est déjà compté (« cours payés ») ; sinon, ajoute leurs cours depuis leur fiche.</div>
@@ -10909,7 +11034,7 @@ function inscrBtnHTML(){
 function inscrTagHTML(code, e){
   if(!e.inscritSeul) return '';
   const t = 'Inscrit seul le ' + fmtDay(dayKey(new Date(e.inscritSeul))) + (inscrCoursTxt(e) ? ' (' + inscrCoursTxt(e) + ')' : '');
-  return ` <span class="ctag" title="${esc(t)}">${inscrEstNouv(e) ? 'Nouvel inscrit' : 'Inscrit seul'}</span>`;
+  return ` <span class="ctag" title="${esc(t)}">${inscrGratuit(e) ? 'Attend son cours gratuit' : inscrEstNouv(e) ? 'Nouvel inscrit' : 'Inscrit seul'}</span>`;
 }
 document.addEventListener('click', async ev => {
   if(!IS_PROF || !ev.target.closest) return;
@@ -10924,13 +11049,13 @@ async function inscrSync(all){
     if(!e || !e.inscritSeul || e.inscritRange || INSCR.done[code]) continue; INSCR.done[code] = 1;
     try{
       const i = e.inscription || {};
-      if(i.parentContact || i.tel){ const ct = (await G('contacts/' + code).once('value')).val() || {}; await G('contacts/' + code).set(clean({ ...ct, parentContact:ct.parentContact || i.parentContact || null, parentOk:ct.parentOk || e.parentOk || null, tel:ct.tel || i.tel || null, source:ct.source || 'inscription', t:ct.t || Date.now() })); }
+      if(i.parentContact || i.tel || i.source){ const ct = (await G('contacts/' + code).once('value')).val() || {}; await G('contacts/' + code).update({ parentContact:ct.parentContact || i.parentContact || null, parentOk:ct.parentOk || e.parentOk || null, tel:ct.tel || i.tel || null, source:ct.source || i.source || 'inscription', t:ct.t || Date.now() }); }
       let nom = String(e.nom || '').trim() || 'Élève';
       if(await nomPris(nom, code)){ let n = 2; while(await nomPris(nom + ' ' + n, code)) n++; nom = nom + ' ' + n; await G('eleves/' + code + '/nom').set(nom); }
       nomsMaj(null, nom);
       await G('eleves/' + code + '/inscription').remove();
       await G('eleves/' + code + '/inscritRange').set(true);
-      if(!e.inscritVu && !Object.keys(e.classes || {}).length && Date.now() - e.inscritSeul < 7 * 864e5) toast('Nouvel inscrit : ' + nom + (inscrCoursTxt(e) ? ' (' + inscrCoursTxt(e) + ')' : '') + '. Mets-le dans une classe.');
+      if(!e.inscritVu && !Object.keys(e.classes || {}).length && Date.now() - e.inscritSeul < 7 * 864e5) toast('Nouvel inscrit : ' + nom + (inscrCoursTxt(e) ? ' (' + inscrCoursTxt(e) + ')' : '') + (inscrGratuit(e) ? '. Il entrera tout seul le jour du cours.' : '. Mets-le dans une classe.'));
     }catch(err){ console.warn('inscription', code, err && err.code); delete INSCR.done[code]; }
   }
 }
