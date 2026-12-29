@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.08"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.09"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -682,7 +682,8 @@ body.vdk:has(#vdock.many){--vdg:392px}#vdock.many{--vdw:380px}#vdock.many .vstl 
 @media (max-width:999px){#vdock.many .vdl .vtb .vcl{display:inline}#vdock.many .vdl .vtb button{font-size:.66rem;padding:2px 5px;white-space:nowrap}}
 @media (max-width:640px){#ctl-parts .rrow{flex-wrap:wrap}#ctl-parts .rrow .rname{flex:1 1 calc(100% - 70px);min-width:0}}
 .hask>#nscard~#mailcard:has(.mailrel),.hask>#nscard~.a2hs,.hask>#mailcard:has(.mailrel)~.a2hs{display:none}
-@media (max-width:640px){.top:has(#gear) .sp{display:none}.top:has(#gear) #status{order:1;margin-left:auto}.top #gear{order:2}.top:has(#gear) .stuclock{order:3}.top:has(#gear) #lvlchip{order:4;margin-left:auto}}
+#stuhome{border:none;padding:8px 14px}.clsother{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:3px solid var(--pink);margin-bottom:10px}#clsinfo{width:100%;max-width:1100px;margin:0 auto;padding:0 12px}
+@media (max-width:640px){.top:has(#gear) #stuhome{order:3}.top:has(#gear) .sp{display:none}.top:has(#gear) #status{order:1;margin-left:auto}.top #gear{order:2}.top:has(#gear) .stuclock{order:3}.top:has(#gear) #lvlchip{order:4;margin-left:auto}}
 @media (min-width:701px) and (max-width:999px){.ptabs button{white-space:nowrap;padding:8px 11px;font-size:.88rem}}
 .offlist,.clsset{margin-top:8px;border-top:2px dashed var(--border);padding-top:6px}.offlist>summary,.clsset>summary{cursor:pointer;font-weight:800;color:var(--muted);font-size:.9rem;padding:4px 0}.clsset[open]>summary{color:var(--dark)}
 #prep .ed.shut .fields{display:none}#prep .ed .edhead{cursor:pointer}#prep .ed.shut{padding-bottom:10px}#prep .ed .edfold{font-weight:800}.dvfold>summary{cursor:pointer;list-style:none}.dvfold>summary::-webkit-details-marker{display:none}.dvfold>summary::before{content:'▸ ';}.dvfold[open]>summary::before{content:'▾ '}
@@ -906,6 +907,8 @@ Object.assign(I18N_DICT, {
   'Cet audio a été effacé':{ en:'This audio has been deleted', ja:'この音声は削除されました' }, 'Aucun audio à télécharger':{ en:'No audio to download', ja:'ダウンロードできる音声がありません' }, 'Téléchargement impossible, réessaie':{ en:'Download failed, try again', ja:'ダウンロードできませんでした。もう一度試してね' } });
 Object.assign(I18N_DICT, {"Écoute le kick de ton prof et ton clic aigu. Touche jusqu'à ce que les deux tombent ensemble.": {"en": "Listen to your teacher's kick and your high click. Tap until both land together.", "ja": "先生のキックと自分の高いクリックを聞いて、ぴったり重なるまでボタンを押してね。"}, "En attente": {"en": "Waiting", "ja": "待機中"}, "Le kick arrive avant mon clic": {"en": "The kick comes before my click", "ja": "キックがクリックより早い"}, "Le kick arrive après mon clic": {"en": "The kick comes after my click", "ja": "キックがクリックより遅い"}, "J'écoute le kick de ton prof…": {"en": "Listening for your teacher's kick…", "ja": "先生のキックを聞いているよ…"}, "Ne touche à rien, ton clic se règle tout seul.": {"en": "Don't touch anything, your click adjusts by itself.", "ja": "何も押さなくてOK。クリックは自動で合うよ。"}, "Tape 4 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.": {"en": "Tap 4 times, right when you hear the teacher's kick on the 1. It adjusts by itself.", "ja": "1拍目の先生のキックが聞こえた瞬間に4回タップしてね。調整は自動だよ。"}, "Ça ne tombe pas ensemble ?": {"en": "Not landing together?", "ja": "ぴったり重ならない？"}, "Ton prof sait que tu es prêt. Tu n'as plus rien à faire.": {"en": "Your teacher knows you're ready. Nothing else to do.", "ja": "準備OKだと先生に伝わったよ。もう何もしなくて大丈夫。"}, "C'est bon, tu peux arrêter de taper.": {"en": "Done, you can stop tapping.", "ja": "OK！もうタップしなくていいよ。"}, "Regarde juste en dessous.": {"en": "Look just below.", "ja": "すぐ下を見てね。"}, "Ton clic se calera sur sa voix.": {"en": "Your click will match their voice.", "ja": "クリックが先生の声に合うよ。"}, ". Ton clic se calera sur sa voix.": {"en": ". Your click will match their voice.", "ja": "。クリックが先生の声に合うよ。"}, "(le clic aigu), sans parler.": {"en": "(the high click), without talking.", "ja": "（高いクリック）。話さないでね。"}, ", sans parler.": {"en": ", without talking.", "ja": "。話さないでね。"}, "Le prof fait un kick seulement sur le 1 (clic aigu). Dans la visio de l'appli, chaque élève se cale tout seul sur ce kick. Sans la visio, il tape sur TAP à chaque kick.": {"en": "The teacher does a kick only on the 1 (high click). In the app's video call, each student syncs automatically to that kick. Without the video call, they tap TAP on every kick.", "ja": "先生は1拍目（高いクリック）だけキックを打ちます。アプリのビデオ通話では、生徒は自動でそのキックに合います。ビデオ通話なしの場合は、キックのたびにTAPを押します。"}, "Fais ton kick seulement sur le 1, sans parler, pendant 4 mesures. Dans la visio de l'appli, chaque élève se cale tout seul et passe à « Prêt ».": {"en": "Do your kick only on the 1, without talking, for 4 bars. In the app's video call, each student syncs automatically and turns to “Ready”.", "ja": "話さずに、1拍目だけキックを4小節続けてください。アプリのビデオ通話では、生徒は自動で合い、「準備OK」になります。"}, "Si l'élève n'est pas dans la visio, ou si ton kick n'est pas reconnu, un gros bouton TAP apparaît chez lui : il tape 4 fois sur ton kick.": {"en": "If the student isn't in the video call, or your kick isn't recognised, a big TAP button appears for them: they tap 4 times on your kick.", "ja": "生徒がビデオ通話にいない場合や、キックが認識されない場合は、大きなTAPボタンが表示されます。キックに合わせて4回タップします。"}, "« Bien calé » : le kick tombe toujours au même endroit. « Pas encore calé » : ses taps sont irréguliers, il doit retaper.": {"en": "“Well synced”: the kick always lands in the same place. “Not synced yet”: their taps are irregular, they need to tap again.", "ja": "「ぴったり合っている」：キックがいつも同じ位置に来ています。「まだ合っていない」：タップが不規則なので、もう一度タップが必要です。"}});
 Object.assign(I18N_DICT, {"Langue de l'élève": {"en": "Student's language", "ja": "生徒の言語"}, "Langue enregistrée": {"en": "Language saved", "ja": "言語を保存しました"}, "Voir en français": {"en": "See in French", "ja": "フランス語で見る"}, "Le message est écrit en français.": {"en": "The message is written in French.", "ja": "メッセージはフランス語です。"}, "Le message est écrit en anglais.": {"en": "The message is written in English.", "ja": "メッセージは英語です。"}, "Le message est écrit en japonais.": {"en": "The message is written in Japanese.", "ja": "メッセージは日本語です。"}, "Message copié en français : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in French: paste it into WhatsApp or your email", "ja": "フランス語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en anglais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in English: paste it into WhatsApp or your email", "ja": "英語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en japonais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in Japanese: paste it into WhatsApp or your email", "ja": "日本語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Choisie par l'élève": {"en": "Chosen by the student", "ja": "生徒が選択"}, "Choisie par le prof": {"en": "Chosen by the teacher", "ja": "先生が選択"}, "Donnée à l'inscription": {"en": "Given at sign-up", "ja": "登録時に入力"}, "Langue de son appareil, il n'a pas encore choisi": {"en": "Their device's language, not chosen yet", "ja": "端末の言語（まだ選択していません）"}, "Langue de sa classe d'essai": {"en": "Language of their trial class", "ja": "体験クラスの言語"}, "Pas encore connue : français par défaut": {"en": "Not known yet: French by default", "ja": "まだ不明：初期設定はフランス語"}}); // v3.88
+// v4.09 : sortir d'un cours, changer de cours
+Object.assign(I18N_DICT, {"Quitter le cours":{"en":"Leave the class","ja":"レッスンを出る"},"Sûr ? Quitter le cours":{"en":"Sure? Leave the class","ja":"本当に出る？"},"Aller à la connexion":{"en":"Go to login","ja":"ログインへ"},"Ton cours {0} est ouvert en ce moment.":{"en":"Your class {0} is open right now.","ja":"きみのレッスン「{0}」が始まっているよ。"},"Y aller ▶":{"en":"Go there ▶","ja":"行く ▶"},"Rester ici":{"en":"Stay here","ja":"ここに残る"},"Ce cours n'est pas ouvert pour le moment.":{"en":"This class isn't open right now.","ja":"このレッスンはまだ開いていないよ。"},"Il démarre tout seul quand ton prof l'ouvre. Tu peux attendre dans ton espace.":{"en":"It starts by itself when your teacher opens it. You can wait in your space.","ja":"先生が開くと自動で始まるよ。マイページで待ってもいいよ。"},"Tu as toqué, mais ce cours n'est pas ouvert. Ton prof te fera entrer quand il l'ouvrira.":{"en":"You knocked, but this class isn't open. Your teacher will let you in once they open it.","ja":"ノックしたけど、このレッスンはまだ開いていないよ。先生が開いたら入れてくれるよ。"},"Deux de tes cours sont ouverts : choisis le tien":{"en":"Two of your classes are open: pick yours","ja":"2つのレッスンが開いているよ。自分のほうを選んでね"}});
 // v4.06 : clic seul pour les questions-réponses
 Object.assign(I18N_DICT, {"Questions-réponses":{"en":"Call & response","ja":"コール＆レスポンス"},"Juste le clic, sans Workout":{"en":"Just the click, no Workout","ja":"クリックだけ（ワークアウトなし）"},"▶ Lancer le clic":{"en":"▶ Start the click","ja":"▶ クリックを開始"},"■ Stop le clic":{"en":"■ Stop the click","ja":"■ クリックを停止"},"Clic seul":{"en":"Click only","ja":"クリックのみ"},"Écoute le prof, puis réponds dans le rythme.":{"en":"Listen to the teacher, then answer in time.","ja":"先生を聴いて、リズムに合わせて返そう。"},"Fais ta phrase, les élèves répondent.":{"en":"Play your phrase, the students answer.","ja":"フレーズを演奏すると、生徒が返します。"},"Termine d'abord le passage en cours":{"en":"Finish the current round first","ja":"先に今のラウンドを終えてください"},"⌨️ Espace : lancer / pause · ← → : étapes · M : au micro (1re main levée) · C : clic questions-réponses":{"en":"⌨️ Space: start / pause · ← →: steps · M: on mic (1st raised hand) · C: call & response click","ja":"⌨️ スペース：開始／一時停止 · ← →：ステップ · M：マイクへ（最初の挙手） · C：コール＆レスポンスのクリック"}});
 // v3.93 : inscription au cours gratuit n'importe quel jour
@@ -2390,7 +2393,8 @@ function checkVersion(pv){
   const d = document.createElement('div'); d.id = 'vbanner'; d.className = 'vbanner';
   const close = () => { const x = document.createElement('button'); x.className = 'vbx'; x.textContent = '✕'; x.title = 'Fermer'; x.onclick = () => { vbClosed = pv; d.remove(); }; d.appendChild(x); };
   if(verCmp(APP_VERSION, pv) > 0){ // l'élève est plus récent : c'est le prof qui doit recharger
-    d.innerHTML = `<span>Le prof utilise une version plus ancienne (v${esc(pv)}, toi v${esc(APP_VERSION)}). Il doit recharger sa page.</span>`;
+    if(CLSW.live[ROOM] !== true) return; // v4.09 : classe fermée, cette version est juste la trace du dernier passage du prof
+    d.dataset.vieux = 1; d.innerHTML = `<span>Le prof utilise une version plus ancienne (v${esc(pv)}, toi v${esc(APP_VERSION)}). Il doit recharger sa page.</span>`;
     close(); document.body.appendChild(d); return;
   }
   const key = 'bbx-reload-' + pv; let n = 0; try{ n = +sessionStorage.getItem(key) || 0; sessionStorage.setItem(key, n + 1); }catch(e){}
@@ -2790,7 +2794,7 @@ function studentJoin(){
       if(gs === 'bloque') return studentBlocked('Tu ne peux plus demander à entrer dans ce cours.');
       Sync.watchKick();
       try{ await Sync.requestEntry(S.name, essai || (INVITE ? { source:'invite:' + INVITE } : null)); }catch(e){ return studentBlocked('Impossible de demander à entrer pour le moment. Demande ton lien personnel à ton prof.'); }
-      $('#app').innerHTML = `<div class="join">${LOGO}<div class="card" style="text-align:center"><div class="h2">Salle d'attente</div><div class="consigne" id="attmsg">${essai ? 'Ta place est en train d\'être réservée. Garde cette page ouverte : tu entres dans la classe dès que le prof est en ligne (au plus tard au début du cours).' : 'Le prof va te faire entrer, patiente un instant…'}</div><div class="pulse xl on" style="margin:10px auto"></div></div></div>`;
+      $('#app').innerHTML = `<div class="join">${LOGO}<div class="card" style="text-align:center"><div class="h2">Salle d'attente</div><div class="consigne" id="attmsg">${essai ? 'Ta place est en train d\'être réservée. Garde cette page ouverte : tu entres dans la classe dès que le prof est en ligne (au plus tard au début du cours).' : 'Le prof va te faire entrer, patiente un instant…'}</div><div class="pulse xl on" style="margin:10px auto"></div>${essai && stuExitURL() === baseURL() ? '' : stuExitHTML()}</div></div>`;
       let was = false;
       Sync.watchAdmis((ok, v) => { const am = $('#attmsg');
         if(am && v === 'deja') am.textContent = 'Tu as déjà eu ton cours d\'essai gratuit avec ce contact. Le prof a ta demande : il peut quand même te faire entrer.';
@@ -2839,10 +2843,42 @@ function vueStart(){
 function enterCourse(){
   S.joined = true; Sync.subscribeStudent();
   Sync.join({ name:S.name, level:S.level, v:APP_VERSION, code:S.myCode || 'invité' });
-  studentMain();
+  studentMain(); clsWatch();
 }
+/* v4.09 : l'élève n'est plus jamais bloqué dans un cours : bouton « Mon espace » en haut, et si une autre de ses classes est ouverte, on le lui dit et on l'y emmène */
+function stuExitURL(){ // son espace ; sans lien perso : l'espace connu sur cet appareil, sinon la connexion par e-mail
+  if(S.myCode) return homeURL();
+  const h = LS.get('bbx-app-home', ''); return typeof h === 'string' && h.startsWith(baseURL() + '?code=') ? h : baseURL();
+}
+const stuExitLbl = () => stuExitURL() === baseURL() ? 'Quitter le cours' : '← Mon espace';
+const stuExitHTML = () => VUE || TRY || IS_PROF ? '' : `<div style="margin-top:12px"><a href="${esc(stuExitURL())}"><button class="b-pink">${stuExitURL() === baseURL() ? 'Aller à la connexion' : '← Mon espace'}</button></a></div>`;
+const CLSW = { on:false, live:{}, nom:{}, t:0, off:{}, html:'' };
+const clsFerme = () => CLSW.live[ROOM] === false;
+function clsWatch(){
+  if(CLSW.on || VUE || TRY || Sync.mode !== 'firebase') return; CLSW.on = true;
+  const voir = c => { if(c in CLSW.live) return; CLSW.live[c] = null;
+    if(c !== ROOM) Sync.db.ref('classes/' + c + '/nom').once('value').then(s => { CLSW.nom[c] = s.val() || c; clsPaint(); }).catch(() => {});
+    Sync.db.ref('salles/' + c + '/live').on('value', s => { const v = s.val(), was = clsFerme(); CLSW.live[c] = !!(v && v.on); if(c === ROOM && was !== clsFerme() && VIS.phase === 'door') renderVis(true); clsPaint(); }, () => {}); };
+  const tour = () => { voir(ROOM); const e = S.elv; if(S.myCode && e && e.actif !== false && !isEssai(e)) Object.keys(e.classes || {}).forEach(voir); clsPaint(); };
+  tour(); setInterval(tour, 1000);
+}
+function clsPaint(){
+  const el = $('#clsinfo'); if(!el || !S.joined) return;
+  { const vb = $('#vbanner'); if(clsFerme()){ if(vb && vb.dataset.vieux) vb.remove(); } else if(S.state && S.state.v) checkVersion(S.state.v); }
+  const st = S.state || {}, mine = (S.elv || {}).classes || {}, ferme = clsFerme() && !st.closed;
+  const o = Object.keys(CLSW.live).filter(c => c !== ROOM && mine[c] && CLSW.live[c] === true && !(CLSW.off[c] && !clsFerme()));
+  if(clsFerme() && o.length === 1 && !visAvecProf()){ // le cours où il est n'est pas ouvert, l'autre oui : il y va tout seul (plus lentement si le prof vient peut-être de perdre le réseau, ou si l'élève donne son avis)
+    if(!CLSW.t) CLSW.t = Date.now();
+    const typing = document.activeElement && document.activeElement.id === 'rsmsg';
+    if(!typing && Sync.connected && Date.now() - CLSW.t > (st.closed || csFresh(st.courseStart) ? 45000 : 5000)){ CLSW.t = Infinity; return goClass(o[0]); }
+  } else CLSW.t = 0;
+  const h = o.length ? o.map(c => `<div class="card clsother"><b>${esc(`Ton cours ${CLSW.nom[c] || c} est ouvert en ce moment.`)}</b><span class="sp"></span><button class="b-pink" data-clsgo="${esc(c)}">Y aller ▶</button>${clsFerme() ? '' : `<button class="mini b-ghost" data-clsno="${esc(c)}">Rester ici</button>`}</div>`).join('')
+    : ferme ? `<div class="card clsother"><div><b>Ce cours n'est pas ouvert pour le moment.</b><div class="small">Il démarre tout seul quand ton prof l'ouvre. Tu peux attendre dans ton espace.</div></div></div>` : '';
+  if(h !== CLSW.html || !!el.firstChild !== !!h){ CLSW.html = h; el.innerHTML = h; el.hidden = !h; }
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-clsgo]'), n = e.target.closest('[data-clsno]'); if(g) goClass(g.dataset.clsgo); else if(n){ CLSW.off[n.dataset.clsno] = true; clsPaint(); } });
 function studentMain(){
-  $('#app').innerHTML = `<div class="top">${LOGO}<span class="chip" id="status"></span><span class="chip stuclock" id="stuclock" hidden></span><span class="sp"></span><button class="chip w" id="lvlchip" style="border:none;padding:8px 14px" title="Changer de niveau"></button><button class="icon" id="gear" title="Réglages">⚙︎</button></div>
+  $('#app').innerHTML = `<div class="top">${LOGO}${VUE || TRY ? '' : `<button class="chip w" id="stuhome">${stuExitLbl()}</button>`}<span class="chip" id="status"></span><span class="chip stuclock" id="stuclock" hidden></span><span class="sp"></span><button class="chip w" id="lvlchip" style="border:none;padding:8px 14px" title="Changer de niveau"></button><button class="icon" id="gear" title="Réglages">⚙︎</button></div><div id="clsinfo" hidden></div>
     <main class="stu"><div class="stuside"><div class="card vis" id="visbox" hidden></div></div><div class="stumain"><div class="card ytdock" id="ytdock" hidden></div><div class="card stage" id="stage"></div><div class="card rybox" id="rybox" hidden></div><div class="card rsbox" id="rsbox" hidden></div><div class="card rsbox btbox" id="btbox" hidden></div>
       <div class="card calbar" id="calbar" hidden>${calageHTML(true)}</div></div></main>
     ${Sync.mode === 'firebase' ? `<div id="lrswrap"></div><div class="actbar"><button id="handbtn">✋ Lever la main</button><span class="sp"></span><span id="cfbar">${cfBarHTML()}</span><button class="rx cfrx" id="cfrx" title="Mes bulles" aria-label="Mes bulles" hidden><img src="${cfSrc('_bulle')}" alt=""></button></div>` : ''}`;
@@ -2855,6 +2891,7 @@ function studentMain(){
     let lastRx = 0; cfBarInit(e => { if(Date.now() - lastRx < 1200) return false; lastRx = Date.now(); Sync.sendReact(e); return true; });
   }
   $('#gear').onclick = openSheet;
+  { const h = $('#stuhome'); if(h) h.onclick = () => { if((CLSW.live[ROOM] || VIS.joined) && !armed(h, 'Sûr ? Quitter le cours')) return; location.href = stuExitURL(); }; }
   if(!LRS.timer) LRS.timer = setInterval(lrsTick, 500); // vote « facile / ok / trop dur » de l'étape en cours
   $('#lvlchip').onclick = () => setLevel(S.level % 3 + 1);
   startFrames();
@@ -4639,6 +4676,7 @@ function switchToProf(){
       if(HAS_SALLE && mine.includes(ROOM)){ try{ const lv = (await Sync.db.ref('salles/' + ROOM + '/live').once('value')).val(); live = !!(lv && lv.on); }catch(e){} }
       if(!(HAS_SALLE && mine.includes(ROOM) && (live || force))) return studentHome(el, mine);
       if(!live){ // v3.91 : lien direct (&go=1) vers un cours déjà fini : l'élève va dans son espace, et entre tout seul au prochain cours
+        if(!isEssai(el)) for(const c of mine) if(c !== ROOM){ try{ const lv = (await Sync.db.ref('salles/' + c + '/live').once('value')).val(); if(lv && lv.on) return studentHome(el, mine); }catch(e){} } // v4.09 : vieux lien vers une classe fermée alors qu'une autre est ouverte : son espace l'emmène dans la bonne
         try{ await Sync.claimCode(CODE); if(coursFini((await Sync.ref('state').once('value')).val())) return studentHome(el, mine); }catch(e){}
       }
     }
@@ -5630,7 +5668,7 @@ function onLiveChange(c){
   if(homePackFini()){ if($('#home')) renderHome(); return; } // v3.54 : pack terminé = pas d'entrée auto dans le cours
   if(S.soloRun){ const b = $('#livealert'); if(b && HOME.live[c]){ b.hidden = false; b.innerHTML = `🔴 Ton cours ${esc(HOME.classes[c].nom || c)} commence ! <button class="mini b-pink" data-home="enter" data-c="${esc(c)}">Entrer ▶</button>`; } return; }
   if($('#home')) renderHome();
-  if(HOME.live[c] && $('#home') && !HOME.autoDone && (!HOME_BACK || (HOME.vuFerme || {})[c])){ HOME.autoDone = true; toast('Ton cours commence : on y va !'); setTimeout(() => { if($('#home') && HOME.live[c]) goClass(c); }, 2500); }
+  if(HOME.live[c] && $('#home') && !HOME.autoDone && (!HOME_BACK || (HOME.vuFerme || {})[c])){ HOME.autoDone = true; toast('Ton cours commence : on y va !'); setTimeout(() => { if(!$('#home') || !HOME.live[c]) return; if(HOME.mine.filter(x => HOME.live[x]).length > 1){ toast('Deux de tes cours sont ouverts : choisis le tien'); return; } goClass(c); }, 2500); } // v4.09 : deux cours ouverts, c'est l'élève qui choisit
 }
 const goClass = c => { location.href = baseURL() + '?salle=' + encodeURIComponent(c) + '&code=' + CODE + '&go=1'; };
 function homeReplays(){
@@ -7067,7 +7105,7 @@ async function visKnock(m){
 function visDoorHTML(){
   const k = VIS.knockT, again = k && Date.now() - k > 15000;
   return `<div class="row"><b class="f">🎥 Visio du cours</b>${iBtn('visio')}</div>` + (k
-    ? `<div class="vdoor"><div class="vdoorw">🚪 ${esc(T_('Tu as toqué : ton prof va te faire entrer.'))}</div><div class="small muted">${esc(T_('Tu peux suivre l\'écran du cours en attendant.'))}</div>${again ? `<button class="mini b-pink" data-vis="knock" style="margin-top:6px">🔔 ${esc(T_('Toquer encore'))}</button>` : ''}</div>`
+    ? `<div class="vdoor"><div class="vdoorw">🚪 ${esc(T_(clsFerme() ? 'Tu as toqué, mais ce cours n\'est pas ouvert. Ton prof te fera entrer quand il l\'ouvrira.' : 'Tu as toqué : ton prof va te faire entrer.'))}</div><div class="small muted">${esc(T_('Tu peux suivre l\'écran du cours en attendant.'))}</div>${again ? `<button class="mini b-pink" data-vis="knock" style="margin-top:6px">🔔 ${esc(T_('Toquer encore'))}</button>` : ''}</div>`
     : `<div class="vjoinb"><button class="b-pink" data-vis="knock" data-m="bbx">🚪 ${esc(T_('Toquer · j\'ai un casque'))}<small>${esc(T_('Son beatbox : rien n\'est filtré'))}</small></button>
       <button class="b-cyan" data-vis="knock" data-m="voix">🚪 ${esc(T_('Toquer · sans casque'))}<small>${esc(T_('Anti-écho : le beatbox est moins net'))}</small></button></div>
       <div class="hint">🔒 ${esc(T_('C\'est ton prof qui fait entrer chaque élève dans la visio.'))}</div>`);
@@ -14098,7 +14136,7 @@ async function chooseClass(el, mine){
 }
 function studentBlocked(msg){
   S.joined = false; Sync.unlistenAll(); stopFuture();
-  $('#app').innerHTML = `<div class="join">${LOGO}<div class="card" style="text-align:center"><div class="h2">${esc(msg)}</div><div class="hint">Si c'est une erreur, contacte ton prof.</div></div></div>`;
+  $('#app').innerHTML = `<div class="join">${LOGO}<div class="card" style="text-align:center"><div class="h2">${esc(msg)}</div><div class="hint">Si c'est une erreur, contacte ton prof.</div>${stuExitHTML()}</div></div>`;
 }
 </script>
 <script>
