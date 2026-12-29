@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.11"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.12"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -3562,18 +3562,19 @@ function renderParts(){
     <div class="hint" style="margin-top:4px">${(S.config || {}).attente === false ? 'Fermée : seuls les élèves avec leur lien personnel peuvent entrer.' : 'Ouverte : sans lien personnel, on peut demander à entrer (<a href="#" data-act="copyStu">copier le lien invité</a>).'}</div>
     <input type="hidden" id="stulink" value="${esc(baseURL() + '?salle=' + encodeURIComponent(ROOM))}">
     <div class="row" style="margin-top:8px"><button class="mini b-ghost" data-act="room">Changer de classe</button><button class="mini b-cyan" data-pp="moi" title="T'entraîner comme un élève et valider ton propre jardin">🎒 Mon espace élève</button>${(() => { const sc = Object.entries(S.elevesAll || {}).find(([c2, e2]) => e2 && e2.moi && e2.moi === myKey()); const inR = !!(sc && (sc[1].classes || {})[ROOM]); return `<button class="mini b-ghost" data-selfcls="${esc(ROOM)}" title="Ton espace élève entre dans le cours comme un élève, sans être compté">${inR ? 'Quitter la classe (mon espace élève)' : 'Rejoindre la classe (mon espace élève)'}</button>`; })()}${S.role === 'admin' ? '<button class="mini b-ghost" data-act="profs">Profs autorisés</button>' : ''}<span class="sp"></span><button class="mini b-ghost" data-act="logout">Déconnexion</button></div>
+    ${HAS_SALLE && !IS_DEMO && Sync.mode === 'firebase' ? '<div class="row" style="margin-top:8px"><button class="mini b-del" data-corbcroom>Supprimer cette classe</button></div>' : ''}
     <div class="muted small" style="margin-top:4px">Connecté : ${esc(S.profEmail || '')}${S.role === 'admin' ? ' (responsable)' : ''}</div></details>`;
   if(typeof calStatPaint === 'function') calStatPaint();
 }
 async function kickUid(uid){ const r = p => Sync.ref(p); await Promise.all([r('kick/' + uid).set(Sync.now()), r('sessions/' + uid).remove(), r('participants/' + uid).remove(), r('admis/' + uid).remove()]).catch(e => toast('Erreur : ' + (e.code || e.message))); }
 // v2.75 : « Changer de classe » montre la liste de tes classes (clic = l'ouvrir) et permet d'en créer une
 async function roomPicker(d){
-  let C = {}; try{ C = (await Sync.db.ref('classes').once('value')).val() || {}; }catch(e){}
+  let C = {}, CC = {}; try{ C = (await Sync.db.ref('classes').once('value')).val() || {}; }catch(e){} if(isAdmin()) try{ CC = (await G('sauvegardes/corbeilleClasses').once('value')).val() || {}; }catch(e){}
   const me = myKey(), list = Object.entries(C).filter(([c, k]) => k && (isAdmin() || k.prof === me || isCoCls(k) || c === ROOM)).sort((a, b) => String(a[1].nom || a[0]).localeCompare(String(b[1].nom || b[0])));
   d.innerHTML = `<div class="sec dark" style="margin:0 0 4px">Mes classes (${list.length})</div><div class="pick">${list.map(([c, k]) => c === ROOM ? `<span class="pchip on static">${esc(k.nom || c)} (ouverte)</span>` : `<a class="pchip" href="${esc(baseURL() + '?prof&salle=' + encodeURIComponent(c))}" title="${esc(k.horaire || '')}">${esc(k.nom || c)}${k.horaire ? ' · ' + esc(k.horaire) : ''}${isCoCls(k) && k.prof !== me ? ' · remplacement' : (isAdmin() && k.prof && k.prof !== me ? ' · ' + esc(profLabel(k.prof)) : '')}</a>`).join('')}</div>
     <div class="linkbox" style="margin-top:6px"><input class="roomnew" maxlength="40" placeholder="Nom de la nouvelle classe (ex. Cours Léon)"><button class="mini b-pink" data-roomnew>+ Créer et ouvrir</button></div>${coPickHTML('copickroom')}
     <div class="hint">Une classe garde sa liste d'élèves. Tu peux en avoir autant que tu veux, et y charger n'importe quel cours.</div>`;
-  const go = async () => { const nomC = (d.querySelector('.roomnew').value || '').trim().slice(0, 40); let v = nomC.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20); if(!v){ toast('Nom de classe : lettres et chiffres'); return; } if(C[v]){ let k = 2; while(C[v + k]) k++; v = (v.slice(0, 18) + k); }
+  const go = async () => { const nomC = (d.querySelector('.roomnew').value || '').trim().slice(0, 40); let v = nomC.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20); if(!v){ toast('Nom de classe : lettres et chiffres'); return; } if(C[v] || CC[v]){ let k = 2; while(C[v + k] || CC[v + k]) k++; v = (v.slice(0, 18) + k); }
     try{ await Sync.db.ref('classes/' + v).set(clean({ nom:nomC, cree:Date.now(), prof:me || null, co:coPickRead('copickroom'), tz:TZ_LIST.some(([z]) => z === myTZ()) ? myTZ() : TZ_SCHOOL })); location.href = baseURL() + '?prof&salle=' + encodeURIComponent(v); }catch(e){ toast('Erreur : ' + (e.code || e.message)); } };
   d.querySelector('[data-roomnew]').onclick = go; d.querySelector('.roomnew').onkeydown = e => { if(e.key === 'Enter') go(); };
 }
@@ -3615,7 +3616,7 @@ const PACKS = [[4, '4 cours'], [8, '8 cours'], [1, '1 cours'], [10, '10 cours'],
 const DASH = { classes:{}, eleves:{}, stats:{}, filtre:'*', q:'', open:null, inited:false, f:{ niv:'*', prof:'*', st:'*', per:'*', tri:'nom', type:'*', rel:'*', age:'*' } };
 try{ Object.assign(DASH.f, JSON.parse(localStorage.getItem('bbx-dash-f') || '{}')); const ff = localStorage.getItem('bbx-dash-cls'); if(ff) DASH.filtre = ff; }catch(e){}
 const NIVEAUX = ['Essai','Débutant','Débutant 2','Intermédiaire','Avancé','Confirmé'];
-const clsN = c => ((DASH.classes || {})[c] || {}).nom || c;
+const clsN = c => ((DASH.classes || {})[c] || {}).nom || (CORBC.list[c] || {}).nom || c; // v4.12 : une classe supprimée garde son nom dans l'historique
 const dayDiff = k => k ? Math.floor((Date.now() - new Date(k + 'T12:00:00').getTime()) / 864e5) : 9999;
 const seasonOf = ts => { const d = new Date(ts); return d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; }; // saison sept → août
 function dashSaveF(){ try{ localStorage.setItem('bbx-dash-f', JSON.stringify(DASH.f)); localStorage.setItem('bbx-dash-cls', DASH.filtre); }catch(e){} }
@@ -3765,7 +3766,7 @@ const classGuestLink = c => baseURL() + '?salle=' + encodeURIComponent(c);
 function dashInit(){
   if(DASH.inited || Sync.mode !== 'firebase') return; DASH.inited = true;
   profsLoad(); pdStart();
-  G('classes').on('value', s => { DASH.allC = s.val() || {}; dashScope(); renderDash(); accesSoon(); }, () => {});
+  G('classes').on('value', s => { DASH.allC = s.val() || {}; dashScope(); renderDash(); accesSoon(); if(isAdmin()) pdRefresh(); }, () => {});
   scopedOn('mailDe', v => { DASH.mdAll = v || {}; DASH.mdOk = 1; renderDash(); }); // v3.29 : qui a un e-mail de connexion
   scopedOn('eleves', v => { DASH.allE = v; packSweep(DASH.allE); inscrSync(v); dashScope(); renderDash(); accesSoon(); if(!MAILFILL.t) MAILFILL.t = setTimeout(() => mailIndexFill().catch(e => console.warn('mails', e)), 8000); if(isAdmin()){ crmStart(); achStart(); rapAutoStart(); } }); // v3.13 : chez un prof, seulement ses élèves
   if(!isAdmin()) histRef().on('value', s => { DASH.hist = s.val() || {}; dashScope(); renderDash(); }, () => {});
@@ -3780,6 +3781,7 @@ function dashInit(){
   scopedOn('scene', v => { DASH.scene = v; renderDashList(); });
   scopedOn('demandes', v => { DASH.demandes = v; renderDashList(); });
   if(isAdmin()) G('sauvegardes/corbeille').on('value', s => { CORB.list = s.val() || {}; CORB.ok = 1; corbPurge(); renderDashList(); }, () => {}); // v3.45
+  if(isAdmin()) G('sauvegardes/corbeilleClasses').on('value', s => { CORBC.list = s.val() || {}; corbcPurge(); renderDashClasses(); }, () => {}); // v4.12
 }
 function stuStatus(e){ return e.actif === false ? (e.raison === 'pack' ? 'pack' : 'off') : e.credits === 0 ? 'pack' : 'on'; }
 // Onglet Élèves rangé en sous-onglets (À traiter / Élèves / Classes / Modèles / Tout)
@@ -3869,12 +3871,13 @@ function renderDashClasses(){
         <button class="mini${open ? ' b-pink' : ''}" data-dash="members" data-c="${esc(c)}">${open ? '✓ Terminé' : '👥 Choisir les élèves'}</button>
         ${c !== ROOM ? `<button class="mini b-cyan" data-dash="pilot" data-c="${esc(c)}">▶ Piloter</button>` : '<span class="ctag">ouverte</span>'}
         <button class="mini" data-dash="copy" data-u="${esc(classGuestLink(c))}" title="Lien sans code : passe par la salle d'attente">Lien invités</button>
-        ${ownCls(k) ? `<button class="mini b-ghost" data-dash="delclass" data-c="${esc(c)}" title="Supprime la classe (les élèves restent)">✕</button>` : ''}</div>
+        ${ownCls(k) ? `${corbcBtn(c, k)}` : ''}</div>
+      ${isAdmin() && k.supprDem ? `<div class="small" style="margin-top:4px"><b>Suppression demandée par ${esc(k.supprDem.nom || 'son prof')}</b></div>` : ''}
       ${coHTML}${rtClassHTML(c, k)}${essaiClassHTML(c, k)}
       <div class="small dvclsum">📝 ${k.devoir && (k.devoir.texte || k.devoir.taches) ? `<b>Devoir en cours :</b> ${esc(dvSummary(k.devoir))} <a href="#" data-dvclr="${esc(c)}" title="Retirer ce devoir">✕</a> <button class="mini b-ghost" data-dvredo="${esc(c)}" title="Refaire ce devoir d'après le cours donné ce jour-là : phrases des Workouts joués et sons des tutos, sans Tabata">Refaire d'après le cours</button>${dvClassTrackHTML(c, k.devoir)}` : '<span class="muted">Pas de devoir : prépare-le dans « Préparer le cours », il part à la fin du cours.</span>'}</div>
       ${open ? `<div class="hint">Clique sur un élève pour l'ajouter ou le retirer de ${esc(clsN(c))}. Il garde son lien habituel.</div><div class="pick">${all.length ? all.map(([code, e]) => `<button class="pchip${inClass(e, c) ? ' on' : ''}${stuStatus(e) !== 'on' ? ' dim' : ''}" data-dash="toggle" data-c="${esc(c)}" data-k="${code}">${inClass(e, c) ? '✓ ' : '+ '}${esc(e.nom)}</button>`).join('') : '<span class="hint">Aucun élève : ajoute-les dans « Mes élèves » ci-dessous.</span>'}</div>` :
         (mem.length ? `<div class="pick">${mem.map(([code, e]) => `<span class="pchip on static${stuStatus(e) !== 'on' ? ' dim' : ''}">${esc(e.nom)}</span>`).join('')}</div>` : '')}
-    </div>`; }).join('') : '<div class="hint">Aucune classe. Crée ta première classe ci-dessous.</div>');
+    </div>`; }).join('') : '<div class="hint">Aucune classe. Crée ta première classe ci-dessous.</div>') + (adm ? corbcHTML() : '');
   const fil = $('#dfil'); if(fil){ const v = DASH.filtre; fil.innerHTML = `<option value="*">Tous les cours</option><option value="-">Sans cours</option>` + cls.map(c => `<option value="${esc(c)}">${esc(clsN(c))}</option>`).join(''); fil.value = [...fil.options].some(o => o.value === v) ? v : '*'; }
 }
 const fmtDay = k => k ? k.split('-').reverse().join('.') : '—';
@@ -3983,8 +3986,8 @@ async function dashClick(e){
       case 'members': DASH.open = DASH.open === c ? null : c; renderDashClasses(); break;
       case 'toggle': { const e2 = DASH.eleves[k] || {}; await ref('classes/' + c).set(inClass(e2, c) ? null : true); accesFix(k, [c]); break; }
       case 'rmcls': await ref('classes/' + c).remove(); accesFix(k, [c]); break;
-      case 'newclass': { const nomC = ($('#dnewc').value || '').trim().slice(0, 40); let v = nomC.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20); if(!v){ toast('Nom de classe : lettres et chiffres'); break; } if(DASH.classes[v]){ let k = 2; while(DASH.classes[v + k]) k++; v = v + k; } await G('classes/' + v).set(clean({ nom:nomC, horaire:($('#dnewh').value || '').trim(), cree:Date.now(), prof:myKey() || null, co:coPickRead('copickdash'), tz:TZ_LIST.some(([z]) => z === myTZ()) ? myTZ() : TZ_SCHOOL })); $('#dnewc').value = ''; $('#dnewh').value = ''; document.querySelectorAll('#copickdash input').forEach(i => { i.checked = false; }); DASH.open = v; toast('Classe ' + v + ' créée : choisis ses élèves'); break; }
-      case 'delclass': { if(!armed(t, 'Supprimer ?')) break; for(const [code2, e2] of Object.entries(DASH.eleves)) if(inClass(e2, c)){ await G('eleves/' + code2 + '/classes/' + c).remove(); await accesFix(code2, [c]); } await G('classes/' + c).remove(); break; }
+      case 'newclass': { const nomC = ($('#dnewc').value || '').trim().slice(0, 40); let v = nomC.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20); if(!v){ toast('Nom de classe : lettres et chiffres'); break; } const occ = x => (DASH.allC || DASH.classes)[x] || CORBC.list[x]; if(occ(v)){ let k = 2; while(occ(v + k)) k++; v = v + k; } await G('classes/' + v).set(clean({ nom:nomC, horaire:($('#dnewh').value || '').trim(), cree:Date.now(), prof:myKey() || null, co:coPickRead('copickdash'), tz:TZ_LIST.some(([z]) => z === myTZ()) ? myTZ() : TZ_SCHOOL })); $('#dnewc').value = ''; $('#dnewh').value = ''; document.querySelectorAll('#copickdash input').forEach(i => { i.checked = false; }); DASH.open = v; toast('Classe ' + v + ' créée : choisis ses élèves'); break; }
+      case 'delclass': await corbcAsk(c); break; // v4.12 : fenêtre de confirmation + corbeille 30 jours
       case 'add': { const nom = ($('#dnewname').value || '').trim(), pk = $('#dnewpack') ? +$('#dnewpack').value : 0, nm = mailNorm(($('#dnewmail') || {}).value); if(nom.length < 2){ toast('Écris le prénom et le nom'); break; } if(!mailOk(nm)){ toast('Écris son e-mail : il sert à se connecter (v3.29, obligatoire)'); break; } if(await mailDejaPris(nm)) break; { const pris = await nomPris(nom); if(pris){ nomDejaPris(pris); break; } } const code = genCode(); const f = DASH.filtre; const cls = f !== '*' && f !== '-' ? { [f]:true } : null; await G('eleves/' + code).set(clean({ nom, actif:true, cree:Date.now(), credits:!isAdmin() ? 0 : pk > 0 ? pk : null, classes:cls, prof:emailKey(S.profEmail || '') || null, profNom:profName(), niveau:DASH.f.niv !== '*' && DASH.f.niv !== '-' ? DASH.f.niv : null })); nomsMaj(null, nom); await mailFicheAdd(code, nm, true); $('#dnewname').value = ''; if($('#dnewmail')) $('#dnewmail').value = ''; copyText(stuLink(code, nom)); toast(nom + ' ajouté' + (cls ? ' dans ' + f : '') + ' : lien copié'); break; }
       case 'pack': { await essaiConvert(k); const cur = (DASH.eleves[k] || {}).credits; const n = (cur == null ? 0 : Math.max(0, cur)) + (+t.dataset.n); await ref('credits').set(n); await ref('actif').set(true); await ref('raison').remove(); await ref('finPack').remove(); delete packSwept[k]; toast('+' + t.dataset.n + ' cours (' + n + ' restants)'); break; }
       case 'unl': await essaiConvert(k); await ref('credits').remove(); await ref('actif').set(true); await ref('raison').remove(); await ref('finPack').remove(); delete packSwept[k]; toast('Illimité'); break;
@@ -4189,9 +4192,9 @@ function backupReminderHTML(){
 async function migrateOld(verbose){
   if(Sync.mode !== 'firebase') return;
   const all = (await G('salles').once('value')).val() || {}, glob = (await G('eleves').once('value')).val() || {}, gst = (await G('stats').once('value')).val() || {};
-  let n = 0;
+  let n = 0, corbc = {}; if(isAdmin()) try{ corbc = (await G('sauvegardes/corbeilleClasses').once('value')).val() || {}; }catch(e){}
   for(const [c, sd] of Object.entries(all)){
-    if(!sd) continue;
+    if(!sd || corbc[c]) continue; // v4.12 : une classe supprimée ne revient pas
     if(sd.eleves && Object.keys(sd.eleves).length) await G('classes/' + c + '/nom').once('value').then(sn => sn.val() ? null : G('classes/' + c + '/nom').set(c)); // seulement les anciennes classes avec des élèves
     for(const [code, e] of Object.entries(sd.eleves || {})){
       if(!glob[code]){ await G('eleves/' + code).set(clean({ ...e, classes:{ [c]:true } })); glob[code] = { ...e, _neuf:1 }; n++; }
@@ -4694,6 +4697,9 @@ function switchToProf(){
   }
   if(HAS_SALLE && !CODE && params.has('inv')){ // v3.93 : inscrit au cours gratuit, accepté comme invité (voir graVu)
     try{ if((await Sync.root.child('admis/' + Sync.uid()).once('value')).val() === true){ S.inv = true; S.access = 'ok'; Sync.watchKick(); } }catch(e){}
+  }
+  if(HAS_SALLE && !IS_DEMO && S.access !== 'ok'){ // v4.12 : lien d'une classe supprimée : avant, on demandait à entrer là où personne ne répond
+    try{ const [k, l] = await Promise.all([Sync.db.ref('classes/' + ROOM).once('value'), Sync.db.ref('salles/' + ROOM + '/live').once('value')]); if(!k.exists() && !(l.val() || {}).on) return classeFinie(); }catch(e){}
   }
   studentJoin();
 })();
@@ -13749,7 +13755,8 @@ async function corbRestaurer(k){
     if((await G('eleves/' + k).once('value')).val()){ toast('Un élève a déjà ce code : rien n\'est remplacé'); return; }
     let nom = x.eleve.nom || ''; const pris = nom ? await nomPris(nom, k) : '';
     const e = { ...x.eleve }; if(pris){ e.nom = (nom + ' (2)').slice(0, 30); nom = e.nom; }
-    await G('eleves/' + k).set(e); if(x.contact) try{ await G('contacts/' + k).set(x.contact); }catch(err){}
+    for(const c of Object.keys(e.classes || {})){ const kc = CORBC.list[c]; if(kc && !(DASH.allC || {})[c]){ e.classes = { ...e.classes }; delete e.classes[c]; if(kc.classe) await G('sauvegardes/corbeilleClasses/' + c + '/eleves/' + k).set(true); } } // v4.12 : sa classe est dans la corbeille
+    await G('eleves/' + k).set(clean(e)); if(x.contact) try{ await G('contacts/' + k).set(x.contact); }catch(err){}
     nomsMaj(null, nom); accesSoon(); await G('sauvegardes/corbeille/' + k).remove();
     toast(nom + ' est de retour' + (pris ? ' (nom déjà pris : « (2) » ajouté, à changer sur sa fiche)' : ''));
   }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
@@ -13768,6 +13775,82 @@ document.addEventListener('click', async ev => {
   const s = ev.target.closest && ev.target.closest('[data-corbtog]'); if(s){ setTimeout(() => { const d = s.closest('details'); CORB.open = !!(d && d.open); }, 0); return; }
   const r = ev.target.closest && ev.target.closest('[data-corbrest]'); if(!r || !IS_PROF) return; r.disabled = true; r.textContent = 'Restauration…'; await corbRestaurer(r.dataset.corbrest);
 });
+/* ---------- v4.12 : corbeille des classes (30 jours) ----------
+   Supprimer une classe : fenêtre de confirmation, copie vérifiée dans sauvegardes/corbeilleClasses/{c} = { t, par, nom, classe, eleves:{code:true} }
+   (responsable seul, aucune règle changée), puis retrait de classes/{c} et du rattachement des élèves, en une seule écriture.
+   Fiches, crédits, jardins, devoirs, stats, historique et salles/{c} (déroulé, réglages) ne sont pas touchés.
+   Après 30 jours il ne reste que le nom, pour l'historique. Un autre prof ne supprime pas : il pose classes/{c}/supprDem, le responsable valide. */
+const CORBC = { list:{}, open:false, purged:0 };
+const corbcDem = () => isAdmin() ? Object.entries(DASH.allC || {}).filter(([, k]) => k && k.supprDem) : [];
+const corbcBtn = (c, k) => isAdmin() ? `<button class="mini b-del" data-dash="delclass" data-c="${esc(c)}" title="Elle va dans la corbeille 30 jours, les élèves restent">Supprimer</button>`
+  : `<button class="mini b-ghost" data-dash="delclass" data-c="${esc(c)}" title="Le responsable valide">${k.supprDem ? 'Annuler la demande de suppression' : 'Demander la suppression'}</button>`;
+async function corbcAsk(c){
+  if(Sync.mode !== 'firebase' || !c) return;
+  const [ks, ls, es, cs] = await Promise.all([G('classes/' + c).once('value'), G('salles/' + c + '/live').once('value'), isAdmin() ? G('eleves').once('value') : null, isAdmin() ? G('classes').once('value') : null]);
+  const k = ks.val(); if(!k){ toast('Classe introuvable'); return; }
+  if(!isAdmin()){
+    if(!ownCls(k)){ toast('Seul le prof de la classe ou le responsable peut la supprimer'); return; }
+    await G('classes/' + c + '/supprDem').set(k.supprDem ? null : { t:Date.now(), nom:profName() || null }); toast(k.supprDem ? 'Demande annulée' : 'Demande envoyée au responsable'); return;
+  }
+  if((ls.val() || {}).on){ toast('Le cours de cette classe est ouvert : ferme-le d\'abord'); return; }
+  const n = Object.values(es.val() || {}).filter(e => e && !e.moi && inClass(e, c)).length, seule = k.essai && !Object.entries(cs.val() || {}).some(([x, y]) => x !== c && y && y.essai);
+  const old = document.getElementById('corbcask'); if(old) old.remove();
+  const d = document.createElement('div'); d.className = 'sheet'; d.id = 'corbcask';
+  d.innerHTML = `<div class="card"><b class="f" style="font-size:1.15rem">Supprimer la classe ${esc(k.nom || c)} ?</b>
+    <div class="small">${n ? `${n > 1 ? `Ses ${n} élèves restent` : 'Son élève reste'} dans l'école, avec crédits, jardin et historique, mais ne ${n > 1 ? 'sont' : 'est'} plus dans cette classe.` : 'Elle n\'a aucun élève.'} Ses replays ne sont plus visibles par les élèves.</div>
+    ${seule ? '<div class="alertbox"><div>C\'est ta seule classe de cours gratuit : le lien du cours gratuit n\'aura plus de séance.</div></div>' : ''}
+    <div class="small">Tu peux la restaurer pendant ${CORB.JOURS} jours : École › Classes, en bas de la liste.</div>
+    <div class="row" style="gap:8px"><button class="b-ghost" data-n>Annuler</button><span class="sp"></span><button class="b-del" data-y>Supprimer</button></div></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click', async ev => {
+    if(ev.target === d || ev.target.closest('[data-n]')){ d.remove(); return; }
+    const y = ev.target.closest('[data-y]'); if(!y) return; y.disabled = true; y.textContent = 'Suppression…';
+    const ok = await corbcMettre(c); d.remove(); if(!ok) return;
+    toast((k.nom || c) + ' est dans la corbeille (30 jours)'); if(c === ROOM) setTimeout(() => { location.href = baseURL() + '?prof'; }, 1500);
+  });
+}
+async function corbcMettre(c){
+  if(!isAdmin()) return false;
+  try{
+    const [ks, es] = await Promise.all([G('classes/' + c).once('value'), G('eleves').once('value')]), k = ks.val(); if(!k){ toast('Classe introuvable'); return false; }
+    const el = {}; Object.entries(es.val() || {}).forEach(([code, e]) => { if(e && inClass(e, c)) el[code] = true; });
+    const box = { ...k }; delete box.supprDem;
+    await G('sauvegardes/corbeilleClasses/' + c).set(clean({ t:Date.now(), par:profName() || myKey() || null, nom:k.nom || c, classe:Object.keys(box).length ? box : { nom:c }, eleves:el }));
+    const chk = (await G('sauvegardes/corbeilleClasses/' + c).once('value')).val(); if(!chk || !chk.classe || Object.keys(chk.eleves || {}).length !== Object.keys(el).length){ toast('Pas supprimée : la copie dans la corbeille a échoué'); return false; }
+    const up = { ['classes/' + c]:null }; Object.keys(el).forEach(code => { up['eleves/' + code + '/classes/' + c] = null; });
+    await Sync.db.ref().update(up); if(DASH.open === c) DASH.open = null; accesSoon(); return true;
+  }catch(err){ toast('Erreur : ' + (err.code || err.message)); return false; }
+}
+async function corbcRestaurer(c){
+  const x = CORBC.list[c]; if(!x || !x.classe || !isAdmin()) return;
+  try{
+    const [ks, es] = await Promise.all([G('classes/' + c).once('value'), G('eleves').once('value')]), E = es.val() || {};
+    if((ks.val() || {}).cree){ toast('Une autre classe a déjà ce code : rien n\'est remplacé'); return; }
+    const up = { ['classes/' + c]:x.classe, ['sauvegardes/corbeilleClasses/' + c]:null }; let n = 0;
+    Object.keys(x.eleves || {}).forEach(code => { if(E[code]){ up['eleves/' + code + '/classes/' + c] = true; if(!E[code].moi) n++; } });
+    await Sync.db.ref().update(up); accesSoon(); toast(`${x.nom || c} est de retour, avec ${n} élève${n > 1 ? 's' : ''}`);
+  }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
+}
+async function corbcPurge(){
+  if(CORBC.purged || !isAdmin()) return; CORBC.purged = 1;
+  for(const [c, x] of Object.entries(CORBC.list)) if(x && x.classe && corbLeft(x) <= 0){ try{ await G('sauvegardes/corbeilleClasses/' + c).set({ t:x.t, nom:x.nom || c }); }catch(err){} }
+}
+function corbcHTML(){
+  const L = Object.entries(CORBC.list).filter(([, x]) => x && x.classe).sort((a, b) => (b[1].t || 0) - (a[1].t || 0)); if(!L.length) return '';
+  return `<details class="corb" style="margin-top:12px"${CORBC.open ? ' open' : ''}><summary style="cursor:pointer" data-corbctog><b>Corbeille (${L.length})</b> <span class="small muted">classes supprimées, gardées ${CORB.JOURS} jours</span></summary>
+    ${L.map(([c, x]) => { const n = Object.keys(x.eleves || {}).length; return `<div class="rrow" style="flex-wrap:wrap;gap:6px"><span class="rname"><b>${esc(x.nom || c)}</b> <span class="small muted">${n} élève${n > 1 ? 's' : ''} · supprimée le ${esc(fmtDay(dayKey(new Date(x.t || 0))))} · encore ${corbLeft(x)} jour${corbLeft(x) > 1 ? 's' : ''}</span></span><span class="sp"></span><button class="mini b-cyan" data-corbcrest="${esc(c)}">Restaurer</button></div>`; }).join('')}</details>`;
+}
+document.addEventListener('click', async ev => {
+  if(!IS_PROF || !ev.target.closest) return; const q = a => ev.target.closest('[data-' + a + ']');
+  const s = q('corbctog'); if(s){ setTimeout(() => { const d = s.closest('details'); CORBC.open = !!(d && d.open); }, 0); return; }
+  const r = q('corbcrest'); if(r){ r.disabled = true; r.textContent = 'Restauration…'; await corbcRestaurer(r.dataset.corbcrest); renderDashClasses(); return; }
+  try{
+    if(q('corbcroom')) await corbcAsk(ROOM);
+    else if(q('corbcask')) await corbcAsk(q('corbcask').dataset.corbcask);
+    else if(q('corbcno') && isAdmin()){ await G('classes/' + q('corbcno').dataset.corbcno + '/supprDem').remove(); toast('Demande refusée'); }
+  }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
+});
+Object.assign(I18N_DICT, {"Cette classe n'existe plus":{"en":"This class no longer exists","ja":"このクラスはもうありません"},"Si tu as un espace, connecte-toi : tu y retrouves tes cours. Sinon, demande un nouveau lien à ton prof.":{"en":"If you have a space, log in: your classes are there. If not, ask your teacher for a new link.","ja":"自分のスペースがある人はログインすると、レッスンが見つかります。ない人は先生に新しいリンクをもらってください。"},"Supprimer cette classe":{"en":"Delete this class","ja":"このクラスを削除"},"Demander la suppression":{"en":"Ask to delete","ja":"削除を依頼"},"Annuler la demande de suppression":{"en":"Cancel the delete request","ja":"削除の依頼を取り消す"},"Restaurer":{"en":"Restore","ja":"復元"}});
 // ---------- v3.19 : demandes des profs au responsable (pack, désactiver, archiver, supprimer) ----------
 const PD = { on:false, list:{} };
 const PD_TYPES = { pack:'Pack de cours', off:'Désactiver son lien', arch:'Archiver', del:'Supprimer l\'élève' };
@@ -13777,7 +13860,7 @@ function pdStart(){
   (isAdmin() ? G('profDemandes') : G('profDemandes').orderByChild('prof').equalTo(myKey())).on('value', s => { PD.list = s.val() || {}; pdRefresh(); }, () => {});
 }
 function pdRefresh(){
-  const n = Object.values(PD.list).filter(d => d && d.statut === 'attente').length;
+  const n = Object.values(PD.list).filter(d => d && d.statut === 'attente').length + corbcDem().length;
   const tb = document.querySelector('.ptabs [data-tab="profsv"]'); if(tb) tb.textContent = 'Profs' + (n ? ' (' + n + ')' : '');
   renderPdMine(); ptSoon(); if($('#dlist') && typeof renderDashList === 'function') renderDashList();
 }
@@ -13793,8 +13876,8 @@ function renderPdMine(){
   box.innerHTML = `<div class="card"><div class="sec dark">Mes demandes au responsable</div>${L.map(([id, d]) => `<div class="rrow" style="gap:8px;flex-wrap:wrap"><span class="rname">${esc(d.nom || d.code)}</span><span class="small">${esc(pdLabel(d))}</span><span class="sp"></span><span class="small${d.statut === 'refus' ? '' : ' muted'}">${d.statut === 'attente' ? 'en attente' : d.statut === 'ok' ? 'acceptée le ' + fmtDay(dayKey(new Date(d.rep || d.t || Date.now()))) : 'refusée' + (d.msg ? ' : ' + esc(d.msg) : '')}</span>${d.statut === 'attente' ? `<button class="mini b-ghost" data-pdcancel="${esc(id)}">Annuler</button>` : ''}</div>`).join('')}</div>`;
 }
 function ptPendHTML(){
-  const L = Object.entries(PD.list).filter(([, d]) => d && d.statut === 'attente').sort((a, b) => (a[1].t || 0) - (b[1].t || 0)); if(!L.length) return '';
-  return `<div class="card" style="border:2px solid #e8b923"><div class="sec dark">À valider (${L.length})</div>${L.map(([id, d]) => { const e = (DASH.allE || {})[d.code] || {}; return `<div class="rrow" style="gap:8px;flex-wrap:wrap"><span class="rname"><b>${esc(ptName(d.prof))}</b></span><span>${esc(pdLabel(d))} pour <b>${esc(e.nom || d.nom || d.code)}</b>${e.credits != null ? ` <span class="small muted">(${e.credits} cours restant${e.credits > 1 ? 's' : ''})</span>` : ''}</span><span class="small muted">${fmtDay(dayKey(new Date(d.t || Date.now())))}</span><span class="sp"></span><button class="mini b-pink" data-pdok="${esc(id)}">Accepter</button><button class="mini b-ghost" data-pdno="${esc(id)}">Refuser</button></div>`; }).join('')}</div>`;
+  const L = Object.entries(PD.list).filter(([, d]) => d && d.statut === 'attente').sort((a, b) => (a[1].t || 0) - (b[1].t || 0)), LC = corbcDem(); if(!L.length && !LC.length) return '';
+  return `<div class="card" style="border:2px solid #e8b923"><div class="sec dark">À valider (${L.length + LC.length})</div>${LC.map(([c, k]) => `<div class="rrow" style="gap:8px;flex-wrap:wrap"><span class="rname"><b>${esc(k.supprDem.nom || ptName(k.prof))}</b></span><span>Supprimer la classe <b>${esc(k.nom || c)}</b></span><span class="small muted">${fmtDay(dayKey(new Date(k.supprDem.t || Date.now())))}</span><span class="sp"></span><button class="mini b-pink" data-corbcask="${esc(c)}">Accepter</button><button class="mini b-ghost" data-corbcno="${esc(c)}">Refuser</button></div>`).join('')}${L.map(([id, d]) => { const e = (DASH.allE || {})[d.code] || {}; return `<div class="rrow" style="gap:8px;flex-wrap:wrap"><span class="rname"><b>${esc(ptName(d.prof))}</b></span><span>${esc(pdLabel(d))} pour <b>${esc(e.nom || d.nom || d.code)}</b>${e.credits != null ? ` <span class="small muted">(${e.credits} cours restant${e.credits > 1 ? 's' : ''})</span>` : ''}</span><span class="small muted">${fmtDay(dayKey(new Date(d.t || Date.now())))}</span><span class="sp"></span><button class="mini b-pink" data-pdok="${esc(id)}">Accepter</button><button class="mini b-ghost" data-pdno="${esc(id)}">Refuser</button></div>`; }).join('')}</div>`;
 }
 async function pdApply(id){
   const d = PD.list[id]; if(!d || !isAdmin()) return; const k = d.code, ref = p => G('eleves/' + k + (p ? '/' + p : ''));
@@ -14171,6 +14254,9 @@ async function chooseClass(el, mine){
     ${mine.length ? `<div class="fld">Choisis ton cours</div>${infos.map(([c, k]) => `<a class="clsbtn" href="${baseURL()}?salle=${encodeURIComponent(c)}&code=${CODE}"><b>${esc(k.nom || c)}</b><span>${esc(k.horaire || '')}</span><span class="sp"></span>▶</a>`).join('')}` : `<div class="hint">Tu n'es inscrit dans aucun cours pour le moment. Ton prof va t'ajouter.</div>`}
     ${HAS_SALLE ? `<div class="hint" style="color:#d33">Tu n'es pas inscrit dans la classe ${esc(ROOM)}.</div>` : ''}
   </div></div>`;
+}
+function classeFinie(){
+  $('#app').innerHTML = `<div class="join">${LOGO}<div class="card" style="text-align:center"><div class="h2">Cette classe n'existe plus</div><div class="consigne">Si tu as un espace, connecte-toi : tu y retrouves tes cours. Sinon, demande un nouveau lien à ton prof.</div>${stuExitHTML()}</div></div>`;
 }
 function studentBlocked(msg){
   S.joined = false; Sync.unlistenAll(); stopFuture();
