@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.13"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.14"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -537,7 +537,7 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 @media (max-width:700px){.ddet{grid-template-columns:1fr}}
 .jstats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
 .jcell{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--soft);border-radius:14px;padding:6px 4px}.jcell.fleur{background:#ffe9f2}.jcell.pousse{background:#e0f3fc}.jcell.graine{background:#eafaf1}
-.mspick{margin:4px 0}.mspick .hpick{margin:4px 0 8px;align-items:center}#mssheet .card{display:flex;flex-direction:column;gap:12px}.jrb{border:none;cursor:pointer;font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:8px;background:#fff;color:#1b6f93}.jrstades{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.jrst.graine{background:#eafaf1}.jrst.pousse{background:#e0f3fc}.jrst.fleur{background:#ffe9f2}span.jrst{border-radius:6px;padding:0 6px;font-weight:800}button.jrst{color:#234}.jrlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}.jrrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mspick{margin:4px 0}.mspick .hpick{margin:4px 0 8px;align-items:center}#mssheet .card{display:flex;flex-direction:column;gap:12px}.jcu{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.75);border-radius:12px;padding:3px 6px}.jcu .jrb{min-height:28px;padding:2px 10px;font-size:.75rem}.jracc{background:#fff6dc;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.jrb{border:none;cursor:pointer;font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:8px;background:#fff;color:#1b6f93}.jrstades{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.jrst.graine{background:#eafaf1}.jrst.pousse{background:#e0f3fc}.jrst.fleur{background:#ffe9f2}span.jrst{border-radius:6px;padding:0 6px;font-weight:800}button.jrst{color:#234}.jrlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}.jrrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .jcell .je{font-size:1.5rem;line-height:1}.jcell .tag{font-size:.8rem;padding:1px 8px;border-radius:8px}.jbpm{font-size:.68rem;font-weight:900;color:#7a4fd0}
 .jbtns{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.jbtns button{background:#fff;box-shadow:none;border:2px solid transparent;border-radius:8px;padding:0 4px;font-size:1rem}.jbtns button.on{border-color:var(--pink)}.jcell .jret{all:unset;cursor:pointer;font-size:.68rem;line-height:1.2;color:var(--muted,#888);text-decoration:underline;padding:1px 4px;border-radius:6px;max-width:100%;box-sizing:border-box}.jcell .jret:hover,.jcell .jret:focus-visible{color:var(--pink)}.jin{width:62px;border:1px solid var(--border);border-radius:8px;padding:1px 4px;font-size:.75rem;text-align:center}
 .ddet .full{grid-column:1/-1}
@@ -917,6 +917,7 @@ Object.assign(I18N_DICT, {"Questions-réponses":{"en":"Call & response","ja":"�
 // v3.93 : inscription au cours gratuit n'importe quel jour
 Object.assign(I18N_DICT, {"Ce qu'on va faire aujourd'hui": {"en": "What we'll do today", "ja": "今日やること"}, "Temps prévu : {0} min.": {"en": "Planned time: {0} min.", "ja": "予定時間：{0}分"}});
 Object.assign(I18N_DICT, {"Cours de beatbox gratuit": {"en": "Free beatbox lesson", "ja": "無料ビートボックスレッスン"}, "Prochain cours gratuit :": {"en": "Next free lesson:", "ja": "次の無料レッスン："}, "(heure de chez toi)": {"en": "(your local time)", "ja": "（あなたの地域の時間）"}, "Inscris-toi maintenant avec ton e-mail : tu as ton espace tout de suite pour commencer à jouer, et tu entres tout seul dans le cours le jour venu. Un parent peut mettre son e-mail pour son enfant.": {"en": "Sign up now with your email: you get your space right away so you can start playing, and you go into the lesson automatically on the day. A parent can use their own email for their child.", "ja": "今すぐメールアドレスで登録しよう。自分のスペースがすぐ使えて練習を始められるよ。当日は自動でレッスンに入れるよ。保護者のメールアドレスでも大丈夫。"}, "Déjà élève ? Connecte-toi": {"en": "Already a student? Log in", "ja": "もう生徒の人はログイン"}, "Le cours commence et tu n'as toujours rien reçu ? Rouvre le lien du cours gratuit dans l'heure qui précède le cours : tu peux entrer sans attendre le mail.": {"en": "Lesson about to start and still no email? Open the free lesson link again within the hour before the lesson: you can get in without waiting for the email.", "ja": "レッスン直前なのにメールが届かない？開始前の1時間以内に無料レッスンのリンクをもう一度開くと、メールを待たずに入れるよ。"}, "Crée ton espace en 30 secondes : tu peux jouer tout de suite, et tu entres tout seul dans le cours gratuit le jour venu.": {"en": "Create your space in 30 seconds: you can play right away, and you go into the free lesson automatically on the day.", "ja": "30秒で自分のスペースを作ろう。すぐに練習できて、当日は自動で無料レッスンに入れるよ。"}, "Tu es inscrit au cours gratuit": {"en": "You're signed up for the free lesson", "ja": "無料レッスンに登録済みだよ"}, "Ton cours :": {"en": "Your lesson:", "ja": "きみのレッスン："}, "Ce jour-là, ouvre ton espace quelques minutes avant : tu entres tout seul dès que le prof ouvre le cours. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "On that day, open your space a few minutes early: you go in automatically as soon as the teacher opens the lesson. Until then, practise with today's Tabata.", "ja": "当日は数分前に自分のスペースを開いてね。先生がレッスンを開くと自動で入れるよ。それまでは今日のタバタで練習しよう。"}, "La prochaine date arrive bientôt : elle s'affichera ici. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "The next date is coming soon: it will show here. Until then, practise with today's Tabata.", "ja": "次の日程はもうすぐここに表示されるよ。それまでは今日のタバタで練習しよう。"}, "Le cours est ouvert : tu entres dans un instant, garde cette page ouverte.": {"en": "The lesson is open: you'll be in shortly, keep this page open.", "ja": "レッスンが始まったよ。もうすぐ入れるから、このページを開いたままにしてね。"}, "Tu as déjà eu un cours gratuit avec cet e-mail. Le prof a ta demande : il peut quand même te faire entrer.": {"en": "You've already had a free lesson with this email. The teacher has your request and can still let you in.", "ja": "このメールアドレスでは無料レッスンを受講済みだよ。先生にリクエストは届いているので、入れてもらえることもあるよ。"}, "Ce cours gratuit est complet. Ta place reste valable pour le prochain : reviens dans ton espace ce jour-là.": {"en": "This free lesson is full. You can still join the next one: come back to your space that day.", "ja": "この無料レッスンは満員だよ。次回は参加できるので、その日に自分のスペースを開いてね。"}, "L'entrée du cours est fermée pour le moment. Écris à ton prof.": {"en": "Entry to the lesson is closed right now. Message your teacher.", "ja": "今はレッスンに入れないよ。先生に連絡してね。"}, "Tu as déjà un espace avec cet e-mail. Connecte-toi avec ton e-mail : tu entres dans le cours depuis ton espace. Le prof peut aussi te faire entrer.": {"en": "You already have a space with this email. Log in with your email: you go into the lesson from your space. The teacher can also let you in.", "ja": "このメールアドレスのスペースがもうあるよ。メールでログインすると、自分のスペースからレッスンに入れるよ。先生に入れてもらうこともできるよ。"}, "Trois sons pour commencer. Les autres arrivent avec tes cours. Touche un son pour voir comment le faire :": {"en": "Three sounds to start with. The others come with your lessons. Tap a sound to see how to do it:", "ja": "まずは3つの音から。ほかの音はレッスンで増えるよ。音をタップするとやり方が見られるよ："}});
+Object.assign(I18N_DICT, {"Avant d'enregistrer tes sons": {"en": "Before you record your sounds", "ja": "音を録音する前に"}, "Tu as moins de 18 ans : demande à tes parents si c'est d'accord de garder tes enregistrements dans ton jardin.": {"en": "You are under 18: ask your parents if it's OK to keep your recordings in your garden.", "ja": "18歳未満のきみへ：録音をガーデンに残してもいいか、おうちの人に聞いてね。"}, "Si tu as moins de 18 ans, demande à tes parents si c'est d'accord de garder tes enregistrements dans ton jardin.": {"en": "If you are under 18, ask your parents if it's OK to keep your recordings in your garden.", "ja": "18歳未満なら、録音をガーデンに残してもいいか、おうちの人に聞いてね。"}, "Dans l'appli, seuls toi et tes profs peuvent les écouter. Les autres élèves ne les voient pas.": {"en": "In the app, only you and your teachers can listen to them. Other students don't see them.", "ja": "アプリで聞けるのは、きみと先生だけ。ほかの生徒には見えないよ。"}, "Ce son rejoindra ton jardin quand ton prof l'aura validé.": {"en": "This sound will join your garden once your teacher approves it.", "ja": "先生がOKしたら、この音がガーデンに入るよ。"}, "Enregistrer ce son": {"en": "Record this sound", "ja": "この音を録音する"}, "Joue le son seul, plusieurs fois, sans autre son. 15 secondes maximum. Tu peux recommencer autant que tu veux avant de le garder.": {"en": "Play the sound on its own, several times, with no other sound. 15 seconds maximum. You can start again as often as you like before keeping it.", "ja": "この音だけを何回か出してね。最長15秒。保存する前に何度でもやり直せるよ。"}, "Garder dans mon jardin": {"en": "Keep in my garden", "ja": "ガーデンに保存"}, "Garder et envoyer à mon prof": {"en": "Keep and send to my teacher", "ja": "保存して先生に送る"}, "Envoyer à mon prof": {"en": "Send to my teacher", "ja": "先生に送る"}, "Ton premier enregistrement est toujours gardé. Ensuite, le nouveau remplace le dernier, et on en garde un tous les 3 mois.": {"en": "Your first recording is always kept. After that, the new one replaces the last one, and one is kept every 3 months.", "ja": "最初の録音はずっと残るよ。そのあとは新しい録音が前のものと入れ替わり、3か月に1つ残るよ。"}, "Envoyé à ton prof": {"en": "Sent to your teacher", "ja": "先生に送ったよ"}, "Enregistré par toi": {"en": "Recorded by you", "ja": "自分で録音"}, "En attente d'écoute": {"en": "Waiting to be heard", "ja": "先生が聞くのを待っているよ"}, "Pas encore d'enregistrement de ce son.": {"en": "No recording of this sound yet.", "ja": "この音の録音はまだないよ。"}, "C'est dans ton jardin !": {"en": "It's in your garden!", "ja": "ガーデンに入ったよ！"}, "Envoyé à ton prof !": {"en": "Sent to your teacher!", "ja": "先生に送ったよ！"}, "Déjà envoyé à ton prof": {"en": "Already sent to your teacher", "ja": "もう先生に送ってあるよ"}, "Plus de retour disponible ce mois": {"en": "No feedback left this month", "ja": "今月のフィードバックはもうないよ"}, "Enregistrés, ton prof va les écouter :": {"en": "Recorded, your teacher will listen:", "ja": "録音済み、先生が聞くよ："}, "Le son à chaque stade : la graine, c'est le son du début.": {"en": "The sound at each stage: the seed is how it sounded at the start.", "ja": "段階ごとの音：たねは最初のころの音だよ。"}, "M'enregistrer": {"en": "Record", "ja": "録音する"}, "Enregistrements": {"en": "Recordings", "ja": "録音"}, "Recommencer": {"en": "Start again", "ja": "やり直す"}, "▶ Le son": {"en": "▶ The sound", "ja": "▶ 音だけ"}, "▶ Enregistrement complet": {"en": "▶ Full recording", "ja": "▶ 録音全体"}, "le plus récent": {"en": "latest", "ja": "最新"}, "Écoute du plus ancien au plus récent pour entendre ta progression.": {"en": "Listen from oldest to newest to hear your progress.", "ja": "古い順に聞くと、上達がわかるよ。"}, "Enregistre tes sons quand tu veux avec le bouton M'enregistrer : ils se rangent ici, tu peux les réécouter, et ton prof aussi. Tu peux ensuite les envoyer à ton prof pour avoir son retour (1 envoi = 1 retour).": {"en": "Record your sounds whenever you like with the Record button: they are stored here, you can listen again, and so can your teacher. You can then send them to your teacher for feedback (1 send = 1 feedback).", "ja": "「録音する」ボタンでいつでも音を録音できるよ。ここに保存され、きみも先生も聞けるよ。先生に送ってフィードバックをもらうこともできるよ（1回送る＝1フィードバック）。"}});
 /* ---------- langues (FR / EN / JA) : traduction automatique de l'interface ---------- */
 const LANGS = { fr:'🇫🇷 FR', en:'🇬🇧 EN', ja:'🇯🇵 日本語' };
 const I18N = { lang:'fr', classLang:'', exact:{}, pats:[], frags:[], cache:new Map(), orig:new WeakMap(), oattr:new WeakMap(), obs:null };
@@ -4023,12 +4024,12 @@ function dashDetailHTML(code, e, st){
   const jd = (DASH.jardin || {})[code] || {}, nF = Object.values(jd).filter(j => j && j.etat === 'fleur').length;
   const persoN = Object.keys(e.devoirs || {}).length;
   return `<div class="ddet">
-    ${naissFicheHTML(code, e, so)}${camAccordHTML(code, e, so)}${voixAccordHTML(code, so)}
+    ${naissFicheHTML(code, e, so)}${camAccordHTML(code, e, so)}${sonAccFicheHTML(e, so)}${voixAccordHTML(code, so)}
     ${isMinor(e) ? `<div class="full small">👪 Élève mineur (${esc(ageTxt(e))}) : photo de profil désactivée${isAdmin() ? ` · <label class="chk" style="display:inline-flex"><input type="checkbox" data-photoauto="${esc(code)}"${e.photoAuto ? ' checked' : ''}> Autoriser la photo (accord des parents)</label>` : e.photoAuto ? ' (autorisée par le responsable)' : ''}</div>` : ''}
     ${dsec(code, 'dvst', dvStuTitle(code, e), dvStuHTML(code, e), true)}
     ${dsec(code, 'cal', 'Calendrier du mois', calHTML(code, e), true)}
     ${pend.length ? dsec(code, 'pend', `⏳ Enregistrements à écouter (${pend.length})`, dvDupGroups(pend.sort((a, b) => a[1].t - b[1].t).map(([id, d]) => ({ code, id, d }))).map(g => dvProfRow(code, g.id, g.d, false, g.dups)).join(''), true) : ''}
-    ${dsec(code, 'jardin', `🌸 Jardin des sons · ${Object.keys(jd).length} son${Object.keys(jd).length > 1 ? 's' : ''}, ${nF} fleur${nF > 1 ? 's' : ''} ${iBtn('jardinProf')}`, `<div class="small muted">Clique 🌰 🌱 🌸 pour valider · BPM = vitesse max tenue proprement (testée en cours)</div>${jardinHTML(jd, true, code)}${msProfHTML(so)}`, true)}
+    ${dsec(code, 'jardin', `🌸 Jardin des sons · ${Object.keys(jd).length} son${Object.keys(jd).length > 1 ? 's' : ''}, ${nF} fleur${nF > 1 ? 's' : ''} ${iBtn('jardinProf')}`, `<div class="small muted">Clique 🌰 🌱 🌸 pour valider · BPM = vitesse max tenue proprement (testée en cours) · ▶ = écouter ses enregistrements</div>${jardinHTML(jd, true, code)}${msProfHTML(so)}`, true)}
     ${dsec(code, 'perso', `⭐ Devoirs perso${persoN ? ' (' + persoN + ')' : ''}`, `<div class="small muted">En plus du devoir du cours, pour cet élève seulement.</div>${dvOkHTML(code)}<div class="dvpl">${dvPersoListHTML(code, e)}</div><div class="small dvnew"><b>Nouveau devoir perso</b></div>${dvBuilderHTML('p:' + code)}<div class="row"><button class="b-pink dvsend" data-dvpadd="${esc(code)}"${DVB_SEND[code] ? ' disabled' : ''}>${DVB_SEND[code] ? 'Envoi en cours…' : 'Envoyer ce devoir à ' + esc(e.nom || '')}</button></div>`, persoN > 0)}
     ${arch.length ? dsec(code, 'arch', `🗂 Enregistrements déjà écoutés (${arch.length}) · progrès par son`, `<div class="small muted">Rangés par son, du premier au dernier · ▶ re-clique pour arrêter</div>${dvGroups(arch).map(G0 => `<details class="dvgrp"><summary>${dvGroupHead(G0).replace(/data-dv="play"/g, 'data-dvp="play"')}</summary>${G0.l.map(([id, d]) => dvProfRow(code, id, d, false)).join('')}</details>`).join('')}`, false) : ''}
     ${dsec(code, 'suivi', '👀 À surveiller', `
@@ -9643,18 +9644,19 @@ function jardinHTML(jd, editable, code, list){
   return `<div class="jstats">${JARDIN.map(([k, e, l]) => `<span class="ctag">${e} ${n[k]} ${l}${n[k] > 1 ? 's' : ''}</span>`).join('')}</div>
     <div class="jgrid">${notas.map(x => { const j = jd[x] || {}, st = JMAP[j.etat || 'graine'];
       return `<div class="jcell ${j.etat || 'graine'}"${editable ? '' : ` data-jtuto="${esc(x)}"`} title="${esc((libSoundByNota(x) || {}).nom || x)}${j.par ? ' · ' + esc(j.par) + ' · ' + fmtDay(j.jour) : ''}">
-        <span class="je">${st[1]}</span><span class="tag"${editable ? ` data-snd="${esc(x)}" title="Voir la fiche du son"` : ''} style="--c:${colorOf(x) || '#9bb'}">${esc(x)}</span>${j.bpm ? `<span class="jbpm">⚡ ${j.bpm} BPM</span>` : ''}${(() => { const nr = jrList(code || CODE, x).length; return nr || (!IS_PROF && (code || CODE) === CODE) ? `<button class="jrb" data-jrs="${esc(x)}" data-k="${esc(code || CODE || '')}" title="${nr ? 'Écouter les enregistrements de ce son' : 'Enregistrer ce son'}">${nr ? '▶ ' + nr : 'Enregistrer'}</button>` : ''; })()}
+        <span class="je">${st[1]}</span><span class="tag"${editable ? ` data-snd="${esc(x)}" title="Voir la fiche du son"` : ''} style="--c:${colorOf(x) || '#9bb'}">${esc(x)}</span>${j.bpm ? `<span class="jbpm">⚡ ${j.bpm} BPM</span>` : ''}${(() => { const nr = jrList(code || CODE, x).length; return nr || (!IS_PROF && (code || CODE) === CODE) ? `<button class="jrb" data-jrs="${esc(x)}" data-k="${esc(code || CODE || '')}" title="${nr ? 'Écouter les enregistrements de ce son' : 'Enregistrer ce son'}">${nr ? '▶ ' + nr : 'M\'enregistrer'}</button>` : ''; })()}
         ${editable ? `<div class="jbtns">${JARDIN.map(([k, e]) => `<button class="${(j.etat || 'graine') === k ? 'on' : ''}" data-jd="${k}" data-k="${code}" data-n="${esc(x)}">${e}</button>`).join('')}<input class="jin" type="number" min="40" max="300" placeholder="BPM" value="${j.bpm || ''}" data-jbpm="${esc(x)}" data-k="${code}" title="Vitesse max tenue proprement (validée en cours)"></div>${IS_PROF ? `<button class="jret" data-jret="${esc(x)}" data-k="${code}" title="Retirer ce son de son jardin">Retirer</button>` : ''}` : ''}
       </div>`; }).join('')}${!editable && owned.length && !notas.length ? `<div class="hint" style="grid-column:1/-1">Pas encore de fleur : quand ton prof valide un son en 🌸 fleur, il apparaît ici.</div>` : ''}${!owned.length ? `<div class="hint" style="grid-column:1/-1">${editable ? 'Aucun son pour l\'instant : ils arrivent avec les cours (sons avec tuto prêt) ou ajoute-les ci-dessous.' : 'Ton jardin est vide pour l\'instant : tes premiers sons arrivent avec ton premier cours.'}</div>` : ''}</div>
-    ${culture.length ? `<div class="jlocked"><span class="small muted">🌱 En culture (tu peux déjà les travailler dans ton Tabata) :</span>${culture.map(x => `<button class="tag jcult" style="--c:${colorOf(x) || '#9bb'}" data-jtuto="${esc(x)}" title="${esc((libSoundByNota(x) || {}).nom || x)}">${JMAP[(jd[x] || {}).etat || 'graine'][1]} ${esc(x)}</button>`).join('')}</div>` : ''}
+    ${culture.length ? `<div class="jlocked"><span class="small muted">🌱 En culture (tu peux déjà les travailler dans ton Tabata) :</span>${culture.map(x => { const nr = jrList(code || CODE, x).length; return `<span class="jcu"><button class="tag jcult" style="--c:${colorOf(x) || '#9bb'}" data-jtuto="${esc(x)}" title="${esc((libSoundByNota(x) || {}).nom || x)}">${JMAP[(jd[x] || {}).etat || 'graine'][1]} ${esc(x)}</button><button class="jrb" data-jrs="${esc(x)}" data-k="${esc(code || CODE || '')}" title="${nr ? 'Écouter les enregistrements de ce son' : 'Enregistrer ce son'}">${nr ? '▶ ' + nr : 'M\'enregistrer'}</button></span>`; }).join('')}</div>` : ''}
+    ${(() => { const at = [...new Set([...locked, ...Object.values(jrSrc(code || CODE).dv).map(d => d && d.son)])].filter(x => x && !jd[x] && jrList(code || CODE, x).some(y => y.src === 'envoi')); return at.length ? `<div class="jlocked"><span class="small muted">${editable ? 'Sons enregistrés, pas encore validés :' : 'Enregistrés, ton prof va les écouter :'}</span>${at.map(x => `<span class="jcu"><span class="tag" style="--c:${colorOf(x) || '#9bb'}">${esc(x)}</span><button class="jrb" data-jrs="${esc(x)}" data-k="${esc(code || CODE || '')}" title="Écouter les enregistrements de ce son">▶ ${jrList(code || CODE, x).length}</button></span>`).join('')}</div>` : ''; })()}
     ${locked.length ? `<div class="jlocked"><span class="small muted">${editable ? '➕ Ajouter un son à la main :' : '🔒 À découvrir (touche un son pour le débloquer) :'}</span>${locked.map(x => editable ? `<button class="tag jadd" style="--c:${colorOf(x) || '#9bb'}" data-jd="graine" data-k="${code}" data-n="${esc(x)}" title="Ajouter ${esc(x)} à son jardin">+ ${esc(x)}</button>` : `<button class="tag jgris" data-jask="${esc(x)}" title="Débloquer ce son">${esc(x)}</button>`).join('')}</div>` : ''}`;
 }
 /* ---------- v2.87 : les enregistrements du jardin ----------
    Quand le prof valide un envoi « son » (son seul, pas un pattern), l'audio est rangé sur ce son : jardin/{code}/{son}/hist/{id} = { id, t, jour, dur, bpm, par }.
    Un clic sur le son (prof ou élève) ouvre ses enregistrements : un bouton par stade (graine = le son du début, pousse, fleur), puis la liste du plus récent au plus ancien.
    Chaque enregistrement porte le stade où le prof l'a validé (etat) ; un par stade tous les 3 mois.
-   L'élève peut réenregistrer le son seul plus tard (15 s max) : solo/{code}/jaud/{son}/{id} = { id, t, jour, dur }, audio dans devoirsAudio.
-   Pour ne pas en garder 36 : un enregistrement tous les 3 mois par son (côté prof, une nouvelle validation dans les 3 mois remplace la précédente).
+   L'élève enregistre le son seul quand il veut (15 s max, v4.14) : solo/{code}/jaud/{son}/{id} = { id, t, jour, dur, v }, audio dans devoirsAudio.
+   Côté prof, une nouvelle validation dans les 3 mois remplace la précédente ; côté élève, voir jrRemplace.
    « Le son » = une seule frappe, découpée et mixée (jrClip), rangée à côté (clip) ; l'enregistrement complet reste écoutable.
    Les envois du son déjà validés avant la v2.87 sont repris depuis les devoirs (un tous les 3 mois au plus). */
 const JR_GAP = 90 * 864e5, JR_MAX = 15;
@@ -9722,12 +9724,35 @@ function jrList(code, n, src){
   Object.entries(dv || {}).filter(([id, d]) => jrIsolated(d) && d.son === n && d.statut === 'ok' && !d.aeff).map(([id, d]) => ({ id, t:d.vu || d.t || 0, jour:d.jour, dur:d.dur, bpm:d.bpm, par:d.prof, etat:d.etat || (d.kind === 'deblocage' ? 'pousse' : 'fleur') })).sort((a, b) => a.etat === 'graine' && b.etat === 'graine' ? a.t - b.t : b.t - a.t) // graine : on garde le plus ancien (le son du début)
     .forEach(x => { if(!out.some(y => y.id === x.id || (y.etat === x.etat && Math.abs((y.t || 0) - x.t) < JR_GAP))) add(x, 'prof'); });
   Object.values((((so || {}).jaud) || {})[n] || {}).forEach(x => add(x, 'eleve'));
+  // v4.14 : un envoi de ce son pas encore validé se réécoute aussi dans le jardin (affichage seulement : src donné = calcul du ménage, il n'y compte pas)
+  if(!src) Object.entries(dv || {}).forEach(([id, d]) => { if(jrIsolated(d) && d.son === n && !d.aeff && (d.statut === 'attente' || d.statut === 'refaire')) add({ id, t:d.t || 0, jour:d.jour, dur:d.dur }, 'envoi'); });
   return out.sort((a, b) => (b.t || 0) - (a.t || 0));
 }
 // L'enregistrement d'un stade : la graine = le plus ancien (le son du début), pousse et fleur = le plus récent ; validé par le prof d'abord
-function jrStage(l, k){ const m = l.map((x, i) => [x, i]).filter(([x]) => (x.etat || 'fleur') === k), p = m.filter(([x]) => x.src === 'prof'), q = p.length ? p : m; return q.length ? (k === 'graine' ? q[q.length - 1][1] : q[0][1]) : -1; }
-// Prochain réenregistrement possible (élève) : 3 mois après le dernier enregistrement gardé
-const jrNext = l => l.length ? (l[0].t || 0) + JR_GAP : 0;
+function jrStage(l, k){ const m = l.map((x, i) => [x, i]).filter(([x]) => x.src !== 'envoi' && (x.etat || 'fleur') === k), p = m.filter(([x]) => x.src === 'prof'), q = p.length ? p : m; return q.length ? (k === 'graine' ? q[q.length - 1][1] : q[0][1]) : -1; }
+/* v4.14 : l'élève enregistre ses sons quand il veut, le son va tout de suite dans son jardin (son stade ne change pas, seul le prof le change).
+   Place : seul l'enregistrement complet est rangé (32 kb/s, 15 s max, 80 Ko au plus), « Le son » est découpé à l'écoute.
+   On garde le premier de chaque stade, puis un tous les 3 mois, et toujours le dernier. Celui que le nouveau remplace (seulement ceux
+   de la v4.14, marqués v:2, jamais un plus ancien) quitte la liste et est noté dans solo/{code}/jvieux/{id} = { t, dur } :
+   le ménage du responsable efface son audio 1 mois après. */
+function jrRemplace(jaud, etat){
+  const m = Object.values(jaud || {}).filter(x => x && (x.etat || 'graine') === etat).sort((a, b) => (a.t || 0) - (b.t || 0)), z = m[m.length - 1], y = m[m.length - 2];
+  return y && z.v === 2 && (z.t || 0) - (y.t || 0) < JR_GAP ? z : null;
+}
+// Accord des parents avant le premier enregistrement gardé (moins de 18 ans ou âge inconnu) : solo/{code}/sonAccord = { ok, t, age? } ou { maj, t }
+const sonAcc = () => (HOME.solo || {}).sonAccord || null;
+function sonAccOk(){ const e = HOME.el, g = ageOf(e), a = sonAcc(); return (typeof SELF !== 'undefined' && !!SELF.db) || g >= 18 || !!(a && (a.ok || (a.maj && !g))); }
+async function sonAccSave(a){ await Sync.db.ref('solo/' + CODE + '/sonAccord').set(a); HOME.solo = { ...(HOME.solo || {}), sonAccord:a }; }
+function sonAccHTML(){
+  const g = ageOf(HOME.el), no = sonAcc() && sonAcc().ok === false;
+  return `<div class="jracc"><b>Avant d'enregistrer tes sons</b><div class="small">${g ? 'Tu as moins de 18 ans : demande à tes parents si c\'est d\'accord de garder tes enregistrements dans ton jardin.' : 'Si tu as moins de 18 ans, demande à tes parents si c\'est d\'accord de garder tes enregistrements dans ton jardin.'}</div>
+    <div class="small muted">Dans l'appli, seuls toi et tes profs peuvent les écouter. Les autres élèves ne les voient pas.</div>
+    <div class="row" style="gap:6px"><button class="mini b-pink" data-jracc="ok">Mes parents sont d'accord</button>${no ? '' : '<button class="mini b-ghost" data-jracc="no">Pas maintenant</button>'}${g ? '' : '<button class="mini b-ghost" data-jracc="maj">J\'ai 18 ans ou plus</button>'}</div></div>`;
+}
+function sonAccFicheHTML(e, so){
+  if(ageOf(e) >= 18) return ''; const a = (so || {}).sonAccord, d = a && a.t ? fmtDay(dayKey(new Date(a.t))) : '';
+  return `<div class="full small">Enregistrements du jardin : ${esc(!a ? 'accord des parents pas encore demandé (la question s\'affiche quand l\'élève enregistre un son)' : a.ok ? 'l\'élève a indiqué que ses parents sont d\'accord, le ' + d : a.maj ? 'l\'élève a indiqué avoir 18 ans ou plus, le ' + d : '« Pas maintenant » le ' + d)}</div>`;
+}
 // Le prof valide un envoi « son » : on le range sur le son (une validation dans les 3 mois remplace la précédente)
 async function jrKeep(k, d, id, etat, db, par){
   if(!jrIsolated(d) || d.aeff) return; const R = p => db ? db.ref(p) : G(p);
@@ -9742,17 +9767,22 @@ async function jrKeep(k, d, id, etat, db, par){
 const JR = { code:'', n:'', rec:null, chunks:[], blob:null, url:'', dur:0, t0:0, timer:0, busy:false };
 function jrStopRec(){ if(JR.rec && JR.rec.state === 'recording') JR.rec.stop(); }
 function jrInner(){
-  const l = jrList(JR.code, JR.n), me = !IS_PROF && JR.code === CODE, nx = jrNext(l), can = me && Date.now() >= nx, rec = JR.rec && JR.rec.state === 'recording';
-  const who = x => x.src === 'eleve' ? (me ? 'Enregistré par toi' : 'Réenregistré par l\'élève') : 'Validé' + (x.par ? ' par ' + esc(x.par) : '');
+  const l = jrList(JR.code, JR.n), me = !IS_PROF && JR.code === CODE, rec = JR.rec && JR.rec.state === 'recording', own = me && !!(HOME.jardin || {})[JR.n];
+  const who = x => x.src === 'envoi' ? (me ? 'Envoyé à ton prof' : 'Envoyé par l\'élève') : x.src === 'eleve' ? (me ? 'Enregistré par toi' : 'Enregistré par l\'élève') : 'Validé' + (x.par ? ' par ' + esc(x.par) : '');
+  const rs = me ? rtStuState() : null, peut = !!rs && (!rs.lim || rs.total > 0), dv = jrSrc(JR.code).dv, off = JR.busy ? ' disabled' : '';
+  const envoi = x => { const d = dv[x.id]; if(d) return d.statut === 'attente' ? `<span class="ctag">${me ? 'En attente d\'écoute' : 'À écouter'}</span>` : d.statut === 'refaire' ? `<span class="ctag">À refaire</span>${d.com ? ` <span class="small">« ${esc(d.com)} »</span>` : ''}` : '';
+    return me && x.src === 'eleve' && peut ? `<button class="mini b-pink" data-jrenv="${esc(x.id)}"${off}>Envoyer à mon prof</button>` : ''; };
+  const stades = JARDIN.map(([k, , lab]) => [k, lab, jrStage(l, k)]);
   return `<div class="row"><span class="tag big" style="--c:${colorOf(JR.n) || '#9bb'}">${esc(JR.n)}</span><b class="h2" style="margin:0">Enregistrements</b><span class="sp"></span><button class="mini b-ghost" data-x>Fermer</button></div>
-    ${l.length ? `<div class="small muted">Le son à chaque stade : la graine, c'est le son du début.</div><div class="jrstades">${JARDIN.map(([k, , lab]) => { const i = jrStage(l, k); return `<button class="mini jrst ${k}" data-jrc="${i}"${i < 0 ? ' disabled' : ''}>▶ ${lab}</button>`; }).join('')}</div>
-      <div class="jrlist">${l.map((x, i) => `<div class="jrrow"><button class="mini b-cyan" data-jrc="${i}">▶ Le son</button><button class="mini b-ghost" data-jra="${esc(x.id)}" title="Tout l'enregistrement envoyé">▶ Enregistrement complet</button>${me ? `<button class="mini b-ghost" data-auddl="${esc(x.id)}" data-nom="Son ${esc(JR.n)} ${esc(x.jour || '')}">Télécharger</button>` : ''}<span class="small"><b>${esc(fmtDay(x.jour || dayKey(new Date(x.t || 0))))}</b>${i === 0 ? ' · le plus récent' : ''} · <span class="jrst ${x.etat || 'fleur'}">${(JMAP[x.etat || 'fleur'] || JMAP.fleur)[2]}</span> · ${who(x)}${x.dur ? ' · ' + x.dur + ' s' : ''}${x.bpm ? ' · ' + x.bpm + ' BPM' : ''}</span></div>`).join('')}</div>`
-      : `<div class="small muted">${me ? 'Pas encore d\'enregistrement de ce son. Quand ton prof valide ton envoi de ce son, il est rangé ici.' : 'Pas encore d\'enregistrement : il arrive quand tu valides un envoi de ce son (son seul).'}</div>`}
-    ${l.length > 1 ? `<div class="small muted">Écoute du plus ancien au plus récent pour entendre ta progression.</div>` : ''}
-    ${me ? (can ? `<div class="sec dark">Réenregistrer ce son</div><div class="small muted">Joue le son seul, plusieurs fois, pas un enchaînement avec d'autres sons. ${JR_MAX} secondes maximum. Tu peux recommencer autant que tu veux avant de le garder. On en garde un tous les 3 mois pour suivre ta progression.</div>
-      <div class="row">${rec ? `<button class="b-yellow" data-jrr="stop">Stop <span id="jrtime">${fmtClock(JR_MAX)}</span></button>` : `<button class="b-pink" data-jrr="rec">${JR.blob ? 'Recommencer' : 'Enregistrer'}</button>`}${JR.blob && !rec ? `<audio controls src="${JR.url}"></audio>` : ''}</div>
-      ${JR.blob && !rec ? `<button class="b-cyan" data-jrr="save"${JR.busy ? ' disabled' : ''}>${JR.busy ? 'Envoi…' : 'Garder dans mon jardin'}</button>` : ''}`
-      : `<div class="small muted">Prochain enregistrement de ce son possible à partir du ${esc(fmtDay(dayKey(new Date(nx))))} (un tous les 3 mois).</div>`) : ''}`;
+    ${me && !own ? '<div class="small muted">Ce son rejoindra ton jardin quand ton prof l\'aura validé.</div>' : ''}
+    ${own ? (!sonAccOk() ? sonAccHTML() : `<div class="sec dark">Enregistrer ce son</div><div class="small muted">Joue le son seul, plusieurs fois, sans autre son. 15 secondes maximum. Tu peux recommencer autant que tu veux avant de le garder.</div>
+      <div class="row">${rec ? `<button class="b-yellow" data-jrr="stop">Stop <span id="jrtime">${fmtClock(JR_MAX)}</span></button>` : `<button class="${JR.blob ? 'b-ghost' : 'b-pink'}" data-jrr="rec"${off}>${JR.blob ? 'Recommencer' : 'M\'enregistrer'}</button>`}${JR.blob && !rec ? `<audio controls src="${JR.url}"></audio>` : ''}</div>
+      ${JR.blob && !rec ? `<div class="row" style="gap:6px"><button class="b-cyan" data-jrr="save"${off}>${JR.busy ? 'Envoi…' : 'Garder dans mon jardin'}</button>${peut ? `<button class="b-pink" data-jrr="savesend"${off}>Garder et envoyer à mon prof</button>` : ''}</div>` : ''}
+      <div class="small muted">Ton premier enregistrement est toujours gardé. Ensuite, le nouveau remplace le dernier, et on en garde un tous les 3 mois.</div>${rtStuHTML()}`) : ''}
+    ${l.length ? `${stades.some(x => x[2] >= 0) ? `<div class="small muted">Le son à chaque stade : la graine, c'est le son du début.</div><div class="jrstades">${stades.map(([k, lab, i]) => `<button class="mini jrst ${k}" data-jrc="${i}"${i < 0 ? ' disabled' : ''}>▶ ${lab}</button>`).join('')}</div>` : ''}
+      <div class="jrlist">${l.map((x, i) => `<div class="jrrow"><button class="mini b-cyan" data-jrc="${i}">▶ Le son</button><button class="mini b-ghost" data-jra="${esc(x.id)}" title="Tout l'enregistrement">▶ Enregistrement complet</button>${me ? `<button class="mini b-ghost" data-auddl="${esc(x.id)}" data-nom="Son ${esc(JR.n)} ${esc(x.jour || '')}">Télécharger</button>` : ''}${envoi(x)}<span class="small"><b>${esc(fmtDay(x.jour || dayKey(new Date(x.t || 0))))}</b>${i === 0 ? ' · <span>le plus récent</span>' : ''}${x.src === 'envoi' ? '' : ` · <span class="jrst ${x.etat || 'fleur'}">${(JMAP[x.etat || 'fleur'] || JMAP.fleur)[2]}</span>`} · <span>${who(x)}</span>${x.dur ? ' · ' + x.dur + ' s' : ''}${x.bpm ? ' · ' + x.bpm + ' BPM' : ''}</span></div>`).join('')}</div>`
+      : `<div class="small muted">${me ? 'Pas encore d\'enregistrement de ce son.' : 'Pas encore d\'enregistrement : il arrive quand l\'élève enregistre ce son.'}</div>`}
+    ${l.length > 1 ? `<div class="small muted">Écoute du plus ancien au plus récent pour entendre ta progression.</div>` : ''}`;
 }
 function jrRender(){ const c = document.querySelector('#jrsheet .card'); if(c) c.innerHTML = jrInner(); }
 async function jrStartRec(){
@@ -9761,40 +9791,60 @@ async function jrStartRec(){
     const stream = await micGet();
     const mime = dvMime(); JR.chunks = []; JR.rec = new MediaRecorder(stream, mime ? { mimeType:mime, audioBitsPerSecond:32000 } : undefined);
     JR.rec.ondataavailable = e => { if(e.data && e.data.size) JR.chunks.push(e.data); };
-    JR.rec.onstop = () => { JR.dur = Math.min(JR_MAX, Math.round((Date.now() - JR.t0) / 1000)); stream.getTracks().forEach(t => t.stop()); JR.blob = new Blob(JR.chunks, { type:JR.rec.mimeType || 'audio/webm' }); if(JR.url) URL.revokeObjectURL(JR.url); JR.url = URL.createObjectURL(JR.blob); clearInterval(JR.timer); jrRender(); };
+    JR.rec.onstop = () => { JR.dur = Math.min(JR_MAX, Math.round((Date.now() - JR.t0) / 1000)); stream.getTracks().forEach(t => t.stop()); JR.blob = new Blob(JR.chunks, { type:JR.rec.mimeType || 'audio/webm' }); if(JR.url) URL.revokeObjectURL(JR.url); JR.url = URL.createObjectURL(JR.blob); clearInterval(JR.timer); jrRender(); if(document.getElementById('jrsheet')) micMuet(JR.blob).then(m => { if(m) micFail(micErr('Silence')); }).catch(() => {}); };
     JR.rec.start(); JR.t0 = Date.now(); JR.blob = null;
     JR.timer = setInterval(() => { const s = (Date.now() - JR.t0) / 1000, el = document.getElementById('jrtime'); if(el) el.textContent = fmtClock(JR_MAX - s); if(s >= JR_MAX) jrStopRec(); }, 250);
     jrRender();
   }catch(e){ micFail(e); }
 }
-async function jrSave(){
-  if(JR.busy || !JR.blob || IS_PROF || JR.code !== CODE) return; if(Date.now() < jrNext(jrList(JR.code, JR.n))){ toast('Un enregistrement tous les 3 mois'); return; }
-  JR.busy = true; jrRender();
+async function jrSave(send){
+  if(JR.busy || !JR.blob || IS_PROF || JR.code !== CODE || !(HOME.jardin || {})[JR.n] || !sonAccOk()) return;
+  JR.busy = true; jrRender(); const n = JR.n; let e = null;
   try{
     const data = await blobToDataURL(JR.blob); if(data.length > 900000) throw new Error('enregistrement trop long');
-    const id = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-    let clip = null; try{ const c = await jrClip(JR.blob, JR.n); if(c && c.length < 900000){ clip = 'c' + id; await Sync.db.ref('devoirsAudio/' + clip).set(c); AUDC[clip] = c; } }catch(err){ console.warn('son seul', err); }
-    const e = clean({ id, clip, etat:((HOME.jardin || {})[JR.n] || {}).etat || 'graine', t:Date.now(), jour:dayKey(), dur:JR.dur || 0 });
+    const id = 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), etat = HOME.jardin[n].etat || 'graine';
+    const so = HOME.solo = HOME.solo || {}, mine = (so.jaud || {})[n] || {}, z = jrRemplace(mine, etat);
+    e = clean({ id, etat, t:Date.now(), jour:dayKey(), dur:JR.dur || 0, v:2 });
     await Sync.db.ref('devoirsAudio/' + id).set(data);
-    await Sync.db.ref('solo/' + CODE + '/jaud/' + JR.n + '/' + id).set(e);
-    const so = HOME.solo = HOME.solo || {}; so.jaud = so.jaud || {}; so.jaud[JR.n] = { ...(so.jaud[JR.n] || {}), [id]:e };
-    JR.blob = null; if(JR.url){ URL.revokeObjectURL(JR.url); JR.url = ''; } toast('Gardé dans ton jardin : ' + JR.n);
+    const up = { ['jaud/' + n + '/' + id]:e }; // en une fois : le nouveau entre, le remplacé sort
+    if(z){ up['jaud/' + n + '/' + z.id] = null; if(!(DV.list || {})[z.id]) up['jvieux/' + z.id] = { t:Date.now(), dur:z.dur || 0 }; } // un son envoyé au prof suit la règle des devoirs
+    await Sync.db.ref('solo/' + CODE).update(up);
+    const m2 = { ...mine, [id]:e }; if(z) delete m2[z.id]; so.jaud = { ...(so.jaud || {}), [n]:m2 };
+    JR.chg = true; JR.blob = null; if(JR.url){ URL.revokeObjectURL(JR.url); JR.url = ''; } if(!send) toast('C\'est dans ton jardin !');
+  }catch(err){ e = null; toast('Erreur : ' + (err.code || err.message)); }
+  finally{ JR.busy = false; jrRender(); }
+  if(e && send) await jrEnvoyer(e.id);
+}
+// Envoyer au prof un son du jardin : un envoi comme un devoir « son » (il arrive dans « Devoirs à écouter », compte pour 1 retour), avec le même audio, sans copie
+async function jrEnvoyer(id){
+  const n = JR.n, x = (((HOME.solo || {}).jaud || {})[n] || {})[id]; if(JR.busy || !x || IS_PROF || JR.code !== CODE) return;
+  JR.busy = true; jrRender(); const self = typeof SELF !== 'undefined' && !!SELF.db;
+  try{
+    if(!self){ const [ev, dl] = await Promise.all([Sync.db.ref('eleves/' + CODE).once('value'), Sync.db.ref('devoirs/' + CODE).once('value')]); if(ev.val()) HOME.el = ev.val(); DV.list = dl.val() || {}; } // dernier solde
+    if((DV.list || {})[id]){ toast('Déjà envoyé à ton prof'); return; }
+    const rs = rtStuState(); if(rs.lim && rs.total <= 0){ toast('Plus de retour disponible ce mois'); return; }
+    const d = clean({ rt:rs.lim ? (rs.left > 0 ? 'm' : 'x') : null, t:Date.now(), jour:dayKey(), statut:'attente', consigne:'Son de son jardin', nom:S.name, dur:x.dur || 0, kind:'son', son:n, lvl:S.level });
+    await Sync.db.ref('devoirs/' + CODE + '/' + id).set(d); if(self) await dvSelfValidate(id, d);
+    JR.chg = true; await dvLoad(); toast(self ? 'Envoyé et validé (ton espace de prof)' : 'Envoyé à ton prof !');
   }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
   finally{ JR.busy = false; jrRender(); }
 }
 function jrSheet(code, n){
   if(!n || document.getElementById('jrsheet')) return;
-  JR.code = code || ''; JR.n = n; JR.blob = null; JR.busy = false; if(JR.url){ URL.revokeObjectURL(JR.url); JR.url = ''; }
+  JR.code = code || ''; JR.n = n; JR.blob = null; JR.busy = false; JR.chg = false; if(JR.url){ URL.revokeObjectURL(JR.url); JR.url = ''; }
   const d = document.createElement('div'); d.className = 'sheet'; d.id = 'jrsheet'; d.innerHTML = `<div class="card">${jrInner()}</div>`;
   document.body.appendChild(d);
   d.onclick = async e => {
-    if(e.target === d || e.target.hasAttribute('data-x')){ jrStopRec(); audStop(); d.remove(); return; }
+    if(e.target === d || e.target.hasAttribute('data-x')){ if(JR.busy) return; jrStopRec(); audStop(); d.remove(); if(JR.chg && !IS_PROF && $('#home')){ const y = scrollY; renderHome(); scrollTo(0, y); } return; }
     const b = e.target.closest('button'); if(!b || b.disabled) return;
     if(b.dataset.jrc != null){ const x = jrList(JR.code, JR.n)[+b.dataset.jrc]; return x && jrPlayClip(x, JR.n, b); }
     if(b.dataset.jra) return audToggle(b.dataset.jra, b);
     if(b.dataset.jrr === 'rec'){ audStop(); return jrStartRec(); }
     if(b.dataset.jrr === 'stop') return jrStopRec();
     if(b.dataset.jrr === 'save') return jrSave();
+    if(b.dataset.jrr === 'savesend') return jrSave(true);
+    if(b.dataset.jrenv){ audStop(); return jrEnvoyer(b.dataset.jrenv); }
+    if(b.dataset.jracc){ const k = b.dataset.jracc, t = Date.now(); try{ await sonAccSave(k === 'ok' ? clean({ ok:true, t, age:ageOf(HOME.el) || null }) : k === 'maj' ? { maj:true, t } : { ok:false, t }); }catch(err){ toast('Erreur : ' + (err.code || err.message)); } return jrRender(); }
   };
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-jrs]'); if(!b) return; e.preventDefault(); e.stopPropagation(); jrSheet(b.dataset.k || CODE, b.dataset.jrs); }, true);
@@ -10091,14 +10141,14 @@ const INFO = {
   eleves:{ t:"Élèves et classes", l:["Crée une classe (nom, horaire, fuseau horaire), puis choisis ses élèves.", "🔗 Chaque élève a un lien perso unique, valable pour toutes ses classes. Envoie-le une fois.", "Packs : +4 / +1 / ∞ cours. Un cours est décompté à chaque présence ; à 0, le lien se désactive le lendemain.", "Niveau : 🔒 fixe le niveau N1/N2/N3 ; l'élève ne peut alors que demander à changer.", "Archiver = caché de la liste sans rien perdre. Supprimer = définitif.", "Packs, archivage et suppression : seulement le prof référent de l'élève ou le responsable.", "Clique sur le nom d'un élève pour ouvrir sa fiche : jardin, devoirs perso, enregistrements, travail solo."] },
   stats:{ t:"Stats", l:["Choisis la période et le périmètre (tes cours, ou toute l'école pour le responsable).", "Taux de présence = présences ÷ (cours × élèves inscrits). En rose sous 50 %.", "🔔 À traiter : packs à renouveler, absents, jamais venus, demandes de niveau, devoirs à écouter et en retard. Clique sur un nom pour ouvrir sa fiche.", "Export Excel : toutes les stats de la période dans un fichier."] },
   ecoute:{ t:"Écouter et valider", l:["▶ écoute l'enregistrement (re-clique pour arrêter). Le clic au tempo du niveau s'entend dedans.", "Pour un son, choisis le stade : 🌸 Fleur (acquis), 🌱 Pousse (en progrès), 🌰 Graine (début). Seules les fleurs apparaissent dans le jardin de l'élève.", "↺ À refaire : l'élève recommence. Ajoute un petit mot et/ou 🎤 un retour audio (60 s max).", "Chaque validation donne +10 💎 à l'élève (une seule fois par enregistrement)."] },
-  jardinProf:{ t:"Jardin des sons", l:["Retirer : enlève un son arrivé par erreur. Une confirmation est demandée ; ses enregistrements et les devoirs sont gardés et reviennent si tu remets le son.", "🌰 Graine : le son vient d'arriver (cours, devoir ou ajout à la main). L'élève peut déjà le travailler dans son Tabata.", "🌱 Pousse : en progrès. 🌸 Fleur : acquis, validé par un prof. Seules les fleurs apparaissent dans le jardin de l'élève.", "BPM : vitesse max tenue proprement, testée en cours.", "➕ Ajouter un son à la main : pour donner un son sans passer par un cours."] },
+  jardinProf:{ t:"Jardin des sons", l:["Retirer : enlève un son arrivé par erreur. Une confirmation est demandée ; ses enregistrements et les devoirs sont gardés et reviennent si tu remets le son.", "🌰 Graine : le son vient d'arriver (cours, devoir ou ajout à la main). L'élève peut déjà le travailler dans son Tabata.", "🌱 Pousse : en progrès. 🌸 Fleur : acquis, validé par un prof. Seules les fleurs apparaissent dans le jardin de l'élève.", "BPM : vitesse max tenue proprement, testée en cours.", "▶ suivi d'un nombre : les enregistrements de ce son, ceux que l'élève fait seul et ceux que tu as validés. Écouter ne compte pas comme un retour.", "➕ Ajouter un son à la main : pour donner un son sans passer par un cours."] },
   niveaux:{ t:"Niveaux N1, N2, N3", l:["Dans chaque cours, l'élève suit N1 Débutant (vert), N2 Intermédiaire (bleu) ou N3 Avancé (rose).", "L'élève choisit la 1re fois. Tu peux fixer son niveau (🔒) : il ne peut plus changer seul et t'envoie une demande.", "Accepte ou refuse la demande ; ses derniers ressentis t'aident à décider."] },
   ressentis:{ t:"Ressentis des élèves", l:["À la fin du cours, chaque élève dit : 😌 trop facile, 👌 ça va ou 🥵 trop dur, avec un petit mot s'il veut.", "Les ressentis sont gardés avec le niveau choisi et servent aux suggestions de niveau (onglet Élèves)."] },
   backup:{ t:"Sauvegarde", l:["Le fichier contient toute la base de l'école (élèves, classes, cours, devoirs…).", "Garde-le dans ton Google Drive. Une fois par semaine, c'est l'idéal.", "Pour restaurer : console Firebase › Realtime Database › ⋮ › Importer JSON."] },
   gems:{ t:"Gemmes, XP et statuts", l:["Tu gagnes autant d'XP que de gemmes avec ton Tabata du jour (1 par minute + bonus), tes cours (+10), ta série de jours et tes devoirs réussis (+10).", "L'XP ne baisse jamais : elle te fait passer de Bois à Mythique, et chaque statut donne des récompenses.", "Ton statut ouvre aussi les persos : les rares et les épiques n'arrivent dans les coffres et la boutique qu'au bon statut.", "Les gemmes sont ta monnaie : achète des persos et des coffres dans la boutique.", "Ton grade (⭐) monte avec le nombre de cours suivis. 🔥 = semaines de cours d'affilée."] },
   semaine:{ t:"Ma semaine", l:["Un jour compte si tu fais un Tabata ou un exercice seul, ou si tu suis un cours.", "Série de jours : bonus de 💎 chaque jour (+1, +2… jusqu'à +6). Semaine parfaite (7/7) : +10 💎.", "Les jours de cours sont en violet."] },
   tabataJour:{ t:"Mon Tabata du jour", l:["Choisis de 1 à 10 sons de ton jardin (dès la graine). Chaque son passe 3 tours : Contrôle, Puissance, Rapidité.", "Tu peux y mettre tes sons à toi : enregistre-les ici ou dans l'onglet Jardin, 2 par statut.", "Choisis le tempo : lent, moyen ou rapide.", "Fais-le jusqu'au bout pour qu'il compte dans les Tabata de tes devoirs."] },
-  jardin:{ t:"Mon jardin des sons", l:["Tes sons arrivent avec les cours (🌰 graine). Tu peux les travailler dans ton Tabata tout de suite.", "Ton prof les fait pousser quand il écoute tes devoirs : 🌱 pousse, puis 🌸 fleur.", "Seules les fleurs entrent dans ton jardin. Touche un son pour voir son tuto.", "🔒 Un son pas encore à toi ? Touche-le pour le débloquer : tuto, enregistrement, ton prof valide."] },
+  jardin:{ t:"Mon jardin des sons", l:["Tes sons arrivent avec les cours (🌰 graine). Tu peux les travailler dans ton Tabata tout de suite.", "Ton prof les fait pousser quand il écoute tes devoirs : 🌱 pousse, puis 🌸 fleur.", "Seules les fleurs entrent dans ton jardin. Touche un son pour voir son tuto.", "Enregistre tes sons quand tu veux avec le bouton M'enregistrer : ils se rangent ici, tu peux les réécouter, et ton prof aussi. Tu peux ensuite les envoyer à ton prof pour avoir son retour (1 envoi = 1 retour).", "🔒 Un son pas encore à toi ? Touche-le pour le débloquer : tuto, enregistrement, ton prof valide."] },
   entrainement:{ t:"Mon entraînement", l:["Le temps que tu as vraiment passé à t'entraîner seul, par type d'exercice et par son.", "Ton prof le voit aussi : il sait quels sons tu travailles le plus."] },
   mescours:{ t:"Mes cours", l:["Les derniers cours de ta classe, exercice par exercice : refais-les à ton rythme avec les sons de l'app.", "Le dernier cours est aussi proposé en attendant que le prof lance le cours suivant."] },
   niveauEleve:{ t:"Ton niveau", l:["N1 Débutant (vert), N2 Intermédiaire (bleu), N3 Avancé (rose) : les grilles et le tempo s'adaptent à ton niveau.", "Ton prof a fixé ton niveau. Pour changer, envoie-lui une demande."] }
@@ -13055,6 +13105,10 @@ function audVieux(D, now){
       if(audio || retour) out.push({ code, id, audio, retour, dur:(audio ? +d.dur || 0 : 0) + (retour ? +d.retourDur || 0 : 0) });
     }
   }
+  // v4.14 : sons du jardin remplacés par un plus récent. Seulement des enregistrements d'élève (id en « j »), jamais un audio encore cité quelque part
+  const vx = Object.entries(D.solo || {}).filter(([c, so]) => so && so.jvieux && (D.eleves || {})[c]);
+  if(vx.length){ const cite = audCites([D.jardin, D.solo, D.eleves], new Set()); Object.values(D.devoirs || {}).forEach(l => Object.keys(l || {}).forEach(id => cite.add(id)));
+    vx.forEach(([code, so]) => Object.entries(so.jvieux).forEach(([id, v]) => { const t = +(v && v.t) || 0; if(t && /^j[a-z0-9]{6,20}$/.test(id) && !cite.has(id) && Math.max(t, AUD_DEBUT) + AUD_MOIS <= now) out.push({ code, id, audio:true, retour:null, jv:true, dur:+v.dur || 0 }); })); }
   return out;
 }
 const AUM = { n:null, dur:0, auto:null, busy:false, msg:'', done:'', t:0 };
@@ -13077,6 +13131,7 @@ async function audMenage(){
     const L = audVieux(await audLire(), Date.now()); // relu juste avant : un son rangé au jardin entre-temps est gardé
     for(const x of L){
       if(!audLibre()) break; // un cours démarre : on s'arrête, la suite partira la prochaine fois
+      if(x.jv){ await G('devoirsAudio/' + x.id).remove(); await G('solo/' + x.code + '/jvieux/' + x.id).remove(); k++; continue; }
       const r = G('devoirs/' + x.code + '/' + x.id), d = (await r.once('value')).val();
       if(!d || !audFin(d) || audFin(d) > Date.now()) continue; // corrigé à nouveau ou remis à écouter
       // l'audio d'abord, la marque ensuite : si ça coupe entre les deux, le prochain passage repasse dessus
@@ -13085,7 +13140,7 @@ async function audMenage(){
       k++; if(k % 10 === 0){ AUM.msg = 'ménage ' + k + ' / ' + L.length + '…'; audBoxRender(); }
     }
     await G('sauvegardes/audMenage').update({ auto:true, t:Date.now(), n:k }); AUM.auto = true; AUM.n = Math.max(0, L.length - k);
-    if(k) AUM.done = k + (k > 1 ? ' devoirs vidés' : ' devoir vidé') + ' de leurs audios aujourd\'hui';
+    if(k) AUM.done = k + (k > 1 ? ' envois vidés' : ' envoi vidé') + ' de leurs audios aujourd\'hui';
   }catch(e){ console.warn('ménage des devoirs', e); const m = String((e && (e.code || e.message)) || e); toast(/permission/i.test(m) ? 'Colle d\'abord les nouvelles règles Firebase (v68)' : 'Ménage interrompu : ' + m); }
   finally{ AUM.busy = false; AUM.msg = ''; audBoxRender(); }
 }
@@ -13093,7 +13148,7 @@ function audBoxHTML(){
   if(!isAdmin()) return '';
   if(AUM.n == null && !AUM.busy && Date.now() - AUM.t > 60000){ AUM.t = Date.now(); setTimeout(audCompte, 1500); }
   const mo = Math.max(1, Math.round(AUM.dur * .008)); // 48 kb/s rangés en texte : environ 8 Ko par seconde
-  return `<div class="small muted mailfoot">Audios des devoirs corrigés depuis plus d'un mois : ${AUM.busy ? esc(AUM.msg) : HAS_SALLE ? 'le compte et le ménage se font quand aucune classe n\'est ouverte <a class="mini b-ghost" href="?prof">Ouvrir sans classe</a>' : AUM.n == null ? '…' : AUM.n ? `<b>${AUM.n}</b> à effacer (environ ${mo} Mo) <button class="mini b-cyan" data-audmen="1">Effacer</button>${AUM.auto ? '' : ' Ensuite, ça se fera tout seul.'}` : 'rien à effacer'}${AUM.done ? ' · ' + esc(AUM.done) : ''}</div>`;
+  return `<div class="small muted mailfoot">Audios des devoirs corrigés et des sons remplacés depuis plus d'un mois : ${AUM.busy ? esc(AUM.msg) : HAS_SALLE ? 'le compte et le ménage se font quand aucune classe n\'est ouverte <a class="mini b-ghost" href="?prof">Ouvrir sans classe</a>' : AUM.n == null ? '…' : AUM.n ? `<b>${AUM.n}</b> à effacer (environ ${mo} Mo) <button class="mini b-cyan" data-audmen="1">Effacer</button>${AUM.auto ? '' : ' Ensuite, ça se fera tout seul.'}` : 'rien à effacer'}${AUM.done ? ' · ' + esc(AUM.done) : ''}</div>`;
 }
 function audBoxRender(){ const el = document.getElementById('audbox'); if(el) el.innerHTML = audBoxHTML(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-audmen]'); if(!b || !IS_PROF) return; e.preventDefault(); if(armed(b, 'Effacer pour de bon ?')) audMenage(); });
@@ -13160,7 +13215,7 @@ function dvDlHTML(id, d){ // v3.86 : télécharger, et jusqu'à quand
   const fin = audFin(d), a = !d.aeff, r = d.retour && !d.reff;
   return `<div class="small row dvdl" style="gap:6px;flex-wrap:wrap">${a ? `<button class="mini b-ghost" data-auddl="${esc(id)}" data-dv="${esc(id)}">Télécharger</button>` : `<span class="muted">${audEffTxt(d.aeff)}</span>`}${r ? `<button class="mini b-ghost" data-auddl="${esc(d.retour)}" data-dv="${esc(id)}" data-ret="1">Télécharger le retour</button>` : d.retour ? '<span class="muted">Retour audio effacé</span>' : ''}${fin > Date.now() && (a || r) && !audAuJardin(id, d) ? `<span class="muted">Gardé jusqu'au ${esc(fmtDay(dayKey(new Date(fin))))}</span>` : ''}</div>`;
 }
-const audAuJardin = (id, d) => !!(d.son && !d.retour && jrList(CODE, d.son).some(x => x.id === id)); // rangé au jardin : pas de date de fin
+const audAuJardin = (id, d) => !!(d.son && !d.retour && jrList(CODE, d.son).some(x => x.id === id && x.src !== 'envoi')); // rangé au jardin : pas de date de fin
 function dvRecRow(id, d){
   return `<div class="dvrow ${d.statut}">${d.aeff ? '' : `<button class="mini" data-dv="play" data-id="${id}">▶</button>`}<div><b>${esc(fmtDay(d.jour))}</b>${d.lvl ? ' ' + nChip(d.lvl) : ''}${d.bpm ? ` <span class="small">🥁 ${d.bpm} BPM${d.bpmDemande ? ' (demandé : ' + d.bpmDemande + ')' : ''}</span>` : ''}${d.kind === 'deblocage' ? ' <span class="small">🔓</span>' : ''} ${ryResumeHTML(d.ana, true)}${d.consigne ? ` · <span class="small">${esc(d.consigne)}</span>` : ''}
     <div class="small">${d.statut === 'ok' ? '✅ Validé' : d.statut === 'refaire' ? '↺ À refaire' : d.statut === 'cote' ? 'Écouté par ton prof' : '⏳ En attente d\'écoute'}${d.com ? ` · <span class="rsmsg">« ${esc(d.com)} »</span>` : ''}${d.retour && !d.reff ? ` <button class="mini b-cyan" data-dv="play" data-ret="1" data-id="${esc(d.retour)}" title="Retour audio de ton prof">🎧 Retour du prof</button>` : ''}</div>${dvDlHTML(id, d)}${ptagsStuHTML(d)}</div></div>`;
