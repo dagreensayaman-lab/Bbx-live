@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.11"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.13"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -96,7 +96,7 @@ body:has(.actbar) .bgchibi{bottom:66px}
 .dvrec{background:var(--soft);border-radius:14px;padding:8px 10px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
 .dvb{display:flex;flex-direction:column;gap:8px}.dvbtask{background:var(--soft);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}.dvbchips{display:flex;flex-wrap:wrap;gap:4px}.dvbchip{border:none;cursor:pointer;font-size:.8rem;padding:2px 10px;opacity:.55}.dvbchip.on{opacity:1;box-shadow:0 0 0 3px var(--dark)}.dvbpat .dvin{flex:1}
 .dvinfo{background:#e3f9ee;border-radius:10px;padding:6px 10px;font-weight:700}
-.dvokmsg{background:#d9f7e6;border:2px solid #2fb36d;color:#145c36;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:.92rem}.dvnew{margin-top:10px;border-top:1px dashed #c9d6de;padding-top:8px}.dvsend{margin-top:6px}.dvchoix{display:flex;flex-direction:column;gap:4px;width:100%}.lvbtn small{font-weight:600;opacity:.75}
+.dvjug{border-radius:12px;padding:8px 12px;margin:6px 0;border:2px solid #2fb36d;background:#eafaf0;color:#145c36;text-align:left}.dvjug.non{border-color:#f2b705;background:#fff8e1;color:#5c4400}.dvjug .ctag{margin-left:6px}#dvfin{width:100%;text-align:left}.rygrid .rylg{height:auto;background:none}#dvmic{background:#fff;color:var(--dark);border-radius:12px;padding:6px 12px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}.dvokmsg{background:#d9f7e6;border:2px solid #2fb36d;color:#145c36;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:.92rem}.dvnew{margin-top:10px;border-top:1px dashed #c9d6de;padding-top:8px}.dvsend{margin-top:6px}.dvchoix{display:flex;flex-direction:column;gap:4px;width:100%}.lvbtn small{font-weight:600;opacity:.75}
 .ptags{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}.ptg{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;padding:2px;border-radius:10px}.ptg.son{background:#fdf0f5}.ptg.rythme{background:#eef6fb}.ptg.prise{background:#f4f1e8}.ptg.bien{background:#eafaf0}.ptg.ana{background:#f3eefc;font-size:.78rem;padding:2px 6px}
 .ptag{font:inherit;font-size:.74rem;font-weight:700;border:1.5px solid #d5e2ea;background:#fff;border-radius:9px;padding:2px 7px;cursor:pointer;color:#45606f}.ptag.on{background:#29AADC;border-color:#29AADC;color:#fff}.ptcomme{font:inherit;font-size:.74rem;border-radius:9px;border:1.5px solid #d5e2ea;padding:2px 4px}.ptcomme.on{background:#29AADC;color:#fff}.ptags.stu .ptag{cursor:default}
 .ytdock{padding:8px}.ytdock .ythead{margin-bottom:6px}.ytframe,.fvid{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0f2a3d}.ytframe iframe,.fvid iframe,.ytin{position:absolute;inset:0;width:100%;height:100%;border:0}.fvid{margin:8px 0}.ytgo{text-align:center;margin-top:6px}
@@ -915,6 +915,8 @@ Object.assign(I18N_DICT, {"Questions-réponses":{"en":"Call & response","ja":"�
 // v3.93 : inscription au cours gratuit n'importe quel jour
 Object.assign(I18N_DICT, {"Ce qu'on va faire aujourd'hui": {"en": "What we'll do today", "ja": "今日やること"}, "Temps prévu : {0} min.": {"en": "Planned time: {0} min.", "ja": "予定時間：{0}分"}});
 Object.assign(I18N_DICT, {"Cours de beatbox gratuit": {"en": "Free beatbox lesson", "ja": "無料ビートボックスレッスン"}, "Prochain cours gratuit :": {"en": "Next free lesson:", "ja": "次の無料レッスン："}, "(heure de chez toi)": {"en": "(your local time)", "ja": "（あなたの地域の時間）"}, "Inscris-toi maintenant avec ton e-mail : tu as ton espace tout de suite pour commencer à jouer, et tu entres tout seul dans le cours le jour venu. Un parent peut mettre son e-mail pour son enfant.": {"en": "Sign up now with your email: you get your space right away so you can start playing, and you go into the lesson automatically on the day. A parent can use their own email for their child.", "ja": "今すぐメールアドレスで登録しよう。自分のスペースがすぐ使えて練習を始められるよ。当日は自動でレッスンに入れるよ。保護者のメールアドレスでも大丈夫。"}, "Déjà élève ? Connecte-toi": {"en": "Already a student? Log in", "ja": "もう生徒の人はログイン"}, "Le cours commence et tu n'as toujours rien reçu ? Rouvre le lien du cours gratuit dans l'heure qui précède le cours : tu peux entrer sans attendre le mail.": {"en": "Lesson about to start and still no email? Open the free lesson link again within the hour before the lesson: you can get in without waiting for the email.", "ja": "レッスン直前なのにメールが届かない？開始前の1時間以内に無料レッスンのリンクをもう一度開くと、メールを待たずに入れるよ。"}, "Crée ton espace en 30 secondes : tu peux jouer tout de suite, et tu entres tout seul dans le cours gratuit le jour venu.": {"en": "Create your space in 30 seconds: you can play right away, and you go into the free lesson automatically on the day.", "ja": "30秒で自分のスペースを作ろう。すぐに練習できて、当日は自動で無料レッスンに入れるよ。"}, "Tu es inscrit au cours gratuit": {"en": "You're signed up for the free lesson", "ja": "無料レッスンに登録済みだよ"}, "Ton cours :": {"en": "Your lesson:", "ja": "きみのレッスン："}, "Ce jour-là, ouvre ton espace quelques minutes avant : tu entres tout seul dès que le prof ouvre le cours. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "On that day, open your space a few minutes early: you go in automatically as soon as the teacher opens the lesson. Until then, practise with today's Tabata.", "ja": "当日は数分前に自分のスペースを開いてね。先生がレッスンを開くと自動で入れるよ。それまでは今日のタバタで練習しよう。"}, "La prochaine date arrive bientôt : elle s'affichera ici. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "The next date is coming soon: it will show here. Until then, practise with today's Tabata.", "ja": "次の日程はもうすぐここに表示されるよ。それまでは今日のタバタで練習しよう。"}, "Le cours est ouvert : tu entres dans un instant, garde cette page ouverte.": {"en": "The lesson is open: you'll be in shortly, keep this page open.", "ja": "レッスンが始まったよ。もうすぐ入れるから、このページを開いたままにしてね。"}, "Tu as déjà eu un cours gratuit avec cet e-mail. Le prof a ta demande : il peut quand même te faire entrer.": {"en": "You've already had a free lesson with this email. The teacher has your request and can still let you in.", "ja": "このメールアドレスでは無料レッスンを受講済みだよ。先生にリクエストは届いているので、入れてもらえることもあるよ。"}, "Ce cours gratuit est complet. Ta place reste valable pour le prochain : reviens dans ton espace ce jour-là.": {"en": "This free lesson is full. You can still join the next one: come back to your space that day.", "ja": "この無料レッスンは満員だよ。次回は参加できるので、その日に自分のスペースを開いてね。"}, "L'entrée du cours est fermée pour le moment. Écris à ton prof.": {"en": "Entry to the lesson is closed right now. Message your teacher.", "ja": "今はレッスンに入れないよ。先生に連絡してね。"}, "Tu as déjà un espace avec cet e-mail. Connecte-toi avec ton e-mail : tu entres dans le cours depuis ton espace. Le prof peut aussi te faire entrer.": {"en": "You already have a space with this email. Log in with your email: you go into the lesson from your space. The teacher can also let you in.", "ja": "このメールアドレスのスペースがもうあるよ。メールでログインすると、自分のスペースからレッスンに入れるよ。先生に入れてもらうこともできるよ。"}, "Trois sons pour commencer. Les autres arrivent avec tes cours. Touche un son pour voir comment le faire :": {"en": "Three sounds to start with. The others come with your lessons. Tap a sound to see how to do it:", "ja": "まずは3つの音から。ほかの音はレッスンで増えるよ。音をタップするとやり方が見られるよ："}});
+// v4.13 : devoir validé par l'appli
+Object.assign(I18N_DICT, {"Séance finie": {"en": "Session finished", "ja": "練習終了"}, "On n'entend aucun son.": {"en": "We can't hear any sound.", "ja": "音が聞こえません。"}, "Vérifie que ton micro marche, approche-toi un peu, puis recommence.": {"en": "Check that your mic works, get a little closer, then try again.", "ja": "マイクが動いているか確認して、少し近づいてもう一度やってみよう。"}, "On n'entend presque pas de sons.": {"en": "We can hardly hear any sounds.", "ja": "音がほとんど聞こえません。"}, "Joue un peu plus fort et plus près du micro, puis recommence.": {"en": "Play a bit louder and closer to the mic, then try again.", "ja": "もう少し大きく、マイクの近くで、もう一度やってみよう。"}, "C'est trop court.": {"en": "It's too short.", "ja": "短すぎます。"}, "Joue au moins 5 secondes, puis recommence.": {"en": "Play for at least 5 seconds, then try again.", "ja": "5秒以上やってみよう。"}, "Il manque une partie de la phrase.": {"en": "Part of the phrase is missing.", "ja": "フレーズの一部が足りません。"}, "Joue la phrase en entier, au moins une fois.": {"en": "Play the whole phrase at least once.", "ja": "フレーズを最後まで、1回以上やってみよう。"}, "Il manque trop de sons.": {"en": "Too many sounds are missing.", "ja": "足りない音が多すぎます。"}, "Écoute la phrase, baisse la vitesse si c'est trop dur, puis recommence.": {"en": "Listen to the phrase, slow it down if it's too hard, then try again.", "ja": "フレーズを聴いて、難しければ速さを下げて、もう一度やってみよう。"}, "Il y a trop de sons en plus.": {"en": "There are too many extra sounds.", "ja": "余分な音が多すぎます。"}, "Joue seulement les sons de la phrase, dans un endroit calme.": {"en": "Play only the sounds of the phrase, in a quiet place.", "ja": "静かな場所で、フレーズの音だけをやってみよう。"}, "Tes sons ne tombent pas encore sur le clic.": {"en": "Your sounds aren't landing on the click yet.", "ja": "まだ音がクリックに合っていません。"}, "Écoute bien le clic, baisse la vitesse si c'est trop dur, puis recommence.": {"en": "Listen closely to the click, slow it down if it's too hard, then try again.", "ja": "クリックをよく聴いて、難しければ速さを下げて、もう一度やってみよう。"}, "On ne reconnaît pas bien les différents sons de la phrase.": {"en": "We can't clearly tell the different sounds of the phrase apart.", "ja": "フレーズの音の違いがよく聞き取れません。"}, "Fais bien la différence entre chaque son, puis recommence.": {"en": "Make each sound clearly different, then try again.", "ja": "それぞれの音の違いをはっきり出して、もう一度やってみよう。"}, "Ce son ne ressemble pas à celui du devoir.": {"en": "This doesn't sound like the homework sound.", "ja": "宿題の音と違うようです。"}, "Réécoute le modèle, puis recommence.": {"en": "Listen to the example again, then try again.", "ja": "お手本をもう一度聴いて、やり直してみよう。"}, "On n'a pas pu écouter ton micro.": {"en": "We couldn't listen to your mic.", "ja": "マイクの音を聴けませんでした。"}, "Autorise le micro, ou enregistre ton devoir avec le bouton « Enregistrer ce devoir ».": {"en": "Allow the mic, or record your homework with the “Record this homework” button.", "ja": "マイクを許可するか、宿題の録音ボタンで録音してね。"}, "Tu t'es arrêté avant la fin.": {"en": "You stopped before the end.", "ja": "最後まで終わっていません。"}, "Va jusqu'au bout du Workout pour que l'appli puisse le valider.": {"en": "Go all the way through the Workout so the app can validate it.", "ja": "アプリが確認できるように、ワークアウトを最後までやってみよう。"}, "Devoir réussi, mais pas enregistré.": {"en": "Homework passed, but not saved.", "ja": "宿題は合格ですが、保存できませんでした。"}, "Vérifie ta connexion, puis réessaie.": {"en": "Check your connection, then try again.", "ja": "接続を確認して、もう一度試してね。"}, "Réessayer": {"en": "Try again", "ja": "もう一度"}, "Devoir fait, à retravailler": {"en": "Homework done, keep working on it", "ja": "宿題完了、もう少し練習しよう"}, "Devoir validé !": {"en": "Homework validated!", "ja": "宿題クリア！"}, "+10 gemmes": {"en": "+10 gems", "ja": "+10 ジェム"}, "Tu as essayé plusieurs fois, ton travail compte.": {"en": "You tried several times, and your work counts.", "ja": "何度も挑戦したね。その努力はちゃんと認められるよ。"}, "Pas besoin de l'envoyer à ton prof.": {"en": "No need to send it to your teacher.", "ja": "先生に送らなくても大丈夫。"}, "Pas encore validé": {"en": "Not validated yet", "ja": "まだクリアしていません"}, "L'appli t'écoute pour valider ton devoir. Rien n'est enregistré.": {"en": "The app is listening to validate your homework. Nothing is recorded.", "ja": "宿題を確認するためにアプリが聴いています。録音はされません。"}, "Envoyer quand même au prof": {"en": "Send to teacher anyway", "ja": "それでも先生に送る"}, "Enregistre-toi puis touche Stop : l'appli écoute et valide ton devoir. L'envoyer au prof est facultatif.": {"en": "Record yourself, then tap Stop: the app listens and validates your homework. Sending it to your teacher is optional.", "ja": "録音してストップを押すと、アプリが聴いて宿題を確認します。先生に送るかどうかは自由です。"}, "C'est bon": {"en": "Done", "ja": "OK"}, "Devoirs validés par l'appli": {"en": "Homework validated by the app", "ja": "アプリが確認した宿題"}, "à retravailler": {"en": "keep working on it", "ja": "もう少し練習"}, "Enregistrement libre": {"en": "Free recording", "ja": "自由録音"}, "🥁 Pattern : « S'entraîner » pour répéter avec le métronome, ou enregistre-toi quand tu es prêt. L'appli écoute et valide ton devoir. Si ton prof t'a laissé le choix, choisis ta version (N1, N2 ou N3) sur la carte.": {"en": "🥁 Pattern: “Practise” to rehearse with the metronome, or record yourself when you're ready. The app listens and validates your homework. If your teacher left you the choice, pick your version (N1, N2 or N3) on the card.", "ja": "🥁 パターン：「練習する」でメトロノームに合わせて練習、または準備ができたら録音。アプリが聴いて宿題を確認します。先生が選ばせてくれた場合は、カードで自分のバージョン（N1・N2・N3）を選んでね。"}, "🌸 Son et 🎤 Libre : enregistre-toi (60 s max). L'appli vérifie qu'on t'entend et valide ton devoir.": {"en": "🌸 Sound and 🎤 Free: record yourself (60 s max). The app checks that we can hear you and validates your homework.", "ja": "🌸 音と🎤 自由：録音してね（最大60秒）。音が聞こえるかアプリが確認して、宿題をクリアにします。"}, "Pas validé ? L'appli te dit pourquoi, et tu recommences autant que tu veux.": {"en": "Not validated? The app tells you why, and you can try again as often as you like.", "ja": "クリアできなかったら、アプリが理由を教えてくれます。何度でもやり直せるよ。"}, "✅ Tu peux aussi envoyer ton enregistrement à ton prof : il écoute et te répond avec un petit mot. Un son qu'il valide fleurit dans ton jardin.": {"en": "✅ You can also send your recording to your teacher, who listens and replies with a short note. A sound your teacher validates blooms in your garden.", "ja": "✅ 録音を先生に送ることもできます。先生が聴いてひとこと返してくれます。先生が認めた音は庭で花が咲くよ。"}, "Répète la phrase apprise en cours, et enregistre-la quand tu es prêt pour valider le devoir.": {"en": "Practise the phrase you learned in class, and record it when you're ready to validate the homework.", "ja": "レッスンで習ったフレーズを練習して、準備ができたら録音して宿題をクリアしよう。"}, "Répète les phrases apprises en cours, et enregistre-les quand tu es prêt pour valider le devoir.": {"en": "Practise the phrases you learned in class, and record them when you're ready to validate the homework.", "ja": "レッスンで習ったフレーズを練習して、準備ができたら録音して宿題をクリアしよう。"}});
 /* ---------- langues (FR / EN / JA) : traduction automatique de l'interface ---------- */
 const LANGS = { fr:'🇫🇷 FR', en:'🇬🇧 EN', ja:'🇯🇵 日本語' };
 const I18N = { lang:'fr', classLang:'', exact:{}, pats:[], frags:[], cache:new Map(), orig:new WeakMap(), oattr:new WeakMap(), obs:null };
@@ -4066,7 +4068,7 @@ function dvStuHTML(code, e){
   return `${!L.length ? '<div class="small muted">Pas de devoir en cours pour cet élève.</div>' : todo.length ? todo.map(row).join('') : '<div class="small dvallok">Tous ses devoirs sont faits.</div>'}
     ${done.length ? `<details class="darch"${todo.length ? '' : ' open'}><summary>Devoirs faits (${done.length})</summary>${done.map(row).join('')}</details>` : ''}
     ${rets.length ? `<div class="small" style="margin-top:6px"><b>Tes retours audio</b></div>${rets.map(([id, d]) => `<div class="ecrow small"><button class="mini b-ghost" data-dvp="playr" data-id="${esc(id)}" data-r="${esc(d.retour)}" title="Réécouter ton retour">▶</button><span>${esc(fmtDay(dayKey(new Date(d.vu || d.t || 0))))} · ${esc(d.kind === 'pattern' ? 'Pattern' : d.son ? 'Son ' + d.son : 'Enregistrement')}</span>${ecouteTxt(code, d)}</div>`).join('')}` : ''}
-    <div class="tiny muted">✅ fait · ⏳ envoyé, à écouter · ↺ à refaire · 💪 Tabata faits / demandés · ✗ pas encore fait</div>`;
+    <div class="tiny muted">✅ fait (« appli » = validé par l'appli, avec le % de sons bien placés) · ⏳ envoyé, à écouter · ↺ à refaire · 💪 Tabata faits / demandés · ✗ pas encore fait</div>`;
 }
 DASH.cal = DASH.cal || {}; DASH.calDay = DASH.calDay || {};
 const CAL_MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
@@ -4116,6 +4118,8 @@ function calDayHTML(code, j, x){
     return `<div class="caldv${r.done ? ' ok' : late ? ' late' : ''}"><div class="small"><b>${r.done ? 'Fait' : r.st.some(z => z.k !== 'afaire') ? 'Commencé' : 'À faire'}</b> <span class="muted">· ${esc(r.src)}${r.d.t ? ' · ' + new Date(r.d.t).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }) : ''}${r.d.avant ? ' · échéance ' + esc(dueTxt(r.d.avant)) : ''}${late ? ' · <b class="lt">en retard</b>' : ''}</span></div><div class="small">${esc(dvSummary({ ...r.d, avant:null }))}</div>${r.ts.length ? `<div class="row" style="gap:4px;flex-wrap:wrap">${r.ts.map((t, i) => dvTrkChip(r.st[i], t)).join('')}</div>` : ''}</div>`; }).join('')}</div>`); }
   if(x.tp.fiche || x.tp.video) L.push(`<div>${x.tp.fiche ? '<b>Fiches des sons</b> ' + fmtDur(x.tp.fiche) : ''}${x.tp.fiche && x.tp.video ? ' · ' : ''}${x.tp.video ? '<b>Vidéos</b> ' + fmtDur(x.tp.video) : ''}</div>`);
   if(x.recs.length) L.push(`<div><b>Enregistrement${x.recs.length > 1 ? 's' : ''} envoyé${x.recs.length > 1 ? 's' : ''}</b>${x.recs.map(([id, d]) => `<div class="ecrow"><button class="mini b-ghost" data-dvp="play" data-id="${esc(id)}" title="Écouter">▶</button><span>${esc(d.kind === 'deblocage' ? 'Déblocage du son ' + (d.son || '') : d.kind === 'pattern' ? 'Pattern' : d.son ? 'Son ' + d.son : 'Libre')}${d.bpm ? ' · ' + d.bpm + ' BPM' : ''} · ${d.statut === 'ok' ? 'validé' : d.statut === 'refaire' ? 'à refaire' : 'à écouter'}</span>${ecouteTxt(code, d)}</div>`).join('')}</div>`);
+  const dvo = Object.values(((DASH.solo || {})[code] || {}).devoirsOk || {}).filter(o => o && o.jour === j); // v4.13
+  if(dvo.length) L.push(`<div><b>Devoir${dvo.length > 1 ? 's' : ''} validé${dvo.length > 1 ? 's' : ''} par l'appli</b><div class="calsea">${dvo.map(o => `<span class="ctag">${esc(o.kind === 'pattern' ? 'Pattern' : o.son ? 'Son ' + o.son : 'Libre')}${o.pct != null ? ' · ' + o.pct + ' %' : ''}${o.bpm ? ' · ' + o.bpm + ' BPM' : ''}${o.mieux ? ' · à retravailler' : ''}</span>`).join('')}</div></div>`);
   if(x.ret && (x.ret.avis || x.ret.msg)) L.push(`<div><b>Ressenti après le cours</b> · ${esc((AVIS[x.ret.avis] || {}).t || '')}${x.ret.msg ? ' · « ' + esc(x.ret.msg) + ' »' : ''}</div>`);
   if(x.ec.length) L.push(`<div><b>A écouté ${x.ec.length > 1 ? x.ec.length + ' de tes retours audio' : 'ton retour audio'}</b></div>`);
   return `<div class="calday"><div class="row"><b class="f">${esc(jn.charAt(0).toUpperCase() + jn.slice(1))}</b>${x.min ? `<span class="sp"></span><span class="ctag">${fmtDur(x.min * 60)}</span>` : ''}</div>${L.length ? L.join('') : '<div class="small muted">Rien ce jour-là.</div>'}</div>`;
@@ -8362,20 +8366,21 @@ async function soloRecover(){
   return n;
 }
 // ---------- séance solo ----------
-function soloStart(step, kind){
+function soloStart(step, kind, dv){ // dv : tâche du devoir jugée par l'appli à la fin (v4.13)
   ensureAudio(); loadSamples(); if(S.sound === undefined || S.sound === false) S.sound = true;
   try{ navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); }catch(e){}
-  S.solo = true; S.soloRun = { kind, step, t0:Date.now(), id:'s' + Date.now().toString(36), total:Math.round(getTL(step).total * 60 / stepBpm(step)) };
+  if(dv){ delete RYL.res.x_0; RYL.on = true; RYL.err = ''; }
+  S.solo = true; S.soloRun = { kind, step, dv:dv || null, t0:Date.now(), id:'s' + Date.now().toString(36), total:Math.round(getTL(step).total * 60 / stepBpm(step)) };
   clearInterval(S.soloCkT); S.soloCkT = setInterval(soloCkSave, 5000);
   S.plan = { titre:'Solo', steps:[step], fiches:{} };
   S.state = { step:0, running:true, startAt:Sync.now() + 1500, beat0:0, bpm:stepBpm(step), rev:Date.now(), v:APP_VERSION };
   lastHTML = '';
   $('#app').innerHTML = `<div class="top">${LOGO}<span class="sp"></span><span class="chip w" style="background:${(LVL[S.level] || LVL[1]).c};color:${LVL_INK}">${esc(lvlName(S.level))}</span></div>
     <div class="card hlive" id="livealert" hidden></div>
-    <main class="stu"><div class="card stage" id="stage"></div>
+    <main class="stu"><div class="card stage" id="stage"></div>${dv ? '<div class="small" id="dvmic" style="text-align:center;margin-top:8px"></div>' : ''}
     <div class="row" style="justify-content:center;margin-top:10px"><button class="b-ghost" data-home="stop">■ Arrêter</button></div></main>`;
   startFrames();
-  clearInterval(S.soloT); S.soloT = setInterval(() => { if(!S.soloRun) return clearInterval(S.soloT); const tl = getTL(step); if(beatAt(S.state, Sync.now()) >= tl.total + 1) soloFinish(true); }, 500);
+  clearInterval(S.soloT); S.soloT = setInterval(() => { if(!S.soloRun) return clearInterval(S.soloT); const tl = getTL(step); const bs = beatAt(S.state, Sync.now()), sf = dv && RYL.cap ? (bs - tl.total) * 60 / stepBpm(step) : 9; if(bs >= tl.total + 1 && (sf > 6 || (sf > 1.8 && !RYL.jobs))) soloFinish(true); }, 500); // devoir : on laisse le temps d'analyser le dernier passage
 }
 /* ---------- série de jours (Tabata solo OU cours) + bonus 💎 ---------- */
 const COURS_GEMS = 10; // 💎 pour un cours suivi (présence validée)
@@ -8442,15 +8447,18 @@ async function soloFinish(full){
   const run = S.soloRun; if(!run) return; S.soloRun = null; clearInterval(S.soloT); clearInterval(S.soloCkT);
   const b = Math.max(0, beatAt(S.state, Sync.now()));
   S.state = { ...S.state, running:false }; stopFuture();
+  if(run.dv) rylCapStop();
   const res = await soloSave({ id:run.id, step:run.step, kind:run.kind, full, b, total:run.total, secs:(Date.now() - run.t0 - 1500) / 1000, day:dayKey() });
   if(!res.err){ soloCkClear(run.id); } // sinon le point de sauvegarde reste : la séance sera comptée au prochain retour en ligne
   const gems = res.gems, sb = res.sb, min = res.min;
-  const before = gemTier((HOME.solo.gems || 0) - gems), after = gemTier(HOME.solo.gems || 0);
+  const jg = run.dv ? dvRunJuge(run.dv, full) : null; if(jg){ await dvValide(run.dv, jg, 'workout'); DV.jug = null; DV.blob = null; } // v4.13
+  const before = gemTier((HOME.solo.gems || 0) - gems - ((jg && jg.gems) || 0)), after = gemTier(HOME.solo.gems || 0);
   $('#app').innerHTML = `<div class="join">${LOGO}<div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
-    ${confettiHTML()}<div class="h1">${full ? 'Bravo !' : min > 0 ? 'Bien joué !' : 'Séance arrêtée'}</div>
-    <div class="consigne">${min > 0 ? `${min} minute${min > 1 ? 's' : ''} d'entraînement` : 'Moins d\'une minute : pas de 💎 cette fois.'}</div>
+    ${jg && !jg.ok ? '' : confettiHTML()}<div class="h1">${jg && !jg.ok ? 'Séance finie' : full ? 'Bravo !' : min > 0 ? 'Bien joué !' : 'Séance arrêtée'}</div>
+    <div class="consigne"${jg && !min ? ' hidden' : ''}>${min > 0 ? `${min} minute${min > 1 ? 's' : ''} d'entraînement` : 'Moins d\'une minute : pas de 💎 cette fois.'}</div>
     ${gems ? `<div class="gnum big" style="font-size:1.7rem">+${gems} XP et +${gems} gemmes</div>` : ''}
     ${DV.autoDone ? `<div class="gradeup">✅ Devoir Tabata réussi ! +${10 * DV.autoDone} 💎</div>` : ''}${(DV.autoDone = 0, '')}
+    ${jg ? `<div id="dvfin">${dvFinHTML(jg)}</div>` : ''}
     ${sb.bonus ? `<div class="wfire">🔥 ${sb.n} jours d'affilée : +${sb.bonus} 💎 de bonus</div>` : ''}${sb.perfect ? `<div class="wperf">🏆 Semaine parfaite ! +${sb.perfect} 💎</div>` : ''}
     ${after > before ? `<div class="gradeup">${palBadge(after, 54)}<div>Nouveau statut : <b>${GEM_TIERS[after][1]}</b></div></div><button class="mini b-yellow" data-bq="pal">Voir mes récompenses</button>` : ''}${cfFinHTML()}
     <button class="b-pink b-xl" data-home="home">Retour à mon espace</button></div></div>`;
@@ -9665,9 +9673,9 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-jrs]
 // Devoir fait par un élève ? (côté prof, avec les données du tableau de bord)
 function dvDoneFor(code, dv){
   const ts = dvTasks(dv); if(!ts.length) return true;
-  const recs = Object.values((DASH.devoirs || {})[code] || {}), sea = Object.values(((DASH.solo || {})[code] || {}).seances || {});
+  const sea = Object.values(((DASH.solo || {})[code] || {}).seances || {});
   return ts.every((t, i) => t.type === 'tabata' ? sea.filter(s => s && s.type === 'tabata' && s.full && (s.t || 0) > (dv.t || 0) && arr(t.sons).every(n => arr(s.sons).includes(n))).length >= (+t.n || 1)
-    : recs.some(r => r && r.did === dv.id && (+r.tid || 0) === i && r.statut === 'ok'));
+    : dvTaskFor(code, dv, i).k === 'ok');
 }
 function dvLate(code){
   const e = (DASH.eleves || {})[code] || {}, now = Date.now(), out = [];
@@ -9681,11 +9689,13 @@ function dvTaskFor(code, dv, i){
   if(t.type === 'tabata'){ const n = +t.n || 1, c = Object.values(((DASH.solo || {})[code] || {}).seances || {}).filter(s => s && s.type === 'tabata' && s.full && (s.t || 0) > (dv.t || 0) && arr(t.sons).every(x => arr(s.sons).includes(x))).length; return { k:c >= n ? 'ok' : c ? 'encours' : 'afaire', c, n }; }
   const l = Object.values((DASH.devoirs || {})[code] || {}).filter(r => r && r.statut !== 'cote' && r.did === dv.id && (+r.tid || 0) === i).sort((a, b) => (b.t || 0) - (a.t || 0));
   if(l.some(r => r.statut === 'ok')) return { k:'ok' };
+  const ao = dvoGet((DASH.solo || {})[code], dv.id, i); if(dvoVaut(ao, l)) return { k:'ok', auto:ao }; // v4.13 : validé par l'appli
   return l.length ? { k:l[0].statut === 'refaire' ? 'refaire' : 'attente' } : { k:'afaire' };
 }
+const dvoTxt = x => ', validé par l\'appli' + (x.pct != null ? ' : ' + x.pct + ' % des sons bien placés' : '') + (x.bpm ? ' à ' + x.bpm + ' BPM' + (x.bpmDemande ? ' (demandé : ' + x.bpmDemande + ')' : '') : '') + (x.mieux ? ', à retravailler' : ''); // v4.13
 const DVST = { ok:['✅', 'fait', '#3fbf6f'], attente:['⏳', 'envoyé, à écouter', '#29AADC'], refaire:['↺', 'à refaire', '#f5a623'], encours:['💪', 'commencé', '#b9a2f0'], afaire:['✗', 'pas fait', '#ef6a77'] };
 const dvSentTxt = t => t ? '📨 Envoyé le ' + fmtDay(dayKey(new Date(t))) + ' à ' + new Date(t).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
-const dvTrkChip = (s, t) => { const v = DVST[s.k]; return `<span class="dvtrk" style="--c:${v[2]}" title="${esc(DV_TYPES[t.type][1] + ' : ' + v[1])}">${DV_TYPES[t.type][0]} ${v[0]}${t.type === 'tabata' && s.k !== 'ok' ? ' ' + (s.c || 0) + '/' + (s.n || 1) : ''}</span>`; };
+const dvTrkChip = (s, t) => { const v = DVST[s.k]; return `<span class="dvtrk" style="--c:${v[2]}" title="${esc(DV_TYPES[t.type][1] + ' : ' + v[1] + (s.auto ? dvoTxt(s.auto) : ''))}">${DV_TYPES[t.type][0]} ${v[0]}${s.auto ? ' appli' + (s.auto.pct != null ? ' ' + s.auto.pct + ' %' : '') + (s.auto.mieux ? ', à retravailler' : '') : ''}${t.type === 'tabata' && s.k !== 'ok' ? ' ' + (s.c || 0) + '/' + (s.n || 1) : ''}</span>`; };
 // v2.88 : refaire un devoir déjà envoyé d'après le cours donné ce jour-là (historique : plan + passages réels)
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-dvredo]'); if(!b || !IS_PROF) return; e.preventDefault();
@@ -9720,7 +9730,7 @@ function dvClassTrackHTML(c, d){
   return `<div class="small dvsent">${esc(dvSentTxt(d.t))}${d.par ? ' par ' + esc(d.par) : ''} · <b>${nDone}/${cnt.length}</b> élève${cnt.length > 1 ? 's' : ''} ont tout fait${late ? ' · <b style="color:#ef6a77">échéance passée</b>' : ''}</div>
     <details class="dvtrack"${todo.length && late ? ' open' : ''}><summary>📋 Qui l'a fait ? ${todo.length ? '(' + todo.length + ' pas encore)' : cnt.length ? '(tout le monde ✅)' : ''}</summary>
     ${rows.length ? rows.sort((a, b) => a.done - b.done).map(r => `<div class="dvtrow${r.done ? ' ok' : ''}"><b class="f">${esc(r.e.nom)}</b>${r.after ? '<span class="small muted">arrivé après ce devoir</span>' : r.st.map((s, i) => dvTrkChip(s, ts[i])).join('')}</div>`).join('') : '<div class="small muted">Aucun élève actif dans cette classe.</div>'}
-    <div class="small muted">✅ fait · ⏳ envoyé, à écouter (dans À traiter) · ↺ à refaire · 💪 Tabata faits / demandés · ✗ pas encore fait</div></details>`;
+    <div class="small muted">✅ fait (« appli » = validé par l'appli, avec le % de sons bien placés) · ⏳ envoyé, à écouter (dans À traiter) · ↺ à refaire · 💪 Tabata faits / demandés · ✗ pas encore fait</div></details>`;
 }
 // ---------- côté prof : constructeur de devoir (dans « Préparer le cours » et pour un devoir perso) ----------
 const DVB = {}; // brouillons : 'plan' → S.plan.devoir ; 'p:CODE' → devoir perso en préparation
@@ -9741,7 +9751,7 @@ function dvbWarn(key){
 // Consignes toutes prêtes (traduites chez l'élève) ; un texte écrit par le prof reste tel quel
 const DV_CONS = {
   tabata:[['tab', 'Travaille tous les jours tes sons pour progresser plus vite.']],
-  pattern:[['pat1', 'Répète la phrase apprise en cours, et enregistre-la quand tu es prêt pour que ton prof valide le devoir.'], ['patn', 'Répète les phrases apprises en cours, et enregistre-les quand tu es prêt pour que ton prof valide le devoir.']],
+  pattern:[['pat1', 'Répète la phrase apprise en cours, et enregistre-la quand tu es prêt pour valider le devoir.'], ['patn', 'Répète les phrases apprises en cours, et enregistre-les quand tu es prêt pour valider le devoir.']],
   libre:[['fs', 'Enregistre un freestyle pour le faire valider par ton prof.'], ['rout', 'Enregistre ta routine pour la faire valider par ton prof.'], ['cover', 'Enregistre un cover pour le faire valider par ton prof.']],
   son:[['son', 'Quand tu es prêt, enregistre le son {0} et envoie-le à ton prof pour qu\'il le valide et te le rajoute dans ton jardin.']]
 };
@@ -9925,7 +9935,8 @@ const DV_INFO_PROF = ['📝 Le devoir du cours est le récap du cours : les phra
   'À la fin du cours, il part chez tous les élèves de la classe. Chacun voit les phrases et le tempo de son niveau (N1, N2, N3).',
   '🌱 Les sons du devoir arrivent dans le jardin des élèves présents. Les absents devront les débloquer (tuto + enregistrement validé par un prof).',
   '💪 Tabata : validé tout seul quand l\'élève a fait le nombre de Tabata complets demandé avec ces sons.',
-  '🥁 Pattern, 🌸 Son, 🎤 Libre : l\'élève s\'enregistre (60 s max, avec le clic au tempo de son niveau). Tu valides ou tu demandes de refaire. Un son validé fleurit dans son jardin.',
+  '🥁 Pattern, 🌸 Son, 🎤 Libre : l\'élève s\'enregistre (60 s max). L\'appli écoute et valide toute seule si le devoir est fait, sinon elle lui dit pourquoi. S\'il te l\'envoie en plus, tu peux valider ou demander de refaire : c\'est toi qui as le dernier mot. Un son que tu valides fleurit dans son jardin.',
+  'Ce que l\'appli sait juger : s\'il y a des sons, si la phrase est jouée en entier, si les sons tombent au bon moment, et si les sons graves, medium et aigus sont bien différents. Elle ne sait pas dire si un P est beau : ça, c\'est ton oreille.',
   '💬 Les consignes toutes prêtes sont traduites chez l\'élève (FR, EN, JA). Un texte que tu écris toi-même reste tel quel.',
   '⏰ Échéance : avant le prochain cours (d\'après l\'horaire de la classe) ou dans 3, 7 ou 14 jours. Les retards apparaissent dans Stats › À traiter.',
   '🥁 Pattern : une phrase par niveau, chacune indépendante (changer N2 ne touche pas N1 ni N3). Un niveau pas encore rempli reprend celui du dessous. « Copier vers N… » pour déplacer une phrase d\'un niveau à l\'autre.',
@@ -9933,9 +9944,10 @@ const DV_INFO_PROF = ['📝 Le devoir du cours est le récap du cours : les phra
   '⭐ Devoir perso : dans la fiche d\'un élève, même outil, pour lui seul. « Envoyer » affiche une confirmation verte et le devoir apparaît dans la liste au-dessus.'];
 const DV_INFO_ELEVE = ['📝 Après chaque cours, ton prof t\'envoie un devoir : c\'est la suite de ce que vous avez fait en cours.',
   '💪 Tabata : lance-le depuis la carte. Il est validé tout seul quand tu as fait le nombre de Tabata demandé, jusqu\'au bout.',
-  '🥁 Pattern : « S\'entraîner » pour répéter avec le métronome, puis enregistre-toi quand tu es prêt. Si ton prof t\'a laissé le choix, choisis ta version (N1, N2 ou N3) sur la carte.',
-  '🌸 Son et 🎤 Libre : enregistre-toi (60 s max) et envoie à ton prof. Le clic au bon tempo est joué pendant l\'enregistrement.',
-  '✅ Ton prof écoute : réussi ou à refaire, avec un petit mot. Un son réussi fleurit dans ton jardin.',
+  '🥁 Pattern : « S\'entraîner » pour répéter avec le métronome, ou enregistre-toi quand tu es prêt. L\'appli écoute et valide ton devoir. Si ton prof t\'a laissé le choix, choisis ta version (N1, N2 ou N3) sur la carte.',
+  '🌸 Son et 🎤 Libre : enregistre-toi (60 s max). L\'appli vérifie qu\'on t\'entend et valide ton devoir.',
+  'Pas validé ? L\'appli te dit pourquoi, et tu recommences autant que tu veux.',
+  '✅ Tu peux aussi envoyer ton enregistrement à ton prof : il écoute et te répond avec un petit mot. Un son qu\'il valide fleurit dans ton jardin.',
   '🔒 Un son pas encore dans ton jardin ? Touche-le pour le débloquer : lis le tuto, enregistre-toi, ton prof valide.',
   '⏰ Fais-le avant l\'échéance. En retard, tu peux encore le faire.'];
 function dvInfo(prof){ return infoOpen(prof ? 'devoirsProf' : 'devoirsEleve'); }
@@ -11500,7 +11512,7 @@ function dvPersoListHTML(code, e){
   if(e && e.devoir && (e.devoir.texte || e.devoir.taches)) l.push({ ...e.devoir, id:e.devoir.id || 'p' + (e.devoir.t || 0).toString(36), key:'__ancien' });
   if(!l.length) return '<div class="small muted">Aucun devoir perso.</div>';
   const sts = Object.values((DASH.devoirs || {})[code] || {});
-  const rows = l.sort((a, b) => (b.t || 0) - (a.t || 0)).map(d => { const r = sts.filter(x => x && x.statut !== 'cote' && x.did === d.id).sort((a, b) => b.t - a.t); const ok = r.some(x => x.statut === 'ok'), k = ok ? '✅ réussi' : r.length ? (r[0].statut === 'refaire' ? '↺ à refaire' : '⏳ à écouter') : 'à faire';
+  const rows = l.sort((a, b) => (b.t || 0) - (a.t || 0)).map(d => { const r = sts.filter(x => x && x.statut !== 'cote' && x.did === d.id).sort((a, b) => b.t - a.t); const ok = r.some(x => x.statut === 'ok') || dvDoneFor(code, d), k = ok ? '✅ réussi' : r.length ? (r[0].statut === 'refaire' ? '↺ à refaire' : '⏳ à écouter') : 'à faire';
     return { ok, h:`<div class="dvrow"><div class="dvmid"><b>${esc(dvSummary(d))}</b> <span class="small muted">${esc(d.par || '')} · ${esc(dvSentTxt(d.t))} · ${k}</span> ${dvTasks(d).map((t, i) => dvTrkChip(dvTaskFor(code, d, i), t)).join('')}</div><button class="mini b-ghost" data-dvpdel="${esc(d.key)}" data-k="${esc(code)}" title="Retirer ce devoir">✕</button></div>` }; });
   const act = rows.filter(r => !r.ok), done = rows.filter(r => r.ok);
   return (act.length ? act.map(r => r.h).join('') : '<div class="small muted">Aucun devoir perso en cours.</div>') + (done.length ? `<details class="darch"><summary>🗂 Devoirs perso réussis (${done.length})</summary>${done.map(r => r.h).join('')}</details>` : '');
@@ -12087,7 +12099,7 @@ const RY = (() => {
   // Version légère à stocker (Firebase)
   function compact(a){
     if(!a) return null; const r = { v:a.v, n:a.n, dur:a.dur };
-    ['pct', 'hits', 'miss', 'extra', 'reg', 'off', 'sons', 'conf', 'cyc', 'dr', 'over', 'hp', 'hpLat', 'ent'].forEach(k => { if(a[k] != null) r[k] = a[k]; });
+    ['pct', 'hits', 'miss', 'extra', 'reg', 'off', 'sons', 'sep', 'conf', 'cyc', 'dr', 'over', 'hp', 'hpLat', 'ent'].forEach(k => { if(a[k] != null) r[k] = a[k]; });
     if(a.libre) r.libre = true; if(a.clic) r.clic = true; if(a.q) r.q = a.q;
     if(a.cells) r.cells = a.cells.map(c => c.h == null ? (c.x ? 'x' + c.x : '') : [c.h, c.m, c.x, c.r, c.f, c.fh ? c.fh[0] : ''].join(','));
     return r;
@@ -12120,12 +12132,103 @@ async function ryRun(src, opt){ ensureAudio(); const { x, sr } = await RY.decode
 // Latence du micro (mesurée dans le labo, même adresse) : sert quand le clic n'est pas dans l'enregistrement (casque, cours en direct)
 const ryLat = () => { try{ const v = JSON.parse(localStorage.getItem('bbx-rylat') || 'null'); return v && v.ms ? v.ms / 1000 : 0; }catch(e){ return 0; } };
 async function dvAnalyze(){
-  DV.ana = null; DV.anaPat = null; const opt = ryOpt(DV.cur); if(!opt || !DV.blob) return;
+  DV.ana = null; DV.anaPat = null; DV.jug = null; const cur = DV.cur, blob = DV.blob, opt = ryOpt(cur) || (cur && cur.dv ? {} : null); if(!opt || !blob) return; // v4.13 : son et libre écoutés aussi (sans clic), pour valider le devoir
   DV.anaBusy = true; dvRender();
-  try{ const a = await ryTimeout(ryRun(DV.blob, opt), 20000); DV.ana = RY.compact(a); DV.anaPat = opt.pat || null; }
-  catch(e){ console.warn('analyse rythme', e); DV.ana = { err:1 }; }
+  let a = null, full = null;
+  try{ full = await ryTimeout(ryRun(blob, opt), 20000); a = RY.compact(full); }
+  catch(e){ console.warn('analyse rythme', e); a = { err:1 }; }
+  if(DV.blob !== blob) { DV.anaBusy = false; return; } // l'élève a déjà recommencé
+  if(opt.bpm || a.err){ DV.ana = a; DV.anaPat = opt.pat || null; }
+  if(cur && cur.dv && !a.err) DV.jug = dvJuge(cur, a, opt.pat, full && full._ons);
+  if(DV.jug) await dvValide(cur, DV.jug, 'rec');
   DV.anaBusy = false; dvRender();
 }
+/* ---------- v4.13 : l'appli valide le devoir toute seule ----------
+   Enregistrement d'un devoir (ou Workout « S'entraîner » joué jusqu'au bout) : l'appli écoute et dit si c'est fait. Pas besoin de l'envoyer au prof, ni de crédit.
+   Pattern : la phrase est là en entier (70 % des sons au moins une fois), 60 % des sons au bon moment, et des sons différents là où la phrase en demande.
+   Son : on l'entend (et il n'est pas du registre opposé). Libre : on entend au moins 8 sons sur 5 s. L'appli ne sait pas juger la beauté d'un son : c'est l'oreille du prof.
+   Pour ne bloquer personne : au 3e vrai essai (phrase jouée en entier, 40 % au bon moment), c'est validé « à retravailler ».
+   Rangé dans solo/{code}/devoirsOk/{idDevoir}_{i} (écrit par l'élève, aucune règle changée). Un « À refaire » du prof donné après gagne toujours. */
+const DVJ_PCT = 60, DVJ_COV = 70, DVJ_ESSAIS = 3;
+const dvoKey = (id, i) => String(id).replace(/[.#$\[\]\/]/g, '_') + '_' + (+i || 0);
+const dvoGet = (so, id, i) => (((so || {}).devoirsOk) || {})[dvoKey(id, i)] || null;
+const dvoVaut = (x, recs) => !!x && !recs.some(d => d && d.statut === 'refaire' && (d.vu || d.t || 0) > (x.t || 0)); // le prof a demandé de refaire depuis : ça ne compte plus
+const DVJ_TXT = {
+  rien:['On n\'entend aucun son.', 'Vérifie que ton micro marche, approche-toi un peu, puis recommence.'],
+  peu:['On n\'entend presque pas de sons.', 'Joue un peu plus fort et plus près du micro, puis recommence.'],
+  court:['C\'est trop court.', 'Joue au moins 5 secondes, puis recommence.'],
+  entier:['Il manque une partie de la phrase.', 'Joue la phrase en entier, au moins une fois.'],
+  oubli:['Il manque trop de sons.', 'Écoute la phrase, baisse la vitesse si c\'est trop dur, puis recommence.'],
+  trop:['Il y a trop de sons en plus.', 'Joue seulement les sons de la phrase, dans un endroit calme.'],
+  clic:['Tes sons ne tombent pas encore sur le clic.', 'Écoute bien le clic, baisse la vitesse si c\'est trop dur, puis recommence.'],
+  pareil:['On ne reconnaît pas bien les différents sons de la phrase.', 'Fais bien la différence entre chaque son, puis recommence.'],
+  autre:['Ce son ne ressemble pas à celui du devoir.', 'Réécoute le modèle, puis recommence.'],
+  micro:['On n\'a pas pu écouter ton micro.', 'Autorise le micro, ou enregistre ton devoir avec le bouton « Enregistrer ce devoir ».'],
+  stop:['Tu t\'es arrêté avant la fin.', 'Va jusqu\'au bout du Workout pour que l\'appli puisse le valider.']
+};
+const dvjMed = v => { const l = v.filter(x => x != null).sort((p, q) => p - q); return l.length ? l[l.length >> 1] : null; };
+// a : analyse légère ; pat : phrases attendues ; ons : sons trouvés (enregistrement). Renvoie { ok, why, vrai (vrai essai), a }
+function dvJuge(cur, a, pat, ons){
+  const non = (why, vrai) => ({ ok:false, why, vrai:!!vrai, a, pat }), n = a.n || 0;
+  if(!n) return non('rien');
+  if(cur.kind === 'son'){
+    const f = RY.famOf(cur.son), l = ons || [], hi = dvjMed(l.map(o => o.hi)), lo = dvjMed(l.map(o => o.lo)), c = dvjMed(l.map(o => o.c));
+    if((f === 'aigu' && c != null && c < 1200 && hi < .05) || (f === 'grave' && hi != null && hi > .7 && lo < .02)) return non('autre', true); // seulement quand c'est flagrant (registre opposé)
+    return { ok:true, a, pat };
+  }
+  if(!pat || !pat.length) return n < 8 ? non('peu') : (a.dur || 0) < 5 ? non('court') : { ok:true, a, pat };
+  const toks = pat.flatMap(p => String(p.tok || '').trim().split(/\s+/)), ev = toks.map((t, i) => [t, i]).filter(([t]) => t && t !== '.' && t !== '-'), cells = arr(a.cells).map(RY.cellOf);
+  if(a.pct == null) return non(n < Math.max(3, ev.length * .3) ? 'peu' : 'clic');
+  const cov = Math.round(100 * ev.filter(([, i]) => cells[i] && cells[i].h > 0).length / Math.max(1, ev.length));
+  if(cov < DVJ_COV) return non(a.pct >= DVJ_PCT ? 'entier' : 'oubli');
+  if(a.pct < DVJ_PCT) return non((a.reg > 55 || a.hits < (a.miss || 0)) && Math.abs((a.miss || 0) - (a.extra || 0)) <= 4 ? 'clic' : (a.extra || 0) > (a.miss || 0) ? 'trop' : 'oubli', a.pct >= 40);
+  // des sons différents là où il en faut : au moins 2 familles (grave, aigu, medium) attendues et entendues 3 fois chacune
+  const by = {}; ev.forEach(([t, i]) => { const f = RY.famOf(t); if(f) by[f] = (by[f] || 0) + ((cells[i] || {}).h || 0); });
+  if(Object.values(by).filter(x => x >= 3).length >= 2 && a.sep != null && (a.sep < 1.2 || (a.sons != null && a.sons < 55))) return non('pareil', true);
+  return { ok:true, a, pat };
+}
+// Range la validation (et les 10 gemmes, une seule fois par tâche). Met j.fait si c'est bien enregistré, j.err sinon.
+async function dvValide(cur, j, via){
+  const k = cur.id + '|' + cur.i, E = LS.get('bbx-dvessai', {}) || {};
+  j.cur = cur; j.err = ''; j.net = false;
+  if(!j.ok && j.vrai && !j.compte){ j.compte = 1; E[k] = (E[k] || 0) + 1; j.essai = E[k]; LS.set('bbx-dvessai', E); if(E[k] >= DVJ_ESSAIS){ j.ok = true; j.mieux = j.why; } }
+  if(!j.ok || Sync.mode !== 'firebase' || !CODE) return j;
+  const key = dvoKey(cur.id, cur.i), a = j.a || {};
+  try{
+    const ref = Sync.db.ref('solo/' + CODE), rec = clean({ t:Sync.now(), jour:dayKey(), did:cur.id, tid:cur.i, kind:cur.kind, son:cur.son || null, via, pct:a.pct != null ? a.pct : null, off:a.off != null ? a.off : null, bpm:cur.bpm || null, bpmDemande:cur.bpmDemande && cur.bpmDemande !== cur.bpm ? cur.bpmDemande : null, lvl:cur.lvl || S.level, mieux:j.mieux || null });
+    const deja = (await ref.child('devoirsAuto/' + key).once('value')).val();
+    await ref.child('devoirsOk/' + key).set(rec);
+    HOME.solo = HOME.solo || {}; HOME.solo.devoirsOk = { ...(HOME.solo.devoirsOk || {}), [key]:rec };
+    if(!deja){ await ref.child('devoirsAuto/' + key).set(rec.t); const g = (+(await ref.child('gems').once('value')).val() || 0) + 10; await ref.child('gems').set(g); HOME.solo.gems = g; HOME.solo.devoirsAuto = { ...(HOME.solo.devoirsAuto || {}), [key]:rec.t }; j.gems = 10; }
+    j.fait = true; delete E[k]; LS.set('bbx-dvessai', E);
+  }catch(e){ console.warn('devoir validé', e); j.net = true; }
+  return j;
+}
+const dvJugeTip = j => (DVJ_TXT[j.why || j.mieux] || ['', ''])[1];
+function dvJugeHTML(j){
+  if(!j) return '';
+  if(j.net) return `<div class="dvjug non"><b>Devoir réussi, mais pas enregistré.</b><div class="small">Vérifie ta connexion, puis réessaie.</div><button class="mini b-cyan" data-dvreval>Réessayer</button></div>`;
+  if(j.ok) return `<div class="dvjug oui"><b>${j.mieux ? 'Devoir fait, à retravailler' : 'Devoir validé !'}</b>${j.gems ? '<span class="ctag">+10 gemmes</span>' : ''}<div class="small">${j.mieux ? 'Tu as essayé plusieurs fois, ton travail compte. ' : ''}${j.mieux ? `<span>${esc(dvJugeTip(j))}</span>` : 'Pas besoin de l\'envoyer à ton prof.'}</div></div>`;
+  return `<div class="dvjug non"><b>Pas encore validé</b><div>${esc(DVJ_TXT[j.why][0])}</div><div class="small">${esc(dvJugeTip(j))}</div></div>`;
+}
+document.addEventListener('click', async e => { const b = e.target.closest('[data-dvreval]'); if(!b || IS_PROF || !DV.jug || b.disabled) return; b.disabled = true; await dvValide(DV.jug.cur, DV.jug, DV.jug.via || 'rec'); const f = b.closest('#dvfin'); if(f) f.innerHTML = dvFinHTML(DV.jug); else dvRender(); });
+/* Workout « S'entraîner » d'un devoir : la même écoute qu'en cours (RYL), sans rien envoyer. À la fin, tous les passages « à toi » sont jugés ensemble. */
+const dvRun = () => (S.solo && S.soloRun && S.soloRun.dv) || null;
+function dvRunMic(){ const el = $('#dvmic'); if(!el) return; const h = RYL.err ? `${esc(T(RYL.err))} <button class="mini b-cyan" data-micaide>${T('Que faire ?')}</button>` : RYL.cap ? T('L\'appli t\'écoute pour valider ton devoir. Rien n\'est enregistré.') : T('Autorise le micro si ta page le demande'); if(el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; } }
+function dvRunJuge(cur, full){
+  const R = RYL.res.x_0, err = RYL.err, segs = R ? Object.values(R.segs) : []; let j;
+  if(!segs.length) j = { ok:false, why:err ? 'micro' : full ? 'rien' : 'stop' };
+  else {
+    const ag = R.ag || rylAgg(R), pat = [], seen = {}, cells = [];
+    segs.forEach(s => { const k = s.k + '|' + s.tok; if(seen[k]) return; seen[k] = 1; const it = ag.items.find(x => x.k === s.k && x.tok === s.tok), n = s.tok.split(' ').length; pat.push({ div:s.div, tok:s.tok }); for(let i = 0; i < n; i++) cells.push(((it && it.cells) || [])[i] || ''); });
+    const want = (ryOpt(cur) || {}).pat || [], a = { n:(ag.hits || 0) + (ag.extra || 0) + (ag.pct == null ? ag.ent : 0), pct:ag.pct, hits:ag.hits, miss:ag.miss, extra:ag.extra, conf:ag.conf || null, reg:ag.reg, off:ag.est ? null : ag.off, cells, sep:dvjMed(segs.map(s => s.a && s.a.pct != null ? s.a.sep : null)), sons:dvjMed(segs.map(s => s.a && s.a.pct != null ? s.a.sons : null)), v:RY.V, clic:segs.some(s => s.a && s.a.hp) };
+    j = dvJuge(cur, a, pat, null);
+    if(j.ok && pat.length < want.length) j = { ...j, ok:false, why:'stop' }; // toutes les phrases n'ont pas été jouées
+    if(!j.ok && !full) j.why = 'stop', j.vrai = false;
+  }
+  j.via = 'workout'; return j;
+}
+function dvFinHTML(j){ return `${dvJugeHTML(j)}${j.a && j.a.pct != null ? ryResumeHTML(j.a) + ryGridHTML(j.pat, j.a) : ''}${!j.ok && j.cur ? `<button class="mini b-cyan" data-dvpat="${esc(j.cur.id)}|${j.cur.i}" style="margin-top:6px">Recommencer</button>` : ''}`; }
 const plur = (n, a, b) => n > 1 ? b : a;
 function ryResumeHTML(a, small){
   if(!a || a.err || !a.v) return '';
@@ -12337,7 +12440,7 @@ function rylVerdict(a){
   return 'ok';
 }
 function rylNow(o){ // petit résultat en direct pour le prof (quelques chiffres, jamais de son)
-  if(!rylNet()) return; const st = S.state, n = clean({ cs:rylCs(st), si:st ? st.step : 0, t:Sync.now(), ...o }), k = JSON.stringify({ ...n, t:0 }); if(o.s !== 'on' && k === RYL.now) return; RYL.now = k;
+  if(!rylNet() || S.solo) return; const st = S.state, n = clean({ cs:rylCs(st), si:st ? st.step : 0, t:Sync.now(), ...o }), k = JSON.stringify({ ...n, t:0 }); if(o.s !== 'on' && k === RYL.now) return; RYL.now = k;
   Sync.ref('rythme/' + rylUid() + '/now').set(n).catch(err => console.warn('rythme', err));
 }
 function rylLiveAdd(a, step){
@@ -12346,9 +12449,10 @@ function rylLiveAdd(a, step){
   rylNow({ s:'on', v, h:RYL.H.join(','), p:a.pct, o:a.off, r:a.reg, ok:a.hits, m:a.miss, x:a.extra, hp:a.hp ? 1 : null, est:a.est ? 1 : null, e:a.ent || null });
 }
 function rylTick(){
-  if(IS_PROF || VUE || S.solo || !S.joined) return;
+  const dvr = dvRun(); if(dvr) dvRunMic();
+  if(IS_PROF || VUE || (!dvr && (S.solo || !S.joined))) return;
   const st = S.state, step = st && S.plan && S.plan.steps[st.step], cal = !!step && step.type === 'calage', judged = !!step && RYL_TYPES.has(step.type);
-  const wanted = RYL.on && RYL.offCs !== (rylCs(st) || -2);
+  const wanted = RYL.on && (dvr || RYL.offCs !== (rylCs(st) || -2));
   const ok = wanted && (judged || (cal && st.running && !RYL.latOkStep)) && !st.closed && !st.pause; // v2.69 : actif tout seul en cours (l'élève peut l'arrêter pour ce cours)
   if(!cal) RYL.latOkStep = 0;
   if(judged && !st.closed && !st.pause && !wanted) rylNow({ s:RYL.err ? 'mic' : 'off' });
@@ -12359,7 +12463,7 @@ function rylTick(){
     rylBox(); return; }
   if(rylVeille(judged)){ rylBox(); return; }
   if(judged && RYL.hSi !== st.step){ RYL.hSi = st.step; RYL.H = []; rylNow({ s:'pret' }); }
-  const delay = S.delay, cs = rylCs(st), key = (cs || 'x') + '_' + st.step, map = [cs, st.step, st.running, st.startAt, st.beat0, st.bpm, delay, S.level].join('|');
+  const delay = dvr ? 0 : S.delay, cs = rylCs(st), key = (cs || 'x') + '_' + st.step, map = [cs, st.step, st.running, st.startAt, st.beat0, st.bpm, delay, S.level].join('|');
   if(map !== RYL.map){ RYL.map = map; RYL.mapT = ac.currentTime; }
   if(st.running){
     const mpb = 60000 / st.bpm, spb = mpb / 1000, nowS = Sync.now() - delay, acNow = ac.currentTime, acAt = b => acNow + (st.startAt + (b - st.beat0) * mpb - nowS) / 1000;
@@ -12682,7 +12786,7 @@ async function dvStart(){
     const mime = dvMime(); DV.chunks = []; DV.rec = new MediaRecorder(stream, mime ? { mimeType:mime, audioBitsPerSecond:48000 } : undefined);
     DV.rec.ondataavailable = e => { if(e.data && e.data.size) DV.chunks.push(e.data); };
     DV.rec.onstop = () => { DV.dur = Math.min(DV_MAX, Math.round((Date.now() - DV.t0) / 1000)); stream.getTracks().forEach(t => t.stop()); DV.blob = new Blob(DV.chunks, { type:DV.rec.mimeType || 'audio/webm' }); if(DV.url) URL.revokeObjectURL(DV.url); DV.url = URL.createObjectURL(DV.blob); clearInterval(DV.timer); DV.ana = null; dvRender(); dvAnalyze(); micMuet(DV.blob).then(m => { if(m) micFail(micErr('Silence')); }); };
-    DV.rec.start(); DV.t0 = Date.now(); DV.blob = null; DV.ana = null; dvClickStart(DV.cur && DV.cur.bpm);
+    DV.rec.start(); DV.t0 = Date.now(); DV.blob = null; DV.ana = null; DV.jug = null; dvClickStart(DV.cur && DV.cur.bpm);
     DV.timer = setInterval(() => { const s = (Date.now() - DV.t0) / 1000; const el = $('#dvtime'); if(el) el.textContent = fmtClock(DV_MAX - s); if(s >= DV_MAX) dvStop(); }, 250);
     dvRender();
   }catch(e){ micFail(e); }
@@ -12706,13 +12810,13 @@ async function dvSend0(){
   const id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), dur = DV.dur || 0, key = DV.cur && DV.cur.dv ? DV.cur.id + '|' + DV.cur.i : '';
   try{
     await Sync.db.ref('devoirsAudio/' + id).set(data);
-    const rec = clean({ rt:rs.lim ? (rs.left > 0 ? 'm' : 'x') : null, t:Date.now(), jour:dayKey(), statut:'attente', consigne:DV.consigne || '', nom:S.name, dur, did:(DV.cur || {}).id || null, tid:(DV.cur || {}).i || 0, kind:(DV.cur || {}).unlock ? 'deblocage' : ((DV.cur || {}).kind || null), bpm:(DV.cur || {}).bpm || null, bpmDemande:DV.cur && DV.cur.bpmDemande && DV.cur.bpmDemande !== DV.cur.bpm ? DV.cur.bpmDemande : undefined, lvl:(DV.cur || {}).lvl || S.level, perso:(DV.cur || {}).perso || null, son:(DV.cur || {}).unlock || (DV.cur || {}).son || null, pat:(DV.cur || {}).kind === 'pattern' && DV.cur.task ? tPhs(DV.cur.task).map(ph => ({ div:phDiv(ph), mes:phMes(ph), tok:fitGrid(phSrc(ph, DV.cur.lvl || S.level), phMes(ph), phDiv(ph)).tok.join(' ') })) : null, ana:DV.ana && !DV.ana.err ? DV.ana : null });
+    const rec = clean({ auto:DV.jug && DV.jug.fait ? 1 : null, rt:rs.lim ? (rs.left > 0 ? 'm' : 'x') : null, t:Date.now(), jour:dayKey(), statut:'attente', consigne:DV.consigne || '', nom:S.name, dur, did:(DV.cur || {}).id || null, tid:(DV.cur || {}).i || 0, kind:(DV.cur || {}).unlock ? 'deblocage' : ((DV.cur || {}).kind || null), bpm:(DV.cur || {}).bpm || null, bpmDemande:DV.cur && DV.cur.bpmDemande && DV.cur.bpmDemande !== DV.cur.bpm ? DV.cur.bpmDemande : undefined, lvl:(DV.cur || {}).lvl || S.level, perso:(DV.cur || {}).perso || null, son:(DV.cur || {}).unlock || (DV.cur || {}).son || null, pat:(DV.cur || {}).kind === 'pattern' && DV.cur.task ? tPhs(DV.cur.task).map(ph => ({ div:phDiv(ph), mes:phMes(ph), tok:fitGrid(phSrc(ph, DV.cur.lvl || S.level), phMes(ph), phDiv(ph)).tok.join(' ') })) : null, ana:DV.ana && !DV.ana.err ? DV.ana : null });
     await Sync.db.ref('devoirs/' + CODE + '/' + id).set(rec);
     // v2.87 : espace élève du prof → il valide lui-même (personne d'autre ne voit ses envois)
     const selfOk = typeof SELF !== 'undefined' && SELF.db ? await dvSelfValidate(id, rec) : false;
     if(DV.sel && DV.sel.startsWith('u|')) DV.sel = '';
     if(key){ DV.justSent = key; if(DV.sel === key) DV.sel = ''; } // v2.87 : la tâche envoyée se referme (plus de « Enregistrer » qui revient)
-    DV.blob = null; DV.ana = null; toast(selfOk ? 'Envoyé et validé (ton espace de prof)' : 'Devoir envoyé à ton prof !'); await dvLoad(); dvRender();
+    DV.blob = null; DV.ana = null; DV.jug = null; toast(selfOk ? 'Envoyé et validé (ton espace de prof)' : 'Devoir envoyé à ton prof !'); await dvLoad(); dvRender();
   }catch(e){ toast('Erreur : ' + (e.code || e.message)); }
 }
 // Espace élève du prof : l'envoi est validé tout de suite (avec son compte prof) ; un son va dans son jardin avec son enregistrement
@@ -12839,6 +12943,7 @@ function taskStatus(dv, i){
   if(t.type === 'tabata'){ const c = tabataCount(t, dv.t), n = +t.n || 1; if(c >= n) return { k:'ok', c, n }; const miss = tSons(t).filter(x => !myJardin()[x]); return miss.length ? { k:'lock', miss, c, n } : { k:c ? 'encours' : 'afaire', c, n }; }
   const l = Object.entries(DV.list || {}).map(([id, d]) => d && { ...d, _id:id }).filter(d => d && d.statut !== 'cote' && d.did === dv.id && (+d.tid || 0) === i).sort((a, b) => b.t - a.t);
   if(l.some(d => d.statut === 'ok')) return { k:'ok', d:l.find(d => d.statut === 'ok') };
+  const ao = dvoGet(HOME.solo, dv.id, i); if(dvoVaut(ao, l)) return { k:'ok', auto:ao, d:l[0] }; // v4.13 : validé par l'appli
   if(l.length) return { k:l[0].statut, d:l[0] };
   const miss = tSons(t, tLv(dv, i, t)).filter(x => !myJardin()[x]);
   return miss.length ? { k:'lock', miss } : { k:'afaire' };
@@ -12862,6 +12967,7 @@ function dvAll(){
 }
 // Tâche sélectionnée pour l'enregistrement (DV.sel = 'id|i' ou 'u|son' pour débloquer un son)
 function dvCurrent(){
+  if(DV.blob && DV.jug && DV.jug.fait) return DV.jug.cur; // v4.13 : tâche tout juste validée : son enregistrement reste là tant que l'élève ne passe pas à autre chose
   if(DV.sel && DV.sel.startsWith('u|')){ const n = DV.sel.slice(2); return myJardin()[n] ? null : { unlock:n, texte:'Débloquer le son ' + n, bpm:null, id:'u_' + n, i:0 }; }
   const all = dvAll(), opts = [];
   all.forEach(dv => dvTasks(dv).forEach((t, i) => { if(t.type === 'tabata') return; const st = taskStatus(dv, i).k; if(st !== 'ok' && st !== 'lock' && st !== 'attente') opts.push({ dv, t, i }); }));
@@ -13095,19 +13201,26 @@ function dvCardHTML(dv){
     ${ts.map((t, i) => dvTaskHTML(dv, t, i)).join('')}
     ${done ? '<div class="small"><b>Bravo !</b> Tout est fait. Le prochain devoir arrive au prochain cours.</div>' : ''}</div>`;
 }
+// v4.13 : ce que l'appli a validé (les 12 derniers), pour que l'élève retrouve ses %
+function dvoListHTML(){
+  const l = Object.values(((HOME.solo || {}).devoirsOk) || {}).filter(o => o && o.t).sort((a, b) => b.t - a.t).slice(0, 12); if(!l.length) return '';
+  return `<details class="dvgrp"><summary><b>Devoirs validés par l'appli</b> <span class="ctag">${l.length}</span></summary>${l.map(o => `<div class="dvrow ok"><div><b>${esc(fmtDay(o.jour))}</b> <span class="small">${o.kind === 'pattern' ? 'Pattern' : o.son ? 'Son ' + esc(o.son) : 'Enregistrement libre'}</span>${o.bpm ? ` <span class="ctag">${o.bpm} BPM</span>` : ''}${o.pct != null ? ` <span class="rychip ${rylCol(o.pct)}">${o.pct} %</span>` : ''}${o.mieux ? ' <span class="small">à retravailler</span>' : ''}</div></div>`).join('')}</details>`;
+}
+document.addEventListener('click', e => { if(!e.target.closest('[data-dvfini]') || IS_PROF || DV.sending) return; DV.blob = null; DV.ana = null; DV.jug = null; dvRender(); });
 function dvCurHTML(){
   const l = dvAll(); if(!l.length) return '<div class="muted small">Pas de devoir pour l\'instant. Tu peux quand même t\'enregistrer (60 s max) : ton prof écoute et valide.</div>';
-  return l.map(dvCardHTML).join('') || '<div class="small"><b>Devoir envoyé.</b> Ton prof va l\'écouter. Le prochain devoir arrive au prochain cours.</div>';
+  return l.map(dvCardHTML).join('') || (l.every(dvDone) ? '<div class="small"><b>Bravo !</b> Tout est fait. Le prochain devoir arrive au prochain cours.</div>' : '') || '<div class="small"><b>Devoir envoyé.</b> Ton prof va l\'écouter. Le prochain devoir arrive au prochain cours.</div>';
 }
 function dvRecInner(){
   const rec = DV.rec && DV.rec.state === 'recording';
-  return `<div class="row">${rec ? `<button class="b-yellow" data-dv="stop">■ Stop <span id="dvtime">${fmtClock(DV_MAX)}</span></button>` : `<button class="b-pink" data-dv="rec"${DV.sending ? ' disabled' : ''}>● ${DV.blob ? 'Recommencer' : 'Enregistrer'}</button>`}
-      ${DV.blob && !rec ? `<audio controls src="${DV.url}"></audio>${(() => { const rs = rtStuState(); return rs.lim && rs.total <= 0 ? '<span class="small muted">Plus de retour ce mois</span>' : `<button class="b-cyan" data-dv="send"${DV.anaBusy || DV.sending ? ' disabled' : ''}>${DV.sending ? 'Envoi en cours…' : '📤 Envoyer au prof'}</button>`; })()}` : ''}</div>
+  return `<div class="row">${rec ? `<button class="b-yellow" data-dv="stop">■ Stop <span id="dvtime">${fmtClock(DV_MAX)}</span></button>` : DV.blob && DV.jug && DV.jug.fait ? '' : `<button class="b-pink" data-dv="rec"${DV.sending ? ' disabled' : ''}>● ${DV.blob ? 'Recommencer' : 'Enregistrer'}</button>`}
+      ${DV.blob && !rec ? `<audio controls src="${DV.url}"></audio>${(() => { const rs = rtStuState(); return rs.lim && rs.total <= 0 ? '<span class="small muted">Plus de retour ce mois</span>' : `<button class="b-cyan" data-dv="send"${DV.anaBusy || DV.sending ? ' disabled' : ''}>${DV.sending ? 'Envoi en cours…' : DV.jug && DV.jug.ok ? 'Envoyer quand même au prof' : '📤 Envoyer au prof'}</button>`; })()}` : ''}</div>
       ${DV.blob && !rec && DV.anaBusy ? '<div class="small ryres">🎯 Analyse de ton rythme…</div>' : ''}
-      ${DV.blob && !rec && DV.ana && !DV.ana.err ? `${ryResumeHTML(DV.ana)}${ryGridHTML(DV.anaPat, DV.ana)}${DV.ana.pct != null && DV.ana.pct < 85 ? '<div class="small muted">Pas content ? ● Recommencer. Sinon envoie : ton prof voit aussi cette analyse.</div>' : ''}` : ''}
-      ${DV.cur && DV.cur.bpm && !rec ? `<label class="chk small"><input type="checkbox" data-dvclic ${DVC.on ? 'checked' : ''}> 🥁 Clic à ${DV.cur.bpm} BPM pendant l'enregistrement (ton prof l'entendra aussi)</label>` : ''}
+      ${DV.blob && !rec && !DV.anaBusy ? dvJugeHTML(DV.jug) : ''}
+      ${DV.blob && !rec && DV.ana && !DV.ana.err ? `${ryResumeHTML(DV.ana)}${ryGridHTML(DV.anaPat, DV.ana)}${DV.ana.pct != null && DV.ana.pct < 85 && !DV.jug ? '<div class="small muted">Pas content ? ● Recommencer. Sinon envoie : ton prof voit aussi cette analyse.</div>' : ''}` : ''}
+      ${DV.cur && DV.cur.bpm && !rec && !(DV.blob && DV.jug && DV.jug.fait) ? `<label class="chk small"><input type="checkbox" data-dvclic ${DVC.on ? 'checked' : ''}> 🥁 Clic à ${DV.cur.bpm} BPM pendant l'enregistrement (ton prof l'entendra aussi)</label>` : ''}
       ${DV.cur && DV.cur.bpm && !rec && !DV.blob && ryOpt(DV.cur) ? '<div class="small muted">🎯 Ton rythme sera analysé tout seul. Laisse le clic dans le haut-parleur (pas de casque) : l\'analyse est plus précise.</div>' : ''}
-      ${!rec && !DV.blob ? '<div class="small muted">1. ● Enregistrer · 2. ■ Stop · 3. écoute-toi · 4. 📤 Envoyer au prof</div>' : ''}`;
+      ${!rec && !DV.blob ? (DV.cur && DV.cur.dv ? '<div class="small muted">Enregistre-toi puis touche Stop : l\'appli écoute et valide ton devoir. L\'envoyer au prof est facultatif.</div>' : '<div class="small muted">1. ● Enregistrer · 2. ■ Stop · 3. écoute-toi · 4. 📤 Envoyer au prof</div>') : ''}`;
 }
 function dvRender(){
   const el = $('#dvbox'); if(!el) return;
@@ -13119,7 +13232,8 @@ function dvRender(){
   // l'enregistreur s'affiche SOUS la tâche choisie ; ici seulement pour débloquer un son ou s'enregistrer sans devoir
   el.innerHTML = `<div class="row"><div class="h2" style="margin:0">🎧 Mes devoirs</div><span class="sp"></span>${iBtn('devoirsEleve')}</div>${rtStuHTML()}
     ${canRec && (!DV.cur || !DV.cur.dv) ? `<div class="dvrec">${DV.cur ? `<div class="small"><b>🎤 ${DV.cur.unlock ? '🔓 ' : ''}${esc(DV.cur.texte)}</b>${DV.cur.bpm ? ' · ' + DV.cur.bpm + ' BPM' : ''}</div>${DV.cur.unlock || DV.cur.kind === 'son' ? '<div class="small muted">Pas de clic : fais juste ton son, seul, une fois ou quelques fois, tranquillement. Pas d\'enchaînement avec d\'autres sons.</div>' : ''}` : ''}${dvRecInner()}</div>` : ''}
-    ${dvCurHTML()}
+    ${DV.blob && DV.jug && DV.jug.fait && !rec ? `<div class="dvrec"><div class="row"><b>${esc(tLabel(DV.jug.cur.task, S.level))}</b><span class="sp"></span><button class="mini b-ghost" data-dvfini>C'est bon</button></div>${dvRecInner()}</div>` : ''}
+    ${dvCurHTML()}${dvoListHTML()}
     ${list.length ? `<div class="sec dark" style="margin-top:8px">📈 Mes progrès <span class="lock">tous mes enregistrements, rangés par son, du premier au dernier</span></div><div class="rtbox small"><span>${esc(AUD_INFO)}</span> <span>Les notes, les petits mots et les sons de ton jardin restent.</span>${dvHasAud(list) ? '<div style="margin-top:6px"><button class="mini b-cyan" data-auddl="tout">Tout télécharger</button></div>' : ''}</div>${dvGroups(list).map((G0, n) => `<details class="dvgrp"${n === 0 ? ' open' : ''}><summary>${dvGroupHead(G0)}</summary>${G0.l.map(([id, d]) => dvRecRow(id, d)).join('')}</details>`).join('')}` : ''}`;
   homeBadges();
 }
@@ -13129,7 +13243,7 @@ document.addEventListener('click', e => {
   if(IS_PROF) return;
   const s = e.target.closest('[data-dvsel]'); if(s){ if(DV.rec && DV.rec.state === 'recording') return; DV.sel = s.dataset.dvsel; DV.blob = null; dvRender(); return; }
   const p = e.target.closest('[data-dvpat]'); if(p){ const f = dvFind(p.dataset.dvpat); if(!f) return; const phs = tPhs(f.t); if(!phs.length) return;
-    return soloStart({ type:'qr', bpm:dvTempo(f.dv, f.i, f.t) || 80, reps:phs.length > 1 ? 2 : 4, clic:true, demo:'app', phrases:phs.map(ph => f.t.choix ? { mesures:phMes(ph), div:phDiv(ph), niv1:phSrc(ph, tLv(f.dv, f.i, f.t)) || '', niv2:'', niv3:'', air:ph.air || '', acc:ph.acc || '', coupe:+ph.coupe || 0, reps:phs.length > 1 ? 2 : 4 } : ({ mesures:phMes(ph), div:phDiv(ph), niv1:ph.niv1 || '', niv2:ph.niv2 || '', niv3:ph.niv3 || '', air:ph.air || '', acc:ph.acc || '', coupe:+ph.coupe || 0, reps:phs.length > 1 ? 2 : 4 })), nom:'Pattern du devoir' }, 'pattern'); }
+    return soloStart({ type:'qr', bpm:dvTempo(f.dv, f.i, f.t) || 80, reps:phs.length > 1 ? 2 : 4, clic:true, demo:'app', phrases:phs.map(ph => f.t.choix ? { mesures:phMes(ph), div:phDiv(ph), niv1:phSrc(ph, tLv(f.dv, f.i, f.t)) || '', niv2:'', niv3:'', air:ph.air || '', acc:ph.acc || '', coupe:+ph.coupe || 0, reps:phs.length > 1 ? 2 : 4 } : ({ mesures:phMes(ph), div:phDiv(ph), niv1:ph.niv1 || '', niv2:ph.niv2 || '', niv3:ph.niv3 || '', air:ph.air || '', acc:ph.acc || '', coupe:+ph.coupe || 0, reps:phs.length > 1 ? 2 : 4 })), nom:'Pattern du devoir' }, 'pattern', { dv:f.dv, task:f.t, i:f.i, id:f.dv.id, bpm:dvTempo(f.dv, f.i, f.t) || 80, bpmDemande:dvBaseBpm(f.t, tLv(f.dv, f.i, f.t)), lvl:tLv(f.dv, f.i, f.t), kind:'pattern' }); }
   if(e.target.closest('[data-dvinfo]')){ dvInfo(false); return; }
   const tb = e.target.closest('[data-dvtab]'); if(tb){ const f = dvFind(tb.dataset.dvtab); if(!f) return; HOME.pick = arr(f.t.sons).slice(0, 10);
     const st = { ...DEF.tabata(), sons:HOME.pick.join(' '), bpm:HOME.bpm, duree:60, demo:'app', clic:true, nom:'Tabata du devoir' }; return soloStart(st, 'tabata'); }
@@ -13224,7 +13338,7 @@ function dvProfSonAnaHTML(code, id, d){
 function dvProfRow(code, id, d, withName, dups){
   return `<div class="dvrow ${d.statut}">${d.aeff ? `<span class="ctag">${audEffTxt(d.aeff)}</span>` : `<button class="mini b-cyan" data-dvp="play" data-id="${id}">▶</button>`}
     <div class="dvmid">${withName ? `<b>${esc((DASH.eleves[code] || {}).nom || d.nom || '?')}</b> · ` : ''}${dups && dups.length ? `<span class="dvdup" title="L'élève a appuyé plusieurs fois sur Envoyer : c'est le même enregistrement">Reçu ${dups.length + 1} fois</span> <button class="mini b-ghost" data-dvdup="${esc(dups.join(','))}" data-k="${esc(code)}" title="Garde cette ligne et met les ${dups.length} autres de côté (rien n'est effacé)">Mettre les ${dups.length} doubles de côté</button> ` : ''}${d.statut === 'cote' ? `<span class="ctag">Mis de côté${d.cotePar ? ' par ' + esc(d.cotePar) : ''}${d.coteT ? ' le ' + esc(fmtDay(dayKey(new Date(d.coteT)))) : ''}</span> ` : ''}<span class="small">${esc(fmtDay(d.jour))}${d.dur ? ' · ' + d.dur + ' s' : ''}${d.lvl ? ` · <span class="lvtag" style="--c:${(LVL[d.lvl] || LVL[1]).c};--t:${LVL_INK}">N${d.lvl}</span>` : ''}${d.bpm ? ' · 🥁 ' + d.bpm + ' BPM' + (d.bpmDemande ? ' (demandé : ' + d.bpmDemande + ')' : '') : ''}${d.perso ? ' · ⭐ perso' : ''}${d.kind === 'deblocage' ? ' · 🔓 <b>Déblocage du son ' + esc(d.son || '') + '</b>' : d.kind === 'pattern' ? ' · 🥁 Pattern' : d.son ? ' · 🌸 ' + esc(d.son) : ''}${d.consigne ? ' · ' + esc(d.consigne) : ''}</span>
-      ${dvProfPatHTML(code, { ...d, _id:id })}${dvProfSonAnaHTML(code, id, d)}<input class="dnote" data-dvcom="${id}" data-k="${code}" value="${esc(d.com || '')}" placeholder="Ton retour (facultatif), puis Valider ou À refaire">${dvTagsHTML(id, d)}${prRowHTML(id, d)}</div>
+      ${d.auto ? '<span class="ctag">Déjà validé par l\'appli</span> ' : ''}${dvProfPatHTML(code, { ...d, _id:id })}${dvProfSonAnaHTML(code, id, d)}<input class="dnote" data-dvcom="${id}" data-k="${code}" value="${esc(d.com || '')}" placeholder="Ton retour (facultatif), puis Valider ou À refaire">${dvTagsHTML(id, d)}${prRowHTML(id, d)}</div>
     ${d.son ? `<span class="dvstage"><span class="small muted">Valider en :</span>${[['fleur','🌸 Fleur'],['pousse','🌱 Pousse'],['graine','🌰 Graine']].map(([k, l]) => `<button class="mini${d.statut === 'ok' && d.etat === k ? ' b-pink' : ''}" data-dvp="ok" data-etat="${k}" data-id="${id}" data-k="${code}" title="Valider (+10 💎) : ${esc(d.son)} passe en ${k} dans son jardin">${l}</button>`).join('')}</span>` : `<button class="mini${d.statut === 'ok' ? ' b-pink' : ''}" data-dvp="ok" data-id="${id}" data-k="${code}" title="Valider (+10 💎)">✅ Valider</button>`}<button class="mini${d.statut === 'refaire' ? ' b-yellow' : ''}" data-dvp="refaire" data-id="${id}" data-k="${code}">↺ À refaire</button>${d.statut === 'cote' ? `<button class="mini b-ghost" data-dvcote="remettre" data-id="${id}" data-k="${code}" title="Remet cet envoi dans les devoirs à écouter">Remettre à écouter</button>` : d.statut === 'attente' ? `<button class="mini b-ghost" data-dvcote="cote" data-id="${id}" data-k="${code}" title="Ni validé ni à refaire (ex. l'élève explique qu'il n'y arrive pas). L'envoi quitte la liste à écouter, l'audio est gardé et ne compte pas dans ses retours du mois.">Mettre de côté</button>` : ''}</div>`;
 }
 /* v3.22 : mettre un envoi de côté (ni validé ni à refaire). Rien n'est effacé : l'envoi garde tout (audio compris),
@@ -13264,8 +13378,8 @@ document.addEventListener('click', async e => {
     else if(a === 'ok' && d.son){ const jr = G('jardin/' + k + '/' + d.son), jc = (await jr.once('value')).val() || {}; const better = d.bpm && (!jc.bpm || d.bpm > jc.bpm);
       await jr.set(clean({ ...jc, etat:'fleur', bpm:better ? d.bpm : jc.bpm, bpmJour:better ? dayKey() : jc.bpmJour, par:profName(), jour:dayKey() })); }
     if(a === 'ok' && d.son){ try{ await jrKeep(k, d, id, etat || 'fleur'); }catch(err){ console.warn('jardin enregistrement', err); } } // v2.87 : l'audio du son validé est rangé sur ce son dans le jardin
-    if(a === 'ok' && d.statut !== 'ok'){ const r = G('solo/' + k); const cur = (await r.once('value')).val() || {}; await r.child('gems').set((cur.gems || 0) + 10); }
-    toast(a === 'ok' ? 'Devoir validé (+10 💎)' + (d.son ? ' · ' + d.son + ' ' + JMAP[etat || 'fleur'][1] + ' ' + JMAP[etat || 'fleur'][2] : '') : 'Devoir à refaire');
+    if(a === 'ok' && d.statut !== 'ok'){ const r = G('solo/' + k); const cur = (await r.once('value')).val() || {}; if(!d.did || !(cur.devoirsAuto || {})[dvoKey(d.did, d.tid)]) await r.child('gems').set((cur.gems || 0) + 10); } // v4.13 : déjà reçus si l'appli avait validé
+    toast(a === 'ok' ? 'Devoir validé' + (d.auto ? '' : ' (+10 💎)') + (d.son ? ' · ' + d.son + ' ' + JMAP[etat || 'fleur'][1] + ' ' + JMAP[etat || 'fleur'][2] : '') : 'Devoir à refaire');
   }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
 });
 document.addEventListener('click', async e => { // jardin : changer l'état d'un son
