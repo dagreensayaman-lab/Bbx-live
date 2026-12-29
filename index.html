@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.07"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.08"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -82,7 +82,7 @@ body:has(.actbar) .bgchibi{bottom:66px}
 .pitch{margin:10px auto 4px;max-width:560px;background:#eaf7fd;border-left:5px solid var(--cyan,#29AADC);border-radius:12px;padding:10px 14px;font-weight:800;font-size:1.05rem;text-align:left}
 .nextup{margin:18px auto 0;max-width:560px;width:100%;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;justify-content:center;border-top:2px dashed var(--border);padding-top:10px;font-size:.95rem}.nextup .nxk{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.nextup .nxt{color:var(--muted);font-size:.88rem;width:100%;text-align:center}
 .chip.stuclock{background:#fff;color:var(--dark)}.chip.stuclock.soon{background:var(--pink);color:#fff;font-size:.9rem;padding:6px 14px;animation:handpop 1.2s ease 2}
-.recap{background:#f3f8fc;border-radius:20px;padding:14px 18px;max-width:520px;width:100%;margin:10px auto 0;text-align:left;display:flex;flex-direction:column;gap:6px}.recap .list li{flex-wrap:wrap}.recap .rcd{margin-left:8px}
+.recap{background:#f3f8fc;border-radius:20px;padding:14px 18px;max-width:520px;width:100%;margin:10px auto 0;text-align:left;display:flex;flex-direction:column;gap:6px}.recap .list li{flex-wrap:wrap}.recap .rcd{margin-left:8px}@media (max-width:560px){.recap .list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}.recap .list .sp{display:none}.recap .list .rcd{grid-row:2;grid-column:1/-1;margin-left:0}.recap .list li>.muted:last-child:not(.rcd){grid-row:1;grid-column:2}}
 .gradeup{font-size:1.2rem;font-family:'Nunito',sans-serif;animation:pop .4s}
 .newbadges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.bdg{background:#fff;border-radius:50px;padding:3px 10px;font-weight:800;font-size:.85rem;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .objbox{background:var(--soft);border-radius:16px;padding:10px 14px;max-width:520px;width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
@@ -327,7 +327,7 @@ select.ctag{padding:0 6px;height:20px}
 .ptabs button.on{background:#fff;color:var(--dark)}
 @media (max-width:700px){.ptabs{flex-wrap:wrap;width:100%}.ptabs button{padding:6px 10px;font-size:.85rem}}
 .profwrap{display:grid;grid-template-columns:380px 1fr;gap:16px;padding:0 16px 30px;align-items:start}
-@media (max-width:920px){.profwrap{grid-template-columns:1fr}}
+@media (max-width:920px){.profwrap{grid-template-columns:minmax(0,1fr)}}
 .ctl .h2{margin:2px 0 10px}
 #ctl-quick .fld{flex:none}
 .ctl .bigbtns{display:flex;gap:8px;margin-bottom:10px}
@@ -615,14 +615,14 @@ body.visfull .vbar,body.visfull .vchat,body.visfull #vchat{position:relative;z-i
 @media (min-width:980px){
   main.stu:has(#visbox:not([hidden])){max-width:1240px;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:16px}
   main.stu:has(#visbox:not([hidden])) .stumain{flex:1;min-width:0}
-  main.stu .stuside:has(#visbox:not([hidden])){flex:none;width:340px;position:sticky;top:12px;max-height:calc(100vh - 96px);overflow-y:auto;border-radius:22px}
+  main.stu .stuside:has(#visbox:not([hidden])){flex:none;width:340px;position:sticky;top:12px;max-height:calc(100vh - 152px);overflow-y:auto;border-radius:22px}
   main.stu.vwide .stuside:has(#visbox:not([hidden])){width:min(480px,40vw)}
   .stuside .vis.stu{display:flex;flex-direction:column;gap:6px;margin-bottom:0}
   .stuside .vis.stu #vbar{order:0}.stuside .vis.stu #vstage{order:1}.stuside .vis.stu #vstrip{order:2}.stuside .vis.stu #vchat{order:3}
   .stu .stuside .vis.stu #vstage{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:100%;height:auto;aspect-ratio:4/3;padding:0;box-shadow:none;background:none;z-index:auto;border-radius:17px}
   .stu .stuside .vis.stu #vstage:empty{display:none}
   .stuside .vis.stu .vstrip{flex-wrap:wrap;overflow:visible;margin-top:0}.stuside .vis.stu .vstrip .vtile{width:calc(50% - 3px);height:auto;aspect-ratio:4/3}
-  .stuside .vis.stu .vchat{margin-top:0}.stuside .vis.stu .vmsgs{max-height:38vh}
+  .stuside .vis.stu .vchat{margin-top:0;position:sticky;bottom:0;z-index:3;background:#fff;border-radius:0 0 17px 17px;padding-bottom:4px}.stuside .vis.stu .vmsgs{max-height:20vh}
   .stuside .vis.stu .vbar [data-vis=big]{display:inline-flex}
 }
 body.visfull #vstrip{position:relative;z-index:81} /* petit écran : ta caméra reste visible au-dessus du prof en grand */
@@ -674,6 +674,16 @@ body.vdk:has(#vdock.many){--vdg:392px}#vdock.many{--vdw:380px}#vdock.many .vstl 
   .vdo{margin:0;flex:none;min-width:150px;max-height:150px;overflow-y:auto}#vdock:not(.tools) .vbar{display:none}
   body.vdk #ctl-hands:not([hidden]){bottom:232px;max-height:34vh}
 }
+/* v4.08 : tour d'ergonomie, rien ne passe par-dessus les visages, les textes ou les boutons */
+#vdock:not(.many) .vdl .vtile{padding-bottom:27px}#vdock:not(.many) .vdl .vtb{top:auto;left:3px;right:3px;bottom:3px;flex-wrap:wrap-reverse;justify-content:center;gap:3px}#vdock:not(.many) .vdl .vtb button{font-size:.66rem;padding:2px 5px;white-space:nowrap}#vdock:not(.many) .vdl .vnm{bottom:calc(var(--sh) + 31px)}
+@media (max-width:999px){#vdock .vdl .vtile{width:142px}#vdock .vdl .vtile.stage{width:200px}#vdock .vdl .vtile::before{padding-top:100px}#vdock .vdl .vtile video,#vdock .vdl .vph{aspect-ratio:auto;height:100px}#vdock.many .vdl .vtile{padding-bottom:27px}#vdock.many .vdl .vtb{top:auto;left:3px;right:3px;bottom:3px;justify-content:center}#vdock.many .vdl .vnm{bottom:calc(var(--sh) + 31px)}#vdock .vdl .vtb [data-vact=spot],#vdock .vdl .vtb [data-vact=listen]{position:absolute;left:1px;bottom:calc(var(--sh) + 99px)}#vdock .vdl .vtb [data-vact=listen]{left:29px}body.vdk #app{padding-bottom:250px}body.vdk .toast{bottom:246px}body.vdk #ctl-hands:not([hidden]){bottom:246px}}
+@media (max-width:979px){main.stu:has(#vstage:not(:empty)){--fw:min(44vw,260px);padding-bottom:calc(90px + var(--fw) * .75 + env(safe-area-inset-bottom,0px))!important}}
+@media (max-width:979px) and (max-height:500px){main.stu:has(#vstage:not(:empty)){--fw:136px}main.stu .vis.stu:not(.big):not(.full) #vstage{--fw:136px}}
+@media (max-width:999px){#vdock.many .vdl .vtb .vcl{display:inline}#vdock.many .vdl .vtb button{font-size:.66rem;padding:2px 5px;white-space:nowrap}}
+@media (max-width:640px){#ctl-parts .rrow{flex-wrap:wrap}#ctl-parts .rrow .rname{flex:1 1 calc(100% - 70px);min-width:0}}
+.hask>#nscard~#mailcard:has(.mailrel),.hask>#nscard~.a2hs,.hask>#mailcard:has(.mailrel)~.a2hs{display:none}
+@media (max-width:640px){.top:has(#gear) .sp{display:none}.top:has(#gear) #status{order:1;margin-left:auto}.top #gear{order:2}.top:has(#gear) .stuclock{order:3}.top:has(#gear) #lvlchip{order:4;margin-left:auto}}
+@media (min-width:701px) and (max-width:999px){.ptabs button{white-space:nowrap;padding:8px 11px;font-size:.88rem}}
 .offlist,.clsset{margin-top:8px;border-top:2px dashed var(--border);padding-top:6px}.offlist>summary,.clsset>summary{cursor:pointer;font-weight:800;color:var(--muted);font-size:.9rem;padding:4px 0}.clsset[open]>summary{color:var(--dark)}
 #prep .ed.shut .fields{display:none}#prep .ed .edhead{cursor:pointer}#prep .ed.shut{padding-bottom:10px}#prep .ed .edfold{font-weight:800}.dvfold>summary{cursor:pointer;list-style:none}.dvfold>summary::-webkit-details-marker{display:none}.dvfold>summary::before{content:'▸ ';}.dvfold[open]>summary::before{content:'▾ '}
 .vis input#visurl{border:2px solid var(--border);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700}
@@ -2602,7 +2612,7 @@ function introHTML(step, ctx){
     case 'echauffement': return `<div class="h1" style="margin-top:22px">Échauffement</div><ul class="list">${arr(step.exercices).map(e => `<li><b>${esc(e.nom)}</b><span class="sp"></span><span class="muted">${fmtSec(e.duree)}</span></li>`).join('')}</ul>${wait}`;
     case 'tabata': return `<div class="h1" style="margin-top:22px">Tabata</div><div class="consigne">Sons du jour</div><div class="letters">${sonsList(step.sons).map(tagHTML).join('')}</div>
       <ul class="list">${arr(step.blocs).map((k, ti) => `<li><b style="color:${BLOCS[k].color}">Tour ${ti + 1} · ${BLOCS[k].nom}</b><span class="sp"></span><span class="muted">${fmtSec(step.duree)} par son</span></li>`).join('')}</ul>
-      <div class="consigne muted">${ctx.isProf || ctx.rec ? 'Niveau 1 : 1 son par temps · Niveau 2 : 2 · Niveau 3 : 4' : 'Tu es en ' + lvlTag(ctx.level) + ' Tu peux changer de niveau en haut.'}</div>${wait}`;
+      <div class="consigne muted">${ctx.isProf || ctx.rec ? 'Niveau 1 : 1 son par temps · Niveau 2 : 2 · Niveau 3 : 4' : 'Tu es en ' + lvlTag(ctx.level) + (lvlFixed() ? '' : ' Tu peux changer de niveau en haut.')}</div>${wait}`;
     case 'freestyle': return `<div class="h1" style="margin-top:22px">Freestyle</div><div class="consigne">Improvise avec les sons du jour :</div><div class="letters">${sonsList(step.lettres).map(tagHTML).join('')}</div>${wait}`;
     case 'qr': { const p = arr(step.phrases)[0]; return `<div class="h1" style="margin-top:22px">${esc(stepTitle(step))}</div><div class="consigne">Le prof joue une phrase, <b>tu la répètes juste après</b>.<br>Regarde la grille pour savoir quoi faire.</div>${p ? gridsHTML(phraseGrids(p), null, ctx, true) : ''}${wait}`; }
     case 'qrlibre': return `<div class="h1" style="margin-top:22px">Workout libre</div><div class="consigne">${esc(step.texte)}</div><div class="consigne muted">${step.mesures > 1 ? step.mesures + ' mesures' : '1 mesure'} chacun, ${step.tours} échanges.</div>${wait}`;
@@ -3320,7 +3330,7 @@ function profMain(){
   $('#app').innerHTML = `<div class="top">${LOGO.replace('</div>', '<small>PROF</small></div>')}<span class="chip" id="status"></span><span class="chip">Salle ${esc(ROOM)}</span>${TRY ? '<span class="chip trychip">Test, classe fermée</span>' : ''}<span class="chip">⏱ <span class="clock" id="clock">0:00</span></span><span class="sp"></span>
       <select id="proflang" class="chip" data-noi18n title="Langue / Language / 言語">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${I18N.lang === k ? ' selected' : ''}>${v}</option>`).join('')}</select><div class="ptabs"><button data-tab="pilot" class="on">Pilotage</button><button data-tab="prep">Préparer le cours</button><button data-tab="biblio">📚 Bibliothèque</button><button data-tab="eleves">École</button><button data-tab="statsv">📊 Stats</button><button data-tab="profilv">👤 Profil</button>${S.role === 'admin' ? '<button data-tab="profsv">Profs</button>' : ''}</div></div>
     <div id="pilot" class="profwrap">
-      <aside class="ctl"><div class="card hands" id="ctl-hands" hidden></div><div class="card sgcard" id="ctl-sg" hidden></div><div class="card suivi" id="ctl-suivi" hidden></div><div class="card bkp" id="ctl-bk" hidden></div><div class="hdslot" id="hdslot"></div><div class="card tpc" id="ctl-tp" data-noi18n hidden></div><div class="card" id="ctl-main"></div><div class="card" id="ctl-rec" hidden></div><div class="card ryl" id="ctl-ryl" hidden></div><div class="card" id="ctl-scene" hidden></div><div class="card" id="ctl-parts"></div><div class="card" id="ctl-list"></div><div class="card" id="ctl-quick"></div><div class="card" id="ctl-rs" hidden></div><div class="card rybox" id="ctl-ry" hidden></div></aside>
+      <aside class="ctl"><div class="card hands" id="ctl-hands" hidden></div><div class="card suivi" id="ctl-suivi" hidden></div><div class="card bkp" id="ctl-bk" hidden></div><div class="hdslot" id="hdslot"></div><div class="card tpc" id="ctl-tp" data-noi18n hidden></div><div class="card" id="ctl-main"></div><div class="card" id="ctl-rec" hidden></div><div class="card sgcard" id="ctl-sg" hidden></div><div class="card ryl" id="ctl-ryl" hidden></div><div class="card" id="ctl-scene" hidden></div><div class="card" id="ctl-parts"></div><div class="card" id="ctl-list"></div><div class="card" id="ctl-quick"></div><div class="card" id="ctl-rs" hidden></div><div class="card rybox" id="ctl-ry" hidden></div></aside>
       <section style="position:relative"><div class="card vis" id="visbox" hidden></div><div class="card ytdock" id="ytdock" hidden></div><div class="preview-note vuerow"><span>Ce que voient les élèves (aperçu des 3 niveaux)</span><button class="mini b-cyan" id="vue2" title="Ouvre l'écran des élèves dans une fenêtre à part, à poser sur ton 2e écran">Vue élève sur un 2e écran</button></div><div class="card stage" id="stage"></div><div id="rxlayer"></div></section>
     </div>
     <div id="prep" class="edwrap" hidden></div>
@@ -5655,7 +5665,7 @@ function renderHome(){
         <div class="row" style="gap:6px;margin-top:4px">${st.n ? gradeTag(st) : '<span class="gtag">Débutant</span>'}<span class="ctag">⭐ ${st.n || 0} cours</span>${sceneSum(HOME.scene).total ? `<span class="ctag">${sceneTxt(sceneSum(HOME.scene))}</span>` : ''}${Object.keys(st.badges || {}).length ? `<span class="ctag">🏅 ${Object.keys(st.badges).length} badge${Object.keys(st.badges).length > 1 ? 's' : ''}</span>` : ''}</div></div>
       ${hgemsHTML()}
     </div>
-    ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}${a2hsHTML()}${mailHomeHTML()}${naissHomeHTML()}
+    ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}<div class="hask">${naissHomeHTML()}${mailHomeHTML()}${a2hsHTML()}</div>
     <div class="htabs">${HTABS.filter(([k]) => k !== 'jeu' || heroVisible()).map(([k, l]) => `<button class="htab${HOME.tab === k ? ' on' : ''}" data-htabgo="${k}">${l}<span class="dtabn" data-htabn="${k}"></span></button>`).join('')}</div>
     <div data-htab="accueil"><div id="rphome">${rpHomeHTML()}</div><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}
     ${profsHomeHTML()}
@@ -7119,7 +7129,7 @@ function visUpTile(p){
   const vs = visVs();
   T.el.classList.toggle('stage', onSt);
   const lk = !!u.uid && visCamLock(u.uid), cl = t => `<span class="vcl"> ${esc(T_(t))}</span>`;
-  visSetH(T.el.querySelector('.vtb'), IS_PROF && !p.local && u.uid ? `<button data-vact="stage" class="vup${onSt ? ' vcut' : ''}" title="${esc(T_(onSt ? 'Couper son micro (il redescend de la scène)' : 'Faire monter sur scène (micro ouvert)'))}">${onSt ? '🔇' + cl('Couper') : '🎤 ' + esc(T_('Monter'))}</button>${lk ? `<button data-vact="camon" class="vcam" title="${esc(T_('Lui rendre sa caméra'))}">📷${cl('Rendre')}</button>` : vt ? `<button data-vact="camoff" class="vcam vcut" title="${esc(T_('Éteindre sa caméra'))}">📷${cl('Couper')}</button>` : ''}${onSt ? `<button data-vact="mm" class="vmm" title="${esc(T_('Ce qu\'il fait au micro (compté dans son temps de travail)'))}">${micModeOf(u.uid) === 'qa' ? 'Q&amp;A' : 'Beatbox'}</button>` : ''}<button data-vact="spot" class="${vs.spot === u.uid ? 'von' : ''}" title="${esc(T_('Mettre en avant pour tous'))}">⭐</button><button data-vact="listen" class="${VIS.listen === p.id ? 'von' : ''}" title="${esc(T_('Écouter seul (pour toi)'))}">🎧</button>${!vt && !lk && onSt ? `<button data-vact="camask" title="${esc(T_('Lui demander d\'allumer sa caméra'))}">📷?</button>` : ''}` : '');
+  visSetH(T.el.querySelector('.vtb'), IS_PROF && !p.local && u.uid ? `<button data-vact="stage" class="vup${onSt ? ' vcut' : ''}" title="${esc(T_(onSt ? 'Couper son micro (il redescend de la scène)' : 'Faire monter sur scène (micro ouvert)'))}">${onSt ? '🔇' + cl('Couper') : '🎤' + cl('Monter')}</button>${lk ? `<button data-vact="camon" class="vcam" title="${esc(T_('Lui rendre sa caméra'))}">📷${cl('Rendre')}</button>` : vt ? `<button data-vact="camoff" class="vcam vcut" title="${esc(T_('Éteindre sa caméra'))}">📷${cl('Couper')}</button>` : ''}${onSt ? `<button data-vact="mm" class="vmm" title="${esc(T_('Ce qu\'il fait au micro (compté dans son temps de travail)'))}">${micModeOf(u.uid) === 'qa' ? 'Q&amp;A' : 'Beatbox'}</button>` : ''}<button data-vact="spot" class="${vs.spot === u.uid ? 'von' : ''}" title="${esc(T_('Mettre en avant pour tous'))}">⭐</button><button data-vact="listen" class="${VIS.listen === p.id ? 'von' : ''}" title="${esc(T_('Écouter seul (pour toi)'))}">🎧</button>${!vt && !lk && onSt ? `<button data-vact="camask" title="${esc(T_('Lui demander d\'allumer sa caméra'))}">📷?</button>` : ''}` : '');
 }
 const T_ = s => (typeof T === 'function' ? T(s) : s);
 const visSetH = (el, h) => { if(el && el._vh !== h){ el._vh = h; el.innerHTML = h; } }; // ne remplace le HTML que s'il a changé : un appui en cours n'est pas perdu
@@ -13335,6 +13345,7 @@ function renderSg(){
   if(Sync.mode !== 'firebase' || !HAS_SALLE){ el.hidden = true; return; }
   if(el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT') return; // ne pas casser la saisie
   el.hidden = false;
+  { const av = document.getElementById(sgOn() ? 'ctl-hands' : 'ctl-rec'); if(av && el.previousElementSibling !== av) av.after(el); } // v4.08 : en haut seulement quand un groupe est en cours
   const on = sgOn(), me = SG.pilot, cur = SG.cur || {}, uids = cur.uids || {}, list = sgStudents();
   const coach = cur.coach && cur.coach.nom ? cur.coach.nom : '';
   const chip = (s, sel, act) => `<button class="mini sgchip${sel ? ' on' : ''}" data-sg="${act}" data-u="${esc(s.uid)}" data-n="${esc(s.nom)}">${esc(s.nom)}</button>`;
