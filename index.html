@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.16"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.18"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -506,6 +506,9 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 .gradeup .palb{margin:0 auto 4px}.avgrid.avper button{border-radius:50%;width:56px;height:56px;overflow:hidden;position:relative;margin:2px}.avgrid.avper button img{border-radius:50%}.avper button.on{outline:3px solid var(--pink);outline-offset:2px;border-color:transparent}.avgrid.avper .lk{overflow:visible}.avper .lk img{opacity:.3;filter:grayscale(1)}.avper .lk .pe{position:absolute;right:-3px;bottom:-3px;font-size:1.05rem}.avgrid .frm .palb{margin:auto}.cfit.no .ppv{box-shadow:none}
 @media (max-width:560px){.hgems{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center;text-align:left}.hgems .hgr{justify-content:flex-start}.hgems .bar,.hgems>.tiny{grid-column:1/-1}.hgems .hshop{grid-row:1;grid-column:2;margin:0}}
 .avbtn{position:relative;background:none;border:none;box-shadow:none;padding:6px;cursor:pointer}.avedit{position:absolute;right:-2px;bottom:-2px;background:#fff;border-radius:50%;width:24px;height:24px;font-size:.75rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+/* v4.17 : profil des élèves */
+.people .pcg{background:var(--c);color:#17324a;padding:0 8px;margin:0}.people .pcgw{background:none;padding:0}.vit{display:flex;flex-direction:column;gap:9px}.vitg{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.vitg button{background:none;box-shadow:none;color:#17324a;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;min-width:0}.vitg button:hover{background:var(--soft)}.vitg button>b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem}
+.vitp{padding:10px 0 12px 10px;gap:20px!important}.vitg button{gap:10px!important}.vitst{display:inline-flex;align-items:center;gap:4px}.vitca{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vitap{border:2px solid var(--border);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}.vitk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 12px}.vitk .chk,.vitt{min-height:36px}.pchipav[data-vit]{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .avsheet{max-width:560px;width:100%;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .avprev{display:flex;align-items:center;gap:16px;padding:8px}
 .avgrid{display:flex;flex-wrap:wrap;gap:6px}.avgrid button{width:48px;height:48px;border-radius:14px;font-size:1.6rem;padding:0;background:var(--soft);box-shadow:none;border:2px solid transparent}.avgrid button img{width:100%;height:100%;object-fit:cover;border-radius:12px}
@@ -554,7 +557,7 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 /* corrections d'affichage v2.20 */
 .glabel{text-align:center}
 body:has(.actbar) #langsw,body:has(.ptabs) #langsw,body:has(#home) #langsw{display:none}
-/* v4.16 : un seul espace pour le prof */
+/* v4.18 : un seul espace pour le prof */
 html:has(body.moion),body.moion{height:100%;overflow:hidden}body.moion #app{height:100vh;height:100dvh;display:flex;flex-direction:column}body.moion #app>.top{flex:none}body.moion #app>.top .chip:not(#proflang){display:none}body.moion #profilv{flex:1;min-height:0;width:100%;max-width:none;padding:0}
 #moiv{height:100%}#moiv iframe{display:block;width:100%;height:100%;border:0}#moiv>.card{max-width:736px;margin:12px auto}#fichev>.mretour{margin:0 0 10px}
 @media (max-width:700px){body.moion #app>.top{padding-bottom:4px}body.moion .ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.moion .ptabs button{flex:none;white-space:nowrap}}
@@ -831,7 +834,7 @@ const CODE = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 // v3.24 : sans classe dans le lien, chaque prof a SA salle de démo (avant : une seule salle DEMO partagée → deux profs se prenaient le pilotage)
 const ROOM = HAS_SALLE && !(IS_PROF && /^DEMO$/i.test(params.get('salle') || '')) ? (((params.get('salle') || 'DEMO').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20)) || 'DEMO') : !IS_PROF ? 'DEMO' : (() => { try{ let v = localStorage.getItem('bbx-demo-room'); if(!/^DEMO-[A-Z0-9]{5}$/.test(v || '')){ v = 'DEMO-' + Math.random().toString(36).slice(2, 7).toUpperCase().padEnd(5, 'X'); localStorage.setItem('bbx-demo-room', v); } return v; }catch(e){ return 'DEMO-' + Math.random().toString(36).slice(2, 7).toUpperCase().padEnd(5, 'X'); } })();
 const IS_DEMO = ROOM === 'DEMO' || ROOM.startsWith('DEMO-');
-const DEDANS = (() => { try{ return !params.has('prof') && params.has('dedans') && window.parent !== window && window.parent.location.origin === location.origin; }catch(e){ return false; } })(); // v4.16 : l'espace personnel du prof, affiché dans l'onglet « Mon espace » de l'appli prof
+const DEDANS = (() => { try{ return !params.has('prof') && params.has('dedans') && window.parent !== window && window.parent.location.origin === location.origin; }catch(e){ return false; } })(); // v4.18 : l'espace personnel du prof, affiché dans l'onglet « Mon espace » de l'appli prof
 const VUE = !params.has('prof') && params.has('vue') && params.has('salle'); // v3.58 : vue élève sur un 2e écran du prof (lecture seule, sans présence ni son)
 /* v3.71 : tester le cours, classe fermée (?prof&salle=X&test, et ?salle=X&test pour la fenêtre élève de test).
    Tout ce qui est en direct (salles/{SALLE}) vit dans la mémoire de la page du prof : rien n'arrive aux élèves, rien n'est compté.
@@ -907,6 +910,8 @@ Object.assign(I18N_DICT, {"Micro coupé, il se rouvre":{"en":"Mic dropped, reope
 Object.assign(I18N_DICT, {"Coffre de la semaine":{"en":"Weekly chest","ja":"今週の宝箱"},"Ton coffre est prêt !":{"en":"Your chest is ready!","ja":"宝箱の準備ができたよ！"},"Ton coffre de la semaine dernière t'attend !":{"en":"Last week's chest is waiting for you!","ja":"先週の宝箱が待っているよ！"},"Bravo pour tes {0} jours de travail.":{"en":"Well done for your {0} days of practice.","ja":"{0}日間の練習、よくがんばったね。"},"Coffre ouvert !":{"en":"Chest opened!","ja":"宝箱を開けたよ！"},"Le prochain commence lundi.":{"en":"The next one starts on Monday.","ja":"次の宝箱は月曜日からスタート。"},"Encore {0} jours de travail pour l'ouvrir":{"en":"{0} more days of practice to open it","ja":"あと{0}日の練習で開くよ"},"Encore 1 jour de travail pour l'ouvrir":{"en":"1 more day of practice to open it","ja":"あと1日の練習で開くよ"},"Aujourd'hui, c'est fait. Reviens demain !":{"en":"Done for today. Come back tomorrow!","ja":"今日の分は完了。また明日！"},"Aujourd'hui : {0} / {1} min":{"en":"Today: {0} / {1} min","ja":"今日：{0} / {1}分"},"Ouvrir mon coffre":{"en":"Open my chest","ja":"宝箱を開ける"},"Mes cadeaux":{"en":"My gifts","ja":"プレゼント一覧"},"Mes cadeaux ({0})":{"en":"My gifts ({0})","ja":"プレゼント一覧（{0}）"},"Coffre : {0} jours sur {1}":{"en":"Chest: {0} days out of {1}","ja":"宝箱：{1}日中{0}日"},"Encore {0} min aujourd'hui pour ton coffre":{"en":"{0} more min today for your chest","ja":"宝箱まで今日あと{0}分"},"Ce coffre est déjà ouvert":{"en":"This chest is already open","ja":"この宝箱はもう開いています"},"Touche le coffre !":{"en":"Tap the chest!","ja":"宝箱をタップ！"},"Suivant":{"en":"Next","ja":"次へ"},"Voir tout":{"en":"See all","ja":"全部見る"},"Super !":{"en":"Great!","ja":"やったー！"},"{0} gemmes":{"en":"{0} gems","ja":"ジェム{0}個"},"Pour monter de palier":{"en":"To reach the next tier","ja":"次のランクへ"},"Tes cadeaux de la semaine":{"en":"Your gifts this week","ja":"今週のプレゼント"},"Mettre":{"en":"Use","ja":"使う"},"C'est mis":{"en":"In use","ja":"使用中"},"Commun":{"en":"Common","ja":"コモン"},"Rare":{"en":"Rare","ja":"レア"},"Épique":{"en":"Epic","ja":"エピック"},"Émote":{"en":"Emote","ja":"エモート"},"Bulle":{"en":"Bubble","ja":"ふきだし"},"Cadre":{"en":"Frame","ja":"フレーム"},"Couleur":{"en":"Colour","ja":"カラー"},"Émotes":{"en":"Emotes","ja":"エモート"},"Bulles":{"en":"Bubbles","ja":"ふきだし"},"Cadres":{"en":"Frames","ja":"フレーム"},"Couleurs":{"en":"Colours","ja":"カラー"},"Gagnés dans mes coffres":{"en":"Won in my chests","ja":"宝箱でゲットしたもの"},"Mes émotes":{"en":"My emotes","ja":"マイエモート"},"Micro en feu":{"en":"Mic on fire","ja":"燃えるマイク"},"Kick qui explose":{"en":"Exploding kick","ja":"爆発キック"},"Bouche qui explose":{"en":"Exploding mouth","ja":"爆発する口"},"Cerveau qui explose":{"en":"Mind blown","ja":"頭が爆発"},"Grosse basse":{"en":"Big bass","ja":"重低音"},"Robot beatbox":{"en":"Beatbox robot","ja":"ビートボックスロボ"},"Chat DJ":{"en":"DJ cat","ja":"DJネコ"},"Note fantôme":{"en":"Ghost note","ja":"ゴーストノート"},"Bonbon":{"en":"Candy","ja":"キャンディ"},"Vinyle":{"en":"Vinyl","ja":"レコード"},"Ondes sonores":{"en":"Sound waves","ja":"音の波"},"Notes de musique":{"en":"Music notes","ja":"音符"},"Néon":{"en":"Neon","ja":"ネオン"},"Étoiles":{"en":"Stars","ja":"星"},"Arc-en-ciel":{"en":"Rainbow","ja":"虹"},"Flammes":{"en":"Flames","ja":"炎"},"Corail":{"en":"Coral","ja":"コーラル"},"Pêche":{"en":"Peach","ja":"ピーチ"},"Lavande":{"en":"Lavender","ja":"ラベンダー"},"Citron vert":{"en":"Lime","ja":"ライム"},"Lagon":{"en":"Lagoon","ja":"ラグーン"},"Coucher de soleil":{"en":"Sunset","ja":"夕焼け"},"Galaxie":{"en":"Galaxy","ja":"銀河"},"Disque d'or":{"en":"Gold record","ja":"ゴールドディスク"},"Travaille {0} vrais jours dans la semaine, du lundi au dimanche, et ton coffre s'ouvre.":{"en":"Practise on {0} real days in the week, Monday to Sunday, and your chest opens.","ja":"月曜から日曜の間に{0}日しっかり練習すると、宝箱が開きます。"},"Un vrai jour, c'est au moins {0} minutes d'entraînement, ou un cours suivi.":{"en":"A real day means at least {0} minutes of practice, or a class attended.","ja":"1日と数えるのは、{0}分以上の練習か、レッスンに参加した日です。"},"Tu as oublié d'ouvrir ton coffre ? Il t'attend encore la semaine suivante.":{"en":"Forgot to open your chest? It still waits for you the following week.","ja":"開け忘れても、次の週まで待っています。"},"Le coffre se gagne en travaillant. Il ne s'achète jamais.":{"en":"You earn the chest by practising. It can never be bought.","ja":"宝箱は練習でもらえます。お金では買えません。"},"Pouce en l'air":{"en":"Thumbs up","ja":"いいね"},"Force":{"en":"Strength","ja":"パワー"},"Allez !":{"en":"Let's go!","ja":"がんばれ！"},"Bravo":{"en":"Well done","ja":"ブラボー"},"Triste":{"en":"Sad","ja":"かなしい"},"Choqué":{"en":"Shocked","ja":"びっくり"},"Mort de rire":{"en":"Laughing out loud","ja":"大爆笑"},"Trop stylé":{"en":"So cool","ja":"かっこいい"},"J'adore":{"en":"Love it","ja":"大好き"},"Beatbox":{"en":"Beatbox","ja":"ビートボックス"},"Dedans : des gemmes, {0} paquets d'émotes ou de bulles à envoyer en cours, et un cadre ou une couleur pour ton profil.":{"en":"Inside: gems, {0} packs of emotes or bubbles to send in class, and a frame or a colour for your profile.","ja":"中身：ジェム、レッスン中に送れるエモートかふきだし{0}パック、プロフィール用のフレームかカラー。"},"Chances pour les émotes et les bulles : Commun {0} %, Rare {1} %, Épique {2} %. Au moins une rare ou une épique tous les {3} coffres.":{"en":"Odds for emotes and bubbles: Common {0}%, Rare {1}%, Epic {2}%. At least one rare or epic every {3} chests.","ja":"エモートとふきだしの確率：コモン{0}%、レア{1}%、エピック{2}%。宝箱{3}個ごとに必ず1つはレア以上。"},"{0} fois la même émote : tu gagnes sa version argent. {1} fois : sa version or.":{"en":"{0} of the same emote: you win its silver version. {1}: its gold version.","ja":"同じエモート{0}個でシルバー版、{1}個でゴールド版をゲット。"},"En cours, laisse le doigt appuyé sur une émote pour choisir sa version.":{"en":"In class, press and hold an emote to choose its version.","ja":"レッスン中にエモートを長押しすると、バージョンを選べます。"},"Envoie tes émotes pendant le prochain cours : toute la classe les verra.":{"en":"Send your emotes during the next class: everyone will see them.","ja":"次のレッスンでエモートを送ろう。クラス全員に見えるよ。"},"{0} / {1} pour l'argent":{"en":"{0} / {1} to silver","ja":"シルバーまで {0} / {1}"},"{0} / {1} pour l'or":{"en":"{0} / {1} to gold","ja":"ゴールドまで {0} / {1}"},"Tout débloqué":{"en":"All unlocked","ja":"すべて解放"},"Version argent débloquée !":{"en":"Silver version unlocked!","ja":"シルバー版ゲット！"},"Version or débloquée !":{"en":"Gold version unlocked!","ja":"ゴールド版ゲット！"},"Normale":{"en":"Normal","ja":"ノーマル"},"Argent":{"en":"Silver","ja":"シルバー"},"Or":{"en":"Gold","ja":"ゴールド"},"Touche une émote pour choisir sa version.":{"en":"Tap an emote to choose its version.","ja":"エモートをタップしてバージョンを選ぼう。"},"En cours, touche le bouton bulle pour les envoyer.":{"en":"In class, tap the bubble button to send them.","ja":"レッスン中は、ふきだしボタンから送れます。"},"Choisir ma barre du cours":{"en":"Choose my class bar","ja":"レッスン用バーを選ぶ"},"Ma barre du cours":{"en":"My class bar","ja":"レッスン用バー"},"Touche une case, puis l'émote que tu veux y mettre.":{"en":"Tap a slot, then the emote you want there.","ja":"枠をタップして、入れたいエモートを選ぼう。"},"Ouvre ton coffre de la semaine pour gagner des émotes.":{"en":"Open your weekly chest to win emotes.","ja":"今週の宝箱を開けてエモートをゲットしよう。"},"Remettre comme au début":{"en":"Reset","ja":"最初に戻す"},"Changer d'émote":{"en":"Change emote","ja":"エモートを変える"},"Mes bulles":{"en":"My bubbles","ja":"マイふきだし"},"Laisse le doigt appuyé sur une émote pour la changer":{"en":"Press and hold an emote to change it","ja":"エモートを長押しすると変えられるよ"}});
 // v3.77 : XP, statuts, boutique, persos
 Object.assign(I18N_DICT, {"La régularité, c'est la clé": {"en": "Regular practice is the key", "ja": "大切なのは続けること"}, "Ça fait {0} jours sans entraînement. On s'y remet : trois sons, environ 10 minutes.": {"en": "It's been {0} days without practice. Let's get back to it: three sounds, about 10 minutes.", "ja": "{0}日間練習していないよ。また始めよう：3つの音、約10分。"}, "{0} devoirs pas faits": {"en": "{0} homework tasks not done", "ja": "宿題があと{0}つ"}, "1 devoir pas fait": {"en": "1 homework task not done", "ja": "宿題があと1つ"}, "{0} devoirs en retard": {"en": "{0} homework tasks overdue", "ja": "期限切れの宿題 {0}つ"}, "1 devoir en retard": {"en": "1 homework task overdue", "ja": "期限切れの宿題 1つ"}, "{0} jours sans travail seul": {"en": "{0} days without practising alone", "ja": "{0}日間、自主練習なし"}, "Rappels à envoyer ({0})": {"en": "Reminders to send ({0})", "ja": "送るリマインダー（{0}）"}, "Lancer mon Tabata": {"en": "Start my Tabata", "ja": "タバタを始める"}, "Rappels à envoyer": {"en": "Reminders to send", "ja": "送るリマインダー"}, "Prévenir après": {"en": "Alert after", "ja": "通知するまで"}, "Voir le message": {"en": "See the message", "ja": "メッセージを見る"}, "Pas cette fois": {"en": "Not this time", "ja": "今回はしない"}, "Aucun élève à relancer.": {"en": "No student to remind.", "ja": "リマインドする生徒はいません。"}, "Rappels arrêtés.": {"en": "Reminders are off.", "ja": "リマインダーはオフです。"}, "C'est envoyé": {"en": "It's sent", "ja": "送信済み"}, "Ouvrir dans mes e-mails": {"en": "Open in my email", "ja": "メールで開く"}, "Ouvrir dans WhatsApp": {"en": "Open in WhatsApp", "ja": "WhatsAppで開く"}}); // v3.78 : rappels du travail à la maison
+// v4.17 : profil des élèves
+Object.assign(I18N_DICT, {"Ma classe":{"en":"My class","ja":"わたしのクラス"},"Mon profil":{"en":"My profile","ja":"マイプロフィール"},"Tes camarades apparaissent ici dès qu'ils ouvrent leur espace.":{"en":"Your classmates appear here as soon as they open their space.","ja":"クラスメイトが自分のスペースを開くと、ここに表示されるよ。"},"Ton profil est caché : les autres ne te voient pas ici.":{"en":"Your profile is hidden: others don't see you here.","ja":"プロフィールは非表示：ほかの人からは見えないよ。"},"Ton profil est caché.":{"en":"Your profile is hidden.","ja":"プロフィールは非表示だよ。"},"Voilà ce que voient les élèves de ta classe.":{"en":"This is what the students in your class see.","ja":"クラスのみんなにはこう見えるよ。"},"Ce que je montre":{"en":"What I show","ja":"見せるもの"},"Cacher tout mon profil":{"en":"Hide my whole profile","ja":"プロフィールをすべて隠す"},"XP et statut":{"en":"XP and rank","ja":"XPとランク"},"Cours suivis et grade":{"en":"Lessons attended and grade","ja":"受けたレッスンとグレード"},"Semaines d'affilée":{"en":"Weeks in a row","ja":"連続週数"},"Temps d'entraînement":{"en":"Practice time","ja":"練習時間"},"Sons de mon jardin":{"en":"Sounds in my garden","ja":"わたしの庭の音"},"Persos et cadeaux gagnés":{"en":"Characters and gifts won","ja":"もらったキャラとプレゼント"},"Passages sur scène et battles gagnées":{"en":"Stage time and battles won","ja":"ステージ出演とバトル勝利"},"cours suivis":{"en":"lessons attended","ja":"受けたレッスン"},"semaines d'affilée":{"en":"weeks in a row","ja":"週連続"},"d'entraînement":{"en":"of practice","ja":"練習"},"passages sur scène":{"en":"times on stage","ja":"ステージ出演"},"battles gagnées":{"en":"battles won","ja":"バトル勝利"},"Sons validés":{"en":"Approved sounds","ja":"合格した音"},"Badges":{"en":"Badges","ja":"バッジ"},"Jamais montrés : ton nom de famille, ta photo, ton e-mail, ton âge, tes gemmes, tes cours restants, tes devoirs et tes enregistrements.":{"en":"Never shown: your last name, photo, email, age, gems, remaining lessons, homework and recordings.","ja":"ぜったいに見せないもの：名字、写真、メール、年齢、ジェム、残りレッスン数、宿題、録音。"},"Ce profil n'est pas visible":{"en":"This profile isn't visible","ja":"このプロフィールは見られません"},"C'est caché":{"en":"Hidden","ja":"非表示にしたよ"},"C'est visible":{"en":"Visible","ja":"表示したよ"},"Touche un camarade pour voir son profil : son XP, son statut, ses sons, ce qu'il a gagné.":{"en":"Tap a classmate to see their profile: XP, rank, sounds, what they've won.","ja":"クラスメイトをタップすると、XP、ランク、音、もらったものが見られるよ。"},"Avec « Mon profil », tu vois ta fiche comme les autres la voient, et tu caches ce que tu veux.":{"en":"With \"My profile\" you see your page the way others see it, and hide whatever you want.","ja":"「マイプロフィール」で、ほかの人からの見え方を確認して、隠したいものを隠せるよ。"},"Seuls les élèves de ta classe et ton prof peuvent voir ta fiche.":{"en":"Only students in your class and your teacher can see your page.","ja":"見られるのはクラスの生徒と先生だけだよ。"},"Cours donnés et rang":{"en":"Lessons taught and rank","ja":"教えたレッスンとランク"},"Heures de cours":{"en":"Teaching hours","ja":"レッスン時間"},"Nombre d'élèves":{"en":"Number of students","ja":"生徒数"}});
 Object.assign(I18N_DICT, {"Boutique":{"en":"Shop","ja":"ショップ"},"Mes statuts et récompenses":{"en":"My ranks and rewards","ja":"ランクとごほうび"},"Mes statuts":{"en":"My ranks","ja":"マイランク"},"Ton statut":{"en":"Your rank","ja":"今のランク"},"Statut maximum":{"en":"Top rank","ja":"最高ランク"},"Bois":{"en":"Wood","ja":"ウッド"},"Bronze":{"en":"Bronze","ja":"ブロンズ"},"Platine":{"en":"Platinum","ja":"プラチナ"},"Émeraude":{"en":"Emerald","ja":"エメラルド"},"Saphir":{"en":"Sapphire","ja":"サファイア"},"Diamant":{"en":"Diamond","ja":"ダイヤモンド"},"Mythique":{"en":"Mythic","ja":"ミシック"},"Encore {0} XP pour {1}":{"en":"{0} XP to go for {1}","ja":"{1}まであと{0} XP"},"Encore {0} XP":{"en":"{0} XP to go","ja":"あと{0} XP"},"Chaque minute de travail te donne de l'XP. Ton XP ne baisse jamais, même quand tu dépenses tes gemmes.":{"en":"Every minute of practice gives you XP. Your XP never goes down, even when you spend your gems.","ja":"練習1分ごとにXPがもらえるよ。ジェムを使ってもXPは減らないよ。"},"Ouvrir mes {0} coffres":{"en":"Open my {0} chests","ja":"宝箱を{0}個開ける"},"{0} coffres":{"en":"{0} chests","ja":"宝箱{0}個"},"1 coffre":{"en":"1 chest","ja":"宝箱1個"},"Ta photo":{"en":"Your photo","ja":"自分の写真"},"Fond":{"en":"Background","ja":"背景"},"Chibi":{"en":"Chibi","ja":"ちびキャラ"},"Tu gagnes des gemmes en t'entraînant et dans tes coffres. Rien ne s'achète avec de l'argent.":{"en":"You earn gems by practising and from your chests. Nothing is bought with real money.","ja":"ジェムは練習と宝箱でもらえるよ。お金では買えないよ。"},"Coffre surprise":{"en":"Surprise chest","ja":"びっくり宝箱"},"Des émotes, des bulles, et un perso, un cadre ou une couleur.":{"en":"Emotes, bubbles, and a character, a frame or a colour.","ja":"エモート、ふきだし、そしてキャラかフレームかカラー。"},"Persos offerts":{"en":"Free characters","ja":"無料キャラ"},"Persos communs":{"en":"Common characters","ja":"コモンキャラ"},"Persos rares":{"en":"Rare characters","ja":"レアキャラ"},"Persos épiques":{"en":"Epic characters","ja":"エピックキャラ"},"Persos":{"en":"Characters","ja":"キャラクター"},"Perso":{"en":"Character","ja":"キャラクター"},"Offert":{"en":"Free","ja":"無料"},"Il te manque {0}":{"en":"{0} more needed","ja":"あと{0}個"},"ou statut {0}":{"en":"or {0} rank","ja":"または{0}ランク"},"Confirmer":{"en":"Confirm","ja":"決定"},"Achat impossible":{"en":"Purchase not possible","ja":"購入できません"},"Il est à toi !":{"en":"It's yours!","ja":"ゲットしたよ！"},"Mettre dans mon profil":{"en":"Use on my profile","ja":"プロフィールに使う"},"Plus tard":{"en":"Later","ja":"あとで"},"À dépenser dans la boutique":{"en":"To spend in the shop","ja":"ショップで使えるよ"},"Coffre de statut":{"en":"Rank chest","ja":"ランクの宝箱"},"Tes cadeaux":{"en":"Your gifts","ja":"プレゼント"},"Tu n'as pas assez de gemmes":{"en":"You don't have enough gems","ja":"ジェムが足りません"},"Va à la boutique":{"en":"Go to the shop","ja":"ショップへ"},"Ouvre des coffres, monte de statut, ou choisis-les dans la boutique.":{"en":"Open chests, rank up, or pick them in the shop.","ja":"宝箱を開ける、ランクを上げる、またはショップで選ぼう。"},"Entraîne-toi pour gagner de l'XP et des gemmes. L'XP te fait changer de statut, les gemmes s'échangent dans la boutique.":{"en":"Practise to earn XP and gems. XP raises your rank, gems are spent in the shop.","ja":"練習でXPとジェムをゲット。XPでランクアップ、ジェムはショップで使えるよ。"},"Nouveau statut :":{"en":"New rank:","ja":"新しいランク："},"Voir mes récompenses":{"en":"See my rewards","ja":"ごほうびを見る"},"+{0} XP et +{0} gemmes":{"en":"+{0} XP and +{0} gems","ja":"+{0} XP ＆ +{0} ジェム"},"Tu peux aussi acheter un coffre dans la boutique, avec les gemmes gagnées en travaillant.":{"en":"You can also buy a chest in the shop, with the gems you earned by practising.","ja":"練習でもらったジェムで、ショップの宝箱も買えるよ。"},"Dedans : des gemmes, {0} paquets d'émotes ou de bulles à envoyer en cours, et un perso, un cadre ou une couleur pour ton profil.":{"en":"Inside: gems, {0} packs of emotes or bubbles to send in class, and a character, a frame or a colour for your profile.","ja":"中身：ジェム、レッスンで送れるエモートかふきだし{0}パック、プロフィール用のキャラかフレームかカラー。"},"Gemmes, XP et statuts":{"en":"Gems, XP and ranks","ja":"ジェム・XP・ランク"},"Tu gagnes autant d'XP que de gemmes avec ton Tabata du jour (1 par minute + bonus), tes cours (+10), ta série de jours et tes devoirs réussis (+10).":{"en":"You earn the same amount of XP and gems with your daily Tabata (1 per minute + bonus), your classes (+10), your day streak and your completed homework (+10).","ja":"毎日のタバタ（1分1＋ボーナス）、レッスン（+10）、連続日数、合格した宿題（+10）で、XPとジェムが同じだけもらえるよ。"},"L'XP ne baisse jamais : elle te fait passer de Bois à Mythique, et chaque statut donne des récompenses.":{"en":"XP never goes down: it takes you from Wood to Mythic, and every rank gives rewards.","ja":"XPは減らないよ。ウッドからミシックまでランクが上がり、ランクごとにごほうびがあるよ。"},"Les gemmes sont ta monnaie : achète des persos et des coffres dans la boutique.":{"en":"Gems are your money: buy characters and chests in the shop.","ja":"ジェムはお金の代わり。ショップでキャラや宝箱を買おう。"},"MC casquette":{"en":"MC cap","ja":"キャップMC"},"MC fille":{"en":"MC girl","ja":"MCガール"},"Ninja":{"en":"Ninja","ja":"忍者"},"Samouraï":{"en":"Samurai","ja":"侍"},"Fille à couettes":{"en":"Pigtails girl","ja":"ツインテール"},"Kawaii":{"en":"Kawaii","ja":"カワイイ"},"Princesse":{"en":"Princess","ja":"プリンセス"},"Guerrière":{"en":"Warrior","ja":"女戦士"},"Robot":{"en":"Robot","ja":"ロボット"},"Chat":{"en":"Cat","ja":"ネコ"},"Alien":{"en":"Alien","ja":"エイリアン"},"Alien fille":{"en":"Alien girl","ja":"エイリアンガール"},"Chevalier":{"en":"Knight","ja":"騎士"},"Chevalière":{"en":"Lady knight","ja":"女騎士"},"Viking":{"en":"Viking","ja":"バイキング"},"Viking fille":{"en":"Viking girl","ja":"バイキングガール"},"Cow-boy":{"en":"Cowboy","ja":"カウボーイ"},"Cow-girl":{"en":"Cowgirl","ja":"カウガール"},"B-boy":{"en":"B-boy","ja":"Bボーイ"},"B-girl":{"en":"B-girl","ja":"Bガール"},"Les persos rares s'ouvrent au statut {0}, ici et dans les coffres.":{"en":"Rare characters open at {0} rank, here and in chests.","ja":"レアキャラは{0}ランクから、ここと宝箱に登場するよ。"},"Les persos épiques s'ouvrent au statut {0}, ici et dans les coffres.":{"en":"Epic characters open at {0} rank, here and in chests.","ja":"エピックキャラは{0}ランクから、ここと宝箱に登場するよ。"},"Les persos rares arrivent dans les coffres et la boutique.":{"en":"Rare characters now appear in chests and the shop.","ja":"レアキャラが宝箱とショップに登場するよ。"},"Les persos épiques arrivent dans les coffres et la boutique.":{"en":"Epic characters now appear in chests and the shop.","ja":"エピックキャラが宝箱とショップに登場するよ。"},"Ton statut ouvre aussi les persos : les rares et les épiques n'arrivent dans les coffres et la boutique qu'au bon statut.":{"en":"Your rank also opens characters: rare and epic ones only appear in chests and the shop at the right rank.","ja":"ランクが上がるとキャラも増えるよ。レアとエピックは、決まったランクになると宝箱とショップに登場するよ。"}});
 // v3.86 : audios gardés 1 mois
 Object.assign(I18N_DICT, {
@@ -2007,7 +2012,7 @@ const Sync = {
   setSounds(v){ if(IS_PROF && PILOT.passive) return; if(this.mode === 'firebase') this.root.child('sounds').set(clean(v || {})); else { LS.set(this.ch + '-sounds', v); this.send({ t:'sounds', v }); } },
   setPlan(p){ if(IS_PROF && PILOT.passive) return; if(IS_PROF && typeof pjList === 'function') p = { ...p, voeux:pjList() }; if(IS_PROF && typeof VIS !== 'undefined') p = { ...p, visio:VIS.url ? (this.mode === 'firebase' ? 'on' : VIS.url) : '' }; if(this.mode === 'firebase') this.root.child('plan').set(clean(p)); else { LS.set(this.ch + '-plan', p); this.send({ t:'plan', v:p }); } },
   join(info){
-    { const o = this.me; if(o) ['cal', 'calq', 'delay'].forEach(k => { if(info[k] === undefined && o[k] != null) info[k] = o[k]; }); } // v3.61 : changer de niveau ne fait pas perdre le calage
+    { const o = this.me; if(o) ['cal', 'calq', 'delay', 'pid'].forEach(k => { if(info[k] === undefined && o[k] != null) info[k] = o[k]; }); } // v3.61 : changer de niveau ne fait pas perdre le calage
     this.me = info; this.heartbeat();
     if(this.mode === 'firebase'){ this.writeMe(); return; }
     const hi = () => this.send({ t:'hello', id:MY_ID, ...this.me });
@@ -2569,19 +2574,23 @@ function profcGet(codes, cb){
   need.forEach(c => { PROFC.busy[c] = 1; });
   Promise.all(need.map(async c => {
     const rd = async p => { try{ return (await Sync.db.ref(p).once('value')).val(); }catch(e){ return null; } };
-    const [p, g, min, last, vx, im] = await Promise.all([rd('profil/' + c), rd('solo/' + c + '/gems'), rd('solo/' + c + '/min'), rd('solo/' + c + '/last'), rd('solo/' + c + '/voixAccord'), rd('solo/' + c + '/imgAccord')]);
-    PROFC.d[c] = { t:Date.now(), p:p || {}, g:+g || 0, min:+min || 0, last:last || '', vx, im }; delete PROFC.busy[c];
+    const [p, g, min, last, vx, im, vc] = await Promise.all([rd('profil/' + c), rd('solo/' + c + '/gems'), rd('solo/' + c + '/min'), rd('solo/' + c + '/last'), rd('solo/' + c + '/voixAccord'), rd('solo/' + c + '/imgAccord'), rd('solo/' + c + '/vitrine')]);
+    PROFC.d[c] = { t:Date.now(), p:p || {}, g:+g || 0, min:+min || 0, last:last || '', vx, im, vc:vc || {} }; delete PROFC.busy[c];
   })).then(() => { try{ cb && cb(); }catch(e){} });
 }
 function profcEl(c){ return ((S.elevesAll || {})[c]) || ((S.eleves || {})[c]) || {}; }
+const profcCache = (c, k) => { const v = !IS_PROF && c !== S.myCode && (PROFC.d[c] || {}).vc; return !!v && !!(v[k] || v.tout); }; // v4.17 : l'élève a caché cette rubrique aux autres
 function profcAv(c, nom, size){
   const d = PROFC.d[c], e = profcEl(c);
   let p = d ? { ...d.p } : {};
   if(!IS_PROF || (isMinor(e) && !e.photoAuto)) p.photo = null;
-  return `<span class="pcav" data-pcav="${esc(c)}" data-n="${esc(nom || '')}" data-sz="${size}">${avatarHTML(p, nom, gemTier(d ? d.g : 0), size)}</span>`;
+  return `<span class="pcav" data-pcav="${esc(c)}" data-n="${esc(nom || '')}" data-sz="${size}">${avatarHTML(p, nom, gemTier(d && !profcCache(c, 'xp') ? d.g : 0), size)}</span>`;
 }
-function profcGems(c){ const d = PROFC.d[c]; if(!d) return ''; const T = GEM_TIERS[gemTier(d.g)]; return `<span class="pcg" style="--c:${T[3]}" title="Statut ${esc(T[1])}">${d.g} XP</span>`; }
+function profcGems(c){ const d = PROFC.d[c]; if(!d || profcCache(c, 'xp')) return ''; const T = GEM_TIERS[gemTier(d.g)]; return `<span class="pcg" style="--c:${T[3]}" title="Statut ${esc(T[1])}">${d.g} XP</span>`; }
+// grade et série à côté du prénom : rien tant qu'on ne sait pas si l'élève les cache
+function profcGrade(c){ const st = (S.stats || {})[c]; if(!st) return ''; if(IS_PROF || c === S.myCode || !c || c === 'invité') return gradeTag(st, true); if(!PROFC.d[c]) return `<span data-pcgr="${esc(c)}"></span>`; const g = gradeTag(profcCache(c, 'serie') ? { ...st, flamme:0 } : st, true); return profcCache(c, 'cours') ? '' : g; }
 function profcPaint(){
+  document.querySelectorAll('[data-pcgr]').forEach(el => { if(PROFC.d[el.dataset.pcgr]) el.outerHTML = profcGrade(el.dataset.pcgr); });
   document.querySelectorAll('.pcav[data-pcav]').forEach(el => { const c = el.dataset.pcav; if(!PROFC.d[c]) return; const h = profcAv(c, el.dataset.n, +el.dataset.sz || 24); const t = document.createElement('div'); t.innerHTML = h; el.innerHTML = t.firstElementChild.innerHTML; });
   document.querySelectorAll('.pcgw[data-pcg]').forEach(el => { const h = profcGems(el.dataset.pcg); if(el.innerHTML !== h) el.innerHTML = h; });
 }
@@ -2606,7 +2615,7 @@ function profcCard(c, e){
 function peopleHTML(parts){
   if(!parts.length) return `<div class="muted small">Personne n'est encore connecté.</div>`;
   const sh = parts.slice(0, 40); profcGet(sh.map(p => p.code), profcPaint);
-  return `<div class="people">${sh.map(p => { const nm = IS_PROF ? (p.name || 'Anonyme') : String(p.name || 'Anonyme').split(' ')[0]; return `<span class="pchipav" style="border:2px solid ${(LVL[p.level] || LVL[1]).c}"${IS_PROF && p.v !== APP_VERSION ? ` title="Ancienne version : ${esc(p.v || '?')}"` : ''}>${p.code && p.code !== 'invité' ? profcAv(p.code, nm, 22) : ''}${IS_PROF && p.v !== APP_VERSION ? '⚠ ' : ''}${esc(nm)} ${gradeTag((S.stats || {})[p.code], true)}${p.code && p.code !== 'invité' ? `<span class="pcgw" data-pcg="${esc(p.code)}">${profcGems(p.code)}</span>` : ''}</span>`; }).join('')}</div>`;
+  return `<div class="people">${sh.map(p => { const nm = IS_PROF ? (p.name || 'Anonyme') : String(p.name || 'Anonyme').split(' ')[0]; return `<span class="pchipav"${vitBtn(p)} style="border:2px solid ${(LVL[p.level] || LVL[1]).c}"${IS_PROF && p.v !== APP_VERSION ? ` title="Ancienne version : ${esc(p.v || '?')}"` : ''}>${p.code && p.code !== 'invité' ? profcAv(p.code, nm, 22) : ''}${IS_PROF && p.v !== APP_VERSION ? '⚠ ' : ''}${esc(nm)} ${profcGrade(p.code)}${p.code && p.code !== 'invité' ? `<span class="pcgw" data-pcg="${esc(p.code)}">${profcGems(p.code)}</span>` : ''}</span>`; }).join('')}</div>`;
 }
 function stageHTML(ctx){ // + élèves sur scène (visio) en haut de l'écran
   let h = stageHTML0(ctx) + (qcOf(ctx.state) ? '' : programmeDebut(ctx) + (ctx.isProf ? '' : nextUpHTML(ctx)));
@@ -2893,7 +2902,7 @@ function vueStart(){
 function enterCourse(){
   S.joined = true; Sync.subscribeStudent();
   Sync.join({ name:S.name, level:S.level, v:APP_VERSION, code:S.myCode || 'invité' });
-  studentMain(); clsWatch();
+  studentMain(); clsWatch(); vitCours();
 }
 /* v4.09 : l'élève n'est plus jamais bloqué dans un cours : bouton « Mon espace » en haut, et si une autre de ses classes est ouverte, on le lui dit et on l'y emmène */
 function stuExitURL(){ // son espace ; sans lien perso : l'espace connu sur cet appareil, sinon la connexion par e-mail
@@ -4034,7 +4043,7 @@ async function dashClick(e){
       case 'pilot': location.href = baseURL() + '?prof&salle=' + encodeURIComponent(c); break;
       case 'members': DASH.open = DASH.open === c ? null : c; renderDashClasses(); break;
       case 'toggle': { const e2 = DASH.eleves[k] || {}; await ref('classes/' + c).set(inClass(e2, c) ? null : true); accesFix(k, [c]); break; }
-      case 'rmcls': await ref('classes/' + c).remove(); accesFix(k, [c]); break;
+      case 'rmcls': await ref('classes/' + c).remove(); accesFix(k, [c]); vitRetire(k, [c]); break;
       case 'newclass': { const nomC = ($('#dnewc').value || '').trim().slice(0, 40); let v = nomC.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20); if(!v){ toast('Nom de classe : lettres et chiffres'); break; } const occ = x => (DASH.allC || DASH.classes)[x] || CORBC.list[x]; if(occ(v)){ let k = 2; while(occ(v + k)) k++; v = v + k; } await G('classes/' + v).set(clean({ nom:nomC, horaire:($('#dnewh').value || '').trim(), cree:Date.now(), prof:myKey() || null, co:coPickRead('copickdash'), tz:TZ_LIST.some(([z]) => z === myTZ()) ? myTZ() : TZ_SCHOOL })); $('#dnewc').value = ''; $('#dnewh').value = ''; document.querySelectorAll('#copickdash input').forEach(i => { i.checked = false; }); DASH.open = v; toast('Classe ' + v + ' créée : choisis ses élèves'); break; }
       case 'delclass': await corbcAsk(c); break; // v4.12 : fenêtre de confirmation + corbeille 30 jours
       case 'add': { const nom = ($('#dnewname').value || '').trim(), pk = $('#dnewpack') ? +$('#dnewpack').value : 0, nm = mailNorm(($('#dnewmail') || {}).value); if(nom.length < 2){ toast('Écris le prénom et le nom'); break; } if(!mailOk(nm)){ toast('Écris son e-mail : il sert à se connecter (v3.29, obligatoire)'); break; } if(await mailDejaPris(nm)) break; { const pris = await nomPris(nom); if(pris){ nomDejaPris(pris); break; } } const code = genCode(); const f = DASH.filtre; const cls = f !== '*' && f !== '-' ? { [f]:true } : null; await G('eleves/' + code).set(clean({ nom, actif:true, cree:Date.now(), credits:!isAdmin() ? 0 : pk > 0 ? pk : null, classes:cls, prof:emailKey(S.profEmail || '') || null, profNom:profName(), niveau:DASH.f.niv !== '*' && DASH.f.niv !== '-' ? DASH.f.niv : null })); nomsMaj(null, nom); await mailFicheAdd(code, nm, true); $('#dnewname').value = ''; if($('#dnewmail')) $('#dnewmail').value = ''; copyText(stuLink(code, nom)); toast(nom + ' ajouté' + (cls ? ' dans ' + f : '') + ' : lien copié'); break; }
@@ -5715,7 +5724,7 @@ async function studentHome(el, mine){
   await graStart();
   if(!HOME.watching){ HOME.watching = true; mine.forEach(c => db.ref('salles/' + c + '/live').on('value', s => { const v = s.val(); HOME.live[c] = !!(v && v.on); if(!HOME.live[c]) (HOME.vuFerme = HOME.vuFerme || {})[c] = true; onLiveChange(c); }, () => {})); }
   if(!HOME.repOn){ HOME.repOn = true; mine.forEach(c => db.ref('replay/' + c).limitToLast(2).on('value', s => { HOME.replay[c] = { ...(HOME.replay[c] || {}), ...(s.val() || {}) }; rpHomePaint(); }, () => {})); }
-  renderHome();
+  renderHome(); vitInit().catch(e => console.warn('profils', e));
 }
 // l'élève revient lui-même du cours (?home=1) : pas de renvoi automatique dans le cours, il garde le bouton « Entrer »
 // v3.97 : seulement si le cours était déjà ouvert à son arrivée. S'il attendait dans son espace (connexion par e-mail, icône), il entre tout seul à l'ouverture
@@ -5764,7 +5773,7 @@ function renderHome(){
     ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}<div class="hask">${SELF.on ? '' : naissHomeHTML() + mailHomeHTML() + a2hsHTML()}</div>
     <div class="htabs">${HTABS.filter(([k]) => k !== 'jeu' || heroVisible()).map(([k, l]) => `<button class="htab${HOME.tab === k ? ' on' : ''}" data-htabgo="${k}">${l}<span class="dtabn" data-htabn="${k}"></span></button>`).join('')}</div>
     <div data-htab="accueil">${selfCoursHTML()}<div id="rphome">${rpHomeHTML()}</div><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}
-    ${profsHomeHTML()}
+    ${profsHomeHTML()}${vitCardHTML()}
     ${homePackFini() ? '' : lives.map(c => `<div class="card hlive"><b>🔴 Ton cours ${esc(HOME.classes[c].nom || c)} commence !</b><span class="sp"></span><button class="b-pink" data-home="enter" data-c="${esc(c)}">Entrer dans le cours ▶</button></div>`).join('')}
     ${!homePackFini() && !lives.length && !homeEssai() && !SELF.on ? `<div class="card hnext"><div><b>Pas de cours en direct pour l'instant.</b><div class="small muted">Dès que ton prof lance le cours, tu y entres automatiquement. En attendant, entraîne-toi !</div></div>
       <div class="hcls">${HOME.mine.map(c => `<button class="mini" data-home="enter" data-c="${esc(c)}" title="Entrer quand même">📅 ${esc(HOME.classes[c].nom || c)}${HOME.classes[c].horaire ? ' · ' + esc(HOME.classes[c].horaire) + horaireChezToi(HOME.classes[c]) : ''}</button>`).join('')}</div></div>` : ''}
@@ -5791,7 +5800,7 @@ function renderHome(){
   const hl = $('#hlvl'); const paintL = () => { hl.textContent = lvlName(S.level) + (lvlFixed() ? ' 🔒' : ' ⇄'); hl.style.background = (LVL[S.level] || LVL[1]).c; hl.style.color = LVL_INK; }; paintL();
   hl.onclick = () => { if(lvlFixed()){ lvlAskSheet(); return; } S.level = S.level % 3 + 1; LS.set('bbx-level', S.level); paintL(); dvRender(); };
   $('#hbpm').onchange = e => { HOME.bpm = +e.target.value; saveHomePick(); };
-  dvRender();
+  dvRender(); vitPaint(); vitSoon();
 }
 const HTABS = [['accueil', '🏠 Accueil'], ['devoirs', '🎧 Devoirs'], ['jardin', '🌸 Jardin'], ['progres', '📈 Progrès'], ['jeu', '🎮 Jeu']];
 function homeTab(k, cible){ HOME.tab = k; try{ localStorage.setItem('bbx-home-tab', k); }catch(e){} const h = $('#home'); if(h) h.dataset.tab = k; document.querySelectorAll('[data-htabgo]').forEach(b => b.classList.toggle('on', b.dataset.htabgo === k)); if(cible) cible.scrollIntoView({ behavior:'smooth', block:'start' }); else homeTabVue(); }
@@ -6127,6 +6136,95 @@ const AV_BG = [['cyan','#7DD9F0',0],['rose','#F06EA0',0],['jaune','#F5E44A',0],[
 const avBg = id => (AV_BG.find(b => b[0] === id) || [])[1] || ((CF_ITEMS[id] || [])[0] === 'fond' ? CF_ITEMS[id][2] : '');
 const PHOTO_TIER = 1; // photo perso à partir de Bronze
 const myTier = () => gemTier((HOME.solo || {}).gems || 0);
+/* ---------- v4.17 : profil des élèves, visible par les camarades de classe ----------
+   Fiche publique écrite par l'appareil de l'élève, un exemplaire par classe (règles v70). Jamais dedans : le code (il ouvre l'espace de l'élève), le nom de famille,
+   la photo, l'e-mail, l'âge, les cours restants, les gemmes, les enregistrements, les devoirs, la date du dernier passage. Pas de classement entre élèves.
+   solo/{code}/pid = numéro public de l'élève (le même que celui du défi de classe) ; solo/{code}/vitrine = { rubrique cachée:true } (« tout » = pas de fiche du tout) ;
+   vitrine/acces/{uid} = code (relu par ce seul appareil) ; vitrine/ids/{pid} = code (écrit une fois, lu par le responsable seulement) ;
+   vitrine/c/{classe}/{pid} = la fiche, lue par la classe et son prof. Une rubrique cachée n'est pas écrite du tout. Classe d'essai : pas de fiche. */
+const VIT_K = [['xp', 'XP et statut'], ['cours', 'Cours suivis et grade'], ['serie', 'Semaines d\'affilée'], ['temps', 'Temps d\'entraînement'], ['sons', 'Sons de mon jardin'], ['badges', 'Badges'], ['cadeaux', 'Persos et cadeaux gagnés'], ['scene', 'Passages sur scène et battles gagnées']];
+const VIT_J = 90; // une fiche pas remise à jour depuis 90 jours n'est plus montrée
+const VIT = { pid:'', c:{}, off:false };
+const vitCache = so => (so || HOME.solo || {}).vitrine || {};
+const vitPrenom = n => { const p = String(n || '').trim().split(/\s+/)[0]; return (!p || p.includes('@') ? 'Élève' : p).slice(0, 20); };
+const vitClasses = () => HOME.mine.filter(c => { const k = HOME.classes[c] || {}; return k.nom && !k.essai; });
+async function vitPid(){ // numéro public + preuve de la classe ; refusé tant que les règles v70 ne sont pas en place
+  if(VIT.pid) return VIT.pid; if(VIT.off || !CODE || IS_PROF || VUE || Sync.mode !== 'firebase' || !Sync.uid()) return '';
+  try{
+    const db = Sync.db; await db.ref('vitrine/acces/' + Sync.uid()).set(CODE);
+    const neuf = 'e' + Array.from(crypto.getRandomValues(new Uint8Array(12)), x => (x % 36).toString(36)).join(''), r = await db.ref('solo/' + CODE + '/pid').transaction(v => v == null ? neuf : undefined), id = r.snapshot && r.snapshot.val();
+    if(!id) return ''; try{ await db.ref('vitrine/ids/' + id).set(CODE); }catch(e){} // déjà inscrit : la règle n'accepte que la première écriture
+    return VIT.pid = id;
+  }catch(e){ VIT.off = true; console.warn('profils', e); return ''; }
+}
+function vitFiche(){ // ma fiche, sans les rubriques cachées
+  const so = HOME.solo || {}, st = HOME.stats || {}, k = vitCache(so), p = HOME.profil || {}, img = avImg(p), sc = sceneSum(HOME.scene), inv = cfInv(so);
+  return clean({ n:vitPrenom(S.name), p:img || null, f:p.fond || null, cc:p.cadreC || null, cd:k.xp || p.cadre == null ? null : p.cadre, xp:k.xp ? null : so.gems || 0, nc:k.cours ? null : st.n || 0, se:k.serie ? null : st.flamme || 0, mi:k.temps ? null : Math.round(so.min || 0),
+    so:k.sons ? null : Object.entries(HOME.jardin || {}).filter(([, j]) => j && j.etat === 'fleur').map(([n]) => n).join(' ').slice(0, 600), ba:k.badges ? null : Object.keys(st.badges || {}).filter(b => BADGES[b]).join(' '),
+    ca:k.cadeaux ? null : Object.keys(CF_ITEMS).filter(i => cfPerso(i) ? CF_ITEMS[i][2] >= 0 && cfA(i) : inv[i]).join(' ').slice(0, 1500), sc:k.scene ? null : sc.total, bv:k.scene ? null : sc.V });
+}
+const vitOk = x => Object.fromEntries(Object.entries(x).filter(([, v]) => v != null));
+async function vitSync(){ // écrit ma fiche si elle a changé ; l'enlève si tout est caché
+  if(SELF.on || !HOME.el || HOME.el.moi || !(await vitPid())) return; const tout = !!vitCache().tout, x = vitOk(vitFiche()), l = vitClasses(), avant = arr(HOME.solo.vitC);
+  await Promise.all([...new Set([...l, ...avant])].map(async c => { const r = Sync.db.ref('vitrine/c/' + c + '/' + VIT.pid), o = (VIT.c[c] || {})[VIT.pid];
+    if(tout || !l.includes(c)){ if(o || avant.includes(c)) await r.remove(); if(VIT.c[c]) delete VIT.c[c][VIT.pid]; return; }
+    if(o && Date.now() - o.t < 7 * 864e5 && JSON.stringify(vitOk({ ...o, t:null }), Object.keys(x).sort()) === JSON.stringify(x, Object.keys(x).sort()) && Object.keys(o).length === Object.keys(x).length + 1) return;
+    const y = { ...x, t:Date.now() }; await r.set(y); (VIT.c[c] = VIT.c[c] || {})[VIT.pid] = y; }));
+  const now = tout ? [] : l; if(now.join() !== avant.join()){ HOME.solo.vitC = now; await Sync.db.ref('solo/' + CODE + '/vitC').set(now); }
+}
+async function vitLire(c){ try{ VIT.c[c] = (await Sync.db.ref('vitrine/c/' + c).once('value')).val() || {}; }catch(e){ VIT.c[c] = VIT.c[c] || {}; console.warn('profils ' + c, e); } }
+async function vitInit(){ // ouverture de l'espace élève
+  if(SELF.on || !(await vitPid())) return; await Promise.all(vitClasses().map(vitLire));
+  try{ await vitSync(); }catch(e){ console.warn('profils', e); } vitPaint();
+}
+function vitSoon(){ if(VIT.pid){ clearTimeout(VIT.tm); VIT.tm = setTimeout(() => vitSync().then(vitPaint).catch(e => console.warn('profils', e)), 1500); } } // avatar changé, séance finie…
+const vitAv = (x, s) => { const ok = v => typeof v === 'string' && (v.startsWith('chibi:') || CF_ITEMS[v]) ? v : null; return avatarHTML({ img:ok(x.p), fond:avBg(x.f) ? x.f : null, cadre:x.cd == null ? null : +x.cd, cadreC:ok(x.cc) }, x.n, gemTier(+x.xp || 0), s); };
+const vitGens = c => Object.entries(VIT.c[c] || {}).filter(([id, x]) => id !== VIT.pid && x && x.n && Date.now() - x.t < VIT_J * 864e5).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n)));
+function vitCardHTML(){ return '<div id="vitcard"></div>'; }
+function vitPaint(){
+  const d = $('#vitcard'); if(!d) return; const l = VIT.pid && !SELF.on ? vitClasses() : []; if(!l.length){ d.innerHTML = ''; return; }
+  const cache = vitCache().tout;
+  d.innerHTML = `<div class="card vit"><div class="row"><div class="h2" style="margin:0">Ma classe</div>${iBtn('vitrine')}<span class="sp"></span><button class="mini b-cyan" data-vit="moi">Mon profil</button></div>
+    ${l.map(c => { const g = vitGens(c); return `${l.length > 1 ? `<div class="sec dark" data-noi18n>${esc(HOME.classes[c].nom || c)}</div>` : ''}${g.length ? `<div class="vitg">${g.map(([id, x]) => `<button data-vit="${esc(id)}" data-c="${esc(c)}">${vitAv(x, 58)}<b data-noi18n>${esc(x.n)}</b></button>`).join('')}</div>` : '<div class="small muted">Tes camarades apparaissent ici dès qu\'ils ouvrent leur espace.</div>'}`; }).join('')}
+    ${cache ? '<div class="small muted">Ton profil est caché : les autres ne te voient pas ici.</div>' : ''}</div>`;
+}
+function vitHTML(x){
+  const T = x.xp == null ? null : GEM_TIERS[gemTier(+x.xp)], g = x.nc == null ? -1 : gradeIdx(+x.nc), L = s => String(s || '').split(' ').filter(Boolean), ca = L(x.ca).filter(i => CF_ITEMS[i]), ba = L(x.ba).filter(b => BADGES[b]), so = L(x.so);
+  const mi = +x.mi || 0, tu = (v, t) => `<div><b>${v}</b><span>${t}</span></div>`;
+  const tuiles = [x.xp != null && tu(+x.xp, 'XP'), x.nc != null && tu(+x.nc, 'cours suivis'), x.se > 0 && tu(+x.se, 'semaines d\'affilée'), mi > 0 && tu(mi < 60 ? mi + ' min' : Math.floor(mi / 60) + ' h' + (mi % 60 ? ' ' + String(mi % 60).padStart(2, '0') : ''), 'd\'entraînement'), x.sc > 0 && tu(+x.sc, 'passages sur scène'), x.bv > 0 && tu(+x.bv, 'battles gagnées')].filter(Boolean).join('');
+  return `<div class="pphead vitp">${vitAv(x, 92)}<div style="min-width:0"><div class="h2" style="margin:0" data-noi18n>${esc(x.n)}</div><div class="row" style="gap:6px;margin-top:4px">${T ? `<span class="vitst">${palBadge(gemTier(+x.xp), 34)}<b>${esc(T[1])}</b></span>` : ''}${g >= 0 ? `<span class="gtag">${esc(GRADES[g])}</span>` : ''}</div></div></div>
+    ${tuiles ? `<div class="ppstats">${tuiles}</div>` : ''}
+    ${so.length ? `<div class="sec dark">Sons validés</div><div class="row" style="gap:4px">${so.map(tagHTML).join('')}</div>` : ''}
+    ${ba.length ? `<div class="sec dark">Badges</div><div class="row" style="gap:4px">${ba.map(b => `<span class="ctag" title="${esc(BADGES[b].txt)}">${esc(BADGES[b].nom)}</span>`).join('')}</div>` : ''}
+    ${ca.length ? `<div class="sec dark">Persos et cadeaux gagnés</div><div class="vitca">${ca.map(i => vitCadeau(i, x)).join('')}</div>` : ''}`;
+}
+const vitCadeau = (i, x) => cfPerso(i) ? persoImg(i, 54) : cfIs(i) ? `<img src="${cfSrc(i)}" alt="" title="${esc(CF_ITEMS[i][1])}" style="width:54px;height:54px">` : avatarHTML({ img:x.p && CF_ITEMS[x.p] ? x.p : 'p_robot', ...(CF_ITEMS[i][0] === 'cadre' ? { cadreC:i } : { fond:i }) }, x.n, 0, 44);
+async function vitOpen(c, id){ // profil d'un camarade : relu au moment de l'ouvrir
+  let x = (VIT.c[c] || {})[id]; try{ x = (await Sync.db.ref('vitrine/c/' + c + '/' + id).once('value')).val(); }catch(e){}
+  if(!x || !x.n) return toast('Ce profil n\'est pas visible'); bqSheet('vitbox', `<div class="row"><span class="sp"></span><button class="mini b-ghost" data-bqx>Fermer</button></div>${vitHTML(x)}`);
+}
+function vitMoi(){ // mon profil comme les autres le voient + ce que je cache
+  const k = vitCache(), o = $('#vitbox .avsheet'), y = o ? o.scrollTop : 0;
+  const d = bqSheet('vitbox', `<div class="row"><b class="h2" style="margin:0">Mon profil</b><span class="sp"></span><button class="mini b-ghost" data-bqx>Fermer</button></div>
+    <div class="small muted">Voilà ce que voient les élèves de ta classe.</div><div class="vitap">${k.tout ? '<b>Ton profil est caché.</b>' : vitHTML(vitOk(vitFiche()))}</div>
+    <div class="sec dark">Ce que je montre</div><div class="vitk">${VIT_K.map(([a, t]) => `<label class="chk"><input type="checkbox" data-vitk="${a}"${k[a] ? '' : ' checked'}${k.tout ? ' disabled' : ''}> <span>${t}</span></label>`).join('')}</div>
+    <label class="chk vitt"><input type="checkbox" data-vitk="tout"${k.tout ? ' checked' : ''}> <span>Cacher tout mon profil</span></label>
+    <div class="small muted">Jamais montrés : ton nom de famille, ta photo, ton e-mail, ton âge, tes gemmes, tes cours restants, tes devoirs et tes enregistrements.</div>`);
+  d.querySelector('.avsheet').scrollTop = y;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-vit]'); if(!b || IS_PROF) return; if(b.dataset.vit === 'moi') vitMoi(); else vitOpen(b.dataset.c, b.dataset.vit); });
+document.addEventListener('change', async e => {
+  const a = (e.target.dataset || {}).vitk; if(!a || IS_PROF) return; const avant = vitCache(), k = { ...avant }, cache = a === 'tout' ? e.target.checked : !e.target.checked; if(cache) k[a] = true; else delete k[a];
+  document.querySelectorAll('[data-vitk]').forEach(x => x.disabled = true); clearTimeout(VIT.tm); HOME.solo.vitrine = k;
+  try{ await Sync.db.ref('solo/' + CODE + '/vitrine').set(k); await vitSync(); toast(cache ? 'C\'est caché' : 'C\'est visible'); }
+  catch(err){ HOME.solo.vitrine = avant; Sync.db.ref('solo/' + CODE + '/vitrine').set(avant).catch(() => {}); toast('Pas enregistré, réessaie : ' + (err.code || err.message)); }
+  if($('#vitbox')) vitMoi(); vitPaint();
+});
+// en cours : mon numéro public part avec ma présence, et le prénom d'un camarade ouvre son profil
+async function vitCours(){ if(!(await vitPid())) return; if(Sync.me){ Sync.me.pid = VIT.pid; Sync.pushMe(); } await vitLire(ROOM); }
+const vitBtn = p => !IS_PROF && p.pid && p.pid !== VIT.pid && (VIT.c[ROOM] || {})[p.pid] ? ` role="button" tabindex="0" data-vit="${esc(p.pid)}" data-c="${esc(ROOM)}"` : '';
+// prof : élève retiré d'une classe ou supprimé, sa fiche part avec
+async function vitRetire(k, l){ try{ const id = (await G('solo/' + k + '/pid').once('value')).val(); if(id) await Promise.all(l.map(c => G('vitrine/c/' + c + '/' + id).remove())); }catch(e){ console.warn('profils', e); } }
 function avatarHTML(prof, name, tierIdx, size){
   const p = prof || {}, im = avImg(p), fd = p.fond ? avBg(p.fond) : !p.photo && cfPerso(im) ? CF_ITEMS[im][3] : '', T = GEM_TIERS[p.cadre != null && p.cadre <= tierIdx ? p.cadre : tierIdx] || GEM_TIERS[0];
   const inner = p.photo ? `<img src="${p.photo}" alt="">` : im ? `<img src="${esc(chibiSrc(im))}" alt="">` : esc((name || '?').trim().charAt(0).toUpperCase());
@@ -8037,7 +8135,7 @@ async function selfEnsure(){ // crée une seule fois le compte élève du prof, 
   }
   return code;
 }
-/* v4.16 : un seul espace pour le prof. L'onglet « Mon espace » de l'appli prof affiche son espace personnel (la même page que celle d'un élève, avec &dedans=1),
+/* v4.18 : un seul espace pour le prof. L'onglet « Mon espace » de l'appli prof affiche son espace personnel (la même page que celle d'un élève, avec &dedans=1),
    ses cours (ceux qu'il donne, ceux qu'il suit) et sa fiche prof. Le compte, l'XP, le jardin et l'historique restent là où ils étaient (eleves/CODE avec moi).
    Les droits ne changent pas : ce que le prof peut faire vient toujours de sa connexion Google, jamais de ce compte. */
 const MOI = { win:null, busy:false, fiche:false };
@@ -8110,14 +8208,14 @@ function selfBannerHTML(){
   if(!SELF.on || (DEDANS && SELF.db)) return '';
   return `<div class="card selfbar"><b>Ton espace de prof</b><span class="small muted">Connecte-toi comme prof sur cet appareil pour retrouver tes cours et valider ton jardin.</span><span class="sp"></span><a class="mini b-pink btn" target="_top" href="${esc(baseURL() + '?prof&onglet=moi')}">Me connecter</a></div>`;
 }
-// v4.16 : le prof connecté qui ouvre son lien perso arrive dans l'appli prof, onglet « Mon espace » (seulement s'il est toujours prof, sinon il garde son espace ici)
+// v4.18 : le prof connecté qui ouvre son lien perso arrive dans l'appli prof, onglet « Mon espace » (seulement s'il est toujours prof, sinon il garde son espace ici)
 async function selfVersProf(el){
   if(DEDANS || VUE || TRY || !SELF.db) return false;
   if(!SELF.admin){ try{ if(!(await SELF.db.ref('profs/' + el.moi).once('value')).exists()) return false; }catch(e){ return false; } }
   location.replace(baseURL() + '?prof&onglet=moi'); return true;
 }
-function selfTagsHTML(){ const p = (HOME.profs || {})[HOME.el.moi] || {}, t = p.stats || {}; return `${profTags(p)}<span class="ctag">${t.cours || 0} cours donnés</span><span class="ctag">${t.heures || 0} h de cours</span>${DEDANS ? '<button class="mini b-ghost" data-sc="fiche">Ma fiche prof</button>' : ''}`; }
-Object.assign(I18N_DICT, {"Mon espace": {"en": "My space", "ja": "マイスペース"}, "Ma fiche prof": {"en": "My teacher card", "ja": "先生プロフィール"}, "Gérer mes classes": {"en": "Manage my classes", "ja": "クラスを管理"}, "Les cours que je suis": {"en": "Classes I follow", "ja": "参加しているレッスン"}, "Les cours que je donne": {"en": "Classes I teach", "ja": "教えているレッスン"}, "Entrer comme élève": {"en": "Join as a student", "ja": "生徒として入る"}, "Suivre": {"en": "Follow", "ja": "フォロー"}, "Suivi": {"en": "Following", "ja": "フォロー中"}, "Piloter": {"en": "Teach", "ja": "レッスンを進行"}, "Cours ouvert": {"en": "Class open", "ja": "レッスン中"}, "Quand tu suis un cours comme élève, tu n'es pas compté : ni présence, ni crédit.": {"en": "When you follow a class as a student, you are not counted: no attendance, no credit.", "ja": "生徒として参加しても、出席やクレジットには数えられません。"}, "Ton espace de prof": {"en": "Your teacher space", "ja": "先生のスペース"}, "Connecte-toi comme prof sur cet appareil pour retrouver tes cours et valider ton jardin.": {"en": "Log in as a teacher on this device to find your classes and validate your garden.", "ja": "この端末で先生としてログインすると、クラスとガーデンの認定が使えます。"}, "Me connecter": {"en": "Log in", "ja": "ログイン"}, "Tu n'as pas encore de classe. Crée la première dans « Gérer mes classes ».": {"en": "You have no class yet. Create the first one in “Manage my classes”.", "ja": "まだクラスがありません。「クラスを管理」で最初のクラスを作りましょう。"}, "Tu suis ce cours": {"en": "You follow this class", "ja": "フォローしました"}, "Tu ne suis plus ce cours": {"en": "You no longer follow this class", "ja": "フォローをやめました"}, "Suivre ce cours comme un élève": {"en": "Follow this class as a student", "ja": "生徒としてフォロー"}, "Ne plus suivre ce cours": {"en": "Stop following this class", "ja": "フォローをやめる"}, "Ton cours est encore ouvert ici. Touche encore une fois pour changer de classe": {"en": "Your class is still open here. Tap again to switch class", "ja": "レッスンがまだ開いています。もう一度タップするとクラスを切り替えます"}, "Il faut être connecté en ligne pour ouvrir ton espace.": {"en": "You must be online to open your space.", "ja": "スペースを開くにはオンライン接続が必要です。"}}); // v4.16
+function selfTagsHTML(){ const p = (HOME.profs || {})[HOME.el.moi] || {}, t = p.stats || {}; return `${profTags(p)}${t.cours == null ? '' : `<span class="ctag">${t.cours} cours donnés</span>`}${t.heures == null ? '' : `<span class="ctag">${t.heures} h de cours</span>`}${DEDANS ? '<button class="mini b-ghost" data-sc="fiche">Ma fiche prof</button>' : ''}`; }
+Object.assign(I18N_DICT, {"Mon espace": {"en": "My space", "ja": "マイスペース"}, "Ma fiche prof": {"en": "My teacher card", "ja": "先生プロフィール"}, "Gérer mes classes": {"en": "Manage my classes", "ja": "クラスを管理"}, "Les cours que je suis": {"en": "Classes I follow", "ja": "参加しているレッスン"}, "Les cours que je donne": {"en": "Classes I teach", "ja": "教えているレッスン"}, "Entrer comme élève": {"en": "Join as a student", "ja": "生徒として入る"}, "Suivre": {"en": "Follow", "ja": "フォロー"}, "Suivi": {"en": "Following", "ja": "フォロー中"}, "Piloter": {"en": "Teach", "ja": "レッスンを進行"}, "Cours ouvert": {"en": "Class open", "ja": "レッスン中"}, "Quand tu suis un cours comme élève, tu n'es pas compté : ni présence, ni crédit.": {"en": "When you follow a class as a student, you are not counted: no attendance, no credit.", "ja": "生徒として参加しても、出席やクレジットには数えられません。"}, "Ton espace de prof": {"en": "Your teacher space", "ja": "先生のスペース"}, "Connecte-toi comme prof sur cet appareil pour retrouver tes cours et valider ton jardin.": {"en": "Log in as a teacher on this device to find your classes and validate your garden.", "ja": "この端末で先生としてログインすると、クラスとガーデンの認定が使えます。"}, "Me connecter": {"en": "Log in", "ja": "ログイン"}, "Tu n'as pas encore de classe. Crée la première dans « Gérer mes classes ».": {"en": "You have no class yet. Create the first one in “Manage my classes”.", "ja": "まだクラスがありません。「クラスを管理」で最初のクラスを作りましょう。"}, "Tu suis ce cours": {"en": "You follow this class", "ja": "フォローしました"}, "Tu ne suis plus ce cours": {"en": "You no longer follow this class", "ja": "フォローをやめました"}, "Suivre ce cours comme un élève": {"en": "Follow this class as a student", "ja": "生徒としてフォロー"}, "Ne plus suivre ce cours": {"en": "Stop following this class", "ja": "フォローをやめる"}, "Ton cours est encore ouvert ici. Touche encore une fois pour changer de classe": {"en": "Your class is still open here. Tap again to switch class", "ja": "レッスンがまだ開いています。もう一度タップするとクラスを切り替えます"}, "Il faut être connecté en ligne pour ouvrir ton espace.": {"en": "You must be online to open your space.", "ja": "スペースを開くにはオンライン接続が必要です。"}}); // v4.18
 const SELFC = { C:{}, seen:{} };
 const selfDonne = (k, me) => !!k && (k.prof === me || !!(k.co || {})[me]);
 async function selfCoursLoad(){ // les cours qu'il donne, ceux qu'il suit ; le responsable voit aussi ceux des autres profs
@@ -10283,6 +10381,7 @@ const INFO = {
   niveauEleve:{ t:"Ton niveau", l:["N1 Débutant (vert), N2 Intermédiaire (bleu), N3 Avancé (rose) : les grilles et le tempo s'adaptent à ton niveau.", "Ton prof a fixé ton niveau. Pour changer, envoie-lui une demande."] }
 };
 INFO.profil = { t:'Mon profil de prof', l:['Ton profil est visible par tes élèves (carte « Mon prof » dans leur espace) et par le responsable.', 'Rang de prof : il monte avec le nombre de cours donnés (🌱 Nouveau prof, 🎤 Prof à 10, ⭐ Prof confirmé à 30, 🔥 Prof expert à 80, 🏆 Prof élite à 150, 👑 Grand maître à 300).', 'Stats et jardin des sons du prof (sons enseignés, sons créés) se mettent à jour quand tu ouvres cet onglet.', 'Tout s\'enregistre tout seul.'] };
+INFO.vitrine = { t:'Ma classe', l:['Touche un camarade pour voir son profil : son XP, son statut, ses sons, ce qu\'il a gagné.', 'Avec « Mon profil », tu vois ta fiche comme les autres la voient, et tu caches ce que tu veux.', 'Seuls les élèves de ta classe et ton prof peuvent voir ta fiche.', 'Jamais montrés : ton nom de famille, ta photo, ton e-mail, ton âge, tes gemmes, tes cours restants, tes devoirs et tes enregistrements.'] };
 INFO.mesprofs = { t:'Mes profs', l:['Touche la carte de ton prof pour voir sa présentation, ses liens et les sons qu\'il enseigne.'] };
 INFO.testc = { t:'Tester le cours, classe fermée', l:['Tout le Pilotage marche comme en vrai, mais tes élèves restent dans leur espace : ils ne voient rien et ne peuvent pas entrer.', '3 élèves fictifs (un par niveau) sont dans la classe, pour essayer les passages, les battles et le choix d\'un élève.', 'Ouvrir une fenêtre élève : tu entres toi-même comme un élève (micro, main levée, réactions, votes).', 'Rien n\'est compté : ni présence, ni crédit, ni devoir, ni jardin. Ce que tu changes dans la préparation du cours est gardé.', 'Ouvrir aux élèves : le test s\'arrête et le vrai cours s\'ouvre, au début.'] };
 INFO.live = { t:'Ouvrir, mettre en pause, terminer', l:['⚪ Quand tu te connectes, le cours est fermé : tes élèves restent dans leur espace (Tabata, devoirs…). Tu peux préparer tranquillement.', '🟢 Ouvrir le cours : les élèves connectés entrent tout seuls, les autres entrent dès qu\'ils ouvrent leur lien. Si tu lances un exercice alors que le cours est fermé, l\'appli te demande si tu veux ouvrir ou seulement tester. À l\'ouverture, elle demande aussi si tu veux enregistrer le cours pour le replay.', '⏸ Pause : l\'exercice s\'arrête et les élèves voient « Petite pause ». ▶ Reprendre pour continuer.', '⏹ Terminer le cours : présences enregistrées, devoir envoyé, sons ajoutés au jardin, les élèves retournent dans leur espace.', 'Si tu recharges la page pendant un cours ouvert, il reste ouvert.'] };
@@ -10317,7 +10416,7 @@ function profAvatarHTML(pp, size){
 }
 function profTags(pp){
   const st = pp.stats || {}, R = PROF_RANKS[profRank(st.cours)];
-  return `${pp.admin ? '<span class="gtag" style="background:#e8b923">👑 Responsable de l\'école</span>' : ''}<span class="gtag" style="background:${R[3]};color:#fff">${R[1]} ${esc(R[2])}</span>`;
+  return `${pp.admin ? '<span class="gtag" style="background:#e8b923">👑 Responsable de l\'école</span>' : ''}${(pp.cache || {}).cours ? '' : `<span class="gtag" style="background:${R[3]};color:#fff">${R[1]} ${esc(R[2])}</span>`}`;
 }
 function profCardHTML(pp, full){
   const p = pp || {}, st = p.stats || {}, sons = p.sons || {}, L = p.liens || {};
@@ -10329,8 +10428,9 @@ function profCardHTML(pp, full){
     ${p.bio ? `<div class="ppbio">${esc(p.bio)}</div>` : ''}
     ${arr(p.langues).length || p.specs ? `<div class="row" style="gap:4px">${arr(p.langues).map(l => `<span class="ctag">🗣 ${esc(l)}</span>`).join('')}${String(p.specs || '').split(',').map(x => x.trim()).filter(Boolean).map(x => `<span class="ctag">🎯 ${esc(x)}</span>`).join('')}</div>` : ''}
     ${links ? `<div class="row" style="gap:6px">${links}</div>` : ''}
-    <div class="ppstats"><div><b>${st.cours || 0}</b><span>cours donnés</span></div><div><b>${st.heures || 0} h</b><span>de cours</span></div><div><b>${st.eleves || 0}</b><span>élèves</span></div><div><b>${st.devoirs || 0}</b><span>devoirs corrigés</span></div></div>
-    ${N ? `<div class="small muted">Prochain rang : ${N[1]} ${esc(N[2])} à ${N[0]} cours</div>` : ''}
+    <div class="ppstats">${[['cours', st.cours || 0, 'cours donnés'], ['heures', (st.heures || 0) + ' h', 'de cours'], ['eleves', st.eleves || 0, 'élèves'], ['devoirs', st.devoirs || 0, 'devoirs corrigés'], ...(st.xp != null ? [['xp', +st.xp || 0, 'XP']] : [])].filter(([k]) => !(p.cache || {})[k]).map(([, v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
+    ${st.xp != null && !(p.cache || {}).xp ? `<div class="vitst">${palBadge(gemTier(+st.xp), 34)}<b>${esc(GEM_TIERS[gemTier(+st.xp)][1])}</b></div>` : ''}
+    ${N && !(p.cache || {}).cours ? `<div class="small muted">Prochain rang : ${N[1]} ${esc(N[2])} à ${N[0]} cours</div>` : ''}
     <div class="sec dark">🌸 Jardin des sons du prof</div>
     ${Object.keys(p.jardin || {}).length ? `<div class="small muted">Sons que ce prof enseigne</div><div class="row" style="gap:4px">${Object.keys(p.jardin).filter(n => p.jardin[n]).map(tagHTML).join('')}</div>` : ''}
     ${arr(sons.ensei).length ? `<div class="small muted">Sons enseignés en cours</div><div class="row" style="gap:4px">${arr(sons.ensei).map(tagHTML).join('')}</div>` : '<div class="small muted">Pas encore de cours donné avec l\'app.</div>'}
@@ -10343,8 +10443,13 @@ function profSheet(pp){
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-ppopen]'); if(!b) return; const pp = PP.all[b.dataset.ppopen] || (HOME.profs || {})[b.dataset.ppopen]; if(pp) profSheet(pp); });
 // stats du prof (calculées chez le prof, recopiées dans son profil pour que les élèves les voient)
+// v4.17 : ce que le prof cache n'est pas écrit dans son profil public
+const PP_K = [['cours', 'Cours donnés et rang'], ['heures', 'Heures de cours'], ['eleves', 'Nombre d\'élèves'], ['devoirs', 'Devoirs corrigés'], ['xp', 'XP et statut']];
+const ppPub = p => { const o = clean(p), k = o.cache || {}; if(o.stats) Object.keys(k).forEach(x => { if(k[x]) delete o.stats[x]; }); return o; };
+document.addEventListener('change', async e => { const a = (e.target.dataset || {}).ppk; if(!a || !IS_PROF) return; const k = { ...((PP.me || {}).cache || {}) }; if(e.target.checked) delete k[a]; else k[a] = true; await ppSave({ cache:Object.keys(k).length ? k : null }); renderProfil(); });
 async function profStatsCompute(){
-  const me = myKey(); let hist = {}, dv = {}, sons = {};
+  const me = myKey(); let hist = {}, dv = {}, sons = {}, xp = null;
+  if((PP.me || {}).eleve) try{ xp = +(await G('solo/' + PP.me.eleve + '/gems').once('value')).val() || 0; }catch(e){} // XP gagnée dans son espace élève
   try{ hist = (await histRef().once('value')).val() || {}; }catch(e){}
   try{ dv = await scopedOnce('devoirs'); }catch(e){}
   try{ sons = (await G('biblio/sons').once('value')).val() || {}; }catch(e){}
@@ -10352,14 +10457,14 @@ async function profStatsCompute(){
   let sec = 0; mine.forEach(h => { Object.keys(h.presents || {}).forEach(c => el.add(c)); arr(h.sons).forEach(n => ensei.add(n)); if(h.fin && h.debut) sec += Math.min(3 * 3600, Math.max(0, (h.fin - h.debut) / 1000)); else sec += +h.duree || 0; });
   let dc = 0; Object.values(dv).forEach(l => Object.values(l || {}).forEach(d => { if(d && d.profK === me && (d.statut === 'ok' || d.statut === 'refaire')) dc++; }));
   const crees = Object.entries(sons).filter(([id, s]) => s && s.auteur === me && !id.startsWith('base_') && s.nota).map(([id, s]) => ({ n:s.nota, nom:s.nom || '' })).slice(0, 30);
-  return { stats:{ cours:mine.length, heures:Math.round(sec / 3600), eleves:el.size, devoirs:dc, maj:Date.now() }, sons:{ ensei:[...ensei].slice(0, 40), crees } };
+  return { stats:{ cours:mine.length, heures:Math.round(sec / 3600), eleves:el.size, devoirs:dc, ...(xp != null ? { xp } : {}), maj:Date.now() }, sons:{ ensei:[...ensei].slice(0, 40), crees } };
 }
 async function profilInit(){
   const me = myKey(); if(!me || Sync.mode !== 'firebase') return;
   try{ PP.me = (await G('profProfil/' + me).once('value')).val() || null; }catch(e){ PP.me = null; }
   if(!PP.me) PP.me = { nom:profName(), fond:'cyan' };
   const calc = await profStatsCompute(); PP.me = { ...PP.me, ...calc, admin:isAdmin() || null, k:me };
-  try{ await G('profProfil/' + me).set(clean(PP.me)); }catch(e){ console.warn('profProfil', e); }
+  try{ await G('profProfil/' + me).set(ppPub(PP.me)); }catch(e){ console.warn('profProfil', e); }
   if(isAdmin()){ try{ PP.all = (await G('profProfil').once('value')).val() || {}; Object.keys(PP.all).forEach(k => PP.all[k].k = k); }catch(e){} }
   PP.all[me] = PP.me; PP.loaded = true;
 }
@@ -10378,13 +10483,13 @@ function renderProfil(){
         ${f('Lien Instagram', 'l:insta', 'https://instagram.com/…', L.insta || '')}${f('Lien YouTube', 'l:youtube', 'https://youtube.com/…', L.youtube || '')}${f('Lien site', 'l:site', 'https://…', L.site || '')}
       </div></div></div>
     ${pjEditorHTML()}
-    <div class="card"><div class="sec dark">👀 Ce que voient tes élèves</div>${profCardHTML(p, true)}</div>
+    <div class="card"><div class="sec dark">👀 Ce que voient tes élèves</div>${profCardHTML(p, true)}<div class="sec dark">Ce que je montre</div><div class="vitk">${PP_K.map(([a, t]) => `<label class="chk"><input type="checkbox" data-ppk="${a}"${(p.cache || {})[a] ? '' : ' checked'}> <span>${t}</span></label>`).join('')}</div></div>
     ${isAdmin() ? `<div class="card"><div class="row"><b class="h2" style="margin:0">👥 Les profs de l'école</b></div><div class="ppgrid">${Object.values(PP.all).filter(x => x && x.k).sort((a, b) => ((b.stats || {}).cours || 0) - ((a.stats || {}).cours || 0)).map(x => profCardHTML(x, false)).join('') || '<div class="small muted">Les profs apparaissent ici quand ils ouvrent leur onglet Profil.</div>'}</div></div>` : ''}`;
   const inp = $('#ppfile'); if(inp) inp.onchange = async () => { const fl = inp.files && inp.files[0]; if(!fl) return; try{ const url = await squarePhoto(fl, 200); await ppSave({ photo:url }); renderProfil(); }catch(err){ toast('Photo illisible, essaie une autre'); } };
 }
 async function ppSave(patch){
   const me = myKey(); PP.me = { ...(PP.me || {}), ...patch }; Object.keys(PP.me).forEach(k => { if(PP.me[k] == null || PP.me[k] === '') delete PP.me[k]; }); PP.all[me] = PP.me;
-  try{ await G('profProfil/' + me).set(clean(PP.me)); const s = $('#ppsaved'); if(s) s.textContent = '✓ ' + T('Enregistré'); }catch(e){ toast('Erreur : ' + (e.code || e.message)); }
+  try{ await G('profProfil/' + me).set(ppPub(PP.me)); const s = $('#ppsaved'); if(s) s.textContent = '✓ ' + T('Enregistré'); }catch(e){ toast('Erreur : ' + (e.code || e.message)); }
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-pp]'); if(!b || !IS_PROF) return;
@@ -14209,7 +14314,7 @@ async function corbMettre(k, par){
     await G('sauvegardes/corbeille/' + k).set(box);
     const chk = (await G('sauvegardes/corbeille/' + k + '/eleve').once('value')).val(); if(!chk){ toast('Pas supprimé : la copie dans la corbeille a échoué'); return false; }
     if(ct) try{ await G('contacts/' + k).remove(); }catch(err){}
-    await accesFix(k, Object.keys(e.classes || {}), null, true); await G('eleves/' + k).remove(); nomsMaj(e.nom, null); accesSoon();
+    await accesFix(k, Object.keys(e.classes || {}), null, true); await vitRetire(k, Object.keys(e.classes || {})); await G('eleves/' + k).remove(); nomsMaj(e.nom, null); accesSoon();
     if(DASH.det === k) DASH.det = null; return true;
   }catch(err){ toast('Erreur : ' + (err.code || err.message)); return false; }
 }
