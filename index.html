@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.93"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.97"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -5479,10 +5479,11 @@ async function studentHome(el, mine){
   try{ await loadPubSounds([...Object.keys(HOME.jardin || {}), ...dvAll().flatMap(dvAllSons)]); }catch(e){}
   await Promise.all(mine.map(async c => { try{ HOME.replay[c] = (await db.ref('replay/' + c).once('value')).val() || {}; }catch(e){ HOME.replay[c] = {}; } }));
   await graStart();
-  if(!HOME.watching){ HOME.watching = true; mine.forEach(c => db.ref('salles/' + c + '/live').on('value', s => { const v = s.val(); HOME.live[c] = !!(v && v.on); onLiveChange(c); }, () => {})); }
+  if(!HOME.watching){ HOME.watching = true; mine.forEach(c => db.ref('salles/' + c + '/live').on('value', s => { const v = s.val(); HOME.live[c] = !!(v && v.on); if(!HOME.live[c]) (HOME.vuFerme = HOME.vuFerme || {})[c] = true; onLiveChange(c); }, () => {})); }
   renderHome();
 }
 // l'élève revient lui-même du cours (?home=1) : pas de renvoi automatique dans le cours, il garde le bouton « Entrer »
+// v3.97 : seulement si le cours était déjà ouvert à son arrivée. S'il attendait dans son espace (connexion par e-mail, icône), il entre tout seul à l'ouverture
 const HOME_BACK = (() => { try{ const q = new URLSearchParams(location.search); if(!q.has('home')) return false; q.delete('home'); history.replaceState(null, '', location.pathname + '?' + q.toString()); return true; }catch(e){ return false; } })();
 const homePackFini = () => { const e = HOME.el || {}; return e.actif === false && e.raison === 'pack'; };
 function onLiveChange(c){
@@ -5490,7 +5491,7 @@ function onLiveChange(c){
   if(homePackFini()){ if($('#home')) renderHome(); return; } // v3.54 : pack terminé = pas d'entrée auto dans le cours
   if(S.soloRun){ const b = $('#livealert'); if(b && HOME.live[c]){ b.hidden = false; b.innerHTML = `🔴 Ton cours ${esc(HOME.classes[c].nom || c)} commence ! <button class="mini b-pink" data-home="enter" data-c="${esc(c)}">Entrer ▶</button>`; } return; }
   if($('#home')) renderHome();
-  if(HOME.live[c] && $('#home') && !HOME.autoDone && !HOME_BACK){ HOME.autoDone = true; toast('Ton cours commence : on y va !'); setTimeout(() => { if($('#home') && HOME.live[c]) goClass(c); }, 2500); }
+  if(HOME.live[c] && $('#home') && !HOME.autoDone && (!HOME_BACK || (HOME.vuFerme || {})[c])){ HOME.autoDone = true; toast('Ton cours commence : on y va !'); setTimeout(() => { if($('#home') && HOME.live[c]) goClass(c); }, 2500); }
 }
 const goClass = c => { location.href = baseURL() + '?salle=' + encodeURIComponent(c) + '&code=' + CODE + '&go=1'; };
 function homeReplays(){
