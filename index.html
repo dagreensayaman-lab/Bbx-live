@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.23"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.24"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -6184,7 +6184,7 @@ document.addEventListener('change', async e => {
    moins gemmes trouvées dans les coffres, pal = coffres de statut déjà ouverts. Monnaie = gems - x0 - dep : tout gain donne donc autant d'XP que de gemmes.
    Persos : rangés dans CF_ITEMS (id p_…) = [sorte, nom, rareté (-1 = offert), fond, statut qui le donne]. Gagné = offert, statut atteint, ou solo/{code}/coffre/inv. */
 const BQ_DEBUT = '2026-12-25'; // premier jour travaillé à partir de cette date = aucune ancienne gemme à convertir
-const BQ_COFFRE = 80, BQ_PRIX = [60, 150, 400]; // prix en gemmes : coffre ; perso commun, rare, épique
+const BQ_COFFRE = 300, BQ_PRIX = [250, 600, 1500]; // prix en gemmes : coffre ; perso commun, rare, épique
 const PERSO_PAL = [0, 2, 4]; // statut qui ouvre chaque rareté de persos (commun, rare, épique), dans les coffres et la boutique : Bois, Argent, Platine
 const persoOuv = (id, so) => gemTier((so || HOME.solo || {}).gems) >= (PERSO_PAL[CF_ITEMS[id][2]] || 0);
 const PAL_COFFRES = [0, 0, 0, 1, 1, 1, 1, 2, 3]; // coffres offerts en arrivant à chaque statut
