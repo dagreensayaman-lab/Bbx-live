@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.20"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.21"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -8272,15 +8272,19 @@ document.addEventListener('click', async e => {
    Ce compte n'apparaît ni dans les listes d'élèves, ni dans les stats de l'école. */
 const SELF = { on:false, db:null, list:null };
 const isSelfStu = c => !!(((typeof DASH !== 'undefined' && DASH.allE) || S.elevesAll || {})[c] || {}).moi;
+// v4.21 : ce code ouvre l'espace du prof et profProfil est lisible par tous les connectés : il n'y est plus écrit, et il en est retiré dès qu'on peut le retrouver par eleves/{code}/moi
+async function selfFind(){ // { code, e } du compte élève du prof, ou {} s'il n'en a pas
+  const me = myKey(), ls = 'bbx-self-' + me, r = G('profProfil/' + me + '/eleve'), pub = (await r.once('value')).val() || '', ok = (c, e) => ({ code:c, e }); let x = {};
+  for(const c of new Set([pub, LS.get(ls, '')])){ if(!c || x.code) continue; const e = (await G('eleves/' + c).once('value')).val(); if(e && e.moi === me) x = ok(c, e); }
+  if(!x.code){ const cherche = async q => { const f = Object.entries((await q.once('value')).val() || {}).find(([, e]) => e && e.moi === me); if(f) x = ok(...f); };
+    await cherche(G('eleves').orderByChild('prof').equalTo(me)); if(!x.code && isAdmin()) await cherche(G('eleves')); } // v3.28 : un prof ne peut lire que SES élèves
+  if(x.code) LS.set(ls, x.code);
+  PP.priv = !x.code || isAdmin() || x.e.prof === me; if(PP.priv){ if(PP.me) delete PP.me.eleve; if(pub) await r.remove().catch(() => {}); }
+  return x;
+}
 async function selfEnsure(){ // crée une seule fois le compte élève du prof, rend son code
-  const me = myKey(); let code = (PP.me || {}).eleve || (await G('profProfil/' + me + '/eleve').once('value')).val() || '';
-  let e = code ? (await G('eleves/' + code).once('value')).val() : null;
-  if(!e || e.moi !== me){
-    const all = (await (isAdmin() ? G('eleves') : G('eleves').orderByChild('prof').equalTo(me)).once('value')).val() || {}, f = Object.entries(all).find(([c, x]) => x && x.moi === me); // v3.28 : un prof ne peut lire que SES élèves (lecture par prof), sinon refus et l'espace élève ne s'ouvrait pas
-    if(f) code = f[0];
-    else { code = genCode(); await G('eleves/' + code).set(clean({ nom:((PP.me || {}).nom || profName()) + ' (prof)', actif:true, cree:Date.now(), prof:me, profNom:profName(), moi:me })); }
-    await G('profProfil/' + me + '/eleve').set(code); PP.me = { ...(PP.me || {}), eleve:code };
-  }
+  const me = myKey(); let { code } = await selfFind();
+  if(!code){ code = genCode(); await G('eleves/' + code).set(clean({ nom:((PP.me || {}).nom || profName()) + ' (prof)', actif:true, cree:Date.now(), prof:me, profNom:profName(), moi:me })); LS.set('bbx-self-' + me, code); }
   return code;
 }
 /* v4.18 : un seul espace pour le prof. L'onglet « Mon espace » de l'appli prof affiche son espace personnel (la même page que celle d'un élève, avec &dedans=1),
@@ -10597,11 +10601,11 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ppop
 // stats du prof (calculées chez le prof, recopiées dans son profil pour que les élèves les voient)
 // v4.17 : ce que le prof cache n'est pas écrit dans son profil public
 const PP_K = [['cours', 'Cours donnés et rang'], ['heures', 'Heures de cours'], ['eleves', 'Nombre d\'élèves'], ['devoirs', 'Devoirs corrigés'], ['xp', 'XP et statut']];
-const ppPub = p => { const o = clean(p), k = o.cache || {}; if(o.stats) Object.keys(k).forEach(x => { if(k[x]) delete o.stats[x]; }); return o; };
+const ppPub = p => { const o = clean(p), k = o.cache || {}; if(PP.priv) delete o.eleve; if(o.stats) Object.keys(k).forEach(x => { if(k[x]) delete o.stats[x]; }); return o; };
 document.addEventListener('change', async e => { const a = (e.target.dataset || {}).ppk; if(!a || !IS_PROF) return; const k = { ...((PP.me || {}).cache || {}) }; if(e.target.checked) delete k[a]; else k[a] = true; await ppSave({ cache:Object.keys(k).length ? k : null }); renderProfil(); });
 async function profStatsCompute(){
   const me = myKey(); let hist = {}, dv = {}, sons = {}, xp = null;
-  if((PP.me || {}).eleve) try{ xp = +(await G('solo/' + PP.me.eleve + '/gems').once('value')).val() || 0; }catch(e){} // XP gagnée dans son espace élève
+  try{ const { code } = await selfFind(); if(code) xp = +(await G('solo/' + code + '/gems').once('value')).val() || 0; }catch(e){} // XP gagnée dans son espace élève
   try{ hist = (await histRef().once('value')).val() || {}; }catch(e){}
   try{ dv = await scopedOnce('devoirs'); }catch(e){}
   try{ sons = (await G('biblio/sons').once('value')).val() || {}; }catch(e){}
@@ -14421,7 +14425,7 @@ document.addEventListener('click', async e => {
     }catch(err){ toast('Erreur : ' + (err.code || err.message)); } return; }
   if(a === 'moi'){ const sel = document.querySelector(`[data-ptmoi="${k}"]`), code = sel && sel.value, E = DASH.allE || {}; if(!code){ toast('Choisis sa fiche élève'); return; } if(!armed(b, 'Relier ?')) return;
     try{ for(const [c, e] of Object.entries(E)) if(e && e.moi === k && c !== code){ await G('eleves/' + c + '/moi').remove(); if(/\(prof\)$/.test(e.nom || '')) await G('eleves/' + c + '/archive').set(true); } if((E[code] || {}).archive) await G('eleves/' + code + '/archive').remove();
-      await G('eleves/' + code + '/moi').set(k); await G('eleves/' + code + '/prof').set(k); await G('eleves/' + code + '/profNom').set(ptName(k).replace(' (responsable)', '')); await G('profProfil/' + k + '/eleve').set(code).catch(() => {}); accesSoon(); toast('Fiche de ' + ((E[code] || {}).nom || code) + ' reliée au compte prof de ' + ptName(k)); }catch(err){ toast('Erreur : ' + (err.code || err.message)); } return; }
+      await G('eleves/' + code + '/moi').set(k); await G('eleves/' + code + '/prof').set(k); await G('eleves/' + code + '/profNom').set(ptName(k).replace(' (responsable)', '')); await G('profProfil/' + k + '/eleve').remove().catch(() => {}); accesSoon(); toast('Fiche de ' + ((E[code] || {}).nom || code) + ' reliée au compte prof de ' + ptName(k)); }catch(err){ toast('Erreur : ' + (err.code || err.message)); } return; }
   if(a === 'stats'){ STATS.scope = k === myKey() ? 'me' : k; statsSaveF(); const tb = document.querySelector('.ptabs [data-tab="statsv"]'); if(tb) tb.click(); return; }
   if(a === 'del'){ if(!armed(b, 'Sûr ?')) return; try{ await G('profs/' + k).remove(); toast(ptName(k) + ' retiré des profs'); if(PT.open === k) PT.open = null; }catch(err){ toast('Erreur : ' + (err.code || err.message)); } return; }
   if(a === 'add'){ const nom = ($('#ptnom').value || '').trim().slice(0, 40), mail = ($('#ptmail').value || '').trim().toLowerCase();
