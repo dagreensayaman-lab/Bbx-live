@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.97"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="3.98"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -699,6 +699,7 @@ body.visfull #vstrip{position:relative;z-index:81} /* petit écran : ta caméra 
 /* v3.90 : les commandes du lecteur du Drive prennent environ 190 px en bas de son cadre. Sur téléphone, un cadre 16/9 en était entièrement couvert (écran sombre, barre hors du cadre) : on lui donne toute la hauteur, la vidéo reste au milieu et les commandes passent dessous */
 @media (max-width:640px) and (orientation:portrait),(max-height:500px){#rpsheet.rpwide{padding:0;align-items:stretch}#rpsheet.rpwide .card{max-width:none;min-width:0;border-radius:0;box-shadow:none;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));gap:8px}#rpsheet.rpwide .rpvid{aspect-ratio:auto;flex:1 0 auto;min-height:420px;background:#000}}
 @media (max-height:500px){#rpsheet.rpwide .card{padding:6px calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));gap:5px}#rpsheet.rpwide .rpvid{min-height:calc(100dvh - 52px)}}
+.rphome{border:3px solid var(--pink,#ef6fa0);display:flex;flex-direction:column;gap:6px}#rphome:empty{display:none}
 a.rplien{display:inline-block;text-decoration:none;color:#fff;font-weight:900;padding:8px 16px;border-radius:14px}
 .vxi{display:inline-flex;vertical-align:-.25em}.vxi svg{width:1.25em;height:1.25em}
 #vxask{position:fixed;left:0;right:0;top:calc(14px + env(safe-area-inset-top));z-index:91;display:flex;justify-content:center;padding:0 12px;pointer-events:none}#vxask .vcq{pointer-events:auto;background:#fff;color:var(--dark);border-radius:20px;padding:12px 16px;box-shadow:0 8px 26px rgba(16,40,70,.28);border:3px solid var(--pink);text-align:center;max-width:460px}
@@ -794,6 +795,7 @@ Object.assign(I18N_DICT, {"Ma voix dans les replays : pas encore choisi":{"en":"
 Object.assign(I18N_DICT, {"C'est toi qui choisis ce qu'on garde quand tu passes sur scène. Ton prénom n'est jamais dans la vidéo. Ta classe peut voir le replay pendant deux mois, puis l'école en garde une copie.":{"en":"You choose what we keep when you go on stage. Your name is never in the video. Your class can watch the replay for two months, then the school keeps a copy.","ja":"ステージに上がったとき何を残すかは自分で選べます。名前は動画に入りません。リプレイはクラスが2か月間見られ、その後は学校がコピーを保管します。"},"Ma voix et mon image":{"en":"My voice and my image","ja":"声と映像"},"Seulement ma voix":{"en":"Only my voice","ja":"声だけ"},"Ni l'une ni l'autre":{"en":"Neither","ja":"どちらも残さない"},"Tu peux changer d'avis dans ton espace, onglet Progrès.":{"en":"You can change your mind in your space, Progress tab.","ja":"あとで自分のスペースの「進歩」タブで変更できます。"},"Merci ! On pourra te voir dans le replay":{"en":"Thanks! You may be seen in the replay","ja":"ありがとう！リプレイに映ることがあります"},"D'accord : ton image ne sera pas dans le replay":{"en":"OK: your image will not be in the replay","ja":"わかりました：あなたの映像はリプレイに入りません"},"Mon image dans les replays : oui":{"en":"My image in replays: yes","ja":"リプレイの自分の映像：はい"},"Mon image dans les replays : non":{"en":"My image in replays: no","ja":"リプレイの自分の映像：いいえ"},"Oui, montre mon image":{"en":"Yes, show my image","ja":"はい、映像を出す"},"Non, retire mon image":{"en":"No, remove my image","ja":"いいえ、映像を消す"},"Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. Elle n'est jamais dans un replay, sauf si tu le choisis toi-même.":{"en":"Your camera is seen live only by the teacher and the students in this class. It is never in a replay unless you choose it yourself.","ja":"カメラは先生とこのクラスの生徒だけがライブで見ます。自分で選ばない限りリプレイには入りません。"},"Les élèves : jamais leur prénom. Leur voix, seulement s'ils ont dit oui (avec leurs parents avant 16 ans).":{"en":"Students: never their name. Their voice only if they said yes (with their parents under 16).","ja":"生徒：名前は出ません。声は同意した場合のみ（16歳未満は保護者と一緒に）。"},"À partir de 16 ans, l'élève peut choisir d'apparaître en vidéo quand il est sur scène. Il faut que son âge soit sur sa fiche.":{"en":"From age 16, students can choose to appear on video when on stage. Their age must be on their profile.","ja":"16歳以上の生徒は、ステージに上がったとき映るかどうかを選べます。プロフィールに年齢が必要です。"}}); // v3.72
 Object.assign(I18N_DICT, {"Voir le replay 1":{"en":"Watch replay 1","ja":"リプレイ1を見る"},"Voir le replay 2":{"en":"Watch replay 2","ja":"リプレイ2を見る"},"Voir le replay 3":{"en":"Watch replay 3","ja":"リプレイ3を見る"},"Visible jusqu'au {0}":{"en":"Available until {0}","ja":"{0}まで見られます"}}); // v3.73
 Object.assign(I18N_DICT, {"Replay du cours":{"en":"Lesson replay","ja":"レッスンのリプレイ"},"La vidéo charge…":{"en":"The video is loading…","ja":"動画を読み込み中…"},"La vidéo ne démarre pas ? Juste après le cours, elle est encore en préparation : réessaie un peu plus tard.":{"en":"The video won't start? Right after the lesson it is still being prepared: try again a bit later.","ja":"動画が始まらない？レッスン直後はまだ準備中です。少し後でもう一度試してね。"},"Toujours rien ? Ouvre-la dans une autre page":{"en":"Still nothing? Open it in another page","ja":"まだ見られない？別のページで開く"}}); // v3.87
+Object.assign(I18N_DICT, {"Le replay de ton cours":{"en":"Your lesson replay","ja":"レッスンのリプレイ"},"Tous mes replays":{"en":"All my replays","ja":"すべてのリプレイ"},"La vidéo du cours se prépare. Elle arrive ici toute seule.":{"en":"The lesson video is being prepared. It will appear here by itself.","ja":"レッスンの動画を準備中です。ここに自動で表示されます。"},"Ce cours a été enregistré : le replay arrive bientôt sur ton accueil.":{"en":"This lesson was recorded: the replay will soon be on your home page.","ja":"このレッスンは録画されました。リプレイはまもなくホームに表示されます。"}}); // v3.98
 Object.assign(I18N_DICT, {"Vue élève":{"en":"Student view","ja":"生徒画面"},"Vue élève sur un 2e écran":{"en":"Student view on a 2nd screen","ja":"生徒画面を2台目の画面に"},"Plein écran":{"en":"Full screen","ja":"全画面"}}); // v3.58
 Object.assign(I18N_DICT, {"Renommer":{"en":"Rename","ja":"名前を変更"},"Nom du cours":{"en":"Class name","ja":"レッスン名"},"Changer le nom de ce cours":{"en":"Change this class's name","ja":"このレッスンの名前を変更"},"Cours renommé":{"en":"Class renamed","ja":"レッスン名を変更しました"}}); // v3.59
 // v2.71 : étiquettes positives nuancées
@@ -2461,7 +2463,7 @@ function stageHTML0(ctx){
   if(!plan || !state) return `<div class="h1">En attente du prof…</div><div class="consigne muted">L'écran changera tout seul dès que le cours commence.</div>`;
   const step = plan.steps[state.step];
   if(!step) return `<div class="h1">En attente…</div>`;
-  if(!ctx.isProf && state.closed && (homeURL() || Sync.now() - state.closed < 6 * 3600e3)) return `<div class="h1" style="margin-top:30px">🎉 Le cours est terminé, merci !</div>${myEndCard()}${recapHTML(plan)}${essaiEndHTML(plan)}${homeURL() ? `<div class="consigne">${Sync.mode === 'firebase' && !RS.sent && Sync.now() - state.closed < FIN_MS ? 'Dis-nous comment c\'était pour toi. Sans réponse, tu retournes tout seul dans ton espace d\'ici 1 min 30.' : 'Tu retournes dans ton espace dans quelques secondes…'}</div><a href="${homeURL()}"><button class="b-pink b-xl">💪 Aller dans mon espace</button></a>` : '<div class="consigne">Tu peux fermer cette page. À la prochaine !</div>'}`;
+  if(!ctx.isProf && state.closed && (homeURL() || Sync.now() - state.closed < 6 * 3600e3)) return `<div class="h1" style="margin-top:30px">🎉 Le cours est terminé, merci !</div>${VX_A.vu ? '<div class="consigne">Ce cours a été enregistré : le replay arrive bientôt sur ton accueil.</div>' : ''}${myEndCard()}${recapHTML(plan)}${essaiEndHTML(plan)}${homeURL() ? `<div class="consigne">${Sync.mode === 'firebase' && !RS.sent && Sync.now() - state.closed < FIN_MS ? 'Dis-nous comment c\'était pour toi. Sans réponse, tu retournes tout seul dans ton espace d\'ici 1 min 30.' : 'Tu retournes dans ton espace dans quelques secondes…'}</div><a href="${homeURL()}"><button class="b-pink b-xl">💪 Aller dans mon espace</button></a>` : '<div class="consigne">Tu peux fermer cette page. À la prochaine !</div>'}`;
   if(!ctx.isProf && state.ty && step.type !== state.ty) return `<div class="h1" style="margin-top:30px">Synchronisation avec le prof…</div><div class="consigne muted">Un instant, le cours se met à jour.</div>`;
   if(!ctx.isProf && state.pause && !state.closed) return `<div class="big" style="margin-top:30px">⏸</div><div class="h1">Petite pause</div><div class="consigne">Le cours reprend dans un instant. Reste sur cette page.</div>`;
   const act = activeSteps(plan), head = `<div class="stephead"><span class="n">${Math.max(1, act.indexOf(step) + 1)}/${act.length}</span>${esc(stepTitle(step))}</div>`;
@@ -5480,6 +5482,7 @@ async function studentHome(el, mine){
   await Promise.all(mine.map(async c => { try{ HOME.replay[c] = (await db.ref('replay/' + c).once('value')).val() || {}; }catch(e){ HOME.replay[c] = {}; } }));
   await graStart();
   if(!HOME.watching){ HOME.watching = true; mine.forEach(c => db.ref('salles/' + c + '/live').on('value', s => { const v = s.val(); HOME.live[c] = !!(v && v.on); if(!HOME.live[c]) (HOME.vuFerme = HOME.vuFerme || {})[c] = true; onLiveChange(c); }, () => {})); }
+  if(!HOME.repOn){ HOME.repOn = true; mine.forEach(c => db.ref('replay/' + c).limitToLast(2).on('value', s => { HOME.replay[c] = { ...(HOME.replay[c] || {}), ...(s.val() || {}) }; rpHomePaint(); }, () => {})); }
   renderHome();
 }
 // l'élève revient lui-même du cours (?home=1) : pas de renvoi automatique dans le cours, il garde le bouton « Entrer »
@@ -5528,7 +5531,7 @@ function renderHome(){
     </div>
     ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}${a2hsHTML()}${mailHomeHTML()}${naissHomeHTML()}
     <div class="htabs">${HTABS.filter(([k]) => k !== 'jeu' || heroVisible()).map(([k, l]) => `<button class="htab${HOME.tab === k ? ' on' : ''}" data-htabgo="${k}">${l}<span class="dtabn" data-htabn="${k}"></span></button>`).join('')}</div>
-    <div data-htab="accueil"><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}
+    <div data-htab="accueil"><div id="rphome">${rpHomeHTML()}</div><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}
     ${profsHomeHTML()}
     ${homePackFini() ? '' : lives.map(c => `<div class="card hlive"><b>🔴 Ton cours ${esc(HOME.classes[c].nom || c)} commence !</b><span class="sp"></span><button class="b-pink" data-home="enter" data-c="${esc(c)}">Entrer dans le cours ▶</button></div>`).join('')}
     ${!homePackFini() && !lives.length && !homeEssai() && !(SELF.on && !HOME.mine.length) ? `<div class="card hnext"><div><b>Pas de cours en direct pour l'instant.</b><div class="small muted">Dès que ton prof lance le cours, tu y entres automatiquement. En attendant, entraîne-toi !</div></div>
@@ -6474,6 +6477,7 @@ async function rpSession(m, tok){ // dossier du replay + adresse d'envoi
   const nom = `${m.jour} ${String(m.titre || 'Cours').slice(0, 60)} (${m.salle})${m.test ? ' - test' : ''}`, fin = m.t + RP_MOIS, share = !m.test && fin > Date.now();
   const dos = (await gdJson(GDR + '?fields=id', tok, 'POST', { name:nom, mimeType:'application/vnd.google-apps.folder', parents:[RP.root], appProperties:{ bbxr:share ? '1' : '0', fin:String(fin), duree:'60' } })).id;
   if(share) await gdJson(GDR + '/' + dos + '/permissions', tok, 'POST', { type:'anyone', role:'reader', allowFileDiscovery:false });
+  if(share && !TRY) Sync.db.ref('replay/' + m.salle + '/' + m.jour).update(clean({ titre:m.titre || null, att:Date.now() })).catch(() => {}); // l'accueil de l'élève annonce le replay
   const mime = String(m.mime || 'video/webm').split(';')[0];
   const i = await gdFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,size', { method:'POST', headers:{ 'Content-Type':'application/json; charset=UTF-8', 'X-Upload-Content-Type':mime },
     body:JSON.stringify({ name:nom + (/mp4/.test(mime) ? '.mp4' : '.webm'), parents:[dos], mimeType:mime, copyRequiresWriterPermission:true }) }, tok);
@@ -6516,13 +6520,13 @@ async function rpPump(m){
   try{
     if(navigator.locks) await navigator.locks.request('bbx-replay-' + m.id, { ifAvailable:true }, async l => { if(l) await go(); }); else await go(); // un seul onglet envoie
     if(m.up.done) await rpPublish(m);
-  }catch(e){ console.warn('replay drive', e); if(!m.up.done){ m.up.err = String(e.message || e).slice(0, 160); await rpPut(m).catch(() => {}); } toast('Envoi du replay arrêté : ' + (e.message || e) + '. La vidéo est toujours sur cet ordinateur.', 7000); }
+  }catch(e){ console.warn('replay drive', e); if(!m.up.done){ m.up.err = String(e.message || e).slice(0, 160); await rpPut(m).catch(() => {}); if(m.up.share && !m.test && !TRY) Sync.db.ref('replay/' + m.salle + '/' + m.jour + '/att').remove().catch(() => {}); } toast('Envoi du replay arrêté : ' + (e.message || e) + '. La vidéo est toujours sur cet ordinateur.', 7000); }
   delete RP_UP[m.id]; await rpListLoad(); const sh = document.getElementById('rpsheet'); if(sh && sh.dataset.id === m.id) rpDoneSheet(m.id);
 }
 async function rpPublish(m){ // le bouton « Voir le replay » arrive chez les élèves
   if(!m.up || !m.up.done || m.up.pub || !m.up.share || m.test || TRY) return;
   const v = { u:'https://drive.google.com/file/d/' + m.up.id + '/view', t:m.t, fin:rpFin({ t:m.t, fin:m.up.fin }) };
-  await Sync.db.ref('replay/' + m.salle + '/' + m.jour).update(clean({ titre:m.titre || null, ['v/' + m.up.id]:v }));
+  await Sync.db.ref('replay/' + m.salle + '/' + m.jour).update({ ...clean({ titre:m.titre || null, ['v/' + m.up.id]:v }), att:null });
   if((await G('historique/' + m.hid + '/salle').once('value')).exists()) await G('historique/' + m.hid + '/replay/v/' + m.up.id).set({ ...v, dos:m.up.dos });
   m.up.pub = Date.now(); await rpPut(m); toast('Replay sur ton Drive, et visible par la classe jusqu\'au ' + rpFinTxt(m.up.fin), 6000);
 }
@@ -6568,6 +6572,16 @@ function rpVus(r){
   return L.filter(x => /^https:/i.test(x.u));
 }
 const rpVusHTML = r => { const L = rpVus(r); return L.length ? `<div class="row" style="margin-top:6px;gap:6px">${L.map((x, i) => rpEmbed(x.u) ? `<button class="b-pink" data-rpvoir="${esc(x.u)}">${L.length > 1 ? `Voir le replay ${i + 1}` : 'Voir le replay'}</button>` : `<a class="b-pink rplien" href="${esc(x.u)}" target="_blank" rel="noopener">${L.length > 1 ? `Voir le replay ${i + 1}` : 'Voir le replay'}</a>`).join('')}${L[0].fin ? `<span class="small muted">Visible jusqu'au ${rpFinTxt(L[0].fin)}</span>` : ''}</div>` : ''; };
+/* v3.98 : le dernier replay en haut de l'accueil de l'élève, deux semaines ; il arrive tout seul, sans recharger la page */
+function rpHomeHTML(){
+  const now = Sync.now(), L = [];
+  HOME.mine.forEach(c => Object.entries((HOME.replay || {})[c] || {}).forEach(([j, r]) => { if(!r || typeof r !== 'object') return; const v = rpVus(r).length, att = +r.att && now - r.att < 12 * 3600e3; if(v || att) L.push({ c, j, r, v, att }); }));
+  const x = L.sort((a, b) => b.j.localeCompare(a.j) || (b.v ? 1 : 0) - (a.v ? 1 : 0))[0];
+  if(!x || x.j < dayKey(new Date(now - 14 * 864e5))) return '';
+  return `<div class="card rphome"><div class="row"><div class="h2" style="margin:0">Le replay de ton cours</div><span class="sp"></span>${L.filter(y => y.v).length > 1 ? '<button class="mini" data-htabgo="progres">Tous mes replays</button>' : ''}</div>
+    <div><b>${esc(fmtDay(x.j))}</b> <span>${esc(x.r.titre || 'Cours')}</span></div>${rpVusHTML(x.r)}${x.att ? '<div class="small muted">La vidéo du cours se prépare. Elle arrive ici toute seule.</div>' : ''}</div>`;
+}
+function rpHomePaint(){ const el = document.getElementById('rphome'); if(!el) return; const h = rpHomeHTML(); if(el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; } }
 /* le lecteur dans l'appli : fermer retire la vidéo, donc coupe aussi le son */
 function rpEmbed(u){
   const d = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u || ''); if(d) return 'https://drive.google.com/file/d/' + d[1] + '/preview';
@@ -6701,7 +6715,7 @@ async function rpStart(cam){
     vt.addEventListener('ended', () => rpStop()); // « Arrêter le partage » de Chrome
     RP.ms = 0; RP.last = Date.now(); RP.paused = false; RP.full = false; RP.on = true; RP.mr.start(5000);
     { const m = RP.meta, tok = rpTok(); if(tok) rpSession(m, tok).then(() => rpPump(m)).catch(e => { console.warn('replay drive', e); toast('Drive : ' + (e.message || e) + '. La vidéo reste sur cet ordinateur.', 7000); }); }
-    visCmd({ rec:{ by:PILOT.id, t:Sync.now() } }); toast('Enregistrement lancé');
+    visCmd({ rec:{ by:PILOT.id, t:Sync.now(), ...(rpTok() ? { d:1 } : {}) } }); toast('Enregistrement lancé');
   }catch(e){ rpFree(); toast(e && e.name === 'NotAllowedError' ? 'Enregistrement annulé' : 'Enregistrement impossible : ' + ((e && e.message) || e)); }
   RP.busy = false; rpPaint(true);
 }
@@ -6734,7 +6748,7 @@ setInterval(() => {
   const now = Date.now(); if(!RP.paused) RP.ms += now - RP.last; RP.last = now;
   if(PILOT.passive){ toast('Un autre prof pilote le cours : l\'enregistrement s\'arrête'); rpStop(); return; }
   if(!S.state.closed) { RP.opened = true; if(courseStartTs()) RP.meta.hid = histId(); } else if(RP.opened){ RP.opened = false; setTimeout(rpStop, 1500); return; } // « Terminer le cours » arrête aussi l'enregistrement
-  if(!visVs().rec) visCmd({ rec:{ by:PILOT.id, t:Sync.now() } });
+  if(!visVs().rec) visCmd({ rec:{ by:PILOT.id, t:Sync.now(), ...(rpTok() ? { d:1 } : {}) } });
   rpOwn().catch(() => {}); rpSounds(); rpCams(); rpPaint();
 }, 500);
 
@@ -6855,7 +6869,7 @@ const vxTag = c => `<span data-vxi="${esc(c)}" data-k="${vxSig(c)}">${vxIcons(c)
 setInterval(() => { if(!IS_PROF || VUE) return; document.querySelectorAll('[data-vxi]').forEach(el => { const k = vxSig(el.dataset.vxi); if(el.dataset.k !== k){ el.dataset.k = k; el.innerHTML = vxIcons(el.dataset.vxi); } }); }, 700);
 setInterval(() => {
   if(IS_PROF || VUE || !S.joined) return;
-  const r = !(S.state || {}).closed && visVs().rec, st = $('#status'); let c = $('#rpchip');
+  const r = !(S.state || {}).closed && visVs().rec, st = $('#status'); let c = $('#rpchip'); if(r && r.d) VX_A.vu = true; // la vidéo part sur le Drive : l'écran de fin l'annonce
   if(r && !c && st){ st.insertAdjacentHTML('afterend', '<span class="chip" id="rpchip"><i class="rpdot"></i><span>Cours enregistré</span></span>'); } else if(!r && c) c.remove();
   if(VIS.joined && VX_A.v === undefined && !(INVITE && !S.myCode)){ VX_A.t0 = Date.now(); vxLoad(); }
   if(!r){ const q = document.getElementById('vxask'); if(q) q.remove(); return; }
