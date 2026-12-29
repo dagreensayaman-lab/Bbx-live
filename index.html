@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="3.98"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.01"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -332,6 +332,7 @@ select.ctag{padding:0 6px;height:20px}
 #ctl-quick .fld{flex:none}
 .ctl .bigbtns{display:flex;gap:8px;margin-bottom:10px}
 .ctl .bigbtns button{flex:1}.ctl .bigbtns .b-xl{flex:2}
+.qcbox{border:2px solid var(--soft);border-radius:16px;padding:10px;margin-top:10px;display:flex;flex-direction:column;gap:8px}.qcbox.on{border-color:var(--yellow)}.qcbox .row{flex-wrap:wrap}.qcbpm{display:flex;align-items:center;gap:6px}.qcbpm b{min-width:76px;text-align:center}
 .bpm{display:flex;align-items:center;gap:8px}
 .bpm b{font-family:'Nunito',sans-serif;font-size:1.5rem;min-width:110px;text-align:center}
 .steps{list-style:none;display:flex;flex-direction:column;gap:4px}
@@ -844,6 +845,8 @@ Object.assign(I18N_DICT, {
   'Cet audio a été effacé':{ en:'This audio has been deleted', ja:'この音声は削除されました' }, 'Aucun audio à télécharger':{ en:'No audio to download', ja:'ダウンロードできる音声がありません' }, 'Téléchargement impossible, réessaie':{ en:'Download failed, try again', ja:'ダウンロードできませんでした。もう一度試してね' } });
 Object.assign(I18N_DICT, {"Écoute le kick de ton prof et ton clic aigu. Touche jusqu'à ce que les deux tombent ensemble.": {"en": "Listen to your teacher's kick and your high click. Tap until both land together.", "ja": "先生のキックと自分の高いクリックを聞いて、ぴったり重なるまでボタンを押してね。"}, "En attente": {"en": "Waiting", "ja": "待機中"}, "Le kick arrive avant mon clic": {"en": "The kick comes before my click", "ja": "キックがクリックより早い"}, "Le kick arrive après mon clic": {"en": "The kick comes after my click", "ja": "キックがクリックより遅い"}, "J'écoute le kick de ton prof…": {"en": "Listening for your teacher's kick…", "ja": "先生のキックを聞いているよ…"}, "Ne touche à rien, ton clic se règle tout seul.": {"en": "Don't touch anything, your click adjusts by itself.", "ja": "何も押さなくてOK。クリックは自動で合うよ。"}, "Tape 4 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.": {"en": "Tap 4 times, right when you hear the teacher's kick on the 1. It adjusts by itself.", "ja": "1拍目の先生のキックが聞こえた瞬間に4回タップしてね。調整は自動だよ。"}, "Ça ne tombe pas ensemble ?": {"en": "Not landing together?", "ja": "ぴったり重ならない？"}, "Ton prof sait que tu es prêt. Tu n'as plus rien à faire.": {"en": "Your teacher knows you're ready. Nothing else to do.", "ja": "準備OKだと先生に伝わったよ。もう何もしなくて大丈夫。"}, "C'est bon, tu peux arrêter de taper.": {"en": "Done, you can stop tapping.", "ja": "OK！もうタップしなくていいよ。"}, "Regarde juste en dessous.": {"en": "Look just below.", "ja": "すぐ下を見てね。"}, "Ton clic se calera sur sa voix.": {"en": "Your click will match their voice.", "ja": "クリックが先生の声に合うよ。"}, ". Ton clic se calera sur sa voix.": {"en": ". Your click will match their voice.", "ja": "。クリックが先生の声に合うよ。"}, "(le clic aigu), sans parler.": {"en": "(the high click), without talking.", "ja": "（高いクリック）。話さないでね。"}, ", sans parler.": {"en": ", without talking.", "ja": "。話さないでね。"}, "Le prof fait un kick seulement sur le 1 (clic aigu). Dans la visio de l'appli, chaque élève se cale tout seul sur ce kick. Sans la visio, il tape sur TAP à chaque kick.": {"en": "The teacher does a kick only on the 1 (high click). In the app's video call, each student syncs automatically to that kick. Without the video call, they tap TAP on every kick.", "ja": "先生は1拍目（高いクリック）だけキックを打ちます。アプリのビデオ通話では、生徒は自動でそのキックに合います。ビデオ通話なしの場合は、キックのたびにTAPを押します。"}, "Fais ton kick seulement sur le 1, sans parler, pendant 4 mesures. Dans la visio de l'appli, chaque élève se cale tout seul et passe à « Prêt ».": {"en": "Do your kick only on the 1, without talking, for 4 bars. In the app's video call, each student syncs automatically and turns to “Ready”.", "ja": "話さずに、1拍目だけキックを4小節続けてください。アプリのビデオ通話では、生徒は自動で合い、「準備OK」になります。"}, "Si l'élève n'est pas dans la visio, ou si ton kick n'est pas reconnu, un gros bouton TAP apparaît chez lui : il tape 4 fois sur ton kick.": {"en": "If the student isn't in the video call, or your kick isn't recognised, a big TAP button appears for them: they tap 4 times on your kick.", "ja": "生徒がビデオ通話にいない場合や、キックが認識されない場合は、大きなTAPボタンが表示されます。キックに合わせて4回タップします。"}, "« Bien calé » : le kick tombe toujours au même endroit. « Pas encore calé » : ses taps sont irréguliers, il doit retaper.": {"en": "“Well synced”: the kick always lands in the same place. “Not synced yet”: their taps are irregular, they need to tap again.", "ja": "「ぴったり合っている」：キックがいつも同じ位置に来ています。「まだ合っていない」：タップが不規則なので、もう一度タップが必要です。"}});
 Object.assign(I18N_DICT, {"Langue de l'élève": {"en": "Student's language", "ja": "生徒の言語"}, "Langue enregistrée": {"en": "Language saved", "ja": "言語を保存しました"}, "Voir en français": {"en": "See in French", "ja": "フランス語で見る"}, "Le message est écrit en français.": {"en": "The message is written in French.", "ja": "メッセージはフランス語です。"}, "Le message est écrit en anglais.": {"en": "The message is written in English.", "ja": "メッセージは英語です。"}, "Le message est écrit en japonais.": {"en": "The message is written in Japanese.", "ja": "メッセージは日本語です。"}, "Message copié en français : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in French: paste it into WhatsApp or your email", "ja": "フランス語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en anglais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in English: paste it into WhatsApp or your email", "ja": "英語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en japonais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in Japanese: paste it into WhatsApp or your email", "ja": "日本語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Choisie par l'élève": {"en": "Chosen by the student", "ja": "生徒が選択"}, "Choisie par le prof": {"en": "Chosen by the teacher", "ja": "先生が選択"}, "Donnée à l'inscription": {"en": "Given at sign-up", "ja": "登録時に入力"}, "Langue de son appareil, il n'a pas encore choisi": {"en": "Their device's language, not chosen yet", "ja": "端末の言語（まだ選択していません）"}, "Langue de sa classe d'essai": {"en": "Language of their trial class", "ja": "体験クラスの言語"}, "Pas encore connue : français par défaut": {"en": "Not known yet: French by default", "ja": "まだ不明：初期設定はフランス語"}}); // v3.88
+// v4.01 : clic seul pour les questions-réponses
+Object.assign(I18N_DICT, {"Questions-réponses":{"en":"Call & response","ja":"コール＆レスポンス"},"Juste le clic, sans Workout":{"en":"Just the click, no Workout","ja":"クリックだけ（ワークアウトなし）"},"▶ Lancer le clic":{"en":"▶ Start the click","ja":"▶ クリックを開始"},"■ Stop le clic":{"en":"■ Stop the click","ja":"■ クリックを停止"},"Clic seul":{"en":"Click only","ja":"クリックのみ"},"Écoute le prof, puis réponds dans le rythme.":{"en":"Listen to the teacher, then answer in time.","ja":"先生を聴いて、リズムに合わせて返そう。"},"Fais ta phrase, les élèves répondent.":{"en":"Play your phrase, the students answer.","ja":"フレーズを演奏すると、生徒が返します。"},"Termine d'abord le passage en cours":{"en":"Finish the current round first","ja":"先に今のラウンドを終えてください"},"⌨️ Espace : lancer / pause · ← → : étapes · M : au micro (1re main levée) · C : clic questions-réponses":{"en":"⌨️ Space: start / pause · ← →: steps · M: on mic (1st raised hand) · C: call & response click","ja":"⌨️ スペース：開始／一時停止 · ← →：ステップ · M：マイクへ（最初の挙手） · C：コール＆レスポンスのクリック"}});
 // v3.93 : inscription au cours gratuit n'importe quel jour
 Object.assign(I18N_DICT, {"Cours de beatbox gratuit": {"en": "Free beatbox lesson", "ja": "無料ビートボックスレッスン"}, "Prochain cours gratuit :": {"en": "Next free lesson:", "ja": "次の無料レッスン："}, "(heure de chez toi)": {"en": "(your local time)", "ja": "（あなたの地域の時間）"}, "Inscris-toi maintenant avec ton e-mail : tu as ton espace tout de suite pour commencer à jouer, et tu entres tout seul dans le cours le jour venu. Un parent peut mettre son e-mail pour son enfant.": {"en": "Sign up now with your email: you get your space right away so you can start playing, and you go into the lesson automatically on the day. A parent can use their own email for their child.", "ja": "今すぐメールアドレスで登録しよう。自分のスペースがすぐ使えて練習を始められるよ。当日は自動でレッスンに入れるよ。保護者のメールアドレスでも大丈夫。"}, "Déjà élève ? Connecte-toi": {"en": "Already a student? Log in", "ja": "もう生徒の人はログイン"}, "Le cours commence et tu n'as toujours rien reçu ? Rouvre le lien du cours gratuit dans l'heure qui précède le cours : tu peux entrer sans attendre le mail.": {"en": "Lesson about to start and still no email? Open the free lesson link again within the hour before the lesson: you can get in without waiting for the email.", "ja": "レッスン直前なのにメールが届かない？開始前の1時間以内に無料レッスンのリンクをもう一度開くと、メールを待たずに入れるよ。"}, "Crée ton espace en 30 secondes : tu peux jouer tout de suite, et tu entres tout seul dans le cours gratuit le jour venu.": {"en": "Create your space in 30 seconds: you can play right away, and you go into the free lesson automatically on the day.", "ja": "30秒で自分のスペースを作ろう。すぐに練習できて、当日は自動で無料レッスンに入れるよ。"}, "Tu es inscrit au cours gratuit": {"en": "You're signed up for the free lesson", "ja": "無料レッスンに登録済みだよ"}, "Ton cours :": {"en": "Your lesson:", "ja": "きみのレッスン："}, "Ce jour-là, ouvre ton espace quelques minutes avant : tu entres tout seul dès que le prof ouvre le cours. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "On that day, open your space a few minutes early: you go in automatically as soon as the teacher opens the lesson. Until then, practise with today's Tabata.", "ja": "当日は数分前に自分のスペースを開いてね。先生がレッスンを開くと自動で入れるよ。それまでは今日のタバタで練習しよう。"}, "La prochaine date arrive bientôt : elle s'affichera ici. En attendant, entraîne-toi avec le Tabata du jour.": {"en": "The next date is coming soon: it will show here. Until then, practise with today's Tabata.", "ja": "次の日程はもうすぐここに表示されるよ。それまでは今日のタバタで練習しよう。"}, "Le cours est ouvert : tu entres dans un instant, garde cette page ouverte.": {"en": "The lesson is open: you'll be in shortly, keep this page open.", "ja": "レッスンが始まったよ。もうすぐ入れるから、このページを開いたままにしてね。"}, "Tu as déjà eu un cours gratuit avec cet e-mail. Le prof a ta demande : il peut quand même te faire entrer.": {"en": "You've already had a free lesson with this email. The teacher has your request and can still let you in.", "ja": "このメールアドレスでは無料レッスンを受講済みだよ。先生にリクエストは届いているので、入れてもらえることもあるよ。"}, "Ce cours gratuit est complet. Ta place reste valable pour le prochain : reviens dans ton espace ce jour-là.": {"en": "This free lesson is full. You can still join the next one: come back to your space that day.", "ja": "この無料レッスンは満員だよ。次回は参加できるので、その日に自分のスペースを開いてね。"}, "L'entrée du cours est fermée pour le moment. Écris à ton prof.": {"en": "Entry to the lesson is closed right now. Message your teacher.", "ja": "今はレッスンに入れないよ。先生に連絡してね。"}, "Tu as déjà un espace avec cet e-mail. Connecte-toi avec ton e-mail : tu entres dans le cours depuis ton espace. Le prof peut aussi te faire entrer.": {"en": "You already have a space with this email. Log in with your email: you go into the lesson from your space. The teacher can also let you in.", "ja": "このメールアドレスのスペースがもうあるよ。メールでログインすると、自分のスペースからレッスンに入れるよ。先生に入れてもらうこともできるよ。"}, "Trois sons pour commencer. Les autres arrivent avec tes cours. Touche un son pour voir comment le faire :": {"en": "Three sounds to start with. The others come with your lessons. Tap a sound to see how to do it:", "ja": "まずは3つの音から。ほかの音はレッスンで増えるよ。音をタップするとやり方が見られるよ："}});
 /* ---------- langues (FR / EN / JA) : traduction automatique de l'interface ---------- */
@@ -1767,14 +1770,14 @@ function tryQuit(ouvrir){
   try{ if(ouvrir) sessionStorage.setItem('bbx-ouvrir', ROOM); }catch(e){}
   LS.set('bbx-prof-plan', S.plan); location.href = tryProfURL(false);
 }
-function tryAsk(){ // lancer un exercice alors que la classe est fermée : on demande avant de faire entrer les élèves
+function tryAsk(suite){ // lancer un exercice alors que la classe est fermée : on demande avant de faire entrer les élèves
   const d = document.createElement('div'); d.className = 'sheet';
   d.innerHTML = `<div class="card"><div class="row"><b class="f" style="font-size:1.15rem">La classe est fermée</b><span class="sp"></span><button class="mini b-ghost" data-x>Annuler</button></div>
     <div class="consigne">Tu veux faire entrer les élèves, ou seulement tester le cours ?</div>
     <button class="b-pink" data-ask="open">Ouvrir le cours aux élèves et lancer</button>${HAS_SALLE ? '<button class="b-cyan" data-ask="test">Tester le cours sans les élèves</button>' : ''}</div>`;
   document.body.appendChild(d);
   d.onclick = e => { const b = e.target.closest('[data-ask]'); if(e.target === d || e.target.closest('[data-x]')) return d.remove(); if(!b) return; d.remove();
-    if(b.dataset.ask === 'open'){ profLiveOn(); toast('Cours ouvert : les élèves entrent'); A.launch(); } else tryStart(); };
+    if(b.dataset.ask === 'open'){ profLiveOn(); toast('Cours ouvert : les élèves entrent'); (suite || A.launch)(); } else tryStart(); };
 }
 function tryStart(){ LS.set('bbx-prof-plan', S.plan); location.href = tryProfURL(true); }
 document.addEventListener('click', e => {
@@ -2216,6 +2219,40 @@ function playBeat(step, n, t){
     default: SND.click(t, rel % 4 === 0);
   }
 }
+/* ---------- v4.01 : clic seul pour les questions-réponses ----------
+   Le prof le lance quand il veut, sans Workout et sans toucher au cours préparé : l'étape en cours est mise en pause et on la retrouve après « Stop ».
+   state.qc = { bpm, startAt, beat0, running, m } ; m = 0 : juste le clic, sinon mesures chacun son tour (prof puis élèves).
+   Lancer autre chose le coupe (voir pushState), et il s'arrête tout seul au bout de 20 minutes. */
+const QC_MAX = 20 * 60000, QC_COUNT = 4;
+const QC_SET = (v => ({ bpm:Math.max(40, Math.min(220, +v.bpm || 85)), m:[0, 1, 2, 4].includes(+v.m) ? +v.m : 0 }))(LS.get('bbx-qc', null) || {});
+const qcOf = st => { const q = st && st.qc; return q && q.t0 && !st.closed && !st.pause && Sync.now() - q.t0 < QC_MAX ? q : null; };
+const qcTurn = (q, b) => { const n = Math.floor(b) - QC_COUNT, m = +q.m || 0; return !m || n < 0 ? '' : Math.floor(n / (4 * m)) % 2 ? 'vous' : 'prof'; };
+function qcBeat(n, t){ if(n < QC_COUNT) SND.count(t, n === QC_COUNT - 1); else SND.click(t, n % 4 === 0); }
+function qcStageHTML(q, ctx){
+  const b = beatAt(q, Sync.now() - (ctx.isProf || ctx.rec || S.solo || VUE ? 0 : S.delay)), n = Math.floor(b), head = '<div class="stephead">Questions-réponses</div>';
+  if(n < QC_COUNT) return head + `<div class="kicker">On y va…</div><div class="big count">${n < 0 ? '' : ['3', '2', '1', 'BEATBOX !'][n]}</div>`;
+  const tr = qcTurn(q, b), cur = n % 4, m = +q.m || 0;
+  return (tr ? head + `<div class="banner ${tr}">${tr === 'prof' ? (ctx.isProf ? 'À TOI, PROF' : 'ÉCOUTE LE PROF') : 'À VOUS !'}</div>` : '<div class="stephead"></div><div class="h1" style="margin-top:22px">Questions-réponses</div>')
+    + `<div class="consigne">${ctx.isProf ? 'Fais ta phrase, les élèves répondent.' : 'Écoute le prof, puis réponds dans le rythme.'}</div>
+    <div class="beats4">${[0, 1, 2, 3].map(k => `<span class="${k === cur ? 'on' : ''}${k === 0 ? ' one' : ''}">${k + 1}</span>`).join('')}</div>${m > 1 ? `<div class="muted">Mesure ${Math.floor((n - QC_COUNT) / 4) % m + 1}/${m}</div>` : ''}`;
+}
+function qcCtlHTML(st){
+  const q = qcOf(st), bpm = q ? q.bpm : QC_SET.bpm, m = q ? +q.m || 0 : QC_SET.m;
+  return `<div class="qcbox${q ? ' on' : ''}"><div class="small"><b>Questions-réponses</b> <span class="muted">Juste le clic, sans Workout</span></div>
+    <div class="row">${q ? '<button class="b-yellow" data-act="qcstop">■ Stop le clic</button>' : '<button class="b-purple" data-act="qc">▶ Lancer le clic</button>'}<span class="qcbpm"><button class="mini" data-qcb="-5">−5</button><b>${bpm} BPM</b><button class="mini" data-qcb="5">+5</button></span></div>
+    <div class="row" style="gap:5px">${[[0, 'Clic seul'], [1, '1 mesure'], [2, '2 mesures'], [4, '4 mesures']].map(([v, l]) => `<button class="mini${m === v ? ' b-pink' : ''}" data-qcm="${v}" title="${v ? 'L\'écran dit à qui c\'est le tour : le prof, puis les élèves' : 'Rien d\'autre que le clic : chacun joue la durée qu\'il veut'}">${l}</button>`).join('')}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = IS_PROF && e.target.closest('[data-qcb],[data-qcm]'); if(!b) return;
+  const q = qcOf(S.state), now = Sync.now(), o = { bpm:q ? q.bpm : QC_SET.bpm, m:q ? +q.m || 0 : QC_SET.m };
+  if(b.dataset.qcb) o.bpm = Math.max(40, Math.min(220, o.bpm + +b.dataset.qcb)); else o.m = +b.dataset.qcm;
+  if(q && PILOT.passive && !SG.pilot){ pushState({}); return; }
+  Object.assign(QC_SET, o); LS.set('bbx-qc', QC_SET);
+  if(!q) renderCtl();
+  else if(b.dataset.qcb) pushState({ qc:{ ...q, bpm:o.bpm, startAt:now + 200, beat0:beatAt(q, now + 200) } });
+  else pushState({ qc:{ ...q, m:o.m, startAt:now + LEAD, beat0:0 } }); // nouveau découpage : on repart sur un décompte
+});
+setInterval(() => { if(IS_PROF && S.state && S.state.qc && !qcOf(S.state) && (!PILOT.passive || SG.pilot)) pushState({ qc:null }); }, 5000);
 let schedKey = null, lastN = null;
 function schedLoop(){
   const st = S.state, plan = S.plan; if(!ac || !st || !plan) return;
@@ -2223,7 +2260,11 @@ function schedLoop(){
   if(key !== schedKey){ stopFuture(); schedKey = key; lastN = null; }
   const rq = RP.on && RP.quiet && !S.profSound && step ? RP.quiet : null; // v3.72 : « Clic chez moi » coupé, le replay garde le clic et la démo
   const clicOK = rq ? step.clic !== false : wantSound(step), demoOK = rq ? step.demo === 'app' && DEMO_TYPES.has(step.type) : wantDemo(step);
+  const qc = qcOf(st); if(qc){ if(rq || (IS_PROF ? S.profSound : S.sound)) schedBeats(qc, (n, when) => qcBeat(n, when), rq); return; }
   if(!st.running || !step || !TIMED.has(step.type) || (!clicOK && !demoOK)) return;
+  schedBeats(st, (n, when, mpb) => { if(clicOK) playBeat(step, n, when); if(demoOK) playDemo(step, n, when, mpb); }, rq);
+}
+function schedBeats(st, play, rq){ // st : ce qui tourne (étape du cours ou clic seul)
   const delay = IS_PROF || S.solo ? 0 : S.delay;
   const nowS = Sync.now() - delay, acNow = ac.currentTime, mpb = 60000 / st.bpm;
   const horizon = nowS + (document.hidden ? 1500 : 180);
@@ -2234,7 +2275,7 @@ function schedLoop(){
     const when = acNow + (st.startAt + (n - st.beat0) * mpb - nowS) / 1000;
     if(when < acNow) continue;
     const m0 = master; if(rq) master = rq;
-    try{ if(clicOK) playBeat(step, n, when); if(demoOK) playDemo(step, n, when, mpb); }finally{ master = m0; }
+    try{ play(n, when, mpb); }finally{ master = m0; }
   }
 }
 setInterval(schedLoop, 25);
@@ -2452,9 +2493,9 @@ function peopleHTML(parts){
   return `<div class="people">${sh.map(p => { const nm = IS_PROF ? (p.name || 'Anonyme') : String(p.name || 'Anonyme').split(' ')[0]; return `<span class="pchipav" style="border:2px solid ${(LVL[p.level] || LVL[1]).c}"${IS_PROF && p.v !== APP_VERSION ? ` title="Ancienne version : ${esc(p.v || '?')}"` : ''}>${p.code && p.code !== 'invité' ? profcAv(p.code, nm, 22) : ''}${IS_PROF && p.v !== APP_VERSION ? '⚠ ' : ''}${esc(nm)} ${gradeTag((S.stats || {})[p.code], true)}${p.code && p.code !== 'invité' ? `<span class="pcgw" data-pcg="${esc(p.code)}">${profcGems(p.code)}</span>` : ''}</span>`; }).join('')}</div>`;
 }
 function stageHTML(ctx){ // + élèves sur scène (visio) en haut de l'écran
-  let h = stageHTML0(ctx) + (ctx.isProf ? '' : nextUpHTML(ctx));
+  let h = stageHTML0(ctx) + (ctx.isProf || qcOf(ctx.state) ? '' : nextUpHTML(ctx));
   { const m = /^<div class="stephead"><span class="n">([^<]*)<\/span>([^<]+)<\/div>/.exec(h); if(m && h.slice(m[0].length).toLowerCase().includes(m[2].trim().toLowerCase() + '<')) h = `<div class="stephead"><span class="n">${m[1]}</span></div>` + h.slice(m[0].length); } // titre déjà écrit en grand dans l'écran
-  try{ const st = ctx.state, step = ctx.plan && st && ctx.plan.steps[st.step], sc = visSceneHTML(step, st);
+  try{ const st = ctx.state, step = ctx.plan && st && ctx.plan.steps[st.step], sc = visSceneHTML(step && qcOf(st) ? { type:'qrlibre' } : step, st);
     if(sc){ const i = h.indexOf('</div>'); return h.startsWith('<div class="stephead"') && i > 0 ? h.slice(0, i + 6) + sc + h.slice(i + 6) : sc + h; } }catch(e){}
   return h;
 }
@@ -2466,6 +2507,7 @@ function stageHTML0(ctx){
   if(!ctx.isProf && state.closed && (homeURL() || Sync.now() - state.closed < 6 * 3600e3)) return `<div class="h1" style="margin-top:30px">🎉 Le cours est terminé, merci !</div>${VX_A.vu ? '<div class="consigne">Ce cours a été enregistré : le replay arrive bientôt sur ton accueil.</div>' : ''}${myEndCard()}${recapHTML(plan)}${essaiEndHTML(plan)}${homeURL() ? `<div class="consigne">${Sync.mode === 'firebase' && !RS.sent && Sync.now() - state.closed < FIN_MS ? 'Dis-nous comment c\'était pour toi. Sans réponse, tu retournes tout seul dans ton espace d\'ici 1 min 30.' : 'Tu retournes dans ton espace dans quelques secondes…'}</div><a href="${homeURL()}"><button class="b-pink b-xl">💪 Aller dans mon espace</button></a>` : '<div class="consigne">Tu peux fermer cette page. À la prochaine !</div>'}`;
   if(!ctx.isProf && state.ty && step.type !== state.ty) return `<div class="h1" style="margin-top:30px">Synchronisation avec le prof…</div><div class="consigne muted">Un instant, le cours se met à jour.</div>`;
   if(!ctx.isProf && state.pause && !state.closed) return `<div class="big" style="margin-top:30px">⏸</div><div class="h1">Petite pause</div><div class="consigne">Le cours reprend dans un instant. Reste sur cette page.</div>`;
+  { const qc = qcOf(state); if(qc) return qcStageHTML(qc, ctx); } // v4.01
   const act = activeSteps(plan), head = `<div class="stephead"><span class="n">${Math.max(1, act.indexOf(step) + 1)}/${act.length}</span>${esc(stepTitle(step))}</div>`;
 
   if(step.type === 'accueil') return head + `<img class="esh" src="${IMG.esh}" alt="" style="margin-top:26px"><div class="h1">${esc(step.titre)}</div><div class="consigne">${esc(step.texte)}</div>
@@ -2900,7 +2942,7 @@ function profInit(){
   if(m){ try{ PILOT.link = true; plan = normPlan(JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))))); history.replaceState(null, '', location.href.split('#')[0]); setTimeout(() => toast('Cours chargé depuis le lien'), 300); }catch(e){ console.error(e); } }
   S.plan = plan || normPlan(LS.get('bbx-prof-plan', null) || makePreset(30));
   LS.set('bbx-prof-plan', S.plan);
-  S.state = LS.get('bbx-prof-state-' + ROOM, null) || { step:0, running:false, beat0:0, startAt:0, bpm:stepBpm(S.plan.steps[0]), rev:1, micName:'' };
+  S.state = LS.get('bbx-prof-state-' + ROOM, null) || { step:0, running:false, beat0:0, startAt:0, bpm:stepBpm(S.plan.steps[0]), rev:1, micName:'' }; S.state.qc = null; // page rouverte : le clic seul ne repart jamais tout seul
   if(S.state.step >= S.plan.steps.length) S.state.step = 0;
   document.addEventListener('pointerdown', () => { ensureAudio(); loadSamples(); }, { once:true });
 }
@@ -3135,7 +3177,7 @@ async function pilotStartCheck(){
       const x = (await G(suiviPath(dayKey(new Date(+v.courseStart)), String(v.courseStart))).once('value')).val();
       if(x && !x.done && Date.now() - (x.t || 0) < 20 * 60000){
         const pl = (await Sync.ref('plan').once('value')).val();
-        if(pl){ S.plan = normPlan(pl); S.state = { ...v, running:false, beat0:v.running ? Math.max(0, beatAt(v, x.t)) : v.beat0 || 0 }; if(!S.plan.steps[S.state.step]) S.state.step = 0;
+        if(pl){ S.plan = normPlan(pl); S.state = { ...v, qc:null, running:false, beat0:v.running ? Math.max(0, beatAt(v, x.t)) : v.beat0 || 0 }; if(!S.plan.steps[S.state.step]) S.state.step = 0;
           LS.set('bbx-prof-plan', S.plan); LS.set('bbx-prof-state-' + ROOM, S.state); }
       }
     }
@@ -3144,6 +3186,7 @@ async function pilotStartCheck(){
 function pushState(patch){
   if(IS_PROF && PILOT.passive && !SG.pilot){ pilotBanner(); toast('Ce cours est piloté depuis un autre onglet ou appareil'); return; }
   if(patch && patch.micName && patch.micName !== (S.state || {}).micName){ const c = codeByName(patch.micName); if(c) sceneAdd(c, 'm' + dayKey().replace(/-/g, ''), { type:'micro' }); }
+  if(patch && !('qc' in patch) && (S.state || {}).qc && ('step' in patch || patch.running || patch.closed || patch.pause || (patch.vid && patch.vid.p) || (patch.bt && patch.bt.phase === 'run'))) patch = { ...patch, qc:null }; // v4.01 : lancer autre chose coupe le clic seul
   S.state = { ...S.state, ...patch, rev:(S.state.rev || 0) + 1, v:APP_VERSION, by:PILOT.id, bn:pilotBn(), bk:(IS_PROF && typeof myKey === 'function' ? myKey() : '') || null };
   { const sp = S.plan && S.plan.steps[S.state.step]; S.state.ty = sp ? sp.type : null; } // l'élève vérifie qu'il a le même cours (sinon il relit le plan)
   if(!SG.pilot) LS.set('bbx-prof-state-' + ROOM, S.state);
@@ -3171,6 +3214,20 @@ const A = {
     else pushState({ running:true, startAt:now + LEAD, beat0:0, courseStart:!wasClosed && csFresh(st.courseStart) ? st.courseStart : now });
     histTouch();
   },
+  qc(){ // v4.01 : clic seul (questions-réponses), l'étape en cours est mise en pause
+    if(PILOT.passive && !SG.pilot){ pushState({}); return; }
+    if(!PL.on && !TRY && Sync.mode === 'firebase' && !SG.pilot){ tryAsk(A.qc); return; }
+    const s0 = S.state; if(s0.bt && s0.bt.step === s0.step && s0.bt.phase === 'run'){ toast('Termine d\'abord le passage en cours'); return; }
+    const wasClosed = !!s0.closed; reopenIfClosed();
+    if(!PL.on) profLiveOn(); else if(PL.pause){ PL.pause = false; liveWrite(); }
+    ensureAudio(); if(DOCK.cur && DOCK.cur.playing()) try{ DOCK.cur.pl.pauseVideo(); }catch(e){}
+    if(GR.cur && (GR.cur.play || GR.cur.ecoute)) grSave({ ...GR.cur, play:false, ecoute:null });
+    const st = S.state, now = Sync.now();
+    pushState({ pause:false, closed:0, running:false, beat0:st.running ? Math.max(0, beatAt(st, now)) : st.beat0 || 0, courseStart:!wasClosed && csFresh(st.courseStart) ? st.courseStart : now,
+      qc:{ bpm:QC_SET.bpm, m:QC_SET.m, running:true, startAt:now + LEAD, beat0:0, t0:now } });
+    histTouch();
+  },
+  qcstop(){ pushState({ qc:null }); },
   pause(){ const st = S.state; if(!st.running) return; pushState({ running:false, beat0:Math.max(0, beatAt(st, Sync.now())) }); },
   go(i){ reopenIfClosed(); if(S.state.closed) S.state.closed = 0; i = Math.max(0, Math.min(S.plan.steps.length - 1, i)); { const L = S.plan.steps; let k = i; while(k < L.length - 1 && L[k].off) k++; if(L[k].off){ k = i; while(k > 0 && L[k].off) k--; } i = k; } pushState({ step:i, running:false, beat0:0, startAt:0, bpm:stepBpm(S.plan.steps[i]), micName:'', tutoSon:'', vid:null, stepAt:Sync.now() }); chronoMark(); renderQuick(); },
   prev(){ const st = S.plan.steps; for(let k = S.state.step - 1; k >= 0; k--) if(!st[k].off) return A.go(k); },
@@ -3264,7 +3321,7 @@ function soundPickHTML(i, field, live){
   return `<div class="spick"><div class="row">${cur.length ? cur.map((n, k) => `<span class="schip" style="--c:${colorOf(n)}">${live ? `<button class="go" data-act="snd-go" data-k="${k}" title="Aller à ce son">${esc(n)}</button>` : `<b>${esc(n)}</b>`}<button class="x" data-act="snd-del" data-i="${i}" data-f="${field}" data-k="${k}" title="Retirer ce son">✕</button></span>`).join('') : '<span class="hint">Aucun son choisi</span>'}</div>
     ${soundGroups(all).map(([lab, ns]) => `<div class="pgrow"><span class="pgcat">${lab}</span>${ns.map(n => `<button class="pal sm" style="--c:${colorOf(n)}" data-act="snd-add" data-i="${i}" data-f="${field}" data-n="${esc(n)}" title="${esc((libSoundByNota(n) || {}).nom || '')}">+ ${esc(n)}</button>`).join('')}</div>`).join('')}<div class="row"><span class="addnota"><input class="newsnd" maxlength="3" placeholder="autre"><button class="mini" data-act="snd-new" data-i="${i}" data-f="${field}">+</button></span><button class="mini b-pink" data-act="rec">🎤</button></div></div>`;
 }
-function renderCtl(){ renderCtl0(); const el = $('#ctl-main'); if(el && !el.querySelector('#ctltime')) el.insertAdjacentHTML('beforeend', `<div class="ctltime small" id="ctltime"></div><div class="kbdhint small muted">⌨️ Espace : lancer / pause · ← → : étapes · M : au micro (1re main levée)</div>`); }
+function renderCtl(){ renderCtl0(); const el = $('#ctl-main'); if(el && !el.querySelector('#ctltime')) el.insertAdjacentHTML('beforeend', `<div class="ctltime small" id="ctltime"></div><div class="kbdhint small muted">⌨️ Espace : lancer / pause · ← → : étapes · M : au micro (1re main levée) · C : clic questions-réponses</div>`); }
 function renderCtl0(){
   const el = $('#ctl-main'); if(!el) return;
   const st = S.state, step = curStep(), timed = TIMED.has(step.type);
@@ -3278,7 +3335,8 @@ function renderCtl0(){
     ${step.type === 'battle' ? btCtlHTML(step) : ''}
     ${(step.type === 'tuto' || step.type === 'perso') && sonsList(step.sons).length > 1 ? `<div class="tutonow"><div class="small"><b>🎯 Son en cours</b> <span>(le temps de chaque élève compte pour ce son)</span> ${iBtn('temps')}</div><div class="row" style="gap:5px">${sonsList(step.sons).map((n, k) => `<button class="mini${(st.tutoSon || sonsList(step.sons)[0]) === n ? ' b-pink' : ''}" data-tutoson="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : ''}
     ${stepVideo(S.plan, st) ? `<div class="small muted" style="margin-top:8px">🎬 La vidéo est au-dessus de l'aperçu : ▶ / ⏸ / avance, les élèves suivent sur leur écran. Ne partage pas le son de la vidéo dans Meet (ils l'entendent chez eux).</div><button class="mini" data-ytsync>🔄 Remettre les élèves au même endroit que moi</button>` : ''}
-    ${timed && step.type !== 'echauffement' ? `<div class="bpm" style="margin-top:12px"><button class="mini" data-act="bpm" data-v="-5">−5</button><button class="mini" data-act="bpm" data-v="-1">−1</button><b>${st.bpm} BPM</b><button class="mini" data-act="bpm" data-v="1">+1</button><button class="mini" data-act="bpm" data-v="5">+5</button></div>` : ''}`;
+    ${timed && step.type !== 'echauffement' ? `<div class="bpm" style="margin-top:12px"><button class="mini" data-act="bpm" data-v="-5">−5</button><button class="mini" data-act="bpm" data-v="-1">−1</button><b>${st.bpm} BPM</b><button class="mini" data-act="bpm" data-v="1">+1</button><button class="mini" data-act="bpm" data-v="5">+5</button></div>` : ''}
+    ${qcCtlHTML(st)}`;
   renderCtlList();
   renderLiveRsBar();
   calStatPaint();
@@ -6071,7 +6129,7 @@ function ttTick(){
       else if(ty === 'video') sons = sonsList(step.sons);
       else if(TIMED.has(ty) && st.running){ try{ sons = ttSegSons(step, st); }catch(e){} }
       const w = DOCK.cur && DOCK.cur.playing() ? { id:DOCK.cur.id, t:(stepVideo(S.plan, st) || {}).titre } : null;
-      let act = ty; try{ const a2 = ttActivity(step, st); if(a2){ act = a2.t; if(a2.sons) sons = a2.sons; } }catch(e){}
+      let act = ty; if(qcOf(st)){ act = 'qrlibre'; sons = []; } try{ const a2 = ttActivity(step, st); if(a2){ act = a2.t; if(a2.sons) sons = a2.sons; } }catch(e){}
       ttAdd('cours', act, sons, 1, w); }
   }
   // 2) fiche d'un son ouverte dans l'espace élève (on arrête de compter après 3 min sans rien toucher, sauf si la vidéo tourne)
@@ -7269,6 +7327,7 @@ function presTick(){
     else if(TIMED.has(ty) && st.running){ try{ sons = ttSegSons(step, st, presLvl(c)); }catch(e){} }
     if(g && g.on){ act = 'rythme'; try{ sons = [...new Set(grRows(g).filter(r => (r.c || '').includes('x')).map(r => r.s).filter(s => s && !String(s).startsWith('g:')))]; }catch(e){ sons = []; } }
     else if(ty === 'battle'){ act = side && btWho(bt, side).code === c ? (show ? 'showcase' : 'battle') : (show ? 'showcasev' : 'battlev'); sons = []; }
+    if(qcOf(st)){ act = 'qrlibre'; sons = []; }
     const a = PSL.acc[c] || (PSL.acc[c] = ttNew());
     ttAddTo(a, 'cours', act, sons, 1, w);
   });
@@ -7901,7 +7960,8 @@ async function libNameAsk(btn, f){
 document.addEventListener('keydown', e => {
   if(!IS_PROF || e.ctrlKey || e.metaKey || e.altKey) return; const pil = $('#pilot'); if(!pil || pil.hidden) return;
   if(e.target.closest('input,textarea,select,[contenteditable]') || document.querySelector('.sheet')) return;
-  if(e.code === 'Space'){ e.preventDefault(); const st = S.state, step = curStep(); if(!TIMED.has(step.type)) return; if(st.running) A.pause(); else A.launch(); }
+  if(e.code === 'Space'){ e.preventDefault(); const st = S.state, step = curStep(); if(qcOf(st)) return A.qcstop(); if(!TIMED.has(step.type)) return; if(st.running) A.pause(); else A.launch(); }
+  else if((e.key === 'c' || e.key === 'C') && !e.repeat){ if(qcOf(S.state)) A.qcstop(); else A.qc(); } // v4.01
   else if(e.key === 'ArrowRight'){ e.preventDefault(); A.next(); }
   else if(e.key === 'ArrowLeft'){ e.preventDefault(); A.prev(); }
   else if(e.key === 'm' || e.key === 'M'){ const b = document.querySelector('#ctl-hands [data-act="handmic"]'); if(b) b.click(); else toast(T('Aucune main levée')); }
@@ -8510,6 +8570,7 @@ function grAnim(){
 function grPlay(on){
   const c = GR.cur; if(!c) return;
   if(!on) return grSave({ ...c, play:false });
+  if((S.state || {}).qc) pushState({ qc:null }); // v4.01 : un seul rythme à la fois
   ensureAudio(); loadSamples(); grpStopAll();
   const div = grDiv(c), ms = grCellMs(c);
   grSave({ ...c, ecoute:null, play:true, t0:Sync.now() + 4 * div * ms + 400 }); // 4 temps de décompte, + marge réseau
@@ -13161,7 +13222,7 @@ async function sgTake(){
     let url = ''; try{ url = (await Sync.ref('visio/grp').once('value')).val() || ''; }catch(e){}
     SG.saved = { url:VIS.url };
     const stage = {}; Object.keys(SG.cur.uids || {}).forEach(u => stage[u] = true); // petit groupe : tout le monde a le micro ouvert (le prof peut en faire descendre)
-    const st = SG.cur.st || { ...main, running:false, beat0:0, startAt:0, micName:'', micUid:'', bt:null, closed:0, pause:false, vis:{ stage, show:1 } };
+    const st = SG.cur.st || { ...main, qc:null, running:false, beat0:0, startAt:0, micName:'', micUid:'', bt:null, closed:0, pause:false, vis:{ stage, show:1 } };
     await sgRef('coach').set({ id:PILOT.id, nom:String((typeof PP !== 'undefined' && PP.me && PP.me.nom) || profName() || 'Prof').slice(0, 40) });
     SG.pilot = true; S.state = { ...st }; pushState({});
     if(VIS_RE.test(url)) await sgVisProf(url); else toast('Pas de visio pour ce groupe : le prof qui pilote doit enregistrer la room du petit groupe');
