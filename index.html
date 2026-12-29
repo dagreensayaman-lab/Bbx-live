@@ -576,6 +576,9 @@ body:has(#calbar:not([hidden])) .stage{min-height:40vh}
 .vbadge{position:absolute;top:-6px;right:-6px;background:var(--pink);color:#fff;border-radius:9px;font-size:.65rem;padding:1px 5px}
 .vchat{margin-top:6px;border-top:2px solid var(--border);padding-top:6px}.vmsgs{max-height:150px;overflow-y:auto;font-size:.88rem}.vmsgs p{margin:3px 0}.vmsgs b{color:#2a7fb0}
 .vchat form{display:flex;gap:6px;margin-top:6px}.vchat input{flex:1;min-width:0}
+.vis.big{font:inherit} /* la classe « big » (visio agrandie) prenait aussi la taille des gros titres .big : case « Message » géante */
+.vchat input{border:2px solid var(--border);border-radius:12px;padding:8px 11px;font-size:1rem;background:#fff;color:var(--dark)}
+.vis.stu.full .vchat,.vis.stu.big .vchat{position:relative;z-index:81;background:rgba(255,255,255,.94);border-top:0;border-radius:16px;padding:8px 10px} /* chat par-dessus la vidéo du prof : fond blanc, sinon illisible */
 .vph .vav{width:min(62%,110px);aspect-ratio:1;border-radius:50%;background:#7DD9F0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.85)}
 .vph .vav img{width:100%;height:100%;object-fit:cover}.vph .vav span{font-size:clamp(22px,9vw,52px);line-height:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}.vph .vav.im{background:#fff}
 .vstrip .vph .vav span{font-size:22px}
