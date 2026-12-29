@@ -537,7 +537,7 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 @media (max-width:700px){.ddet{grid-template-columns:1fr}}
 .jstats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
 .jcell{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--soft);border-radius:14px;padding:6px 4px}.jcell.fleur{background:#ffe9f2}.jcell.pousse{background:#e0f3fc}.jcell.graine{background:#eafaf1}
-.jcu{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.75);border-radius:12px;padding:3px 6px}.jcu .jrb{min-height:28px;padding:2px 10px;font-size:.75rem}.jracc{background:#fff6dc;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.jrb{border:none;cursor:pointer;font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:8px;background:#fff;color:#1b6f93}.jrstades{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.jrst.graine{background:#eafaf1}.jrst.pousse{background:#e0f3fc}.jrst.fleur{background:#ffe9f2}span.jrst{border-radius:6px;padding:0 6px;font-weight:800}button.jrst{color:#234}.jrlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}.jrrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mspick{margin:4px 0}.mspick .hpick{margin:4px 0 8px;align-items:center}#mssheet .card{display:flex;flex-direction:column;gap:12px}.jcu{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.75);border-radius:12px;padding:3px 6px}.jcu .jrb{min-height:28px;padding:2px 10px;font-size:.75rem}.jracc{background:#fff6dc;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:6px}.jrb{border:none;cursor:pointer;font-size:.68rem;font-weight:800;padding:1px 8px;border-radius:8px;background:#fff;color:#1b6f93}.jrstades{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.jrst.graine{background:#eafaf1}.jrst.pousse{background:#e0f3fc}.jrst.fleur{background:#ffe9f2}span.jrst{border-radius:6px;padding:0 6px;font-weight:800}button.jrst{color:#234}.jrlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}.jrrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .jcell .je{font-size:1.5rem;line-height:1}.jcell .tag{font-size:.8rem;padding:1px 8px;border-radius:8px}.jbpm{font-size:.68rem;font-weight:900;color:#7a4fd0}
 .jbtns{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.jbtns button{background:#fff;box-shadow:none;border:2px solid transparent;border-radius:8px;padding:0 4px;font-size:1rem}.jbtns button.on{border-color:var(--pink)}.jcell .jret{all:unset;cursor:pointer;font-size:.68rem;line-height:1.2;color:var(--muted,#888);text-decoration:underline;padding:1px 4px;border-radius:6px;max-width:100%;box-sizing:border-box}.jcell .jret:hover,.jcell .jret:focus-visible{color:var(--pink)}.jin{width:62px;border:1px solid var(--border);border-radius:8px;padding:1px 4px;font-size:.75rem;text-align:center}
 .ddet .full{grid-column:1/-1}
@@ -908,6 +908,8 @@ Object.assign(I18N_DICT, {
   'Cet audio a été effacé':{ en:'This audio has been deleted', ja:'この音声は削除されました' }, 'Aucun audio à télécharger':{ en:'No audio to download', ja:'ダウンロードできる音声がありません' }, 'Téléchargement impossible, réessaie':{ en:'Download failed, try again', ja:'ダウンロードできませんでした。もう一度試してね' } });
 Object.assign(I18N_DICT, {"Écoute le kick de ton prof et ton clic aigu. Touche jusqu'à ce que les deux tombent ensemble.": {"en": "Listen to your teacher's kick and your high click. Tap until both land together.", "ja": "先生のキックと自分の高いクリックを聞いて、ぴったり重なるまでボタンを押してね。"}, "En attente": {"en": "Waiting", "ja": "待機中"}, "Le kick arrive avant mon clic": {"en": "The kick comes before my click", "ja": "キックがクリックより早い"}, "Le kick arrive après mon clic": {"en": "The kick comes after my click", "ja": "キックがクリックより遅い"}, "J'écoute le kick de ton prof…": {"en": "Listening for your teacher's kick…", "ja": "先生のキックを聞いているよ…"}, "Ne touche à rien, ton clic se règle tout seul.": {"en": "Don't touch anything, your click adjusts by itself.", "ja": "何も押さなくてOK。クリックは自動で合うよ。"}, "Tape 4 fois, pile quand tu entends le kick du prof sur le 1. Le réglage se fait tout seul.": {"en": "Tap 4 times, right when you hear the teacher's kick on the 1. It adjusts by itself.", "ja": "1拍目の先生のキックが聞こえた瞬間に4回タップしてね。調整は自動だよ。"}, "Ça ne tombe pas ensemble ?": {"en": "Not landing together?", "ja": "ぴったり重ならない？"}, "Ton prof sait que tu es prêt. Tu n'as plus rien à faire.": {"en": "Your teacher knows you're ready. Nothing else to do.", "ja": "準備OKだと先生に伝わったよ。もう何もしなくて大丈夫。"}, "C'est bon, tu peux arrêter de taper.": {"en": "Done, you can stop tapping.", "ja": "OK！もうタップしなくていいよ。"}, "Regarde juste en dessous.": {"en": "Look just below.", "ja": "すぐ下を見てね。"}, "Ton clic se calera sur sa voix.": {"en": "Your click will match their voice.", "ja": "クリックが先生の声に合うよ。"}, ". Ton clic se calera sur sa voix.": {"en": ". Your click will match their voice.", "ja": "。クリックが先生の声に合うよ。"}, "(le clic aigu), sans parler.": {"en": "(the high click), without talking.", "ja": "（高いクリック）。話さないでね。"}, ", sans parler.": {"en": ", without talking.", "ja": "。話さないでね。"}, "Le prof fait un kick seulement sur le 1 (clic aigu). Dans la visio de l'appli, chaque élève se cale tout seul sur ce kick. Sans la visio, il tape sur TAP à chaque kick.": {"en": "The teacher does a kick only on the 1 (high click). In the app's video call, each student syncs automatically to that kick. Without the video call, they tap TAP on every kick.", "ja": "先生は1拍目（高いクリック）だけキックを打ちます。アプリのビデオ通話では、生徒は自動でそのキックに合います。ビデオ通話なしの場合は、キックのたびにTAPを押します。"}, "Fais ton kick seulement sur le 1, sans parler, pendant 4 mesures. Dans la visio de l'appli, chaque élève se cale tout seul et passe à « Prêt ».": {"en": "Do your kick only on the 1, without talking, for 4 bars. In the app's video call, each student syncs automatically and turns to “Ready”.", "ja": "話さずに、1拍目だけキックを4小節続けてください。アプリのビデオ通話では、生徒は自動で合い、「準備OK」になります。"}, "Si l'élève n'est pas dans la visio, ou si ton kick n'est pas reconnu, un gros bouton TAP apparaît chez lui : il tape 4 fois sur ton kick.": {"en": "If the student isn't in the video call, or your kick isn't recognised, a big TAP button appears for them: they tap 4 times on your kick.", "ja": "生徒がビデオ通話にいない場合や、キックが認識されない場合は、大きなTAPボタンが表示されます。キックに合わせて4回タップします。"}, "« Bien calé » : le kick tombe toujours au même endroit. « Pas encore calé » : ses taps sont irréguliers, il doit retaper.": {"en": "“Well synced”: the kick always lands in the same place. “Not synced yet”: their taps are irregular, they need to tap again.", "ja": "「ぴったり合っている」：キックがいつも同じ位置に来ています。「まだ合っていない」：タップが不規則なので、もう一度タップが必要です。"}});
 Object.assign(I18N_DICT, {"Langue de l'élève": {"en": "Student's language", "ja": "生徒の言語"}, "Langue enregistrée": {"en": "Language saved", "ja": "言語を保存しました"}, "Voir en français": {"en": "See in French", "ja": "フランス語で見る"}, "Le message est écrit en français.": {"en": "The message is written in French.", "ja": "メッセージはフランス語です。"}, "Le message est écrit en anglais.": {"en": "The message is written in English.", "ja": "メッセージは英語です。"}, "Le message est écrit en japonais.": {"en": "The message is written in Japanese.", "ja": "メッセージは日本語です。"}, "Message copié en français : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in French: paste it into WhatsApp or your email", "ja": "フランス語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en anglais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in English: paste it into WhatsApp or your email", "ja": "英語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Message copié en japonais : colle-le dans WhatsApp ou ton e-mail": {"en": "Message copied in Japanese: paste it into WhatsApp or your email", "ja": "日本語のメッセージをコピーしました。WhatsAppかメールに貼り付けてね"}, "Choisie par l'élève": {"en": "Chosen by the student", "ja": "生徒が選択"}, "Choisie par le prof": {"en": "Chosen by the teacher", "ja": "先生が選択"}, "Donnée à l'inscription": {"en": "Given at sign-up", "ja": "登録時に入力"}, "Langue de son appareil, il n'a pas encore choisi": {"en": "Their device's language, not chosen yet", "ja": "端末の言語（まだ選択していません）"}, "Langue de sa classe d'essai": {"en": "Language of their trial class", "ja": "体験クラスの言語"}, "Pas encore connue : français par défaut": {"en": "Not known yet: French by default", "ja": "まだ不明：初期設定はフランス語"}}); // v3.88
+// v4.13 : mes sons à moi
+Object.assign(I18N_DICT, {"Mes sons à moi":{"en":"My own sounds","ja":"自分だけの音"},"Enregistrer un son":{"en":"Record a sound","ja":"音を録音する"},"Invente un son, enregistre-le et mets-le dans ton Tabata du jour. L'étoile veut dire que c'est un son à toi. Ton prof peut les écouter.":{"en":"Make up a sound, record it and use it in your daily Tabata. The star means it's your own sound. Your teacher can listen to them.","ja":"音を考えて録音し、今日のタバタで使おう。星印は自分の音のしるし。先生も聴けるよ。"},"Refaire":{"en":"Redo","ja":"録り直す"},"Sûr ? Supprimer":{"en":"Sure? Delete","ja":"本当に削除？"},"Toutes tes places sont prises.":{"en":"All your slots are full.","ja":"もう空きがないよ。"},"2 sons de plus au statut {0}, encore {1} XP":{"en":"2 more sounds at {0} rank, {1} XP to go","ja":"{0}ランクであと2つ追加、残り{1} XP"},"Un son à moi":{"en":"My own sound","ja":"自分の音"},"Refaire {0}*":{"en":"Redo {0}*","ja":"{0}* を録り直す"},"Si tu as moins de 18 ans, demande à tes parents si c'est d'accord d'enregistrer ta voix ici.":{"en":"If you are under 18, ask your parents if it's OK to record your voice here.","ja":"18歳未満なら、ここで声を録音してもいいかおうちの人に聞いてね。"},"Tu as moins de 18 ans : demande à tes parents si c'est d'accord d'enregistrer ta voix ici.":{"en":"You are under 18: ask your parents if it's OK to record your voice here.","ja":"18歳未満だから、ここで声を録音してもいいかおうちの人に聞いてね。"},"Tes sons servent à ton Tabata. Dans l'appli, seuls toi et tes profs les entendez.":{"en":"Your sounds are for your Tabata. In the app, only you and your teachers can hear them.","ja":"音は自分のタバタで使うよ。アプリで聴けるのは自分と先生だけ。"},"Fais ton son une seule fois, près du micro. L'enregistrement s'arrête tout seul.":{"en":"Make your sound just once, close to the mic. Recording stops by itself.","ja":"マイクの近くで音を1回だけ出してね。録音は自動で止まるよ。"},"Un instant…":{"en":"One moment…","ja":"少し待ってね…"},"Recommencer":{"en":"Start again","ja":"やり直す"},"Son nom, 1 à 3 lettres":{"en":"Its name, 1 to 3 letters","ja":"音の名前（1〜3文字）"},"Garder ce son":{"en":"Keep this sound","ja":"この音を保存"},"Envoi…":{"en":"Sending…","ja":"送信中…"},"Donne-lui un nom de 1 à 3 lettres":{"en":"Give it a name of 1 to 3 letters","ja":"1〜3文字の名前をつけてね"},"Tu as déjà un son avec ce nom":{"en":"You already have a sound with this name","ja":"同じ名前の音がもうあるよ"},"Son refait":{"en":"Sound redone","ja":"録り直しました"},"Ton son est dans ton Tabata du jour":{"en":"Your sound is in your daily Tabata","ja":"音が今日のタバタに入ったよ"},"Son introuvable, vérifie ta connexion : {0}":{"en":"Sound not found, check your connection: {0}","ja":"音が見つかりません。接続を確認してね：{0}"},"Sons à toi":{"en":"Your own sounds","ja":"自分の音"},"Tu peux y mettre tes sons à toi : enregistre-les ici ou dans l'onglet Jardin, 2 par statut.":{"en":"You can add your own sounds: record them here or in the Garden tab, 2 per rank.","ja":"自分の音も入れられるよ。ここか庭タブで録音、1ランクにつき2つ。"}});
 // v4.09 : sortir d'un cours, changer de cours
 Object.assign(I18N_DICT, {"Quitter le cours":{"en":"Leave the class","ja":"レッスンを出る"},"Sûr ? Quitter le cours":{"en":"Sure? Leave the class","ja":"本当に出る？"},"Aller à la connexion":{"en":"Go to login","ja":"ログインへ"},"Ton cours {0} est ouvert en ce moment.":{"en":"Your class {0} is open right now.","ja":"きみのレッスン「{0}」が始まっているよ。"},"Y aller ▶":{"en":"Go there ▶","ja":"行く ▶"},"Rester ici":{"en":"Stay here","ja":"ここに残る"},"Ce cours n'est pas ouvert pour le moment.":{"en":"This class isn't open right now.","ja":"このレッスンはまだ開いていないよ。"},"Il démarre tout seul quand ton prof l'ouvre. Tu peux attendre dans ton espace.":{"en":"It starts by itself when your teacher opens it. You can wait in your space.","ja":"先生が開くと自動で始まるよ。マイページで待ってもいいよ。"},"Tu as toqué, mais ce cours n'est pas ouvert. Ton prof te fera entrer quand il l'ouvrira.":{"en":"You knocked, but this class isn't open. Your teacher will let you in once they open it.","ja":"ノックしたけど、このレッスンはまだ開いていないよ。先生が開いたら入れてくれるよ。"},"Deux de tes cours sont ouverts : choisis le tien":{"en":"Two of your classes are open: pick yours","ja":"2つのレッスンが開いているよ。自分のほうを選んでね"}});
 // v4.06 : clic seul pour les questions-réponses
@@ -4027,7 +4029,7 @@ function dashDetailHTML(code, e, st){
     ${dsec(code, 'dvst', dvStuTitle(code, e), dvStuHTML(code, e), true)}
     ${dsec(code, 'cal', 'Calendrier du mois', calHTML(code, e), true)}
     ${pend.length ? dsec(code, 'pend', `⏳ Enregistrements à écouter (${pend.length})`, dvDupGroups(pend.sort((a, b) => a[1].t - b[1].t).map(([id, d]) => ({ code, id, d }))).map(g => dvProfRow(code, g.id, g.d, false, g.dups)).join(''), true) : ''}
-    ${dsec(code, 'jardin', `🌸 Jardin des sons · ${Object.keys(jd).length} son${Object.keys(jd).length > 1 ? 's' : ''}, ${nF} fleur${nF > 1 ? 's' : ''} ${iBtn('jardinProf')}`, `<div class="small muted">Clique 🌰 🌱 🌸 pour valider · BPM = vitesse max tenue proprement (testée en cours) · ▶ = écouter ses enregistrements</div>${jardinHTML(jd, true, code)}`, true)}
+    ${dsec(code, 'jardin', `🌸 Jardin des sons · ${Object.keys(jd).length} son${Object.keys(jd).length > 1 ? 's' : ''}, ${nF} fleur${nF > 1 ? 's' : ''} ${iBtn('jardinProf')}`, `<div class="small muted">Clique 🌰 🌱 🌸 pour valider · BPM = vitesse max tenue proprement (testée en cours) · ▶ = écouter ses enregistrements</div>${jardinHTML(jd, true, code)}${msProfHTML(so)}`, true)}
     ${dsec(code, 'perso', `⭐ Devoirs perso${persoN ? ' (' + persoN + ')' : ''}`, `<div class="small muted">En plus du devoir du cours, pour cet élève seulement.</div>${dvOkHTML(code)}<div class="dvpl">${dvPersoListHTML(code, e)}</div><div class="small dvnew"><b>Nouveau devoir perso</b></div>${dvBuilderHTML('p:' + code)}<div class="row"><button class="b-pink dvsend" data-dvpadd="${esc(code)}"${DVB_SEND[code] ? ' disabled' : ''}>${DVB_SEND[code] ? 'Envoi en cours…' : 'Envoyer ce devoir à ' + esc(e.nom || '')}</button></div>`, persoN > 0)}
     ${arch.length ? dsec(code, 'arch', `🗂 Enregistrements déjà écoutés (${arch.length}) · progrès par son`, `<div class="small muted">Rangés par son, du premier au dernier · ▶ re-clique pour arrêter</div>${dvGroups(arch).map(G0 => `<details class="dvgrp"><summary>${dvGroupHead(G0).replace(/data-dv="play"/g, 'data-dvp="play"')}</summary>${G0.l.map(([id, d]) => dvProfRow(code, id, d, false)).join('')}</details>`).join('')}`, false) : ''}
     ${dsec(code, 'suivi', '👀 À surveiller', `
@@ -5649,7 +5651,7 @@ async function studentHome(el, mine){
   await loadHomeProfs();
   try{ HOME.stats = (await db.ref('stats/' + CODE).once('value')).val(); }catch(e){}
   try{ HOME.solo = (await db.ref('solo/' + CODE).once('value')).val() || {}; }catch(e){ HOME.solo = {}; }
-  naissMoi();
+  naissMoi(); msConnus();
   try{ await soloRecover(); }catch(e){ console.warn('reprise solo', e); }
   if(!IS_PROF && !VUE && HOME.solo.vu !== dayKey()){ HOME.solo.vu = dayKey(); db.ref('solo/' + CODE + '/vu').set(HOME.solo.vu).catch(() => {}); } // v3.78 : dernière visite (rappel par mail si l'élève ne vient plus)
   try{ ecoSync(); }catch(e){}
@@ -5696,7 +5698,7 @@ function replayExercises(r){
   return out;
 }
 function renderHome(){
-  { const own = homeSons(); HOME.pick = (HOME.pick || []).filter(n => own.includes(n)); }
+  { msConnus(); const own = [...homeSons(), ...(msOn() ? msNotas() : [])]; HOME.pick = (HOME.pick || []).filter(n => own.includes(n)); }
   const st = HOME.stats || {}, so = HOME.solo || {}, g = so.gems || 0, ti = gemTier(g), T = GEM_TIERS[ti], N = GEM_TIERS[ti + 1];
   const pct = N ? Math.round(100 * (g - T[0]) / (N[0] - T[0])) : 100, today = so.jours && so.jours[dayKey()];
   const lives = HOME.mine.filter(c => HOME.live[c]);
@@ -5721,13 +5723,13 @@ function renderHome(){
     <div class="card">
       <div class="row"><div class="h2" style="margin:0">💪 Mon Tabata du jour ${iBtn('tabataJour')}</div><span class="sp"></span>${today ? `<span class="sbadge on">✓ Fait aujourd'hui (${today} min)</span>` : ''}</div>
       <div class="muted small">Choisis de 1 à 10 sons : 3 tours (Contrôle, Puissance, Rapidité), 1 minute par son. 3 sons ≈ 10 minutes. 1 💎 par minute + bonus.</div>
-      ${(() => { const own = homeSons(); return own.length ? `${homeDepart() ? `<div class="hint">Trois sons pour commencer. Les autres arrivent avec tes cours. Touche un son pour voir comment le faire : ${own.map(n => `<button class="mini" data-snd="${esc(n)}">${esc(n)}</button>`).join(' ')}</div>` : ''}<div class="hpick">${[...new Set([...own, ...SOLO_SOUNDS])].map(n => own.includes(n) ? `<button class="pal${HOME.pick.includes(n) ? ' on' : ''}" style="--c:${colorOf(n)}" data-home="pick" data-n="${esc(n)}">${esc(n)}</button>` : `<button class="pal lockd" disabled title="Ce son arrive avec un cours">${esc(n)}</button>`).join('')}</div>` : '<div class="hint">🌱 Ton jardin est vide : tes sons arrivent après ton premier cours. Ensuite, tu pourras les travailler ici.</div>'; })()}
+      ${(() => { const own = homeSons(); return own.length ? `${homeDepart() ? `<div class="hint">Trois sons pour commencer. Les autres arrivent avec tes cours. Touche un son pour voir comment le faire : ${own.map(n => `<button class="mini" data-snd="${esc(n)}">${esc(n)}</button>`).join(' ')}</div>` : ''}<div class="hpick">${[...new Set([...own, ...SOLO_SOUNDS])].map(n => own.includes(n) ? `<button class="pal${HOME.pick.includes(n) ? ' on' : ''}" style="--c:${colorOf(n)}" data-home="pick" data-n="${esc(n)}">${esc(n)}</button>` : `<button class="pal lockd" disabled title="Ce son arrive avec un cours">${esc(n)}</button>`).join('')}</div>` : '<div class="hint">🌱 Ton jardin est vide : tes sons arrivent après ton premier cours. Ensuite, tu pourras les travailler ici.</div>'; })()}${msPickHTML()}
       <div class="row"><span class="small"><b>${HOME.pick.length}/10</b> : ${HOME.pick.map(tagHTML).join(' ') || '—'}</span><span class="sp"></span>
         <select class="dsearch" id="hbpm" style="flex:0 1 160px">${SOLO_BPM.map(([v, l]) => `<option value="${v}"${HOME.bpm === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
         <button class="b-pink" data-home="tabata"${HOME.pick.length >= 1 ? '' : ' disabled'}>▶ C'est parti !</button></div>
     </div>${valCardHTML()}</div>
     <div data-htab="devoirs"><div class="card" id="dvbox"></div></div>
-    <div data-htab="jardin"><div class="card"><div class="h2" style="margin:0">🌸 Mon jardin des sons ${iBtn('jardin')}</div><div class="muted small">${SELF.db ? 'Ton espace de prof : fais pousser tes sons toi-même, 🌰 graine → 🌱 pousse → 🌸 fleur, et note ta vitesse max en BPM. Touche un son pour voir sa fiche.' : 'Ton prof fait pousser tes sons : 🌰 graine → 🌱 pousse → 🌸 fleur. Seules les fleurs, validées par ton prof, entrent dans ton jardin.'}</div>${SELF.on && !SELF.db ? '<div class="hint">🔑 Pour valider tes sons toi-même, ouvre cet espace depuis ton compte prof (Profil → 🎒 Mon espace élève), sur ce même appareil.</div>' : ''}${jardinHTML(HOME.jardin, !!SELF.db, CODE, SELF.db ? SELF.list : null)}</div>
+    <div data-htab="jardin"><div class="card"><div class="h2" style="margin:0">🌸 Mon jardin des sons ${iBtn('jardin')}</div><div class="muted small">${SELF.db ? 'Ton espace de prof : fais pousser tes sons toi-même, 🌰 graine → 🌱 pousse → 🌸 fleur, et note ta vitesse max en BPM. Touche un son pour voir sa fiche.' : 'Ton prof fait pousser tes sons : 🌰 graine → 🌱 pousse → 🌸 fleur. Seules les fleurs, validées par ton prof, entrent dans ton jardin.'}</div>${SELF.on && !SELF.db ? '<div class="hint">🔑 Pour valider tes sons toi-même, ouvre cet espace depuis ton compte prof (Profil → 🎒 Mon espace élève), sur ce même appareil.</div>' : ''}${jardinHTML(HOME.jardin, !!SELF.db, CODE, SELF.db ? SELF.list : null)}</div>${msCardHTML()}
     </div><div data-htab="progres"><div class="card"><div class="h2" style="margin:0">📊 Mon entraînement ${iBtn('entrainement')}</div>${soloStatsHTML(so, { top:6 })}</div>
     <div class="card"><div class="h2" style="margin:0">⏱ Mon temps sur chaque son ${iBtn('temps')}</div><div class="small muted">Seul, en cours, sur les tutos et les vidéos.</div>${tempsHTML(HOME.temps, so, HOME.jardin)}</div>
     ${colCardHTML()}
@@ -5766,7 +5768,9 @@ document.addEventListener('click', e => {
   const a = b.dataset.home;
   if(a === 'enter'){ if(homePackFini()){ toast('Ton pack de cours est terminé : rachète des cours pour entrer'); return; } return goClass(b.dataset.c); }
   if(a === 'pick'){ const n = b.dataset.n, i = HOME.pick.indexOf(n); if(i >= 0) HOME.pick.splice(i, 1); else { if(HOME.pick.length >= 10) HOME.pick.shift(); HOME.pick.push(n); } saveHomePick(); renderHome(); return; }
-  if(a === 'tabata'){ const s = { ...DEF.tabata(), sons:HOME.pick.join(' '), bpm:HOME.bpm, duree:60, demo:'app', clic:true, nom:'Mon Tabata du jour' }; return soloStart(s, 'tabata'); }
+  if(a === 'tabata'){ const miens = HOME.pick.filter(n => n.endsWith('*') && !CUSTOM[n]);
+    if(miens.length){ if(b.disabled) return; ensureAudio(); b.disabled = true; msCharge(miens).then(rate => { b.disabled = false; if(rate.length) toast('Son introuvable, vérifie ta connexion : ' + rate.join(' ')); else if(b.isConnected && !S.soloRun) b.click(); }); return; }
+    const s = { ...DEF.tabata(), sons:HOME.pick.join(' '), bpm:HOME.bpm, duree:60, demo:'app', clic:true, nom:'Mon Tabata du jour' }; return soloStart(s, 'tabata'); }
   if(a === 'replay'){ const r = (HOME.replay[b.dataset.c] || {})[b.dataset.j]; if(!r) return; const st = normStep(clean(arr(r.plan.steps)[+b.dataset.i])); if(!st) return; if(st.type === 'qr') st.demo = 'app'; st.clic = true; st.off = false; return soloStart(st, 'replay'); }
   if(a === 'stop') return soloFinish(false);
   if(a === 'avatar') return openAvatar();
@@ -6011,6 +6015,7 @@ function palDons(k){
     ...ch.map(i => `<span class="pald"><span class="ppv" style="width:52px;height:52px;background:#fff"><img src="${esc(chibiSrc(i))}" alt=""></span><span>Chibi</span></span>`),
     ...f.map(b => `<span class="pald"><span class="ppv" style="width:52px;height:52px;background:${b[1]}"></span><span>Fond</span></span>`),
     ...(PAL_COFFRES[k] ? [`<span class="pald"><img src="${cfSrc('_clos')}" alt="" style="width:52px;height:53px"><span>${PAL_COFFRES[k] > 1 ? PAL_COFFRES[k] + ' coffres' : '1 coffre'}</span></span>`] : []),
+    `<span class="pald"><span class="ppv" style="width:52px;height:52px;background:#ffe27a;color:#17324a;font:900 1.2rem 'Nunito',sans-serif">+${MS_PAR}</span><span>Sons à toi</span></span>`,
     ...(k === PHOTO_TIER ? ['<span class="pald"><span class="ppv palp" style="width:52px;height:52px"><i class="pe pe-camera"></i></span><span>Ta photo</span></span>'] : [])].join('');
 }
 const bqSheet = (id, html) => { const o = $('#' + id); if(o) o.remove(); const d = document.createElement('div'); d.className = 'sheet'; d.id = id; d.innerHTML = `<div class="card avsheet">${html}</div>`; document.body.appendChild(d); d.addEventListener('click', e => { if(e.target === d || e.target.closest('[data-bqx]')) d.remove(); }); return d; };
@@ -8368,6 +8373,131 @@ async function soloRecover(){
   if(n) toast('✅ ' + T('Séance interrompue enregistrée') + ' : ' + mins + ' min');
   return n;
 }
+/* ---------- v4.13 : mes sons à moi ----------
+   L'élève enregistre des sons à lui et les met dans son Tabata du jour : MS_PAR sons par statut d'XP atteint (Bois compris).
+   Liste : solo/{code}/persoSons/{id} = { n, aid, t, dur, del? } ; audio (WAV 22 kHz, 1,5 s au plus, 90 Ko au plus) dans devoirsAudio/{aid}, lu seulement quand on en a besoin.
+   Aucune règle changée. La notation porte une étoile (« Kh* ») : elle ne peut jamais se confondre avec un son de la bibliothèque du prof.
+   Supprimer ou refaire libère la place, mais n'efface aucun audio (del = date, vx = anciens audios).
+   Mineur ou âge inconnu : accord des parents demandé avant le 1er enregistrement, gardé dans solo/{code}/sonAccord = { ok, t, maj? }. */
+const MS_PAR = 2, MS_MAX_S = 2.5;
+const msListe = so => Object.entries((so || {}).persoSons || {}).filter(([, x]) => x && x.n && x.aid && !x.del).map(([id, x]) => ({ id, ...x })).sort((a, b) => (a.t || 0) - (b.t || 0));
+const msNota = x => x.n + '*';
+const msNotas = so => msListe(so || HOME.solo).map(msNota);
+const msPlaces = so => MS_PAR * (gemTier((so || HOME.solo || {}).gems) + 1);
+const msOn = () => Sync.mode === 'firebase' && !IS_PROF && !VUE && !!CODE;
+function msConnus(){ msNotas().forEach(n => { if(!EXTRA_NOTAS.includes(n)) EXTRA_NOTAS.push(n); }); } // notations connues tout de suite, l'audio vient après
+// charge l'audio des sons demandés ; rend ceux qu'on n'a pas pu lire
+async function msCharge(notas){
+  const add = {}, rate = [];
+  await Promise.all(msListe(HOME.solo).filter(x => notas.includes(msNota(x)) && !CUSTOM[msNota(x)]).map(async x => {
+    try{ const v = AUDC[x.aid] || (await Sync.db.ref('devoirsAudio/' + x.aid).once('value')).val(); if(!v) throw new Error('vide'); AUDC[x.aid] = v; add[msNota(x)] = String(v).replace(/^data:[^,]*,/, ''); }
+    catch(e){ console.warn('son perso', x.n, e); rate.push(msNota(x)); } }));
+  if(Object.keys(add).length){ setCustom({ ...CUSTOM, ...add }); await decodeCustom(); }
+  return rate;
+}
+function msPickHTML(){ // dans « Mon Tabata du jour »
+  if(!msOn()) return ''; const l = msListe(HOME.solo), libre = msPlaces() - l.length;
+  return `<div class="mspick"><b class="small">Mes sons à moi</b><div class="hpick">${l.map(x => { const n = msNota(x); return `<button class="pal${HOME.pick.includes(n) ? ' on' : ''}" style="--c:${colorOf(n)}" data-home="pick" data-n="${esc(n)}">${esc(n)}</button>`; }).join('')}${libre > 0 ? '<button class="mini b-ghost" data-ms="new">Enregistrer un son</button>' : ''}</div></div>`;
+}
+function msCardHTML(){ // dans l'onglet Jardin
+  if(!msOn()) return ''; const l = msListe(HOME.solo), max = msPlaces(), ti = gemTier((HOME.solo || {}).gems), N = GEM_TIERS[ti + 1];
+  return `<div class="card" id="mscard"><div class="row"><div class="h2" style="margin:0">Mes sons à moi</div><span class="sp"></span><span class="ctag">${l.length} / ${max}</span></div>
+    <div class="small muted">Invente un son, enregistre-le et mets-le dans ton Tabata du jour. L'étoile veut dire que c'est un son à toi. Ton prof peut les écouter.</div>
+    ${l.length ? `<div class="jrlist">${l.map(x => `<div class="jrrow"><span class="tag" style="--c:${colorOf(msNota(x))}">${esc(msNota(x))}</span><button class="mini b-cyan" data-ms="play" data-a="${esc(x.aid)}">▶ Écouter</button><button class="mini b-ghost" data-ms="redo" data-i="${esc(x.id)}">Refaire</button><button class="mini b-ghost" data-ms="del" data-i="${esc(x.id)}">Supprimer</button></div>`).join('')}</div>` : ''}
+    ${l.length < max ? '<button class="b-pink" data-ms="new">Enregistrer un son</button>' : '<div class="small"><b>Toutes tes places sont prises.</b></div>'}
+    ${N ? `<div class="small muted">${MS_PAR} sons de plus au statut ${esc(N[1])}, encore ${N[0] - ((HOME.solo || {}).gems || 0)} XP</div>` : ''}</div>`;
+}
+function msProfHTML(so){ // fiche élève, côté prof : écoute seule
+  const l = msListe(so); if(!l.length) return '';
+  return `<div class="sec dark" style="margin-top:8px">Sons inventés (${l.length} / ${msPlaces(so || {})})</div><div class="small muted">Enregistrés par l'élève pour son Tabata du jour. Rien à valider.</div><div class="jrlist">${l.map(x => `<div class="jrrow"><span class="tag" style="--c:${colorOf(msNota(x))}">${esc(msNota(x))}</span><button class="mini b-cyan" data-ms="play" data-a="${esc(x.aid)}">▶ Écouter</button><span class="small">${esc(fmtDay(dayKey(new Date(x.t || 0))))}</span></div>`).join('')}</div>`;
+}
+/* ----- enregistreur : un seul son, silences coupés, même traitement que les sons du prof ----- */
+const MS = { id:'', nom:'', st:'', data:'', dur:0, mr:null, stream:null, t:0, busy:false, k:0 };
+function msStop(){ clearTimeout(MS.t); if(MS.mr && MS.mr.state === 'recording') MS.mr.stop(); }
+function msFerme(){ MS.k++; msStop(); audStop(); if(MS.stream) MS.stream.getTracks().forEach(t => t.stop()); MS.stream = null; MS.mr = null; delete AUDC.msessai; const d = $('#mssheet'); if(d) d.remove(); }
+function msAccordOk(){
+  if((HOME.el || {}).moi || ageOf(HOME.el) >= 18) return true;
+  const a = (HOME.solo || {}).sonAccord; return !!(a && (a.ok || (a.maj && !ageOf(HOME.el))));
+}
+function msInner(){
+  const tete = `<div class="row"><b class="h2" style="margin:0">${MS.id ? 'Refaire ' + esc(MS.nom) + '*' : 'Un son à moi'}</b><span class="sp"></span><button class="mini b-ghost" data-ms="close">Fermer</button></div>`;
+  if(!msAccordOk()){ const unk = !ageOf(HOME.el);
+    return tete + `<div><b>${unk ? 'Si tu as moins de 18 ans, demande à tes parents si c\'est d\'accord d\'enregistrer ta voix ici.' : 'Tu as moins de 18 ans : demande à tes parents si c\'est d\'accord d\'enregistrer ta voix ici.'}</b></div>
+      <div class="small">Tes sons servent à ton Tabata. Dans l'appli, seuls toi et tes profs les entendez.</div>
+      <div class="row"><button class="b-pink" data-ms="acc" data-v="ok">Mes parents sont d'accord</button><button class="b-ghost" data-ms="close">Pas maintenant</button></div>${unk ? '<button class="mini b-ghost" data-ms="acc" data-v="maj">J\'ai 18 ans ou plus</button>' : ''}`; }
+  const rec = MS.st === 'rec', work = MS.st === 'work';
+  return tete + `<div class="small">Fais ton son une seule fois, près du micro. L'enregistrement s'arrête tout seul.</div>
+    <button class="${rec ? 'b-yellow' : MS.data ? 'b-ghost' : 'b-pink'} b-xl" data-ms="${rec ? 'stop' : 'rec'}"${work || MS.busy ? ' disabled' : ''}>${rec ? 'Stop' : work ? 'Un instant…' : MS.data ? 'Recommencer' : 'Enregistrer'}</button>
+    ${MS.data && !rec && !work ? `<div class="row"><button class="b-cyan" data-ms="essai">▶ Écouter</button></div>
+      ${MS.id ? '' : `<label class="fld">Son nom, 1 à 3 lettres<input id="msnom" maxlength="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Kh" value="${esc(MS.nom)}"></label>`}
+      <button class="b-pink" data-ms="save"${MS.busy ? ' disabled' : ''}>${MS.busy ? 'Envoi…' : 'Garder ce son'}</button>` : ''}`;
+}
+function msRender(){ const c = document.querySelector('#mssheet .card'); if(!c) return; const i = $('#msnom'); if(i) MS.nom = i.value.trim(); audStop(); c.innerHTML = msInner(); }
+function msOuvre(id){
+  if($('#mssheet')) return; const x = id && msListe(HOME.solo).find(y => y.id === id);
+  if(!x && msListe(HOME.solo).length >= msPlaces()){ toast('Toutes tes places sont prises.'); return; }
+  audStop(); Object.assign(MS, { id:x ? x.id : '', nom:x ? x.n : '', st:'', data:'', dur:0, busy:false });
+  const d = document.createElement('div'); d.className = 'sheet'; d.id = 'mssheet'; d.innerHTML = `<div class="card">${msInner()}</div>`; document.body.appendChild(d);
+  d.addEventListener('click', e => { if(e.target === d && !MS.busy) msFerme(); });
+}
+async function msRec(){
+  if(MS.st) return; if(!window.MediaRecorder){ micFail(micErr('PasDeMicro')); return; }
+  audStop(); ensureAudio(); const k = ++MS.k; MS.st = 'work'; msRender();
+  let stream; try{ stream = await micGet(); }catch(e){ if(k === MS.k){ MS.st = ''; msRender(); } micFail(e); return; }
+  if(k !== MS.k){ stream.getTracks().forEach(t => t.stop()); return; } // fenêtre fermée entre-temps
+  const ch = [], mr = new MediaRecorder(stream); MS.stream = stream; MS.mr = mr;
+  mr.ondataavailable = e => { if(e.data && e.data.size) ch.push(e.data); };
+  mr.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop()); if(k !== MS.k) return; MS.st = 'work'; msRender();
+    try{
+      const buf = await ac.decodeAudioData(await new Blob(ch, { type:mr.mimeType || 'audio/webm' }).arrayBuffer()), x = buf.getChannelData(0);
+      let pk = 0; for(let i = 0; i < x.length; i++) pk = Math.max(pk, Math.abs(x[i]));
+      if(pk < .02) throw new Error('silence');
+      REC.raw = { data:x.slice(), sr:buf.sampleRate }; REC.params = { ...REC_PRESETS[guessPreset(REC.raw.data, REC.raw.sr)] }; REC.b64 = null; await recProcess();
+      if(k !== MS.k) return; if(!REC.b64) throw new Error('vide');
+      MS.data = 'data:audio/wav;base64,' + REC.b64; MS.dur = Math.round(REC.dur * 100) / 100; AUDC.msessai = MS.data;
+    }catch(e){ if(k !== MS.k) return; console.warn('son perso', e); toast('Aucun son détecté : rapproche-toi du micro'); }
+    finally{ REC.raw = null; REC.b64 = null; if(k === MS.k){ MS.st = ''; msRender(); } }
+  };
+  mr.start(); MS.st = 'rec'; msRender(); MS.t = setTimeout(msStop, MS_MAX_S * 1000);
+}
+async function msSave(){
+  if(MS.busy || !MS.data) return; const i = $('#msnom'), nom = MS.id ? MS.nom : (i ? i.value.trim() : '');
+  if(!/^[\p{L}\p{N}~]{1,3}$/u.test(nom)){ toast('Donne-lui un nom de 1 à 3 lettres'); if(i) i.focus(); return; }
+  const l = msListe(HOME.solo);
+  if(!MS.id && l.some(x => x.n === nom)){ toast('Tu as déjà un son avec ce nom'); if(i) i.focus(); return; }
+  if(!MS.id && l.length >= msPlaces()){ toast('Toutes tes places sont prises.'); return; }
+  MS.nom = nom; MS.busy = true; msRender();
+  try{
+    const r = Math.random().toString(36).slice(2, 6), t = Date.now(), aid = 'ms' + t.toString(36) + r, id = MS.id || t.toString(36) + r, old = MS.id && l.find(x => x.id === MS.id);
+    await Sync.db.ref('devoirsAudio/' + aid).set(MS.data);
+    const e = clean({ n:nom, aid, t:old ? old.t : t, dur:MS.dur, maj:old ? t : null, vx:old ? { ...(old.vx || {}), [old.aid]:true } : null });
+    await Sync.db.ref('solo/' + CODE + '/persoSons/' + id).set(e);
+    AUDC[aid] = MS.data; const so = HOME.solo = HOME.solo || {}; so.persoSons = { ...(so.persoSons || {}), [id]:e };
+    msConnus(); setCustom({ ...CUSTOM, [nom + '*']:MS.data.replace(/^data:[^,]*,/, '') });
+    if(!old && !HOME.pick.includes(nom + '*') && HOME.pick.length < 10){ HOME.pick.push(nom + '*'); saveHomePick(); }
+    MS.busy = false; msFerme(); toast(old ? 'Son refait' : 'Ton son est dans ton Tabata du jour'); if($('#home')) renderHome();
+  }catch(err){ MS.busy = false; msRender(); toast('Erreur : ' + (err.code || err.message)); }
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-ms]'); if(!b || b.disabled) return; const a = b.dataset.ms;
+  if(a === 'play') return audToggle(b.dataset.a, b);
+  if(!msOn()) return;
+  if(a === 'new') return msOuvre(''); if(a === 'redo') return msOuvre(b.dataset.i);
+  if(a === 'close'){ if(!MS.busy) msFerme(); return; }
+  if(a === 'rec') return msRec(); if(a === 'stop') return msStop(); if(a === 'save') return msSave();
+  if(a === 'essai') return audToggle('msessai', b);
+  if(a === 'acc'){
+    const v = clean({ ok:b.dataset.v === 'ok' || null, maj:b.dataset.v === 'maj' || null, t:Date.now() }); b.disabled = true;
+    try{ await Sync.db.ref('solo/' + CODE + '/sonAccord').set(v); HOME.solo = { ...(HOME.solo || {}), sonAccord:v }; }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
+    return msRender();
+  }
+  if(a === 'del'){
+    const x = msListe(HOME.solo).find(y => y.id === b.dataset.i); if(!x || !armed(b, 'Sûr ? Supprimer')) return; audStop();
+    try{ const t = Date.now(); await Sync.db.ref('solo/' + CODE + '/persoSons/' + x.id + '/del').set(t); HOME.solo.persoSons[x.id].del = t; const c = { ...CUSTOM }; delete c[msNota(x)]; setCustom(c); renderHome(); }
+    catch(err){ toast('Erreur : ' + (err.code || err.message)); }
+  }
+});
 // ---------- séance solo ----------
 function soloStart(step, kind){
   ensureAudio(); loadSamples(); if(S.sound === undefined || S.sound === false) S.sound = true;
@@ -10017,7 +10147,7 @@ const INFO = {
   backup:{ t:"Sauvegarde", l:["Le fichier contient toute la base de l'école (élèves, classes, cours, devoirs…).", "Garde-le dans ton Google Drive. Une fois par semaine, c'est l'idéal.", "Pour restaurer : console Firebase › Realtime Database › ⋮ › Importer JSON."] },
   gems:{ t:"Gemmes, XP et statuts", l:["Tu gagnes autant d'XP que de gemmes avec ton Tabata du jour (1 par minute + bonus), tes cours (+10), ta série de jours et tes devoirs réussis (+10).", "L'XP ne baisse jamais : elle te fait passer de Bois à Mythique, et chaque statut donne des récompenses.", "Ton statut ouvre aussi les persos : les rares et les épiques n'arrivent dans les coffres et la boutique qu'au bon statut.", "Les gemmes sont ta monnaie : achète des persos et des coffres dans la boutique.", "Ton grade (⭐) monte avec le nombre de cours suivis. 🔥 = semaines de cours d'affilée."] },
   semaine:{ t:"Ma semaine", l:["Un jour compte si tu fais un Tabata ou un exercice seul, ou si tu suis un cours.", "Série de jours : bonus de 💎 chaque jour (+1, +2… jusqu'à +6). Semaine parfaite (7/7) : +10 💎.", "Les jours de cours sont en violet."] },
-  tabataJour:{ t:"Mon Tabata du jour", l:["Choisis de 1 à 10 sons de ton jardin (dès la graine). Chaque son passe 3 tours : Contrôle, Puissance, Rapidité.", "Choisis le tempo : lent, moyen ou rapide.", "Fais-le jusqu'au bout pour qu'il compte dans les Tabata de tes devoirs."] },
+  tabataJour:{ t:"Mon Tabata du jour", l:["Choisis de 1 à 10 sons de ton jardin (dès la graine). Chaque son passe 3 tours : Contrôle, Puissance, Rapidité.", "Tu peux y mettre tes sons à toi : enregistre-les ici ou dans l'onglet Jardin, 2 par statut.", "Choisis le tempo : lent, moyen ou rapide.", "Fais-le jusqu'au bout pour qu'il compte dans les Tabata de tes devoirs."] },
   jardin:{ t:"Mon jardin des sons", l:["Tes sons arrivent avec les cours (🌰 graine). Tu peux les travailler dans ton Tabata tout de suite.", "Ton prof les fait pousser quand il écoute tes devoirs : 🌱 pousse, puis 🌸 fleur.", "Seules les fleurs entrent dans ton jardin. Touche un son pour voir son tuto.", "Enregistre tes sons quand tu veux avec le bouton M'enregistrer : ils se rangent ici, tu peux les réécouter, et ton prof aussi. Tu peux ensuite les envoyer à ton prof pour avoir son retour (1 envoi = 1 retour).", "🔒 Un son pas encore à toi ? Touche-le pour le débloquer : tuto, enregistrement, ton prof valide."] },
   entrainement:{ t:"Mon entraînement", l:["Le temps que tu as vraiment passé à t'entraîner seul, par type d'exercice et par son.", "Ton prof le voit aussi : il sait quels sons tu travailles le plus."] },
   mescours:{ t:"Mes cours", l:["Les derniers cours de ta classe, exercice par exercice : refais-les à ton rythme avec les sons de l'app.", "Le dernier cours est aussi proposé en attendant que le prof lance le cours suivant."] },
