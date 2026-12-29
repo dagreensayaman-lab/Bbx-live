@@ -2393,7 +2393,8 @@ function checkVersion(pv){
   const d = document.createElement('div'); d.id = 'vbanner'; d.className = 'vbanner';
   const close = () => { const x = document.createElement('button'); x.className = 'vbx'; x.textContent = '✕'; x.title = 'Fermer'; x.onclick = () => { vbClosed = pv; d.remove(); }; d.appendChild(x); };
   if(verCmp(APP_VERSION, pv) > 0){ // l'élève est plus récent : c'est le prof qui doit recharger
-    d.innerHTML = `<span>Le prof utilise une version plus ancienne (v${esc(pv)}, toi v${esc(APP_VERSION)}). Il doit recharger sa page.</span>`;
+    if(CLSW.live[ROOM] !== true) return; // v4.09 : classe fermée, cette version est juste la trace du dernier passage du prof
+    d.dataset.vieux = 1; d.innerHTML = `<span>Le prof utilise une version plus ancienne (v${esc(pv)}, toi v${esc(APP_VERSION)}). Il doit recharger sa page.</span>`;
     close(); document.body.appendChild(d); return;
   }
   const key = 'bbx-reload-' + pv; let n = 0; try{ n = +sessionStorage.getItem(key) || 0; sessionStorage.setItem(key, n + 1); }catch(e){}
@@ -2863,6 +2864,7 @@ function clsWatch(){
 }
 function clsPaint(){
   const el = $('#clsinfo'); if(!el || !S.joined) return;
+  { const vb = $('#vbanner'); if(clsFerme()){ if(vb && vb.dataset.vieux) vb.remove(); } else if(S.state && S.state.v) checkVersion(S.state.v); }
   const st = S.state || {}, mine = (S.elv || {}).classes || {}, ferme = clsFerme() && !st.closed;
   const o = Object.keys(CLSW.live).filter(c => c !== ROOM && mine[c] && CLSW.live[c] === true && !(CLSW.off[c] && !clsFerme()));
   if(clsFerme() && o.length === 1 && !visAvecProf()){ // le cours où il est n'est pas ouvert, l'autre oui : il y va tout seul (plus lentement si le prof vient peut-être de perdre le réseau, ou si l'élève donne son avis)
@@ -4674,6 +4676,7 @@ function switchToProf(){
       if(HAS_SALLE && mine.includes(ROOM)){ try{ const lv = (await Sync.db.ref('salles/' + ROOM + '/live').once('value')).val(); live = !!(lv && lv.on); }catch(e){} }
       if(!(HAS_SALLE && mine.includes(ROOM) && (live || force))) return studentHome(el, mine);
       if(!live){ // v3.91 : lien direct (&go=1) vers un cours déjà fini : l'élève va dans son espace, et entre tout seul au prochain cours
+        if(!isEssai(el)) for(const c of mine) if(c !== ROOM){ try{ const lv = (await Sync.db.ref('salles/' + c + '/live').once('value')).val(); if(lv && lv.on) return studentHome(el, mine); }catch(e){} } // v4.09 : vieux lien vers une classe fermée alors qu'une autre est ouverte : son espace l'emmène dans la bonne
         try{ await Sync.claimCode(CODE); if(coursFini((await Sync.ref('state').once('value')).val())) return studentHome(el, mine); }catch(e){}
       }
     }
