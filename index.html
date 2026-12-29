@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.17"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.20"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -1952,7 +1952,7 @@ const Sync = {
     this.listen('sounds', v => this.emit('sounds', v || {}));
     this.listen('plan', v => { if(v) this.emit('plan', v); });
     this.listen('state', v => { if(v) this.emit('state', v); });
-    this.listen('participants', v => this.emit('parts', Object.entries(v || {}).map(([id, x]) => ({ id, ...x }))));
+    this.listen('participants', v => codEmet(v || {}));
     stuStatsWatch(); this.on('parts', () => setTimeout(stuStatsWatch, 0)); // v3.13 : un élève ne lit que les stats des élèves de son cours (plus toute l'école)
     this.listen('classe', v => this.emit('classe', v || {}));
     this.listen('config/sg', v => sgStu(v)); // v3.34 : petit groupe
@@ -1961,8 +1961,8 @@ const Sync = {
   },
   subscribeProf(){
     if(this.mode !== 'firebase') return;
-    this.listen('participants', v => this.emit('parts', Object.entries(v || {}).map(([id, x]) => ({ id, ...x }))));
-    ['attente', 'sessions', 'admis', 'config', 'bloques', 'mains', 'reacts', 'classe', 'ressentis', 'votes', 'liveRs', 'voeux'].forEach(k => this.listen(k, v => this.emit(k, v || {})));
+    this.listen('participants', v => codEmet(v || {}));
+    ['attente', 'sessions', 'admis', 'config', 'bloques', 'mains', 'reacts', 'classe', 'ressentis', 'votes', 'liveRs', 'voeux'].forEach(k => this.listen(k, v => { if(k === 'sessions') codSessions(v); this.emit(k, v || {}); }));
     scopedOn('eleves', v => this.emit('elevesAll', v)); // v3.13 : un prof ne lit que ses élèves
     scopedOn('stats', v => this.emit('stats', v));
     presWatch(); grWatch(); this.listen('state', v => pilotWatch(v)); // v2.67 : un autre onglet / appareil pilote-t-il ce cours ?
@@ -1998,14 +1998,14 @@ const Sync = {
   },
   ref(path){ return this.root.child(path); },
   pushMe(){ if(!this.me) return; if(this.mode === 'firebase') this.writeMe(); else this.send({ t:'hello', id:MY_ID, ...this.me }); }, // v3.61
-  writeMe(){ const r = this.root.child('participants/' + this.uid()); r.onDisconnect().remove(); r.set(clean({ ...this.me, t:Date.now() })).catch(() => {}); },
+  writeMe(){ const r = this.root.child('participants/' + this.uid()); r.onDisconnect().remove(); r.set(clean({ ...this.me, code:codSortie(this.me.code), t:Date.now() })).catch(() => {}); },
   heartbeat(){ if(this.mode !== 'firebase' || this.hb) return; this.hb = setInterval(() => { if(this.me && this.connected) this.root.child('participants/' + this.uid() + '/t').set(Date.now()).catch(() => {}); }, 60000); },
   /* --- API commune --- */
-  setState(s){ if(IS_PROF && SG.pilot){ if(this.mode === 'firebase') sgRef('st').set(clean(s)).catch(e => toast('Petit groupe : ' + (e.code || e.message))); return; } if(IS_PROF && PILOT.passive) return; if(this.mode === 'firebase') this.root.child('state').set(clean(s)); else { LS.set(this.ch + '-state', s); this.send({ t:'state', v:s }); } },
+  setState(s){ if(IS_PROF && SG.pilot){ if(this.mode === 'firebase') sgRef('st').set(clean(codEtat(s))).catch(e => toast('Petit groupe : ' + (e.code || e.message))); return; } if(IS_PROF && PILOT.passive) return; if(this.mode === 'firebase') this.root.child('state').set(clean(codEtat(s))); else { LS.set(this.ch + '-state', s); this.send({ t:'state', v:s }); } },
   setSounds(v){ if(IS_PROF && PILOT.passive) return; if(this.mode === 'firebase') this.root.child('sounds').set(clean(v || {})); else { LS.set(this.ch + '-sounds', v); this.send({ t:'sounds', v }); } },
   setPlan(p){ if(IS_PROF && PILOT.passive) return; if(IS_PROF && typeof pjList === 'function') p = { ...p, voeux:pjList() }; if(IS_PROF && typeof VIS !== 'undefined') p = { ...p, visio:VIS.url ? (this.mode === 'firebase' ? 'on' : VIS.url) : '' }; if(this.mode === 'firebase') this.root.child('plan').set(clean(p)); else { LS.set(this.ch + '-plan', p); this.send({ t:'plan', v:p }); } },
   join(info){
-    { const o = this.me; if(o) ['cal', 'calq', 'delay', 'pid'].forEach(k => { if(info[k] === undefined && o[k] != null) info[k] = o[k]; }); } // v3.61 : changer de niveau ne fait pas perdre le calage
+    { const o = this.me; if(o) ['cal', 'calq', 'delay', 'pid', 'pub'].forEach(k => { if(info[k] === undefined && o[k] != null) info[k] = o[k]; }); } // v3.61 : changer de niveau ne fait pas perdre le calage
     this.me = info; this.heartbeat();
     if(this.mode === 'firebase'){ this.writeMe(); return; }
     const hi = () => this.send({ t:'hello', id:MY_ID, ...this.me });
@@ -2562,7 +2562,7 @@ function myEndCard(){
 const PROFC = { d:{}, busy:{} };
 function profcGet(codes, cb){
   if(Sync.mode !== 'firebase' || !Sync.db) return;
-  const now = Date.now(), need = [...new Set(codes)].filter(c => c && c !== 'invité' && !PROFC.busy[c] && (!PROFC.d[c] || now - PROFC.d[c].t > 180000));
+  const now = Date.now(), need = [...new Set(codes)].filter(c => codVrai(c) && !PROFC.busy[c] && (!PROFC.d[c] || now - PROFC.d[c].t > 180000));
   if(!need.length) return;
   need.forEach(c => { PROFC.busy[c] = 1; });
   Promise.all(need.map(async c => {
@@ -2581,7 +2581,7 @@ function profcAv(c, nom, size){
 }
 function profcGems(c){ const d = PROFC.d[c]; if(!d || profcCache(c, 'xp')) return ''; const T = GEM_TIERS[gemTier(d.g)]; return `<span class="pcg" style="--c:${T[3]}" title="Statut ${esc(T[1])}">${d.g} XP</span>`; }
 // grade et série à côté du prénom : rien tant qu'on ne sait pas si l'élève les cache
-function profcGrade(c){ const st = (S.stats || {})[c]; if(!st) return ''; if(IS_PROF || c === S.myCode || !c || c === 'invité') return gradeTag(st, true); if(!PROFC.d[c]) return `<span data-pcgr="${esc(c)}"></span>`; const g = gradeTag(profcCache(c, 'serie') ? { ...st, flamme:0 } : st, true); return profcCache(c, 'cours') ? '' : g; }
+function profcGrade(c){ const st = String(c).startsWith('u:') ? (PROFC.d[c] || {}).st : (S.stats || {})[c]; if(!st) return ''; if(IS_PROF || c === S.myCode || !c || c === 'invité') return gradeTag(st, true); if(!PROFC.d[c]) return `<span data-pcgr="${esc(c)}"></span>`; const g = gradeTag(profcCache(c, 'serie') ? { ...st, flamme:0 } : st, true); return profcCache(c, 'cours') ? '' : g; }
 function profcPaint(){
   document.querySelectorAll('[data-pcgr]').forEach(el => { if(PROFC.d[el.dataset.pcgr]) el.outerHTML = profcGrade(el.dataset.pcgr); });
   document.querySelectorAll('.pcav[data-pcav]').forEach(el => { const c = el.dataset.pcav; if(!PROFC.d[c]) return; const h = profcAv(c, el.dataset.n, +el.dataset.sz || 24); const t = document.createElement('div'); t.innerHTML = h; el.innerHTML = t.firstElementChild.innerHTML; });
@@ -2607,7 +2607,7 @@ function profcCard(c, e){
 }
 function peopleHTML(parts){
   if(!parts.length) return `<div class="muted small">Personne n'est encore connecté.</div>`;
-  const sh = parts.slice(0, 40); profcGet(sh.map(p => p.code), profcPaint);
+  const sh = parts.slice(0, 40); if(!IS_PROF) codFiches(sh); profcGet(sh.map(p => p.code), profcPaint);
   return `<div class="people">${sh.map(p => { const nm = IS_PROF ? (p.name || 'Anonyme') : String(p.name || 'Anonyme').split(' ')[0]; return `<span class="pchipav"${vitBtn(p)} style="border:2px solid ${(LVL[p.level] || LVL[1]).c}"${IS_PROF && p.v !== APP_VERSION ? ` title="Ancienne version : ${esc(p.v || '?')}"` : ''}>${p.code && p.code !== 'invité' ? profcAv(p.code, nm, 22) : ''}${IS_PROF && p.v !== APP_VERSION ? '⚠ ' : ''}${esc(nm)} ${profcGrade(p.code)}${p.code && p.code !== 'invité' ? `<span class="pcgw" data-pcg="${esc(p.code)}">${profcGems(p.code)}</span>` : ''}</span>`; }).join('')}</div>`;
 }
 function stageHTML(ctx){ // + élèves sur scène (visio) en haut de l'écran
@@ -2895,7 +2895,7 @@ function vueStart(){
 function enterCourse(){
   S.joined = true; Sync.subscribeStudent();
   Sync.join({ name:S.name, level:S.level, v:APP_VERSION, code:S.myCode || 'invité' });
-  studentMain(); clsWatch(); vitCours();
+  studentMain(); clsWatch(); vitCours(); codPub().catch(e => console.warn('présence', e));
 }
 /* v4.09 : l'élève n'est plus jamais bloqué dans un cours : bouton « Mon espace » en haut, et si une autre de ses classes est ouverte, on le lui dit et on l'y emmène */
 function stuExitURL(){ // son espace ; sans lien perso : l'espace connu sur cet appareil, sinon la connexion par e-mail
@@ -3784,9 +3784,34 @@ async function accesReconcile(){
 }
 // élève : stats de lui-même et des élèves présents dans le cours (plus toute l'école)
 const SST = { subs:{}, data:{} };
+/* ---------- v4.20 : le code d'un élève n'est plus jamais envoyé aux autres ----------
+   Un code ouvre l'espace de l'élève. Avant, il partait dans la présence, dans l'état du cours (battle) et dans la visio, lisibles par toute la classe.
+   Maintenant l'élève envoie COD_E à la place. Le prof retrouve le code avec salles/{salle}/sessions/{uid} (lisible par lui seul). Chez un élève, les autres s'appellent « u:{uid} ». Aucune règle changée. */
+const COD_E = 'élève';
+const COD = { ses:{}, brut:null };
+const codVrai = c => typeof c === 'string' && /^[A-Za-z0-9_-]{3,40}$/.test(c) && c !== 'prof';
+const codSortie = c => codVrai(c) ? COD_E : c; // ce qui part chez les autres
+const codLu = (uid, c) => c === 'invité' || c === 'prof' || !c ? c : IS_PROF ? COD.ses[uid] || c : uid === Sync.uid() ? S.myCode || c : 'u:' + uid;
+const codParts = v => Object.entries(v || {}).map(([id, x]) => ({ id, ...x, code:codLu(id, (x || {}).code) }));
+function codEmet(v){ if(v !== undefined) COD.brut = v; if(COD.brut !== null || v !== undefined) Sync.emit('parts', codParts(COD.brut)); }
+function codSessions(v){ COD.ses = v || {}; if(COD.brut) codEmet(); } // la session peut arriver juste après la présence
+function codEtat(s){ // état du cours envoyé à la classe : les battles désignent les élèves par leur appareil
+  const cote = x => { if(!x || !x.code) return x; const { code, ...y } = x, p = (S.parts || []).find(q => q.code === code); return p ? { ...y, u:p.id } : y; }, o = { ...s };
+  ['bt', 'btPrev'].forEach(k => { if(o[k]) o[k] = { ...o[k], a:cote(o[k].a), b:cote(o[k].b) }; }); return o;
+}
+const codCote = x => !x || x.code ? x || {} : { ...x, code:IS_PROF ? COD.ses[x.u] || codeByName(x.name) || '' : x.u ? codLu(x.u, COD_E) : '' };
+async function codPub(){ // ce que les camarades voient de moi pendant le cours (perso, XP, grade), sans ce que je cache
+  if(IS_PROF || VUE || Sync.mode !== 'firebase' || !codVrai(S.myCode) || !Sync.me) return; const c = S.myCode, rd = async p => { try{ return (await Sync.db.ref(p).once('value')).val(); }catch(e){ return null; } };
+  const vc = await rd('solo/' + c + '/vitrine'), [p0, g, st0] = await Promise.all([rd('profil/' + c), rd('solo/' + c + '/gems'), rd('stats/' + c)]), k = vc || {}, p = p0 || {}, st = st0 || {}, h = a => !!(k[a] || k.tout);
+  if(!Sync.me) return; Sync.me.pub = clean({ p:avImg(p) || null, f:p.fond || null, cc:p.cadreC || null, cd:h('xp') || p.cadre == null ? null : p.cadre, xp:h('xp') ? null : +g || 0, nc:h('cours') ? null : +st.n || 0, se:h('serie') ? null : +st.flamme || 0 }); Sync.pushMe();
+}
+function codFiches(parts){ // chez l'élève : fiches des camarades, prises dans leur présence (plus aucune lecture dans leur dossier)
+  parts.forEach(p => { if(!String(p.code || '').startsWith('u:')) return; const x = p.pub || {}, n = +x.nc || 0;
+    PROFC.d[p.code] = { t:Date.now(), p:{ img:vitImg(x.p), fond:avBg(x.f) ? x.f : null, cadre:x.cd == null ? null : +x.cd, cadreC:vitImg(x.cc) }, g:+x.xp || 0, min:0, last:'', vc:x.xp == null ? { xp:true } : {}, st:n ? { n, g:gradeIdx(n), flamme:+x.se || 0 } : null }; });
+}
 function stuStatsWatch(){
   if(Sync.mode !== 'firebase' || !Sync.db) return;
-  const codes = [S.myCode, ...(S.parts || []).map(p => p && p.code)].filter(c => c && c !== 'invité' && /^[A-Za-z0-9_-]{3,40}$/.test(c));
+  const codes = [S.myCode].filter(c => c && c !== 'invité' && /^[A-Za-z0-9_-]{3,40}$/.test(c));
   codes.forEach(c => { if(SST.subs[c]) return; const r = SST.subs[c] = Sync.db.ref('stats/' + c);
     r.on('value', s => { if(s.val() != null) SST.data[c] = s.val(); else delete SST.data[c]; clearTimeout(SST.tm); SST.tm = setTimeout(() => Sync.emit('stats', { ...SST.data }), 150); }, () => {}); });
 }
@@ -6171,7 +6196,8 @@ async function vitInit(){ // ouverture de l'espace élève
   try{ await vitSync(); }catch(e){ console.warn('profils', e); } vitPaint();
 }
 function vitSoon(){ if(VIT.pid){ clearTimeout(VIT.tm); VIT.tm = setTimeout(() => vitSync().then(vitPaint).catch(e => console.warn('profils', e)), 1500); } } // avatar changé, séance finie…
-const vitAv = (x, s) => { const ok = v => typeof v === 'string' && (v.startsWith('chibi:') || CF_ITEMS[v]) ? v : null; return avatarHTML({ img:ok(x.p), fond:avBg(x.f) ? x.f : null, cadre:x.cd == null ? null : +x.cd, cadreC:ok(x.cc) }, x.n, gemTier(+x.xp || 0), s); };
+const vitImg = v => typeof v === 'string' && (v.startsWith('chibi:') || CF_ITEMS[v]) ? v : null; // seulement nos dessins, jamais une adresse extérieure
+const vitAv = (x, s) => { return avatarHTML({ img:vitImg(x.p), fond:avBg(x.f) ? x.f : null, cadre:x.cd == null ? null : +x.cd, cadreC:vitImg(x.cc) }, x.n, gemTier(+x.xp || 0), s); };
 const vitGens = c => Object.entries(VIT.c[c] || {}).filter(([id, x]) => id !== VIT.pid && x && x.n && Date.now() - x.t < VIT_J * 864e5).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n)));
 function vitCardHTML(){ return '<div id="vitcard"></div>'; }
 function vitPaint(){
@@ -6548,7 +6574,7 @@ function visNorm(v){
 const visCons = () => VIS.mode === 'bbx' ? { echoCancellation:false, noiseSuppression:false, autoGainControl:false } : { echoCancellation:true, noiseSuppression:true, autoGainControl:true };
 const visVs = () => ((S.state || {}).vis) || {};
 const visName = () => String((IS_PROF ? ((typeof PP !== 'undefined' && PP.me && PP.me.nom) || profName()) : S.name) || '?').slice(0, 40);
-function visUD(){ return clean({ r:IS_PROF ? 'p' : 'e', uid:Sync.uid(), code:S.myCode || '', nom:visName(), mode:VIS.mode, net:VIS.net, av:VIS.av || null, vx:IS_PROF ? null : vxOui() ? 1 : VX_A.v ? 0 : null, im:!IS_PROF && camAge() >= RP_AGE && VX_A.im && VX_A.im.ok ? 1 : null, iv:!IS_PROF && !S.myCode && INVITE ? INVITE : null }); } // v3.72 : vx = voix acceptée dans le replay, iv = intervenant (lien invité)
+function visUD(){ return clean({ r:IS_PROF ? 'p' : 'e', uid:Sync.uid(), code:codSortie(S.myCode || ''), nom:visName(), mode:VIS.mode, net:VIS.net, av:VIS.av || null, vx:IS_PROF ? null : vxOui() ? 1 : VX_A.v ? 0 : null, im:!IS_PROF && camAge() >= RP_AGE && VX_A.im && VX_A.im.ok ? 1 : null, iv:!IS_PROF && !S.myCode && INVITE ? INVITE : null }); } // v3.72 : vx = voix acceptée dans le replay, iv = intervenant (lien invité)
 // scène : seuls les élèves que le prof fait monter ont le micro ouvert
 const visStage = () => visVs().stage || {};
 const visOnStage = () => !!visStage()[Sync.uid()];
@@ -7302,7 +7328,8 @@ document.addEventListener('click', async e => {
   }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
 });
 /* --- tuiles --- */
-function visParts(){ if(!VIS.call) return []; return Object.values(VIS.call.participants()).map(p => ({ ...p, id:p.local ? VIS.me : p.session_id, ud:p.userData || {} })); }
+const visUdLu = u => !u ? {} : u.r === 'p' || !u.code ? u : { ...u, code:codLu(u.uid, u.code) }; // v4.20
+function visParts(){ if(!VIS.call) return []; return Object.values(VIS.call.participants()).map(p => ({ ...p, id:p.local ? VIS.me : p.session_id, ud:visUdLu(p.userData) })); }
 function visTrack(p, k){
   const u = p.ud || {}; if(!p.local && u.r === 'e' && u.uid && (k === 'audio' ? !visStage()[u.uid] : visCamLock(u.uid))) return null; // v4.04 : coupé par le prof = coupé chez tout le monde, même si l'appareil de l'élève ne répond pas
   const x = p.tracks && p.tracks[k]; return x && x.state === 'playable' ? x.persistentTrack : null; }
@@ -9565,7 +9592,7 @@ async function replaySave(){
 const BT_TOURS = [[30,'30 s'],[45,'45 s'],[60,'1 min'],[90,'1 min 30'],[120,'2 min'],[150,'2 min 30'],[180,'3 min']];
 const BT_COUNT = 4, BT_GAP = 2; // 3-2-1-BEATBOX puis petite pause entre deux rounds
 const btCrit = bt => arr(bt && bt.crit).length ? bt.crit : ['Musicalité','Technique','Originalité','Présence'];
-const btWho = (bt, side) => (bt && bt[side === 'A' ? 'a' : 'b']) || {};
+const btWho = (bt, side) => codCote(bt && bt[side === 'A' ? 'a' : 'b']);
 function btClock(bt, now){
   if(!bt) return { ph:'none' };
   if(bt.phase !== 'run') return { ph:bt.phase };
