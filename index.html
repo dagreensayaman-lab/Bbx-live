@@ -557,6 +557,12 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 /* corrections d'affichage v2.20 */
 .glabel{text-align:center}
 body:has(.actbar) #langsw,body:has(.ptabs) #langsw,body:has(#home) #langsw{display:none}
+/* v4.18 : un seul espace pour le prof */
+html:has(body.moion),body.moion{height:100%;overflow:hidden}body.moion #app{height:100vh;height:100dvh;display:flex;flex-direction:column}body.moion #app>.top{flex:none}body.moion #app>.top .chip:not(#proflang){display:none}body.moion #profilv{flex:1;min-height:0;width:100%;max-width:none;padding:0}
+#moiv{height:100%}#moiv iframe{display:block;width:100%;height:100%;border:0}#moiv>.card{max-width:736px;margin:12px auto}#fichev>.mretour{margin:0 0 10px}
+@media (max-width:700px){body.moion #app>.top{padding-bottom:4px}body.moion .ptabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}body.moion .ptabs button{flex:none;white-space:nowrap}}
+body.dedans #home .top .logo,body.dedans #homelang,body.dedans #bgchibi,body.dedans #langsw{display:none}body.dedans #home .top{padding:8px 0 0}
+.sclist{display:flex;flex-direction:column;gap:6px}.scrow{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px 10px}.scrow .b-ghost{background:#fff}.scrow.on{background:#ffe3ee}.scrow .scn{flex:1 1 200px;min-width:0}.scrow .scn b{display:block}.scrow .scb{display:flex;gap:6px;flex-wrap:wrap}
 #homelang{border:none;font-weight:800;cursor:pointer;max-width:110px}
 #proflang{border:none;font-weight:800;cursor:pointer;max-width:110px}
 .actbar #handbtn{white-space:nowrap;padding:10px 14px}
@@ -828,6 +834,7 @@ const CODE = (params.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 // v3.24 : sans classe dans le lien, chaque prof a SA salle de démo (avant : une seule salle DEMO partagée → deux profs se prenaient le pilotage)
 const ROOM = HAS_SALLE && !(IS_PROF && /^DEMO$/i.test(params.get('salle') || '')) ? (((params.get('salle') || 'DEMO').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20)) || 'DEMO') : !IS_PROF ? 'DEMO' : (() => { try{ let v = localStorage.getItem('bbx-demo-room'); if(!/^DEMO-[A-Z0-9]{5}$/.test(v || '')){ v = 'DEMO-' + Math.random().toString(36).slice(2, 7).toUpperCase().padEnd(5, 'X'); localStorage.setItem('bbx-demo-room', v); } return v; }catch(e){ return 'DEMO-' + Math.random().toString(36).slice(2, 7).toUpperCase().padEnd(5, 'X'); } })();
 const IS_DEMO = ROOM === 'DEMO' || ROOM.startsWith('DEMO-');
+const DEDANS = (() => { try{ return !params.has('prof') && params.has('dedans') && window.parent !== window && window.parent.location.origin === location.origin; }catch(e){ return false; } })(); // v4.18 : l'espace personnel du prof, affiché dans l'onglet « Mon espace » de l'appli prof
 const VUE = !params.has('prof') && params.has('vue') && params.has('salle'); // v3.58 : vue élève sur un 2e écran du prof (lecture seule, sans présence ni son)
 /* v3.71 : tester le cours, classe fermée (?prof&salle=X&test, et ?salle=X&test pour la fenêtre élève de test).
    Tout ce qui est en direct (salles/{SALLE}) vit dans la mémoire de la page du prof : rien n'arrive aux élèves, rien n'est compté.
@@ -878,7 +885,7 @@ Object.assign(I18N_DICT, {"Pendant le calage, le Tabata et le Workout, cette pag
 // v2.65 : vitesse réglable par l'élève dans ses devoirs
 Object.assign(I18N_DICT, {"Vitesse": {"en": "Speed", "ja": "スピード"}, "Trop dur ? Baisse la vitesse, puis remonte petit à petit.": {"en": "Too hard? Lower the speed, then raise it little by little.", "ja": "難しすぎる？スピードを下げて、少しずつ上げていこう。"}, "Ton prof a demandé {0} BPM": {"en": "Your teacher asked for {0} BPM", "ja": "先生の指定は {0} BPM"}, "Revenir à {0}": {"en": "Back to {0}", "ja": "{0} に戻す"}, "Plus lent (−5 BPM)": {"en": "Slower (−5 BPM)", "ja": "遅く (−5 BPM)"}, "Plus rapide (+5 BPM)": {"en": "Faster (+5 BPM)", "ja": "速く (+5 BPM)"}, "Revenir à la vitesse du prof": {"en": "Back to the teacher's speed", "ja": "先生のスピードに戻す"}, "(demandé : {0})": {"en": "(asked: {0})", "ja": "(指定: {0})"}});
 // v2.59 : espace élève du prof
-Object.assign(I18N_DICT, {"🎒 Ton espace élève de prof": {"en": "🎒 Your teacher's student space", "ja": "🎒 先生用の生徒スペース"}, "Tu valides toi-même ton jardin. Rien ici ne compte dans les stats de l'école.": {"en": "You validate your own garden. Nothing here counts in the school stats.", "ja": "自分のガーデンは自分で認定できるよ。ここでの記録はスクールの統計には入らないよ。"}, "Connexion prof introuvable sur cet appareil : tu peux t'entraîner, mais pas valider ton jardin.": {"en": "No teacher login found on this device: you can practise, but not validate your garden.", "ja": "この端末に先生のログインが見つからないよ。練習はできるけど、ガーデンの認定はできないよ。"}, "↩ Espace prof": {"en": "↩ Teacher space", "ja": "↩ 先生スペース"}, "Ton espace de prof : fais pousser tes sons toi-même, 🌰 graine → 🌱 pousse → 🌸 fleur, et note ta vitesse max en BPM. Touche un son pour voir sa fiche.": {"en": "Your teacher space: grow your sounds yourself, 🌰 seed → 🌱 sprout → 🌸 flower, and note your top speed in BPM. Tap a sound to see its sheet.", "ja": "先生用スペース：自分で音を育てよう 🌰 たね → 🌱 め → 🌸 はな。最高テンポ(BPM)も記録できるよ。音をタップすると説明が見られるよ。"}, "🔑 Pour valider tes sons toi-même, ouvre cet espace depuis ton compte prof (Profil → 🎒 Mon espace élève), sur ce même appareil.": {"en": "🔑 To validate your sounds yourself, open this space from your teacher account (Profile → 🎒 My student space), on this same device.", "ja": "🔑 自分で音を認定するには、この端末で先生アカウントから開いてね（プロフィール → 🎒 マイ生徒スペース）。"}, "🎒 Mon espace élève": {"en": "🎒 My student space", "ja": "🎒 マイ生徒スペース"}, "Ouvrir ↗": {"en": "Open ↗", "ja": "開く ↗"}, "Entraîne-toi comme un élève : Tabata du jour, gemmes, progrès, et ton jardin des sons que tu valides toi-même. Ce compte ne compte pas dans les stats de l'école et n'apparaît pas dans tes listes d'élèves.": {"en": "Practise like a student: daily Tabata, gems, progress, and your sound garden that you validate yourself. This account doesn't count in the school stats and doesn't appear in your student lists.", "ja": "生徒と同じように練習しよう：今日のタバタ、ジェム、進歩、そして自分で認定するサウンドガーデン。このアカウントはスクールの統計にも生徒リストにも出ないよ。"}, "T'entraîner comme un élève et valider ton propre jardin": {"en": "Practise like a student and validate your own garden", "ja": "生徒として練習し、自分のガーデンを認定する"}, "Il faut être connecté en ligne": {"en": "You need to be online", "ja": "オンライン接続が必要だよ"}});
+Object.assign(I18N_DICT, {"🎒 Ton espace élève de prof": {"en": "🎒 Your teacher's student space", "ja": "🎒 先生用の生徒スペース"}, "Tu valides toi-même ton jardin. Rien ici ne compte dans les stats de l'école.": {"en": "You validate your own garden. Nothing here counts in the school stats.", "ja": "自分のガーデンは自分で認定できるよ。ここでの記録はスクールの統計には入らないよ。"}, "Connexion prof introuvable sur cet appareil : tu peux t'entraîner, mais pas valider ton jardin.": {"en": "No teacher login found on this device: you can practise, but not validate your garden.", "ja": "この端末に先生のログインが見つからないよ。練習はできるけど、ガーデンの認定はできないよ。"}, "↩ Espace prof": {"en": "↩ Teacher space", "ja": "↩ 先生スペース"}, "Ton espace de prof : fais pousser tes sons toi-même, 🌰 graine → 🌱 pousse → 🌸 fleur, et note ta vitesse max en BPM. Touche un son pour voir sa fiche.": {"en": "Your teacher space: grow your sounds yourself, 🌰 seed → 🌱 sprout → 🌸 flower, and note your top speed in BPM. Tap a sound to see its sheet.", "ja": "先生用スペース：自分で音を育てよう 🌰 たね → 🌱 め → 🌸 はな。最高テンポ(BPM)も記録できるよ。音をタップすると説明が見られるよ。"}, "🔑 Pour valider tes sons toi-même, connecte-toi comme prof sur ce même appareil.": {"en": "🔑 To validate your sounds yourself, open this space from your teacher account (Profile → 🎒 My student space), on this same device.", "ja": "🔑 自分で音を認定するには、この端末で先生アカウントから開いてね（プロフィール → 🎒 マイ生徒スペース）。"}, "🎒 Mon espace élève": {"en": "🎒 My student space", "ja": "🎒 マイ生徒スペース"}, "Ouvrir ↗": {"en": "Open ↗", "ja": "開く ↗"}, "Entraîne-toi comme un élève : Tabata du jour, gemmes, progrès, et ton jardin des sons que tu valides toi-même. Ce compte ne compte pas dans les stats de l'école et n'apparaît pas dans tes listes d'élèves.": {"en": "Practise like a student: daily Tabata, gems, progress, and your sound garden that you validate yourself. This account doesn't count in the school stats and doesn't appear in your student lists.", "ja": "生徒と同じように練習しよう：今日のタバタ、ジェム、進歩、そして自分で認定するサウンドガーデン。このアカウントはスクールの統計にも生徒リストにも出ないよ。"}, "T'entraîner comme un élève et valider ton propre jardin": {"en": "Practise like a student and validate your own garden", "ja": "生徒として練習し、自分のガーデンを認定する"}, "Il faut être connecté en ligne": {"en": "You need to be online", "ja": "オンライン接続が必要だよ"}});
 Object.assign(I18N_DICT, {"Avant d'allumer ta caméra": {"en": "Before you turn on your camera", "ja": "カメラをオンにする前に"}, "Si tu as moins de 18 ans, demande à tes parents si c'est d'accord de montrer ton image à la classe.": {"en": "If you are under 18, ask your parents if it's OK to show your image to the class.", "ja": "18歳未満なら、クラスに自分の映像を見せてもいいか、保護者の方に聞いてね。"}, "Tu as moins de 18 ans : demande à tes parents si c'est d'accord de montrer ton image à la classe.": {"en": "You are under 18: ask your parents if it's OK to show your image to the class.", "ja": "あなたは18歳未満です。クラスに自分の映像を見せてもいいか、保護者の方に聞いてね。"}, "Ta caméra est vue en direct seulement par le prof et les élèves de ce cours. Si le cours est enregistré pour le replay, ton image n'y est jamais, et on te demande à part pour ta voix.": {"en": "Your camera is only seen live by the teacher and the students in this class. If the lesson is recorded for the replay, your image is never in it, and we ask you separately about your voice.", "ja": "カメラの映像は、先生とこのクラスの生徒だけがライブで見ます。レッスンがリプレイ用に録画されても、あなたの映像は入りません。声については別に確認します。"}, "Tu peux suivre tout le cours sans caméra. Ta réponse est gardée sur ta fiche et ton prof la voit : on ne te la redemandera pas.": {"en": "You can follow the whole class without a camera. Your answer is saved on your profile and your teacher can see it: we won't ask you again.", "ja": "カメラなしでもレッスンは全部受けられるよ。答えはあなたのページに保存され、先生も見られます。もう一度聞くことはありません。"}, "Mes parents sont d'accord": {"en": "My parents agree", "ja": "保護者の同意あり"}, "Pas maintenant": {"en": "Not now", "ja": "今はしない"}, "J'ai 18 ans ou plus": {"en": "I am 18 or older", "ja": "18歳以上です"}, "Pas de souci : tu peux suivre le cours sans caméra.": {"en": "No problem: you can follow the class without a camera.", "ja": "大丈夫！カメラなしでレッスンを受けられるよ。"}});
 // v3.26 : connexion par e-mail
 Object.assign(I18N_DICT, {"Ex. 16": {"en": "e.g. 16", "ja": "例：16"}, "Ex. +41 79 123 45 67": {"en": "e.g. +41 79 123 45 67", "ja": "例：+41 79 123 45 67"}, "Ex. parent@mail.com": {"en": "e.g. parent@mail.com", "ja": "例：parent@mail.com"}, "Nouveaux inscrits ({0})": {"en": "New sign-ups ({0})", "ja": "新しい登録者（{0}）"}, "Ils ont créé leur espace eux-mêmes avec leur e-mail (0 cours). Mets-les dans une classe et ajoute leurs cours depuis leur fiche.": {"en": "They created their own space with their email (0 classes). Put them in a class and add their classes from their profile.", "ja": "メールで自分のスペースを作った生徒です（レッスン0回）。クラスに入れて、生徒カードからレッスンを追加してください。"}, "C'est noté": {"en": "Noted", "ja": "確認済み"}, "Nouvel inscrit": {"en": "New sign-up", "ja": "新規登録"}, "{0} nouvel inscrit": {"en": "{0} new sign-up", "ja": "新規登録 {0}人"}, "{0} nouveaux inscrits": {"en": "{0} new sign-ups", "ja": "新規登録 {0}人"}, "Nouvel inscrit : {0}. Mets-le dans une classe.": {"en": "New sign-up: {0}. Put them in a class.", "ja": "新規登録：{0}。クラスに入れてください。"}, "Inscrit seul": {"en": "Self sign-up", "ja": "自分で登録"}, "Voir tous les élèves": {"en": "See all students", "ja": "すべての生徒を見る"}, "Retiré des nouveaux inscrits": {"en": "Removed from new sign-ups", "ja": "新規登録者リストから外しました"}, "cours individuel": {"en": "private class", "ja": "個人レッスン"}, "cours collectif": {"en": "group class", "ja": "グループレッスン"}}); // v3.57 (2)
@@ -2491,7 +2498,7 @@ function nvPaint(){
   }
   document.body.style.setProperty('--nvh', d.offsetHeight + 'px');
 }
-if(!IS_PROF && !VUE && !TRY && !SIMU && /^http/.test(location.protocol)){
+if(!IS_PROF && !VUE && !TRY && !SIMU && !DEDANS && /^http/.test(location.protocol)){
   setTimeout(nvCheck, 4000); setInterval(nvCheck, 9e5); setInterval(nvPaint, 1000);
   document.addEventListener('visibilitychange', nvCheck); addEventListener('pageshow', nvCheck);
 }
@@ -3417,7 +3424,7 @@ const A = {
 };
 function profMain(){
   $('#app').innerHTML = `<div class="top">${LOGO.replace('</div>', '<small>PROF</small></div>')}<span class="chip" id="status"></span><span class="chip">Salle ${esc(ROOM)}</span>${TRY ? '<span class="chip trychip">Test, classe fermée</span>' : ''}<span class="chip">⏱ <span class="clock" id="clock">0:00</span></span><span class="sp"></span>
-      <select id="proflang" class="chip" data-noi18n title="Langue / Language / 言語">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${I18N.lang === k ? ' selected' : ''}>${v}</option>`).join('')}</select><div class="ptabs"><button data-tab="pilot" class="on">Pilotage</button><button data-tab="prep">Préparer le cours</button><button data-tab="biblio">📚 Bibliothèque</button><button data-tab="eleves">École</button><button data-tab="statsv">📊 Stats</button><button data-tab="profilv">👤 Profil</button>${S.role === 'admin' ? '<button data-tab="profsv">Profs</button>' : ''}</div></div>
+      <select id="proflang" class="chip" data-noi18n title="Langue / Language / 言語">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${I18N.lang === k ? ' selected' : ''}>${v}</option>`).join('')}</select><div class="ptabs"><button data-tab="profilv">Mon espace</button><button data-tab="pilot" class="on">Pilotage</button><button data-tab="prep">Préparer le cours</button><button data-tab="biblio">📚 Bibliothèque</button><button data-tab="eleves">École</button><button data-tab="statsv">📊 Stats</button>${S.role === 'admin' ? '<button data-tab="profsv">Profs</button>' : ''}</div></div>
     <div id="pilot" class="profwrap">
       <aside class="ctl"><div class="card hands" id="ctl-hands" hidden></div><div class="card suivi" id="ctl-suivi" hidden></div><div class="card bkp" id="ctl-bk" hidden></div><div class="hdslot" id="hdslot"></div><div class="card tpc" id="ctl-tp" data-noi18n hidden></div><div class="card" id="ctl-main"></div><div class="card" id="ctl-rec" hidden></div><div class="card sgcard" id="ctl-sg" hidden></div><div class="card ryl" id="ctl-ryl" hidden></div><div class="card" id="ctl-scene" hidden></div><div class="card" id="ctl-parts"></div><div class="card" id="ctl-list"></div><div class="card" id="ctl-quick"></div><div class="card" id="ctl-rs" hidden></div><div class="card rybox" id="ctl-ry" hidden></div></aside>
       <section style="position:relative"><div class="card vis" id="visbox" hidden></div><div class="card ytdock" id="ytdock" hidden></div><div class="preview-note vuerow"><span>Ce que voient les élèves (aperçu des 3 niveaux)</span><button class="mini b-cyan" id="vue2" title="Ouvre l'écran des élèves dans une fenêtre à part, à poser sur ton 2e écran">Vue élève sur un 2e écran</button></div><div class="card stage" id="stage"></div><div id="rxlayer"></div></section>
@@ -3426,13 +3433,13 @@ function profMain(){
     <div id="biblio" class="dashwrap" hidden></div>
     <div id="eleves" class="dashwrap" hidden></div>
     <div id="statsv" class="dashwrap" hidden></div>
-    <div id="profilv" class="dashwrap" hidden></div>
+    <div id="profilv" class="dashwrap" hidden><div id="moiv"></div><div id="fichev" hidden></div></div>
     <div id="profsv" class="dashwrap" hidden></div>`;
   if(TRY) document.querySelectorAll('.ptabs button').forEach(b => { if(!['pilot', 'prep', 'biblio'].includes(b.dataset.tab)) b.remove(); }); // test : pas d'accès aux fiches élèves (rien n'y serait enregistré)
   document.querySelectorAll('.ptabs button').forEach(b => b.onclick = () => {
     document.querySelectorAll('.ptabs button').forEach(x => x.classList.toggle('on', x === b));
-    $('#pilot').hidden = b.dataset.tab !== 'pilot'; $('#prep').hidden = b.dataset.tab !== 'prep'; $('#eleves').hidden = b.dataset.tab !== 'eleves'; $('#biblio').hidden = b.dataset.tab !== 'biblio'; $('#statsv').hidden = b.dataset.tab !== 'statsv'; $('#profilv').hidden = b.dataset.tab !== 'profilv'; $('#profsv').hidden = b.dataset.tab !== 'profsv';
-    if(b.dataset.tab === 'prep') renderEditor(); else if(b.dataset.tab === 'eleves'){ dashInit(); renderDash(); } else if(b.dataset.tab === 'biblio'){ libInit(); renderLib(); } else if(b.dataset.tab === 'statsv'){ statsInit(); renderStats(); } else if(b.dataset.tab === 'profilv'){ renderProfil(); } else if(b.dataset.tab === 'profsv'){ renderProfsTab(); } else { renderQuick(); renderCtl(); }
+    $('#pilot').hidden = b.dataset.tab !== 'pilot'; $('#prep').hidden = b.dataset.tab !== 'prep'; $('#eleves').hidden = b.dataset.tab !== 'eleves'; $('#biblio').hidden = b.dataset.tab !== 'biblio'; $('#statsv').hidden = b.dataset.tab !== 'statsv'; $('#profilv').hidden = b.dataset.tab !== 'profilv'; $('#profsv').hidden = b.dataset.tab !== 'profsv'; if(b.dataset.tab !== 'profilv') moiQuitte();
+    if(b.dataset.tab === 'prep') renderEditor(); else if(b.dataset.tab === 'eleves'){ dashInit(); renderDash(); } else if(b.dataset.tab === 'biblio'){ libInit(); renderLib(); } else if(b.dataset.tab === 'statsv'){ statsInit(); renderStats(); } else if(b.dataset.tab === 'profilv'){ moiOuvre(); } else if(b.dataset.tab === 'profsv'){ renderProfsTab(); } else { renderQuick(); renderCtl(); }
   });
   $('#app').addEventListener('click', onProfClick); $('#app').addEventListener('click', onLibClick); $('#app').addEventListener('change', onLibChange); $('#app').addEventListener('input', onLibInput); $('#app').addEventListener('keydown', onLibKey);
   $('#app').addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'newstu'){ const b = document.querySelector('[data-act="addstu"]'); if(b) profAction('addstu', b); } });
@@ -3587,7 +3594,7 @@ function renderParts(){
     doubles.map(([c, l]) => `<div class="alertbox red">⚠ Le lien de <b>${esc((eleves[c] || {}).nom || c)}</b> est utilisé sur ${l.length} appareils (${l.map(p => esc(p.name)).join(', ')}). Il a peut-être été partagé.<div class="row" style="margin-top:6px"><button class="mini b-del" data-act="revoke" data-c="${c}">Exclure et désactiver ce lien</button></div></div>`).join('') +
     profsClsHTML() +
     `<div class="row" style="margin-top:8px"><div class="sec dark f" style="margin:0">Élèves de ${esc(CLS_NOM || ROOM)} (${roster.length})</div><button class="mini b-ghost" data-act="histcls" title="Chaque séance : qui était là, combien de temps, les étapes jouées, le devoir">Historique</button><button class="mini${PARTS_UI.pick ? ' b-pink' : ''}" data-act="pickstu">${PARTS_UI.pick ? 'Terminé' : 'Choisir les élèves'}</button></div>
-    ${PARTS_UI.pick ? (() => { const all = Object.entries(S.elevesAll || {}).filter(([c2, e2]) => e2 && e2.nom && (!e2.moi || e2.moi === myKey()) && stuSt(e2) !== 'arch').sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom))); return `<div class="hint">Clique sur un nom pour l'ajouter ou l'enlever de la classe ${esc(ROOM)}. La liste reste comme tu la règles. Chaque élève garde son lien habituel.</div><div class="pick">${all.length ? all.map(([c2, e2]) => { const inC = !!(e2.classes || {})[ROOM]; return `<button class="pchip${inC ? ' on' : ''}${e2.actif === false ? ' dim' : ''}" data-act="togstu" data-c="${c2}">${inC ? '✓ ' : '+ '}${esc(e2.nom)}${e2.moi ? ' (mon espace élève)' : ''}</button>`; }).join('') : '<span class="hint">Aucun élève pour le moment.</span>'}</div>`; })() : ''}
+    ${PARTS_UI.pick ? (() => { const all = Object.entries(S.elevesAll || {}).filter(([c2, e2]) => e2 && e2.nom && (!e2.moi || e2.moi === myKey() || isAdmin()) && stuSt(e2) !== 'arch').sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom))); return `<div class="hint">Clique sur un nom pour l'ajouter ou l'enlever de la classe ${esc(ROOM)}. La liste reste comme tu la règles. Chaque élève garde son lien habituel.</div><div class="pick">${all.length ? all.map(([c2, e2]) => { const inC = !!(e2.classes || {})[ROOM]; return `<button class="pchip${inC ? ' on' : ''}${e2.actif === false ? ' dim' : ''}" data-act="togstu" data-c="${c2}">${inC ? '✓ ' : '+ '}${esc(e2.nom)}${e2.moi && !/\(prof\)\s*$/.test(e2.nom) ? ' (prof)' : ''}</button>`; }).join('') : '<span class="hint">Aucun élève pour le moment.</span>'}</div>`; })() : ''}
     ${(() => { const row = ([c, e]) => { const on = online[c] && online[c].length; return `<div class="rrow${e.actif === false ? ' off' : ''}${PARTS_UI.pc === c ? ' pcon' : ''}"><span class="odot${on ? ' on' : ''}"></span><a href="#" class="pclink" data-act="pcopen" data-c="${esc(c)}" title="Voir son profil">${profcAv(c, e.nom, 26)}</a><span class="rname"><a href="#" class="pclink" data-act="pcopen" data-c="${esc(c)}" title="Voir son profil">${esc(e.nom)}</a> ${e.moi ? '' : vxTag(c)} <span class="pcgw" data-pcg="${esc(c)}">${profcGems(c)}</span> ${e.moi ? '<span class="muted small">(pas compté)</span> ' : ''}${e.credits != null ? `<span class="ctag${e.credits <= 1 ? ' warn' : ''}" title="Cours restants dans son pack">${e.credits} rest.</span>` : ''} ${(S.stats || {})[c] && S.stats[c].n ? gradeTag(S.stats[c], true) : '<span class="ftime">1re fois ✨</span>'}${on ? ` ${TRACK[c] && TRACK[c].lv0 && TRACK[c].lv0 !== +(online[c][0].level || 1) ? nChip(TRACK[c].lv0) + '→' : ''}${nChip(online[c][0].level || 1)}` : ''} ${lvlFixSel(c, e)}</span>
         ${e.actif === false ? `<button class="mini" data-act="reactivate" data-c="${c}">Réactiver</button><button class="mini b-ghost" data-act="delstu" data-c="${c}">Retirer</button>` : `<button class="mini b-cyan" data-act="copycode" data-c="${c}" title="Copier son lien personnel">🔗 Lien</button><button class="mini b-ghost" data-act="delstu" data-c="${c}" title="L'enlever de cette classe seulement (son lien reste valable pour ses autres classes)">Retirer</button>${on ? `<button class="mini b-del" data-act="revoke" data-c="${c}" title="Exclure et désactiver son lien">Exclure</button>` : ''}`}</div>${PARTS_UI.pc === c ? profcCard(c, e) : ''}`; };
       const onR = roster.filter(([c]) => online[c] && online[c].length), offR = roster.filter(([c]) => !(online[c] && online[c].length));
@@ -3612,7 +3619,7 @@ function renderParts(){
     <div class="row" style="margin-top:8px"><label class="chk"><input type="checkbox" data-act="toggleatt" ${(S.config || {}).attente === false ? '' : 'checked'}> Salle d'attente ouverte</label><span class="sp"></span>${Object.keys(S.bloques || {}).length ? `<button class="mini b-ghost" data-act="unblockall">Débloquer (${Object.keys(S.bloques).length})</button>` : ''}</div>
     <div class="hint" style="margin-top:4px">${(S.config || {}).attente === false ? 'Fermée : seuls les élèves avec leur lien personnel peuvent entrer.' : 'Ouverte : sans lien personnel, on peut demander à entrer (<a href="#" data-act="copyStu">copier le lien invité</a>).'}</div>
     <input type="hidden" id="stulink" value="${esc(baseURL() + '?salle=' + encodeURIComponent(ROOM))}">
-    <div class="row" style="margin-top:8px"><button class="mini b-ghost" data-act="room">Changer de classe</button><button class="mini b-cyan" data-pp="moi" title="T'entraîner comme un élève et valider ton propre jardin">🎒 Mon espace élève</button>${(() => { const sc = Object.entries(S.elevesAll || {}).find(([c2, e2]) => e2 && e2.moi && e2.moi === myKey()); const inR = !!(sc && (sc[1].classes || {})[ROOM]); return `<button class="mini b-ghost" data-selfcls="${esc(ROOM)}" title="Ton espace élève entre dans le cours comme un élève, sans être compté">${inR ? 'Quitter la classe (mon espace élève)' : 'Rejoindre la classe (mon espace élève)'}</button>`; })()}${S.role === 'admin' ? '<button class="mini b-ghost" data-act="profs">Profs autorisés</button>' : ''}<span class="sp"></span><button class="mini b-ghost" data-act="logout">Déconnexion</button></div>
+    <div class="row" style="margin-top:8px"><button class="mini b-ghost" data-act="room">Changer de classe</button><button class="mini b-cyan" data-pp="moi" title="Tes cours, ton entraînement et ton jardin">Mon espace</button>${(() => { const sc = Object.entries(S.elevesAll || {}).find(([c2, e2]) => e2 && e2.moi && e2.moi === myKey()); const inR = !!(sc && (sc[1].classes || {})[ROOM]); return `<button class="mini b-ghost" data-selfcls="${esc(ROOM)}" title="Le cours apparaît dans « Mon espace ». Tu n'es jamais compté : ni présence, ni crédit">${inR ? 'Ne plus suivre ce cours' : 'Suivre ce cours comme un élève'}</button>`; })()}${S.role === 'admin' ? '<button class="mini b-ghost" data-act="profs">Profs autorisés</button>' : ''}<span class="sp"></span><button class="mini b-ghost" data-act="logout">Déconnexion</button></div>
     ${HAS_SALLE && !IS_DEMO && Sync.mode === 'firebase' ? '<div class="row" style="margin-top:8px"><button class="mini b-del" data-corbcroom>Supprimer cette classe</button></div>' : ''}
     <div class="muted small" style="margin-top:4px">Connecté : ${esc(S.profEmail || '')}${S.role === 'admin' ? ' (responsable)' : ''}</div></details>`;
   if(typeof calStatPaint === 'function') calStatPaint();
@@ -3835,7 +3842,7 @@ function renderFirstSteps(){
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-first]'); if(!b) return; const a = b.dataset.first;
   if(a === 'ok'){ LS.set('bbx-premiers-pas-ok', 1); renderFirstSteps(); return; }
-  if(a === 'profil'){ const tb = document.querySelector('.ptabs [data-tab="profilv"]'); if(tb) tb.click(); return; }
+  if(a === 'profil'){ moiFiche(true); return; }
   dashTab(a); });
 const stuLink = (code, nom) => linkHead(code, nom);                 // lien unique de l'élève, valable pour toutes ses classes
 const classGuestLink = c => baseURL() + '?salle=' + encodeURIComponent(c);
@@ -5718,7 +5725,7 @@ function gemTier(g){ let k = 0; GEM_TIERS.forEach((t, i) => { if((g || 0) >= t[0
 const soloKey = () => 'bbx-solo-pick';
 async function studentHome(el, mine){
   HOME.el = el; HOME.mine = mine; S.myCode = CODE; S.name = el.nom || S.name;
-  LS.set('bbx-app-home', baseURL() + '?code=' + encodeURIComponent(CODE) + '&home=1'); // v3.20 : l'icône de l'écran d'accueil rouvre cet espace
+  if(!DEDANS) LS.set('bbx-app-home', baseURL() + '?code=' + encodeURIComponent(CODE) + '&home=1'); // v3.20 : l'icône de l'écran d'accueil rouvre cet espace
   try{ const p = JSON.parse(localStorage.getItem(soloKey()) || 'null'); if(p && p.sons) { HOME.pick = p.sons.slice(0, 3); HOME.bpm = p.bpm || 90; } }catch(e){}
   if(!HOME.pick.length) HOME.pick = ['P', 'Ts', 'K~'];
   const db = Sync.db;
@@ -5735,7 +5742,7 @@ async function studentHome(el, mine){
   try{ HOME.jardin = (await db.ref('jardin/' + CODE).once('value')).val() || {}; }catch(e){ HOME.jardin = {}; }
   try{ HOME.scene = (await db.ref('scene/' + CODE).once('value')).val() || {}; }catch(e){ HOME.scene = {}; }
   try{ HOME.temps = (await db.ref('temps/' + CODE).once('value')).val() || {}; }catch(e){ HOME.temps = {}; }
-  if(el.moi) await selfInit(el);
+  if(el.moi){ await selfInit(el); if(await selfVersProf(el)) return; await selfCoursLoad(); }
   await dvLoad();
   try{ await loadPubSounds([...Object.keys(HOME.jardin || {}), ...dvAll().flatMap(dvAllSons)]); }catch(e){}
   await Promise.all(mine.map(async c => { try{ HOME.replay[c] = (await db.ref('replay/' + c).once('value')).val() || {}; }catch(e){ HOME.replay[c] = {}; } }));
@@ -5753,9 +5760,9 @@ function onLiveChange(c){
   if(homePackFini()){ if($('#home')) renderHome(); return; } // v3.54 : pack terminé = pas d'entrée auto dans le cours
   if(S.soloRun){ const b = $('#livealert'); if(b && HOME.live[c]){ b.hidden = false; b.innerHTML = `🔴 Ton cours ${esc(HOME.classes[c].nom || c)} commence ! <button class="mini b-pink" data-home="enter" data-c="${esc(c)}">Entrer ▶</button>`; } return; }
   if($('#home')) renderHome();
-  if(HOME.live[c] && $('#home') && !HOME.autoDone && (!HOME_BACK || (HOME.vuFerme || {})[c])){ HOME.autoDone = true; toast('Ton cours commence : on y va !'); setTimeout(() => { if(!$('#home') || !HOME.live[c]) return; if(HOME.mine.filter(x => HOME.live[x]).length > 1){ toast('Deux de tes cours sont ouverts : choisis le tien'); return; } goClass(c); }, 2500); } // v4.09 : deux cours ouverts, c'est l'élève qui choisit
+  if(HOME.live[c] && $('#home') && !DEDANS && !HOME.autoDone && (!HOME_BACK || (HOME.vuFerme || {})[c])){ HOME.autoDone = true; toast('Ton cours commence : on y va !'); setTimeout(() => { if(!$('#home') || !HOME.live[c]) return; if(HOME.mine.filter(x => HOME.live[x]).length > 1){ toast('Deux de tes cours sont ouverts : choisis le tien'); return; } goClass(c); }, 2500); } // v4.09 : deux cours ouverts, c'est l'élève qui choisit
 }
-const goClass = c => { location.href = baseURL() + '?salle=' + encodeURIComponent(c) + '&code=' + CODE + '&go=1'; };
+const goClass = c => { if(DEDANS && window.parent.MOI_HOTE) return window.parent.MOI_HOTE.entrer(c, CODE); location.href = baseURL() + '?salle=' + encodeURIComponent(c) + '&code=' + CODE + '&go=1'; };
 function homeReplays(){
   const out = [];
   HOME.mine.forEach(c => Object.entries(HOME.replay[c] || {}).forEach(([j, r]) => { if(r && (r.plan || rpVus(r).length)) out.push({ c, j, ...r }); }));
@@ -5776,7 +5783,7 @@ function renderHome(){
   { msConnus(); const own = [...homeSons(), ...(msOn() ? msNotas() : [])]; HOME.pick = (HOME.pick || []).filter(n => own.includes(n)); }
   const st = HOME.stats || {}, so = HOME.solo || {}, g = so.gems || 0, ti = gemTier(g), T = GEM_TIERS[ti], N = GEM_TIERS[ti + 1];
   const pct = N ? Math.round(100 * (g - T[0]) / (N[0] - T[0])) : 100, today = so.jours && so.jours[dayKey()];
-  const lives = HOME.mine.filter(c => HOME.live[c]);
+  const lives = SELF.db && DEDANS ? [] : HOME.mine.filter(c => HOME.live[c]); // le prof a la carte « Mes cours »
   const reps = homeReplays();
   if(!HOME.tab){ try{ HOME.tab = localStorage.getItem('bbx-home-tab') || 'accueil'; }catch(e){ HOME.tab = 'accueil'; } }
   if(HOME.tab === 'jeu' && !heroVisible()) HOME.tab = 'accueil';
@@ -5784,16 +5791,16 @@ function renderHome(){
     <div class="top">${LOGO}<span class="sp"></span><button class="chip w" id="hlvl" style="border:none;padding:8px 14px"></button><select id="homelang" class="chip" data-noi18n title="Langue / Language / 言語">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${I18N.lang === k ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
     <div class="card hprof" style="--tc:${T[3]}">
       <button class="avbtn" data-home="avatar" title="Changer mon avatar">${avatarHTML(HOME.profil, S.name, ti)}<span class="avedit">✏️</span></button>
-      <div class="hinfo"><div class="h2" style="margin:0">Salut ${esc(S.name)} !</div><button class="dvpast" id="dvpast" data-htabgo="devoirs" hidden></button>
-        <div class="row" style="gap:6px;margin-top:4px">${st.n ? gradeTag(st) : '<span class="gtag">Débutant</span>'}<span class="ctag">⭐ ${st.n || 0} cours</span>${sceneSum(HOME.scene).total ? `<span class="ctag">${sceneTxt(sceneSum(HOME.scene))}</span>` : ''}${Object.keys(st.badges || {}).length ? `<span class="ctag">🏅 ${Object.keys(st.badges).length} badge${Object.keys(st.badges).length > 1 ? 's' : ''}</span>` : ''}</div></div>
+      <div class="hinfo"><div class="h2" style="margin:0">Salut ${esc(SELF.on ? String(S.name || '').replace(/\s*\(prof\)\s*$/, '') : S.name)} !</div><button class="dvpast" id="dvpast" data-htabgo="devoirs" hidden></button>
+        <div class="row" style="gap:6px;margin-top:4px">${SELF.on ? selfTagsHTML() : `${st.n ? gradeTag(st) : '<span class="gtag">Débutant</span>'}<span class="ctag">⭐ ${st.n || 0} cours</span>`}${sceneSum(HOME.scene).total ? `<span class="ctag">${sceneTxt(sceneSum(HOME.scene))}</span>` : ''}${Object.keys(st.badges || {}).length ? `<span class="ctag">🏅 ${Object.keys(st.badges).length} badge${Object.keys(st.badges).length > 1 ? 's' : ''}</span>` : ''}</div></div>
       ${hgemsHTML()}
     </div>
-    ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}<div class="hask">${naissHomeHTML()}${mailHomeHTML()}${a2hsHTML()}</div>
+    ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}<div class="hask">${SELF.on ? '' : naissHomeHTML() + mailHomeHTML() + a2hsHTML()}</div>
     <div class="htabs">${HTABS.filter(([k]) => k !== 'jeu' || heroVisible()).map(([k, l]) => `<button class="htab${HOME.tab === k ? ' on' : ''}" data-htabgo="${k}">${l}<span class="dtabn" data-htabn="${k}"></span></button>`).join('')}</div>
-    <div data-htab="accueil"><div id="rphome">${rpHomeHTML()}</div><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}
+    <div data-htab="accueil">${selfCoursHTML()}<div id="rphome">${rpHomeHTML()}</div><div class="card hteaser" id="dvteaser" hidden></div>${weekHTML(so, st)}${cfCardHTML()}
     ${profsHomeHTML()}${vitCardHTML()}
     ${homePackFini() ? '' : lives.map(c => `<div class="card hlive"><b>🔴 Ton cours ${esc(HOME.classes[c].nom || c)} commence !</b><span class="sp"></span><button class="b-pink" data-home="enter" data-c="${esc(c)}">Entrer dans le cours ▶</button></div>`).join('')}
-    ${!homePackFini() && !lives.length && !homeEssai() && !(SELF.on && !HOME.mine.length) ? `<div class="card hnext"><div><b>Pas de cours en direct pour l'instant.</b><div class="small muted">Dès que ton prof lance le cours, tu y entres automatiquement. En attendant, entraîne-toi !</div></div>
+    ${!homePackFini() && !lives.length && !homeEssai() && !SELF.on ? `<div class="card hnext"><div><b>Pas de cours en direct pour l'instant.</b><div class="small muted">Dès que ton prof lance le cours, tu y entres automatiquement. En attendant, entraîne-toi !</div></div>
       <div class="hcls">${HOME.mine.map(c => `<button class="mini" data-home="enter" data-c="${esc(c)}" title="Entrer quand même">📅 ${esc(HOME.classes[c].nom || c)}${HOME.classes[c].horaire ? ' · ' + esc(HOME.classes[c].horaire) + horaireChezToi(HOME.classes[c]) : ''}</button>`).join('')}</div></div>` : ''}
     <div class="card">
       <div class="row"><div class="h2" style="margin:0">💪 Mon Tabata du jour ${iBtn('tabataJour')}</div><span class="sp"></span>${today ? `<span class="sbadge on">✓ Fait aujourd'hui (${today} min)</span>` : ''}</div>
@@ -5804,7 +5811,7 @@ function renderHome(){
         <button class="b-pink" data-home="tabata"${HOME.pick.length >= 1 ? '' : ' disabled'}>▶ C'est parti !</button></div>
     </div>${valCardHTML()}</div>
     <div data-htab="devoirs"><div class="card" id="dvbox"></div></div>
-    <div data-htab="jardin"><div class="card"><div class="h2" style="margin:0">🌸 Mon jardin des sons ${iBtn('jardin')}</div><div class="muted small">${SELF.db ? 'Ton espace de prof : fais pousser tes sons toi-même, 🌰 graine → 🌱 pousse → 🌸 fleur, et note ta vitesse max en BPM. Touche un son pour voir sa fiche.' : 'Ton prof fait pousser tes sons : 🌰 graine → 🌱 pousse → 🌸 fleur. Seules les fleurs, validées par ton prof, entrent dans ton jardin.'}</div>${SELF.on && !SELF.db ? '<div class="hint">🔑 Pour valider tes sons toi-même, ouvre cet espace depuis ton compte prof (Profil → 🎒 Mon espace élève), sur ce même appareil.</div>' : ''}${jardinHTML(HOME.jardin, !!SELF.db, CODE, SELF.db ? SELF.list : null)}</div>${msCardHTML()}
+    <div data-htab="jardin"><div class="card"><div class="h2" style="margin:0">🌸 Mon jardin des sons ${iBtn('jardin')}</div><div class="muted small">${SELF.db ? 'Ton espace de prof : fais pousser tes sons toi-même, 🌰 graine → 🌱 pousse → 🌸 fleur, et note ta vitesse max en BPM. Touche un son pour voir sa fiche.' : 'Ton prof fait pousser tes sons : 🌰 graine → 🌱 pousse → 🌸 fleur. Seules les fleurs, validées par ton prof, entrent dans ton jardin.'}</div>${SELF.on && !SELF.db ? '<div class="hint">🔑 Pour valider tes sons toi-même, connecte-toi comme prof sur ce même appareil.</div>' : ''}${jardinHTML(HOME.jardin, !!SELF.db, CODE, SELF.db ? SELF.list : null)}</div>${msCardHTML()}
     </div><div data-htab="progres"><div class="card"><div class="h2" style="margin:0">📊 Mon entraînement ${iBtn('entrainement')}</div>${soloStatsHTML(so, { top:6 })}</div>
     <div class="card"><div class="h2" style="margin:0">⏱ Mon temps sur chaque son ${iBtn('temps')}</div><div class="small muted">Seul, en cours, sur les tutos et les vidéos.</div>${tempsHTML(HOME.temps, so, HOME.jardin)}</div>
     ${colCardHTML()}
@@ -8144,15 +8151,6 @@ document.addEventListener('click', async e => {
    Ce compte n'apparaît ni dans les listes d'élèves, ni dans les stats de l'école. */
 const SELF = { on:false, db:null, list:null };
 const isSelfStu = c => !!(((typeof DASH !== 'undefined' && DASH.allE) || S.elevesAll || {})[c] || {}).moi;
-function selfCardHTML(){
-  const code = (PP.me || {}).eleve, e = code ? ((typeof DASH !== 'undefined' && DASH.allE) || S.elevesAll || {})[code] : null, on = (e && e.classes) || {};
-  const C = Object.entries((typeof DASH !== 'undefined' && DASH.classes) || {}).filter(([c, k]) => k).sort((a, b) => clsN(a[0]).localeCompare(clsN(b[0])));
-  return `<div class="card"><div class="row"><b class="h2" style="margin:0">🎒 Mon espace élève</b><span class="sp"></span><button class="b-cyan" data-pp="moi">Ouvrir ↗</button></div>
-    <div class="small muted">Entraîne-toi comme un élève : Tabata du jour, gemmes, progrès, et ton jardin des sons que tu valides toi-même. Ce compte ne compte pas dans les stats de l'école et n'apparaît pas dans tes listes d'élèves.</div>
-    ${C.length ? `<div class="sec dark" style="margin-top:10px">Rejoindre une de mes classes</div>
-    <div class="small muted">Tu entres dans le cours en direct comme un élève, pour voir ce qu'ils voient. Tu n'es jamais compté : pas de présence, pas de crédit, pas de ressenti, pas de stats.</div>
-    <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${C.map(([c]) => `<button class="mini${on[c] ? ' b-cyan' : ' b-ghost'}" data-selfcls="${esc(c)}" title="${on[c] ? 'Quitter cette classe' : 'Rejoindre cette classe'}">${on[c] ? '✓ ' : '+ '}${esc(clsN(c))}</button>`).join('')}</div>` : ''}</div>`;
-}
 async function selfEnsure(){ // crée une seule fois le compte élève du prof, rend son code
   const me = myKey(); let code = (PP.me || {}).eleve || (await G('profProfil/' + me + '/eleve').once('value')).val() || '';
   let e = code ? (await G('eleves/' + code).once('value')).val() : null;
@@ -8164,14 +8162,46 @@ async function selfEnsure(){ // crée une seule fois le compte élève du prof, 
   }
   return code;
 }
-async function selfStudentOpen(){
-  const me = myKey(); if(!me || Sync.mode !== 'firebase'){ toast('Il faut être connecté en ligne'); return; }
-  let w = null; try{ w = window.open('', '_blank'); }catch(e){} // ouvert tout de suite, sinon bloqué (iPhone)
+/* v4.18 : un seul espace pour le prof. L'onglet « Mon espace » de l'appli prof affiche son espace personnel (la même page que celle d'un élève, avec &dedans=1),
+   ses cours (ceux qu'il donne, ceux qu'il suit) et sa fiche prof. Le compte, l'XP, le jardin et l'historique restent là où ils étaient (eleves/CODE avec moi).
+   Les droits ne changent pas : ce que le prof peut faire vient toujours de sa connexion Google, jamais de ce compte. */
+const MOI = { win:null, busy:false, fiche:false };
+const moiBtn = () => document.querySelector('.ptabs [data-tab="profilv"]');
+// sans classe choisie, l'appli prof s'ouvre sur « Mon espace » (avant : une salle de démo vide)
+function moiDepart(){ if(TRY || Sync.mode !== 'firebase') return; if(params.has('onglet') ? params.get('onglet') === 'moi' : (!HAS_SALLE && !PILOT.link)){ const b = moiBtn(); if(b) b.click(); } if(params.has('onglet')) try{ const q = new URLSearchParams(location.search); q.delete('onglet'); history.replaceState(null, '', location.pathname + '?' + q.toString().replace(/^prof=(?=&|$)/, 'prof')); }catch(e){} }
+const moiVu = () => { const p = $('#profilv'); return !!p && !p.hidden; };
+function moiPaint(){ const m = $('#moiv'), f = $('#fichev'); if(!m) return; m.hidden = MOI.fiche; f.hidden = !MOI.fiche; document.body.classList.toggle('moion', moiVu() && !MOI.fiche); }
+function moiOuvre(){ moiPaint(); if(MOI.fiche) renderProfil(); else { scrollTo(0, 0); moiCharge(); } }
+function moiQuitte(){ MOI.fiche = false; document.body.classList.remove('moion'); try{ if(MOI.win && MOI.win.MOI_PAUSE) MOI.win.MOI_PAUSE(); }catch(e){} } // rien ne continue de jouer derrière un autre onglet
+function moiFiche(on){ if(on){ try{ if(MOI.win && MOI.win.MOI_PAUSE) MOI.win.MOI_PAUSE(); }catch(e){} } if(!moiVu()){ const b = moiBtn(); if(!b) return; b.click(); } MOI.fiche = !!on; moiOuvre(); if(on) scrollTo(0, 0); }
+async function moiCharge(){
+  const box = $('#moiv'); if(!box) return;
+  if(MOI.win){ try{ if(MOI.win.MOI_LANG) MOI.win.MOI_LANG(I18N.lang); }catch(e){} return; }
+  if(MOI.busy) return;
+  if(!myKey() || Sync.mode !== 'firebase'){ box.innerHTML = '<div class="card">Il faut être connecté en ligne pour ouvrir ton espace.</div>'; return; }
+  MOI.busy = true; box.innerHTML = '<div class="card">Chargement…</div>';
   try{
-    const url = stuLink(await selfEnsure()) + '&moi=1';
-    if(w && !w.closed) w.location.href = url; else location.href = url;
-  }catch(err){ try{ if(w) w.close(); }catch(e){} toast('Erreur : ' + (err.code || err.message)); }
+    const code = await selfEnsure(), f = document.createElement('iframe');
+    f.title = 'Mon espace'; f.allow = 'microphone; camera; autoplay; fullscreen; screen-wake-lock'; f.src = baseURL() + '?code=' + encodeURIComponent(code) + '&home=1&moi=1&dedans=1';
+    box.innerHTML = ''; box.appendChild(f); MOI.win = f.contentWindow;
+    if(!PP.loaded && !(Date.now() - (((PP.me || {}).stats || {}).maj || 0) < 864e5)) profilInit().then(() => { if(MOI.win.MOI_FICHE) MOI.win.MOI_FICHE(PP.me); }).catch(() => {}); // cours donnés et heures : remis à jour une fois par jour
+  }catch(err){ box.innerHTML = '<div class="card">Ton espace ne s\'ouvre pas. <button class="mini b-pink" data-moi="espace">Réessayer</button></div>'; toast('Erreur : ' + (err.code || err.message)); }
+  MOI.busy = false;
 }
+// demandes venues de l'espace affiché dedans
+if(IS_PROF) window.MOI_HOTE = {
+  salle:() => HAS_SALLE ? ROOM : '',
+  fiche:() => moiFiche(true),
+  classes:() => { const b = document.querySelector('.ptabs button[data-tab="eleves"]'); if(b) b.click(); dashTab('classes'); },
+  piloter:c => { if(HAS_SALLE && c === ROOM){ const b = document.querySelector('.ptabs [data-tab="pilot"]'); if(b) b.click(); return; }
+    if(PL.on && !confirmQuitte()) return; location.href = baseURL() + '?prof&salle=' + encodeURIComponent(c); },
+  entrer:(c, code) => { const u = baseURL() + '?salle=' + encodeURIComponent(c) + '&code=' + encodeURIComponent(code) + '&go=1';
+    if(PL.on){ const w = window.open(u, '_blank'); if(!w) toast('Ton navigateur a bloqué la nouvelle fenêtre'); return; } // un cours est ouvert ici : le pilotage ne s'arrête pas
+    location.href = u; }
+};
+let moiQuitT = 0;
+function confirmQuitte(){ if(Date.now() - moiQuitT < 5000) return true; moiQuitT = Date.now(); toast('Ton cours est encore ouvert ici. Touche encore une fois pour changer de classe'); return false; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-moi]'); if(b && IS_PROF){ e.preventDefault(); moiFiche(b.dataset.moi === 'fiche'); } });
 // v2.64 : l'espace élève du prof rejoint / quitte une de ses classes (eleves/CODE/classes/CLASSE, comme un élève)
 async function selfClassToggle(c){
   if(!myKey() || Sync.mode !== 'firebase'){ toast('Il faut être connecté en ligne'); return; }
@@ -8179,8 +8209,8 @@ async function selfClassToggle(c){
     const code = await selfEnsure(), ref = G('eleves/' + code + '/classes/' + c), was = (await ref.once('value')).val();
     await ref.set(was ? null : true);
     [(typeof DASH !== 'undefined' && DASH.allE) || null, S.elevesAll || null].forEach(A => { if(A && A[code]){ const cl = { ...(A[code].classes || {}) }; if(was) delete cl[c]; else cl[c] = true; A[code] = { ...A[code], classes:cl }; } });
-    toast(was ? 'Ton espace élève a quitté ' + clsN(c) : 'Ton espace élève est dans ' + clsN(c) + ' : ouvre-le pendant le cours');
-    if(typeof renderProfil === 'function' && $('#profilv')) renderProfil();
+    toast(was ? 'Tu ne suis plus ' + clsN(c) : 'Tu suis ' + clsN(c) + ' : le cours est dans « Mon espace »');
+    if(MOI.win && MOI.win.MOI_RELOAD) MOI.win.MOI_RELOAD();
     if(typeof renderParts === 'function' && typeof ROOM !== 'undefined' && ROOM === c) renderParts();
   }catch(err){ toast('Erreur : ' + (err.code || err.message)); }
 }
@@ -8192,6 +8222,7 @@ async function selfInit(el){
     await new Promise(ok => { const un = au.onAuthStateChanged(() => { un(); ok(); }); setTimeout(ok, 6000); });
     const u = au.currentUser;
     if(u && u.emailVerified && emailKey(u.email) === el.moi){
+      SELF.admin = u.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
       SELF.db = app.database();
       const base = Object.keys(BASE_FICHES); let mine = [];
       try{ const ls = (await SELF.db.ref('biblio/sons').once('value')).val() || {}; mine = Object.values(ls).filter(x => x && x.nota && (x.auteur === el.moi || x.partage)).map(x => x.nota); }catch(e){}
@@ -8201,8 +8232,57 @@ async function selfInit(el){
   }catch(e){ console.warn('espace élève du prof', e); }
 }
 function selfBannerHTML(){
-  if(!SELF.on) return '';
-  return `<div class="card selfbar"><b>🎒 Ton espace élève de prof</b><span class="small muted">${SELF.db ? 'Tu valides toi-même ton jardin. Rien ici ne compte dans les stats de l\'école.' : 'Connexion prof introuvable sur cet appareil : tu peux t\'entraîner, mais pas valider ton jardin.'}</span><span class="sp"></span><a class="mini b-ghost btn" href="${esc(baseURL() + '?prof')}">↩ Espace prof</a></div>`;
+  if(!SELF.on || (DEDANS && SELF.db)) return '';
+  return `<div class="card selfbar"><b>Ton espace de prof</b><span class="small muted">Connecte-toi comme prof sur cet appareil pour retrouver tes cours et valider ton jardin.</span><span class="sp"></span><a class="mini b-pink btn" target="_top" href="${esc(baseURL() + '?prof&onglet=moi')}">Me connecter</a></div>`;
+}
+// v4.18 : le prof connecté qui ouvre son lien perso arrive dans l'appli prof, onglet « Mon espace » (seulement s'il est toujours prof, sinon il garde son espace ici)
+async function selfVersProf(el){
+  if(DEDANS || VUE || TRY || !SELF.db) return false;
+  if(!SELF.admin){ try{ if(!(await SELF.db.ref('profs/' + el.moi).once('value')).exists()) return false; }catch(e){ return false; } }
+  location.replace(baseURL() + '?prof&onglet=moi'); return true;
+}
+function selfTagsHTML(){ const p = (HOME.profs || {})[HOME.el.moi] || {}, t = p.stats || {}; return `${profTags(p)}${t.cours == null ? '' : `<span class="ctag">${t.cours} cours donnés</span>`}${t.heures == null ? '' : `<span class="ctag">${t.heures} h de cours</span>`}${DEDANS ? '<button class="mini b-ghost" data-sc="fiche">Ma fiche prof</button>' : ''}`; }
+Object.assign(I18N_DICT, {"Mon espace": {"en": "My space", "ja": "マイスペース"}, "Ma fiche prof": {"en": "My teacher card", "ja": "先生プロフィール"}, "Gérer mes classes": {"en": "Manage my classes", "ja": "クラスを管理"}, "Les cours que je suis": {"en": "Classes I follow", "ja": "参加しているレッスン"}, "Les cours que je donne": {"en": "Classes I teach", "ja": "教えているレッスン"}, "Entrer comme élève": {"en": "Join as a student", "ja": "生徒として入る"}, "Suivre": {"en": "Follow", "ja": "フォロー"}, "Suivi": {"en": "Following", "ja": "フォロー中"}, "Piloter": {"en": "Teach", "ja": "レッスンを進行"}, "Cours ouvert": {"en": "Class open", "ja": "レッスン中"}, "Quand tu suis un cours comme élève, tu n'es pas compté : ni présence, ni crédit.": {"en": "When you follow a class as a student, you are not counted: no attendance, no credit.", "ja": "生徒として参加しても、出席やクレジットには数えられません。"}, "Ton espace de prof": {"en": "Your teacher space", "ja": "先生のスペース"}, "Connecte-toi comme prof sur cet appareil pour retrouver tes cours et valider ton jardin.": {"en": "Log in as a teacher on this device to find your classes and validate your garden.", "ja": "この端末で先生としてログインすると、クラスとガーデンの認定が使えます。"}, "Me connecter": {"en": "Log in", "ja": "ログイン"}, "Tu n'as pas encore de classe. Crée la première dans « Gérer mes classes ».": {"en": "You have no class yet. Create the first one in “Manage my classes”.", "ja": "まだクラスがありません。「クラスを管理」で最初のクラスを作りましょう。"}, "Tu suis ce cours": {"en": "You follow this class", "ja": "フォローしました"}, "Tu ne suis plus ce cours": {"en": "You no longer follow this class", "ja": "フォローをやめました"}, "Suivre ce cours comme un élève": {"en": "Follow this class as a student", "ja": "生徒としてフォロー"}, "Ne plus suivre ce cours": {"en": "Stop following this class", "ja": "フォローをやめる"}, "Ton cours est encore ouvert ici. Touche encore une fois pour changer de classe": {"en": "Your class is still open here. Tap again to switch class", "ja": "レッスンがまだ開いています。もう一度タップするとクラスを切り替えます"}, "Il faut être connecté en ligne pour ouvrir ton espace.": {"en": "You must be online to open your space.", "ja": "スペースを開くにはオンライン接続が必要です。"}}); // v4.18
+const SELFC = { C:{}, seen:{} };
+const selfDonne = (k, me) => !!k && (k.prof === me || !!(k.co || {})[me]);
+async function selfCoursLoad(){ // les cours qu'il donne, ceux qu'il suit ; le responsable voit aussi ceux des autres profs
+  if(!DEDANS || !SELF.db) return;
+  const me = HOME.el.moi; let A = {}; try{ A = (await SELF.db.ref('classes').once('value')).val() || {}; }catch(e){ return; }
+  SELFC.C = Object.fromEntries(Object.entries(A).filter(([c, k]) => k && (SELF.admin || selfDonne(k, me) || HOME.mine.includes(c))));
+  Object.keys(SELFC.C).forEach(c => { if(SELFC.seen[c]) return; SELFC.seen[c] = true; if(HOME.mine.includes(c)) return; Sync.db.ref('salles/' + c + '/live').on('value', s => { const v = s.val(); HOME.live[c] = !!(v && v.on); selfCoursPaint(); }, () => {}); });
+}
+function selfCoursPaint(){ const d = $('#selfcours'); if(d) d.outerHTML = selfCoursHTML(); }
+function selfCoursHTML(){
+  if(!DEDANS || !SELF.db) return '';
+  const me = HOME.el.moi, L = Object.entries(SELFC.C).sort((a, b) => (HOME.live[b[0]] ? 1 : 0) - (HOME.live[a[0]] ? 1 : 0) || String(a[1].nom || a[0]).localeCompare(String(b[1].nom || b[0])));
+  const row = ([c, k]) => { const d = selfDonne(k, me) || SELF.admin, suit = HOME.mine.includes(c), on = !!HOME.live[c];
+    return `<div class="scrow${on ? ' on' : ''}"><div class="scn"><b>${esc(k.nom || c)}</b><span class="small muted">${on ? '<b style="display:inline;color:#b8326a">Cours ouvert</b>' : ''}${on && k.horaire ? ' · ' : ''}${esc(k.horaire || '')}</span></div><div class="scb">
+      ${on ? `<button class="mini${d ? '' : ' b-pink'}" data-sc="entrer" data-c="${esc(c)}">${d ? 'Entrer comme élève' : 'Entrer dans le cours'}</button>` : ''}
+      ${d ? `<button class="mini ${suit ? 'b-yellow' : 'b-ghost'}" data-sc="suivre" data-c="${esc(c)}" title="${suit ? 'Ne plus suivre ce cours' : 'Suivre ce cours comme un élève : ses replays et ses exercices arrivent dans Progrès'}">${suit ? 'Suivi' : 'Suivre'}</button><button class="mini b-cyan" data-sc="piloter" data-c="${esc(c)}">Piloter</button>` : ''}</div></div>`; };
+  const G1 = L.filter(([c, k]) => selfDonne(k, me) || (SELF.admin && !k.prof)), G2 = L.filter(x => !G1.includes(x) && HOME.mine.includes(x[0])), G3 = L.filter(x => !G1.includes(x) && !G2.includes(x));
+  return `<div class="card" id="selfcours"><div class="row"><div class="h2" style="margin:0">Mes cours</div><span class="sp"></span><button class="mini b-ghost" data-sc="classes">Gérer mes classes</button></div>
+    ${G2.length ? `<div class="sec dark">Les cours que je suis</div><div class="sclist">${G2.map(row).join('')}</div>` : ''}
+    ${G1.length ? `<div class="sec dark"${G2.length ? ' style="margin-top:10px"' : ''}>Les cours que je donne</div><div class="sclist">${G1.map(row).join('')}</div>` : G2.length ? '' : '<div class="hint">Tu n\'as pas encore de classe. Crée la première dans « Gérer mes classes ».</div>'}
+    ${G3.length ? `<details class="scplus"${SELFC.plus ? ' open' : ''} style="margin-top:10px"><summary class="sec dark" style="cursor:pointer">Les cours des autres profs (${G3.length})</summary><div class="sclist">${G3.map(row).join('')}</div></details>` : ''}
+    <div class="tiny muted" style="margin-top:8px">Quand tu suis un cours comme élève, tu n'es pas compté : ni présence, ni crédit.</div></div>`;
+}
+async function selfSuivre(c, on){ await SELF.db.ref('eleves/' + CODE + '/classes/' + c).set(on ? true : null); HOME.mine = on ? [...new Set([...HOME.mine, c])] : HOME.mine.filter(x => x !== c); HOME.classes[c] = SELFC.C[c] || HOME.classes[c] || {}; if(on && !HOME.replay[c]){ try{ HOME.replay[c] = (await Sync.db.ref('replay/' + c).once('value')).val() || {}; }catch(e){} } }
+document.addEventListener('toggle', e => { if(e.target && e.target.classList && e.target.classList.contains('scplus')) SELFC.plus = e.target.open; }, true);
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-sc]'); if(!b || !DEDANS) return; const a = b.dataset.sc, c = b.dataset.c, H = window.parent.MOI_HOTE; if(!H) return;
+  if(a === 'fiche') return H.fiche(); if(a === 'classes') return H.classes(); if(a === 'piloter') return H.piloter(c);
+  if(!SELF.db) return;
+  try{
+    if(a === 'entrer'){ const k = HOME.mine.includes(c) ? null : selfSuivre(c, true); if(k) await k; return H.entrer(c, CODE); }
+    if(a === 'suivre'){ const on = !HOME.mine.includes(c); b.disabled = true; await selfSuivre(c, on); renderHome(); toast(on ? 'Tu suis ce cours' : 'Tu ne suis plus ce cours'); }
+  }catch(err){ b.disabled = false; toast('Erreur : ' + (err.code || err.message)); }
+});
+if(DEDANS){
+  document.body.classList.add('dedans');
+  window.MOI_PAUSE = () => { pvStopAll(); if(S.soloRun) soloFinish(false); if(HERO.el) heroClose(); [DV, JR, VAL, PR].forEach(o => { try{ if(o.rec && o.rec.state === 'recording') o.rec.stop(); }catch(e){} }); try{ if(MS.mr && MS.mr.state === 'recording') MS.mr.stop(); }catch(e){} };
+  window.MOI_LANG = l => { if(l !== I18N.lang) setLang(l); };
+  window.MOI_FICHE = p => { if(!HOME.el || !HOME.profs) return; HOME.profs[HOME.el.moi] = JSON.parse(JSON.stringify(p)); if($('#home')) renderHome(); }; // appelé trop tôt : l'espace lira la fiche à jour dans la base
+  window.MOI_RELOAD = () => location.reload();
 }
 document.addEventListener('click', async e => { // jardin : le prof valide son propre son
   if(IS_PROF || !SELF.db) return; const b = e.target.closest('[data-jd]'); if(!b || !$('#home')) return; e.stopPropagation();
@@ -10416,10 +10496,10 @@ async function profilInit(){
   PP.all[me] = PP.me; PP.loaded = true;
 }
 function renderProfil(){
-  const el = $('#profilv'); if(!el) return;
+  const el = $('#fichev'); if(!el) return;
   if(!PP.loaded){ el.innerHTML = '<div class="card">Chargement…</div>'; Promise.all([profilInit(), pjLoad()]).then(renderProfil); return; }
   const p = PP.me || {}, L = p.liens || {}, f = (lab, k, ph, v) => `<label class="fld"><span>${lab}</span><input data-ppf="${k}" value="${esc(v != null ? v : (p[k] || ''))}" placeholder="${esc(ph)}"></label>`;
-  el.innerHTML = `<div class="card"><div class="row"><b class="h2" style="margin:0">👤 Mon profil de prof</b>${iBtn('profil')}<span class="sp"></span><span class="small muted" id="ppsaved"></span></div>
+  el.innerHTML = `<button class="mini mretour" data-moi="espace">← Mon espace</button><div class="card"><div class="row"><b class="h2" style="margin:0">Ma fiche prof</b>${iBtn('profil')}<span class="sp"></span><span class="small muted" id="ppsaved"></span></div>
     <div class="ppedit">
       <div class="ppphoto">${profAvatarHTML(p, 110)}<label class="mini b-cyan avup">📷 Photo<input type="file" accept="image/*" id="ppfile" hidden></label>${p.photo ? '<button class="mini b-ghost" data-pp="nophoto">Retirer la photo</button>' : ''}
         <div class="small muted">Couleur du cercle</div><div class="avgrid">${AV_BG.map(([id, bg]) => `<button class="bgc${(p.fond || '') === id ? ' on' : ''}" data-pp="fond" data-v="${id}" style="background:${bg}"></button>`).join('')}</div></div>
@@ -10429,7 +10509,6 @@ function renderProfil(){
         <label class="fld"><span>Présentation (affichée aux élèves)</span><textarea data-ppf="bio" rows="4" placeholder="Quelques mots sur toi, ton parcours, ton style…">${esc(p.bio || '')}</textarea></label>
         ${f('Lien Instagram', 'l:insta', 'https://instagram.com/…', L.insta || '')}${f('Lien YouTube', 'l:youtube', 'https://youtube.com/…', L.youtube || '')}${f('Lien site', 'l:site', 'https://…', L.site || '')}
       </div></div></div>
-    ${selfCardHTML()}
     ${pjEditorHTML()}
     <div class="card"><div class="sec dark">👀 Ce que voient tes élèves</div>${profCardHTML(p, true)}<div class="sec dark">Ce que je montre</div><div class="vitk">${PP_K.map(([a, t]) => `<label class="chk"><input type="checkbox" data-ppk="${a}"${(p.cache || {})[a] ? '' : ' checked'}> <span>${t}</span></label>`).join('')}</div></div>
     ${isAdmin() ? `<div class="card"><div class="row"><b class="h2" style="margin:0">👥 Les profs de l'école</b></div><div class="ppgrid">${Object.values(PP.all).filter(x => x && x.k).sort((a, b) => ((b.stats || {}).cours || 0) - ((a.stats || {}).cours || 0)).map(x => profCardHTML(x, false)).join('') || '<div class="small muted">Les profs apparaissent ici quand ils ouvrent leur onglet Profil.</div>'}</div></div>` : ''}`;
@@ -10443,7 +10522,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-pp]'); if(!b || !IS_PROF) return;
   if(b.dataset.pp === 'fond'){ await ppSave({ fond:b.dataset.v }); renderProfil(); }
   if(b.dataset.pp === 'nophoto'){ await ppSave({ photo:null }); renderProfil(); }
-  if(b.dataset.pp === 'moi') selfStudentOpen();
+  if(b.dataset.pp === 'moi') moiFiche(false);
 });
 document.addEventListener('input', e => {
   const t = e.target.closest('[data-ppf]'); if(!t || !IS_PROF) return;
@@ -10463,7 +10542,7 @@ async function loadHomeProfs(){
   await Promise.all([...keys].map(async k => { try{ const v = (await Sync.db.ref('profProfil/' + k).once('value')).val(); if(v) HOME.profs[k] = { ...v, k }; }catch(e){} }));
 }
 function profsHomeHTML(){
-  const l = Object.values(HOME.profs || {}); if(!l.length) return '';
+  const l = Object.values(HOME.profs || {}).filter(p => !SELF.on || p.k !== (HOME.el || {}).moi); if(!l.length) return '';
   return `<div class="card"><div class="row"><div class="h2" style="margin:0">🎓 ${l.length > 1 ? 'Mes profs' : 'Mon prof'}</div>${iBtn('mesprofs')}</div><div class="ppgrid">${l.map(p => profCardHTML(p, false)).join('')}</div></div>`;
 }
 /* =====================================================================
@@ -11266,7 +11345,7 @@ async function mailAccueil(m){
   if(list.length || prof){
     mailBox(`<div class="h2">Bonjour !</div><div class="small muted">Connecté avec ${esc(m)}</div>
       <div class="consigne" style="font-size:1rem">${list.length > 1 ? 'Choisis l\'espace à ouvrir :' : 'Où veux-tu aller ?'}</div>
-      <div style="display:flex;flex-direction:column;gap:8px">${list.sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom))).map(([c, e]) => `<button class="b-pink" data-mlgo="${esc(c)}">${e.moi ? 'Mon espace élève' : esc(e.nom || 'Mon espace')}</button>`).join('')}
+      <div style="display:flex;flex-direction:column;gap:8px">${list.sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom))).map(([c, e]) => `<button class="b-pink" data-mlgo="${esc(c)}">${e.moi ? 'Mon espace de prof' : esc(e.nom || 'Mon espace')}</button>`).join('')}
         ${prof ? `<a href="${baseURL()}?prof"><button class="b-cyan" style="width:100%">Espace prof</button></a>` : ''}</div>
       ${list.length && !prof ? '<button class="mini" id="mlplus">Inscrire un autre élève avec ce mail (frère, sœur…)</button>' : ''}
       <button class="mini b-ghost" id="mlout">Se déconnecter de cet appareil</button>`);
@@ -14744,7 +14823,7 @@ async function profStart(){
   S.state.v = APP_VERSION; setCustom(LS.get('bbx-custom-sounds', {}));
   if(!PILOT.passive){ S.state.by = PILOT.id; S.state.bn = pilotBn(); S.state.bk = myKey() || null; }
   libSetup(); Sync.setPlan(S.plan); Sync.setState(S.state); if(PILOT.passive) setTimeout(pilotBanner, 300);
-  lastStepSeen = S.state.step; profMain(); Sync.subscribeProf(); if(!TRY) try{ essaiAutoStart(); }catch(e){ console.warn('essai auto', e); } trackLoad(); libInit(); if(TRY) profLiveOn(); else { liveRestore(); tryOuvrir(); } pjLoad().then(() => Sync.setPlan(S.plan)); setTimeout(rulesCheck, 2500); setTimeout(pdStart, 3000);
+  lastStepSeen = S.state.step; profMain(); Sync.subscribeProf(); moiDepart(); if(!TRY) try{ essaiAutoStart(); }catch(e){ console.warn('essai auto', e); } trackLoad(); libInit(); if(TRY) profLiveOn(); else { liveRestore(); tryOuvrir(); } pjLoad().then(() => Sync.setPlan(S.plan)); setTimeout(rulesCheck, 2500); setTimeout(pdStart, 3000);
   if(Sync.mode === 'firebase' && HAS_SALLE && !IS_DEMO) Sync.db.ref('classes/' + ROOM).once('value').then(sn => { CLS_NOM = (sn.val() || {}).nom || ROOM; CLS_INV = (sn.val() || {}).invite || ''; CLS_PROF = (sn.val() || {}).prof || ''; CLS_CO = (sn.val() || {}).co || {}; inviteAuto(); pilotBanner(); if(typeof renderParts === 'function') renderParts(); if(!sn.val() || !sn.val().nom) Sync.db.ref('classes/' + ROOM).set(clean({ ...(sn.val() || {}), nom:ROOM, prof:(sn.val() || {}).prof || myKey() || null, cree:Date.now() })); }).catch(() => {});
   if(!TRY && Sync.mode === 'firebase' && isAdmin()){ setTimeout(accesReconcile, 5000); if(!LS.get('bbx-migr-27', 0)) migrateOld(false).catch(e => console.warn('migration', e)); }
 }
