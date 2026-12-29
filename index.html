@@ -12244,7 +12244,7 @@ const RY = (() => {
   function faux(tok, z, cal){ // '' si le son va (ou si on ne sait pas), sinon la famille entendue
     const f = famOf(tok); if(!f || tok === 'L' || z == null) return '';
     if(cal && cal[f] != null){ const d = Math.abs(z - cal[f]); let b = '', bd = d - .5; Object.keys(cal).forEach(g => { const q = Math.abs(z - cal[g]); if(g !== f && q < bd){ bd = q; b = g; } }); if(d > 1 && b) return b; if(d < 2.5) return ''; }
-    if((f === 'grave' && z > 10) || (f === 'aigu' && z < 11.8) || (f === 'medium' && (z < 8.4 || z > 13.9))) return z < 9 ? 'grave' : z > 12.6 ? 'aigu' : 'medium';
+    if((f === 'grave' && z > 9.6) || (f === 'aigu' && z < 11.8) || (f === 'medium' && (z < 9.1 || z > 13.9))) return z < 9.3 ? 'grave' : z > 12.6 ? 'aigu' : 'medium';
     return '';
   }
   // enregistrement libre : on ne sait pas où l'élève a commencé. Si la phrase colle nettement mieux en partant d'une autre case, c'est là qu'il a commencé (sh = décalage en cases)
@@ -12259,7 +12259,7 @@ const RY = (() => {
   function diff(V){
     const by = {}; (V || []).forEach(x => (by[x[0]] = by[x[0]] || []).push(x)); const fs = Object.keys(by).filter(f => by[f].length >= 4); if(fs.length < 2) return null; let e = 0, net = 0;
     fs.forEach(a => fs.forEach(b => { if(a >= b) return; let q = 0; for(let d = 1; d < 4; d++){ const A = by[a].map(x => x[d]), B = by[b].map(x => x[d]); q += (median(A) - median(B)) ** 2; let n = 0; A.forEach(x => B.forEach(y => { n += x > y ? 1 : x === y ? .5 : 0; })); n /= A.length * B.length; net = Math.max(net, n, 1 - n); } e = Math.max(e, Math.sqrt(q)); }));
-    return { e:+e.toFixed(2), net:+net.toFixed(2) };
+    const h = V.map(x => x[1] + .5 * (x[3] - x[2])).sort((p, q) => p - q), et = h[Math.floor(h.length * .9)] - h[Math.floor(h.length * .1)]; return { e:+e.toFixed(2), net:+net.toFixed(2), et:+et.toFixed(2) }; // et : étendue de tous les sons (petite = un seul son)
   }
   // sons entendus depuis le début d'un passage en cours (couleurs en direct) : temps en secondes dans l'extrait
   function viv(x, sr, o){
@@ -12443,7 +12443,7 @@ function dvJuge(cur, a, pat, ons){
   if(cov < DVJ_COV) return non(a.pct >= DVJ_PCT ? 'entier' : 'oubli');
   if(a.pct < DVJ_PCT) return non((a.reg > 55 || a.hits < (a.miss || 0)) && Math.abs((a.miss || 0) - (a.extra || 0)) <= 4 ? 'clic' : (a.extra || 0) > (a.miss || 0) ? 'trop' : 'oubli', a.pct >= 40);
   // des sons différents là où il en faut : refusé seulement si c'est flagrant (le même son partout, ou des sons mis au hasard)
-  if(a.df && a.df.e < DVJ_DIFF) return non('pareil', true);
+  if(a.df && a.df.e < DVJ_DIFF) return non(a.df.et < 2 ? 'pareil' : 'sons', true); // un seul son partout, ou des sons différents mais pas aux bons endroits
   if(a.ps != null && a.ps < DVJ_PCT) return non('sons', true); // bien sur le clic, mais pas les sons demandés
   return { ok:true, a, pat };
 }
