@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.09"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.10"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -5736,7 +5736,13 @@ function renderHome(){
   dvRender();
 }
 const HTABS = [['accueil', '🏠 Accueil'], ['devoirs', '🎧 Devoirs'], ['jardin', '🌸 Jardin'], ['progres', '📈 Progrès'], ['jeu', '🎮 Jeu']];
-function homeTab(k, cible){ HOME.tab = k; try{ localStorage.setItem('bbx-home-tab', k); }catch(e){} const h = $('#home'); if(h) h.dataset.tab = k; document.querySelectorAll('[data-htabgo]').forEach(b => b.classList.toggle('on', b.dataset.htabgo === k)); if(cible) cible.scrollIntoView({ behavior:'smooth', block:'start' }); else window.scrollTo({ top:0, behavior:'smooth' }); }
+function homeTab(k, cible){ HOME.tab = k; try{ localStorage.setItem('bbx-home-tab', k); }catch(e){} const h = $('#home'); if(h) h.dataset.tab = k; document.querySelectorAll('[data-htabgo]').forEach(b => b.classList.toggle('on', b.dataset.htabgo === k)); if(cible) cible.scrollIntoView({ behavior:'smooth', block:'start' }); else homeTabVue(); }
+function homeTabVue(){ // v4.10 : un onglet montre tout de suite son contenu : la barre d'onglets se colle en haut, le contenu juste dessous
+  const h = $('#home'), bar = h && h.querySelector('.htabs'); if(!bar) return;
+  const colle = parseFloat(getComputedStyle(bar).top) || 0; bar.style.position = 'static'; const haut = bar.getBoundingClientRect().top; bar.style.position = ''; // place réelle de la barre, même si elle est déjà collée
+  h.style.minHeight = Math.ceil(haut - h.getBoundingClientRect().top + innerHeight) + 'px'; // onglet court : la page reste assez longue pour monter jusque-là
+  window.scrollTo({ top:Math.max(0, scrollY + haut - colle), behavior:'smooth' });
+}
 document.addEventListener('click', e => { const b = e.target.closest('[data-htabgo]'); if(b) homeTab(b.dataset.htabgo); });
 // Devoirs à faire : badge sur l'onglet + rappel sur l'accueil
 function homeBadges(){
