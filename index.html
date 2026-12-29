@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.10"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.12"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -3615,7 +3615,7 @@ const PACKS = [[4, '4 cours'], [8, '8 cours'], [1, '1 cours'], [10, '10 cours'],
 const DASH = { classes:{}, eleves:{}, stats:{}, filtre:'*', q:'', open:null, inited:false, f:{ niv:'*', prof:'*', st:'*', per:'*', tri:'nom', type:'*', rel:'*', age:'*' } };
 try{ Object.assign(DASH.f, JSON.parse(localStorage.getItem('bbx-dash-f') || '{}')); const ff = localStorage.getItem('bbx-dash-cls'); if(ff) DASH.filtre = ff; }catch(e){}
 const NIVEAUX = ['Essai','Débutant','Débutant 2','Intermédiaire','Avancé','Confirmé'];
-const clsN = c => ((DASH.classes || {})[c] || {}).nom || (CORBC.list[c] || {}).nom || c; // v4.10 : une classe supprimée garde son nom dans l'historique
+const clsN = c => ((DASH.classes || {})[c] || {}).nom || (CORBC.list[c] || {}).nom || c; // v4.12 : une classe supprimée garde son nom dans l'historique
 const dayDiff = k => k ? Math.floor((Date.now() - new Date(k + 'T12:00:00').getTime()) / 864e5) : 9999;
 const seasonOf = ts => { const d = new Date(ts); return d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; }; // saison sept → août
 function dashSaveF(){ try{ localStorage.setItem('bbx-dash-f', JSON.stringify(DASH.f)); localStorage.setItem('bbx-dash-cls', DASH.filtre); }catch(e){} }
@@ -3780,7 +3780,7 @@ function dashInit(){
   scopedOn('scene', v => { DASH.scene = v; renderDashList(); });
   scopedOn('demandes', v => { DASH.demandes = v; renderDashList(); });
   if(isAdmin()) G('sauvegardes/corbeille').on('value', s => { CORB.list = s.val() || {}; CORB.ok = 1; corbPurge(); renderDashList(); }, () => {}); // v3.45
-  if(isAdmin()) G('sauvegardes/corbeilleClasses').on('value', s => { CORBC.list = s.val() || {}; corbcPurge(); renderDashClasses(); }, () => {}); // v4.10
+  if(isAdmin()) G('sauvegardes/corbeilleClasses').on('value', s => { CORBC.list = s.val() || {}; corbcPurge(); renderDashClasses(); }, () => {}); // v4.12
 }
 function stuStatus(e){ return e.actif === false ? (e.raison === 'pack' ? 'pack' : 'off') : e.credits === 0 ? 'pack' : 'on'; }
 // Onglet Élèves rangé en sous-onglets (À traiter / Élèves / Classes / Modèles / Tout)
@@ -3986,7 +3986,7 @@ async function dashClick(e){
       case 'toggle': { const e2 = DASH.eleves[k] || {}; await ref('classes/' + c).set(inClass(e2, c) ? null : true); accesFix(k, [c]); break; }
       case 'rmcls': await ref('classes/' + c).remove(); accesFix(k, [c]); break;
       case 'newclass': { const nomC = ($('#dnewc').value || '').trim().slice(0, 40); let v = nomC.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 20); if(!v){ toast('Nom de classe : lettres et chiffres'); break; } const occ = x => (DASH.allC || DASH.classes)[x] || CORBC.list[x]; if(occ(v)){ let k = 2; while(occ(v + k)) k++; v = v + k; } await G('classes/' + v).set(clean({ nom:nomC, horaire:($('#dnewh').value || '').trim(), cree:Date.now(), prof:myKey() || null, co:coPickRead('copickdash'), tz:TZ_LIST.some(([z]) => z === myTZ()) ? myTZ() : TZ_SCHOOL })); $('#dnewc').value = ''; $('#dnewh').value = ''; document.querySelectorAll('#copickdash input').forEach(i => { i.checked = false; }); DASH.open = v; toast('Classe ' + v + ' créée : choisis ses élèves'); break; }
-      case 'delclass': await corbcAsk(c); break; // v4.10 : fenêtre de confirmation + corbeille 30 jours
+      case 'delclass': await corbcAsk(c); break; // v4.12 : fenêtre de confirmation + corbeille 30 jours
       case 'add': { const nom = ($('#dnewname').value || '').trim(), pk = $('#dnewpack') ? +$('#dnewpack').value : 0, nm = mailNorm(($('#dnewmail') || {}).value); if(nom.length < 2){ toast('Écris le prénom et le nom'); break; } if(!mailOk(nm)){ toast('Écris son e-mail : il sert à se connecter (v3.29, obligatoire)'); break; } if(await mailDejaPris(nm)) break; { const pris = await nomPris(nom); if(pris){ nomDejaPris(pris); break; } } const code = genCode(); const f = DASH.filtre; const cls = f !== '*' && f !== '-' ? { [f]:true } : null; await G('eleves/' + code).set(clean({ nom, actif:true, cree:Date.now(), credits:!isAdmin() ? 0 : pk > 0 ? pk : null, classes:cls, prof:emailKey(S.profEmail || '') || null, profNom:profName(), niveau:DASH.f.niv !== '*' && DASH.f.niv !== '-' ? DASH.f.niv : null })); nomsMaj(null, nom); await mailFicheAdd(code, nm, true); $('#dnewname').value = ''; if($('#dnewmail')) $('#dnewmail').value = ''; copyText(stuLink(code, nom)); toast(nom + ' ajouté' + (cls ? ' dans ' + f : '') + ' : lien copié'); break; }
       case 'pack': { await essaiConvert(k); const cur = (DASH.eleves[k] || {}).credits; const n = (cur == null ? 0 : Math.max(0, cur)) + (+t.dataset.n); await ref('credits').set(n); await ref('actif').set(true); await ref('raison').remove(); await ref('finPack').remove(); delete packSwept[k]; toast('+' + t.dataset.n + ' cours (' + n + ' restants)'); break; }
       case 'unl': await essaiConvert(k); await ref('credits').remove(); await ref('actif').set(true); await ref('raison').remove(); await ref('finPack').remove(); delete packSwept[k]; toast('Illimité'); break;
@@ -4193,7 +4193,7 @@ async function migrateOld(verbose){
   const all = (await G('salles').once('value')).val() || {}, glob = (await G('eleves').once('value')).val() || {}, gst = (await G('stats').once('value')).val() || {};
   let n = 0, corbc = {}; if(isAdmin()) try{ corbc = (await G('sauvegardes/corbeilleClasses').once('value')).val() || {}; }catch(e){}
   for(const [c, sd] of Object.entries(all)){
-    if(!sd || corbc[c]) continue; // v4.10 : une classe supprimée ne revient pas
+    if(!sd || corbc[c]) continue; // v4.12 : une classe supprimée ne revient pas
     if(sd.eleves && Object.keys(sd.eleves).length) await G('classes/' + c + '/nom').once('value').then(sn => sn.val() ? null : G('classes/' + c + '/nom').set(c)); // seulement les anciennes classes avec des élèves
     for(const [code, e] of Object.entries(sd.eleves || {})){
       if(!glob[code]){ await G('eleves/' + code).set(clean({ ...e, classes:{ [c]:true } })); glob[code] = { ...e, _neuf:1 }; n++; }
@@ -4697,7 +4697,7 @@ function switchToProf(){
   if(HAS_SALLE && !CODE && params.has('inv')){ // v3.93 : inscrit au cours gratuit, accepté comme invité (voir graVu)
     try{ if((await Sync.root.child('admis/' + Sync.uid()).once('value')).val() === true){ S.inv = true; S.access = 'ok'; Sync.watchKick(); } }catch(e){}
   }
-  if(HAS_SALLE && !IS_DEMO && S.access !== 'ok'){ // v4.10 : lien d'une classe supprimée : avant, on demandait à entrer là où personne ne répond
+  if(HAS_SALLE && !IS_DEMO && S.access !== 'ok'){ // v4.12 : lien d'une classe supprimée : avant, on demandait à entrer là où personne ne répond
     try{ const [k, l] = await Promise.all([Sync.db.ref('classes/' + ROOM).once('value'), Sync.db.ref('salles/' + ROOM + '/live').once('value')]); if(!k.exists() && !(l.val() || {}).on) return classeFinie(); }catch(e){}
   }
   studentJoin();
@@ -13728,7 +13728,7 @@ async function corbRestaurer(k){
     if((await G('eleves/' + k).once('value')).val()){ toast('Un élève a déjà ce code : rien n\'est remplacé'); return; }
     let nom = x.eleve.nom || ''; const pris = nom ? await nomPris(nom, k) : '';
     const e = { ...x.eleve }; if(pris){ e.nom = (nom + ' (2)').slice(0, 30); nom = e.nom; }
-    for(const c of Object.keys(e.classes || {})){ const kc = CORBC.list[c]; if(kc && !(DASH.allC || {})[c]){ e.classes = { ...e.classes }; delete e.classes[c]; if(kc.classe) await G('sauvegardes/corbeilleClasses/' + c + '/eleves/' + k).set(true); } } // v4.10 : sa classe est dans la corbeille
+    for(const c of Object.keys(e.classes || {})){ const kc = CORBC.list[c]; if(kc && !(DASH.allC || {})[c]){ e.classes = { ...e.classes }; delete e.classes[c]; if(kc.classe) await G('sauvegardes/corbeilleClasses/' + c + '/eleves/' + k).set(true); } } // v4.12 : sa classe est dans la corbeille
     await G('eleves/' + k).set(clean(e)); if(x.contact) try{ await G('contacts/' + k).set(x.contact); }catch(err){}
     nomsMaj(null, nom); accesSoon(); await G('sauvegardes/corbeille/' + k).remove();
     toast(nom + ' est de retour' + (pris ? ' (nom déjà pris : « (2) » ajouté, à changer sur sa fiche)' : ''));
@@ -13748,7 +13748,7 @@ document.addEventListener('click', async ev => {
   const s = ev.target.closest && ev.target.closest('[data-corbtog]'); if(s){ setTimeout(() => { const d = s.closest('details'); CORB.open = !!(d && d.open); }, 0); return; }
   const r = ev.target.closest && ev.target.closest('[data-corbrest]'); if(!r || !IS_PROF) return; r.disabled = true; r.textContent = 'Restauration…'; await corbRestaurer(r.dataset.corbrest);
 });
-/* ---------- v4.10 : corbeille des classes (30 jours) ----------
+/* ---------- v4.12 : corbeille des classes (30 jours) ----------
    Supprimer une classe : fenêtre de confirmation, copie vérifiée dans sauvegardes/corbeilleClasses/{c} = { t, par, nom, classe, eleves:{code:true} }
    (responsable seul, aucune règle changée), puis retrait de classes/{c} et du rattachement des élèves, en une seule écriture.
    Fiches, crédits, jardins, devoirs, stats, historique et salles/{c} (déroulé, réglages) ne sont pas touchés.
