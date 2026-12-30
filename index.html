@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.32"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.33"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -10146,27 +10146,38 @@ function jardinHTML(jd, editable, code, list){
    « Le son » = une seule frappe, découpée et mixée (jrClip), rangée à côté (clip) ; l'enregistrement complet reste écoutable.
    Les envois du son déjà validés avant la v2.87 sont repris depuis les devoirs (un tous les 3 mois au plus). */
 const JR_GAP = 90 * 864e5, JR_MAX = 15;
-// Le son seul : dans l'enregistrement (le son joué plusieurs fois), on garde la frappe la plus propre
-// (attaque nette, pas saturée, pas de clic dessus, pas d'autre son dans la queue, niveau proche des autres),
+// Le son seul : dans l'enregistrement (le son joué plusieurs fois), on garde la fois la plus propre (pas saturée, pas de clic dessus,
+// niveau et durée proches des autres), en entier : du début jusqu'au silence ou jusqu'à la fois suivante, JR_SON s au plus,
 // avec un petit fondu au début et à la fin, et un mixage selon la famille du son (grave, medium, aigu). Rangé en WAV court (environ 30 Ko).
-const AUDC = {};
+const AUDC = {}, JR_SON = 2;
+// Chaque fois où le son est joué, la meilleure d'abord : [{ sc, s0, s1 }] en échantillons. Le silence se mesure sur le bruit de fond, pas sur le niveau du son.
+function jrPrises(x, sr, ons){
+  const F = Math.round(sr * .01), n = Math.floor(x.length / F), e0 = []; if(n < 5) return [];
+  for(let i = 0; i < n; i++){ let e = 0; for(let k = i * F; k < (i + 1) * F; k++) e += x[k] * x[k]; e0.push(Math.sqrt(e / F)); }
+  const E = e0.map((v, i) => Math.max(e0[i - 1] || 0, v, e0[i + 1] || 0)), tri = e0.filter(v => v > 1e-6).sort((a, b) => a - b), fond = tri[Math.floor(tri.length * .1)] || 0, pk = Math.max(...e0);
+  const seuil = Math.min(pk * .06, Math.max(pk * .008, fond * 2)), D = []; // débuts de chaque fois
+  let haut = 0, bas = 0; // haut : le plus fort depuis le dernier début ; bas : le plus faible depuis ce plus fort
+  for(const o of ons){
+    const a = Math.floor(o.s / F); let m = 0; for(let i = a; i < Math.min(n, a + 6); i++) m = Math.max(m, e0[i]); if(m < seuil) continue;
+    if(D.length){ haut = 0; bas = 9; for(let i = D[D.length - 1].i; i < a - 1; i++){ if(E[i] >= haut){ haut = E[i]; bas = E[i]; } else bas = Math.min(bas, E[i]); }
+      if(!((o.ton || 0) >= 100 || bas < seuil || (bas < .12 * haut && m > .35 * haut))) continue; } // toujours le même son : une voix qui vibre ou qui suit l'attaque
+    D.push({ i:a, s:o.s, o });
+  }
+  const P = D.map((d, k) => {
+    const lim = Math.min(n, D[k + 1] ? Math.max(d.i + 2, Math.floor(D[k + 1].s / F) - 1) : n, d.i + Math.round(JR_SON * 100)); let b = d.i, vide = 0;
+    for(let i = d.i; i < lim; i++){ if(e0[i] >= seuil){ b = i; vide = 0; } else if(++vide > 12) break; }
+    const s0 = Math.max(0, d.s - Math.round(.012 * sr)), s1 = Math.min(x.length, lim * F, (b + 1) * F + Math.round(.1 * sr)); let c = 0, h = 0; for(let q = s0; q < s1; q++){ const v = Math.abs(x[q]); if(v > .985) c++; h = Math.max(h, v); }
+    return { s0, s1, l:b - d.i + 1, h:20 * Math.log10(h || 1e-6), c, ton:(d.o.ton || 0) >= 100, coupe:b >= n - 2 };
+  }).filter(p => p.s1 - p.s0 > F * 3); if(!P.length) return [];
+  const med = a => a.sort((p, q) => p - q)[a.length >> 1], V = P.filter(p => !p.ton), B = V.length ? V : P, mh = med(B.map(p => p.h)), ml = med(B.map(p => p.l));
+  P.forEach(p => { p.sc = -(p.ton ? 6 : 0) - (p.c ? 3 : 0) - (p.coupe ? 2 : 0) - Math.abs(p.h - mh) / 8 - Math.abs(Math.log2(p.l / ml)); });
+  return P.sort((a, b) => b.sc - a.sc);
+}
 async function jrClip(src, n){
   const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   const { x, sr } = await RY.decode(src, new OAC(1, 1, 44100)); if(!x || !x.length) return null;
   const ons = RY.onsets(x, sr, {}); if(!ons.length) return null;
-  const long = RY.isLong(n), maxL = Math.round((long ? 1.2 : .6) * sr), pre = Math.round(.006 * sr), fr = Math.max(1, Math.round(.005 * sr));
-  const dbs = ons.map(o => o.db).sort((a, b) => a - b), med = dbs[dbs.length >> 1];
-  let best = null;
-  ons.forEach((o, i) => {
-    const s0 = Math.max(0, o.s - pre), nx = ons[i + 1] ? ons[i + 1].s - pre : x.length, s1 = Math.min(x.length, s0 + maxL, nx); if(s1 - s0 < fr * 8) return;
-    const env = []; let clip = 0; for(let a = s0; a < s1; a += fr){ let e = 0; const b = Math.min(s1, a + fr); for(let k = a; k < b; k++){ const v = Math.abs(x[k]); e += v * v; if(v > .985) clip++; } env.push(Math.sqrt(e / (b - a))); }
-    let pk = 0, pi = 0; env.forEach((v, k) => { if(v > pk){ pk = v; pi = k; } }); if(!pk) return;
-    let end = env.length, tail = false; for(let k = pi + 1; k < env.length; k++) if(env[k] < pk * .04){ end = k; tail = true; break; }
-    let bump = 0, lo = pk; for(let k = pi + 1; k < end; k++){ lo = Math.min(lo, env[k]); if(env[k] > lo * 2.2 && env[k] > pk * .3) bump = Math.max(bump, env[k] / pk); }
-    let nb = 0, nn = 0; for(let k = Math.max(0, s0 - 4 * fr); k < s0; k++){ nb += x[k] * x[k]; nn++; } const noise = nn ? Math.sqrt(nb / nn) / pk : 0;
-    const sc = (tail ? 1 : -.5) - (clip ? 3 : 0) - ((o.ton || 0) >= 100 ? 2 : 0) - 2.5 * bump - 3 * Math.min(1, noise) - Math.abs(o.db - med) / 12 - (pi > (long ? 40 : 12) ? .5 : 0);
-    if(!best || sc > best.sc) best = { sc, s0, s1:Math.min(s1, s0 + (end + 4) * fr) };
-  });
+  const best = jrPrises(x, sr, ons)[0];
   if(!best) return null;
   const SR = 22050, seg = x.subarray(best.s0, best.s1), dur = seg.length / sr, len = Math.ceil(dur * SR);
   const oc = new OAC(1, len, SR);
@@ -10178,7 +10189,7 @@ async function jrClip(src, n){
     : fam === 'medium' ? [F('highpass', 90, null, .7), F('peaking', 250, -2, 1), F('peaking', 2500, 2.5, 1)]
     : [F('highpass', 60, null, .7)];
   const cp = oc.createDynamicsCompressor(); cp.threshold.value = -18; cp.ratio.value = 3; cp.attack.value = .003; cp.release.value = .08; cp.knee.value = 6;
-  const g = oc.createGain(), fi = .005, fo = Math.min(.03, dur / 3); g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(1, fi); g.gain.setValueAtTime(1, Math.max(fi, dur - fo)); g.gain.linearRampToValueAtTime(0, dur);
+  const g = oc.createGain(), fi = .005, fo = Math.min(.1, dur / 4); g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(1, fi); g.gain.setValueAtTime(1, Math.max(fi, dur - fo)); g.gain.linearRampToValueAtTime(0, dur);
   [sn, ...chain, cp, g].reduce((a, b) => { a.connect(b); return b; }).connect(oc.destination);
   sn.start(0); const out = (await oc.startRendering()).getChannelData(0);
   let mx = 0; for(let k = 0; k < out.length; k++) mx = Math.max(mx, Math.abs(out[k])); const nrm = mx ? .89 / mx : 1;
@@ -10187,13 +10198,12 @@ async function jrClip(src, n){
   for(let k = 0; k < out.length; k++) v.setInt16(44 + k * 2, Math.max(-32768, Math.min(32767, Math.round(out[k] * nrm * 32767))), true);
   return blobToDataURL(new Blob([ab], { type:'audio/wav' }));
 }
-// Joue le son seul d'un enregistrement : celui rangé, sinon calculé ici (anciens enregistrements)
+// Joue le son seul d'un enregistrement : recalculé depuis l'enregistrement complet (les sons rangés avant la v4.33 peuvent être coupés), sinon celui rangé
 async function jrPlayClip(x, n, btn){
-  if(x.clip) return audToggle(x.clip, btn);
   const key = 'clip:' + x.id;
   if(!AUDC[key]){ const old = btn.innerHTML; btn.innerHTML = 'Découpe…';
     try{ const src = (await Sync.db.ref('devoirsAudio/' + x.id).once('value')).val(); const c = src && await jrClip(src, n); if(!c) throw new Error('vide'); AUDC[key] = c; }
-    catch(e){ btn.innerHTML = old; toast('Son seul introuvable : écoute l\'enregistrement complet'); return; }
+    catch(e){ btn.innerHTML = old; if(x.clip) return audToggle(x.clip, btn); toast('Son seul introuvable : écoute l\'enregistrement complet'); return; }
     btn.innerHTML = old; }
   return audToggle(key, btn);
 }
