@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.26"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.27"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -2620,7 +2620,7 @@ function profcCard(c, e){
       ${line('Entraînement solo', d.min ? `${d.min} min · dernier jour ${fmtDay(d.last)}` : 'pas encore')}
       ${line('Dernier cours', fmtDay(st.last))}
       ${line('Aujourd\'hui', on ? `connecté${tr ? ' depuis ' + Math.round((tr.ms || 0) / 60000) + ' min' : ''} · ${lvlName(+on.level || 1)}` : 'pas connecté')}
-      ${e.credits != null ? line('Cours restants', e.credits) : ''}
+      ${e.abo ? line('Abonnement', (aboOn(e) ? 'jusqu\'au ' : 'fini le ') + aboFin(e)) : ''}${e.credits != null && !aboOn(e) ? line('Cours restants', e.credits) : ''}
     </div>${e.moi ? '' : voixAccordHTML(c, { voixAccord:d.vx, imgAccord:d.im })}${bd ? `<div class="pick" style="margin-top:6px">${bd}</div>` : ''}</div>`;
 }
 function peopleHTML(parts){
@@ -2981,7 +2981,7 @@ function applyEleveLvl(el, live){
 }
 function watchEleve(code){
   if(!code || Sync.mode !== 'firebase' || S.elvWatch) return; S.elvWatch = true;
-  Sync.db.ref('eleves/' + code).on('value', sn => { const v = sn.val(); applyEleveLvl(v, true); langSync(v).catch(() => {}); if(v && HOME.el && $('#home')){ const was = homePackFini(); HOME.el = { ...HOME.el, actif:v.actif, raison:v.raison, credits:v.credits }; if(was !== homePackFini()){ if(!was) toast('Ton pack de cours est terminé'); else toast('Ton pack est renouvelé : les cours en direct sont rouverts'); renderHome(); } } }, () => {});
+  Sync.db.ref('eleves/' + code).on('value', sn => { const v = sn.val(); applyEleveLvl(v, true); langSync(v).catch(() => {}); if(v && HOME.el && $('#home')){ const was = homePackFini(); HOME.el = { ...HOME.el, actif:v.actif, raison:v.raison, credits:v.credits, finPack:v.finPack, abo:v.abo }; if(was !== homePackFini()){ if(!was) toast('Ton pack de cours est terminé'); else toast('Ton pack est renouvelé : les cours en direct sont rouverts'); renderHome(); } } }, () => {});
   Sync.db.ref('demandes/' + code).on('value', sn => { const prev = S.demande; S.demande = sn.val(); try{ valOnDemande(prev, S.demande); }catch(e){} }, () => {});
 }
 // Le sélecteur de niveau (accueil du cours, réglages) : boutons libres, ou cadenas si le prof a fixé le niveau
@@ -3241,7 +3241,7 @@ async function finalizeAttendance(rec){ // rec : cours retrouvé (le prof était
       st.before = old.last === day ? (old.before || {}) : { g:old.g != null ? old.g : -1, badges:old.badges || {} };
       await Sync.db.ref('stats/' + c).set(clean(st));
       const el = (S.eleves || {})[c] || {};
-      if(!(prev.cs || {})[ck] && el.credits != null){ // pack : un cours de moins à chaque cours (pas par jour) ; à 0 le lien se désactive
+      if(!(prev.cs || {})[ck] && el.credits != null && !aboOn(el)){ // pack : un cours de moins à chaque cours (pas par jour) ; à 0 le lien se désactive
         const left = Math.max(0, el.credits - 1);
         await Sync.db.ref('eleves/' + c + '/credits').set(left);
         if(left <= 0) await Sync.db.ref('eleves/' + c + '/finPack').set(day); // désactivé seulement le lendemain : il peut encore donner son ressenti et finir le cours
@@ -3606,7 +3606,7 @@ function renderParts(){
     profsClsHTML() +
     `<div class="row" style="margin-top:8px"><div class="sec dark f" style="margin:0">Élèves de ${esc(CLS_NOM || ROOM)} (${roster.length})</div><button class="mini b-ghost" data-act="histcls" title="Chaque séance : qui était là, combien de temps, les étapes jouées, le devoir">Historique</button><button class="mini${PARTS_UI.pick ? ' b-pink' : ''}" data-act="pickstu">${PARTS_UI.pick ? 'Terminé' : 'Choisir les élèves'}</button></div>
     ${PARTS_UI.pick ? (() => { const all = Object.entries(S.elevesAll || {}).filter(([c2, e2]) => e2 && e2.nom && (!e2.moi || e2.moi === myKey() || isAdmin()) && stuSt(e2) !== 'arch').sort((a, b) => String(a[1].nom).localeCompare(String(b[1].nom))); return `<div class="hint">Clique sur un nom pour l'ajouter ou l'enlever de la classe ${esc(ROOM)}. La liste reste comme tu la règles. Chaque élève garde son lien habituel.</div><div class="pick">${all.length ? all.map(([c2, e2]) => { const inC = !!(e2.classes || {})[ROOM]; return `<button class="pchip${inC ? ' on' : ''}${e2.actif === false ? ' dim' : ''}" data-act="togstu" data-c="${c2}">${inC ? '✓ ' : '+ '}${esc(e2.nom)}${e2.moi && !/\(prof\)\s*$/.test(e2.nom) ? ' (prof)' : ''}</button>`; }).join('') : '<span class="hint">Aucun élève pour le moment.</span>'}</div>`; })() : ''}
-    ${(() => { const row = ([c, e]) => { const on = online[c] && online[c].length; return `<div class="rrow${e.actif === false ? ' off' : ''}${PARTS_UI.pc === c ? ' pcon' : ''}"><span class="odot${on ? ' on' : ''}"></span><a href="#" class="pclink" data-act="pcopen" data-c="${esc(c)}" title="Voir son profil">${profcAv(c, e.nom, 26)}</a><span class="rname"><a href="#" class="pclink" data-act="pcopen" data-c="${esc(c)}" title="Voir son profil">${esc(e.nom)}</a> ${e.moi ? '' : vxTag(c)} <span class="pcgw" data-pcg="${esc(c)}">${profcGems(c)}</span> ${e.moi ? '<span class="muted small">(pas compté)</span> ' : ''}${e.credits != null ? `<span class="ctag${e.credits <= 1 ? ' warn' : ''}" title="Cours restants dans son pack">${e.credits} rest.</span>` : ''} ${(S.stats || {})[c] && S.stats[c].n ? gradeTag(S.stats[c], true) : '<span class="ftime">1re fois ✨</span>'}${on ? ` ${TRACK[c] && TRACK[c].lv0 && TRACK[c].lv0 !== +(online[c][0].level || 1) ? nChip(TRACK[c].lv0) + '→' : ''}${nChip(online[c][0].level || 1)}` : ''} ${lvlFixSel(c, e)}</span>
+    ${(() => { const row = ([c, e]) => { const on = online[c] && online[c].length; return `<div class="rrow${e.actif === false ? ' off' : ''}${PARTS_UI.pc === c ? ' pcon' : ''}"><span class="odot${on ? ' on' : ''}"></span><a href="#" class="pclink" data-act="pcopen" data-c="${esc(c)}" title="Voir son profil">${profcAv(c, e.nom, 26)}</a><span class="rname"><a href="#" class="pclink" data-act="pcopen" data-c="${esc(c)}" title="Voir son profil">${esc(e.nom)}</a> ${e.moi ? '' : vxTag(c)} <span class="pcgw" data-pcg="${esc(c)}">${profcGems(c)}</span> ${e.moi ? '<span class="muted small">(pas compté)</span> ' : ''}${aboOn(e) ? `<span class="ctag" title="Abonnement payé jusqu'au ${esc(aboFin(e))}">abonné</span>` : e.credits != null ? `<span class="ctag${e.credits <= 1 ? ' warn' : ''}" title="Cours restants dans son pack">${e.credits} rest.</span>` : ''} ${(S.stats || {})[c] && S.stats[c].n ? gradeTag(S.stats[c], true) : '<span class="ftime">1re fois ✨</span>'}${on ? ` ${TRACK[c] && TRACK[c].lv0 && TRACK[c].lv0 !== +(online[c][0].level || 1) ? nChip(TRACK[c].lv0) + '→' : ''}${nChip(online[c][0].level || 1)}` : ''} ${lvlFixSel(c, e)}</span>
         ${e.actif === false ? `<button class="mini" data-act="reactivate" data-c="${c}">Réactiver</button><button class="mini b-ghost" data-act="delstu" data-c="${c}">Retirer</button>` : `<button class="mini b-cyan" data-act="copycode" data-c="${c}" title="Copier son lien personnel">🔗 Lien</button><button class="mini b-ghost" data-act="delstu" data-c="${c}" title="L'enlever de cette classe seulement (son lien reste valable pour ses autres classes)">Retirer</button>${on ? `<button class="mini b-del" data-act="revoke" data-c="${c}" title="Exclure et désactiver son lien">Exclure</button>` : ''}`}</div>${PARTS_UI.pc === c ? profcCard(c, e) : ''}`; };
       const onR = roster.filter(([c]) => online[c] && online[c].length), offR = roster.filter(([c]) => !(online[c] && online[c].length));
       profcGet(roster.map(([c]) => c), () => { if($('#ctl-parts')) renderParts(); });
@@ -3877,7 +3877,7 @@ function dashInit(){
   if(isAdmin()) G('sauvegardes/corbeille').on('value', s => { CORB.list = s.val() || {}; CORB.ok = 1; corbPurge(); renderDashList(); }, () => {}); // v3.45
   if(isAdmin()) G('sauvegardes/corbeilleClasses').on('value', s => { CORBC.list = s.val() || {}; corbcPurge(); renderDashClasses(); }, () => {}); // v4.12
 }
-function stuStatus(e){ return e.actif === false ? (e.raison === 'pack' ? 'pack' : 'off') : e.credits === 0 ? 'pack' : 'on'; }
+function stuStatus(e){ return e.actif === false ? (e.raison === 'pack' ? 'pack' : 'off') : e.credits === 0 && !aboOn(e) ? 'pack' : 'on'; }
 // Onglet Élèves rangé en sous-onglets (À traiter / Élèves / Classes / Modèles / Tout)
 const DTABS = [['todo', '📥 À traiter'], ['eleves', '👥 Élèves'], ['classes', '🏫 Classes'], ['msgs', '✉️ Modèles'], ['tout', '☰ Tout']];
 DASH.tab = (() => { try{ return localStorage.getItem('bbx-dash-tab') || ''; }catch(e){ return ''; } })();
@@ -3891,8 +3891,8 @@ function dashTab(k){
 // Packs terminés : le lien se désactive le lendemain du dernier cours
 const packSwept = {};
 function packSweep(all){
-  if(!IS_PROF || Sync.mode !== 'firebase') return; const today = dayKey();
-  Object.entries(all || {}).forEach(([c, e]) => { if(e && e.credits === 0 && e.actif !== false && e.finPack && e.finPack < today && !packSwept[c]){ packSwept[c] = 1; G('eleves/' + c + '/actif').set(false).then(() => G('eleves/' + c + '/raison').set('pack')).catch(() => {}); } });
+  if(!IS_PROF || Sync.mode !== 'firebase') return; 
+  Object.entries(all || {}).forEach(([c, e]) => { if(packOver(e) && !packSwept[c]){ packSwept[c] = 1; G('eleves/' + c + '/actif').set(false).then(() => G('eleves/' + c + '/raison').set('pack')).catch(() => {}); } });
 }
 const inClass = (e, c) => !!(e.classes && e.classes[c]);
 function renderDash(){
@@ -3974,6 +3974,15 @@ function renderDashClasses(){
     </div>`; }).join('') : '<div class="hint">Aucune classe. Crée ta première classe ci-dessous.</div>') + (adm ? corbcHTML() : '');
   const fil = $('#dfil'); if(fil){ const v = DASH.filtre; fil.innerHTML = `<option value="*">Tous les cours</option><option value="-">Sans cours</option>` + cls.map(c => `<option value="${esc(c)}">${esc(clsN(c))}</option>`).join(''); fil.value = [...fil.options].some(o => o.value === v) ? v : '*'; }
 }
+// v4.27 : abonnement = accès au mois. eleves/{code}/abo = fin du dernier mois payé (ms). Tant qu'il court (+ 5 jours pour régler
+// un souci de carte), aucun cours n'est décompté. Ensuite, s'il ne reste pas de cours à l'unité, les cours en direct se ferment comme un pack fini.
+const ABO_GRACE = 5 * 864e5;
+const aboOn = e => !!(e && e.abo && Date.now() < e.abo + ABO_GRACE);
+const packOver = e => !!(e && e.credits === 0 && e.actif !== false && !aboOn(e) && (e.finPack ? e.finPack < dayKey() : e.abo));
+const aboFin = e => fmtDay(dayKey(new Date(e.abo)));
+// Même calcul que moisPlus() et prolonger() dans functions/index.js
+function moisPlus(t, n){ const d = new Date(t), j = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n); d.setUTCDate(Math.min(j, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate())); return d.getTime(); }
+const prolonger = (abo, n, paye) => moisPlus(abo && paye < abo + ABO_GRACE ? abo : paye, n);
 const fmtDay = k => k ? k.split('-').reverse().join('.') : '—';
 function dashRows(){
   const q = DASH.q, f = DASH.filtre, F = DASH.f, me = emailKey(S.profEmail || ''), now = new Date();
@@ -4034,8 +4043,8 @@ function renderDashList(){
   DASH.ctNeed = []; DASH.mdNeed = [];
   el.innerHTML = essaiCountsHTML() + `<div class="row" style="margin-top:8px"><b class="f">${rows.length} élève${rows.length > 1 ? 's' : ''}</b><span class="muted small">· ${act} actif${act > 1 ? 's' : ''}</span>${mailSansHTML()}${inscrBtnHTML()}<span class="sp"></span><span class="small muted">Touche un élève pour ouvrir sa fiche ▸</span></div>` +
     (rows.length ? `<div class="dtable">${rows.map(({ code, e, st }) => {
-      const status = stuStatus(e), cr = e.credits, mine = Object.keys(e.classes || {}).sort(), own = ownStu(e), isOpen = DASH.det === code, show = all || isOpen;
-      const credTxt = isEssai(e) ? '🎟 Cours d\'essai' : cr == null ? '∞ illimité' : cr + ' cours restant' + (cr > 1 ? 's' : '');
+      const status = stuStatus(e), cr = aboOn(e) ? null : e.credits, mine = Object.keys(e.classes || {}).sort(), own = ownStu(e), isOpen = DASH.det === code, show = all || isOpen;
+      const credTxt = isEssai(e) ? '🎟 Cours d\'essai' : aboOn(e) ? (Date.now() > e.abo ? 'Abonnement à renouveler depuis le ' : 'Abonné jusqu\'au ') + aboFin(e) + (e.credits ? ' + ' + e.credits + ' cours en réserve' : '') : cr == null ? '∞ illimité' : cr + ' cours restant' + (cr > 1 ? 's' : '');
       const pend = Object.values((DASH.devoirs || {})[code] || {}).filter(d => d && d.statut === 'attente').length, dem = dmPend((DASH.demandes || {})[code]), due = isEssai(e) && essaiDue(code, e);
       const badge = e.archive ? '<span class="sbadge off">📦 Archivé</span>' : status === 'on' ? '<span class="sbadge on">Actif</span>' : status === 'pack' ? '<span class="sbadge pack">Pack terminé</span>' : '<span class="sbadge off">Désactivé</span>';
       return `<div class="drow ${status}${isOpen ? ' open' : ''}">
@@ -4057,6 +4066,7 @@ function renderDashList(){
           <button class="mini b-cyan" data-dash="copy" data-u="${esc(stuLink(code))}" title="Copier son lien personnel">🔗 Lien</button><button class="mini" data-wmsg="${code}" title="Préparer un message pour cet élève">✉️ Écrire</button>
           ${own && !isAdmin() ? pdReqHTML(code, e, status) : own ? `<button class="mini" data-dash="pack" data-k="${code}" data-n="4" title="Ajouter un pack de 4 cours (réactive si besoin)">+4</button>
           <button class="mini" data-dash="pack" data-k="${code}" data-n="1" title="Ajouter 1 cours">+1</button>
+          <button class="mini" data-dash="abo" data-k="${code}" title="Donner 1 mois d'accès à tous les cours (abonnement). Un achat ABO-1 sur Lyrebird le fait tout seul.">+1 mois</button>${aboOn(e) ? `<button class="mini b-ghost" data-dash="abofin" data-k="${code}" title="Arrêter l'abonnement tout de suite">Arrêter l'abonnement</button>` : ''}
           <button class="mini" data-dash="unl" data-k="${code}" title="Illimité">∞</button>
           ${status === 'on' ? `<button class="mini b-ghost" data-dash="off" data-k="${code}">Désactiver</button>` : `<button class="mini b-pink" data-dash="on" data-k="${code}">Activer</button>`}
           <button class="mini b-ghost" data-dash="arch" data-k="${code}" title="${e.archive ? 'Sortir des archives' : 'Ranger dans les archives (caché de la liste, rien n\'est perdu)'}">${e.archive ? '📤 Désarchiver' : '📦 Archiver'}</button>
@@ -4070,7 +4080,7 @@ async function dashClick(e){
   const t = e.target.closest('[data-dash]'); if(!t) return;
   if(e.preventDefault) e.preventDefault();
   const a = t.dataset.dash, c = t.dataset.c, k = t.dataset.k, ref = p => G('eleves/' + k + (p ? '/' + p : ''));
-  if(['pack','unl','off','on','arch','del'].includes(a) && !isAdmin()){ toast('Packs, désactivation, archivage et suppression : demande-le au responsable (menu sur la fiche de l\'élève)'); return; } // v3.19
+  if(['pack','abo','abofin','unl','off','on','arch','del'].includes(a) && !isAdmin()){ toast('Packs, désactivation, archivage et suppression : demande-le au responsable (menu sur la fiche de l\'élève)'); return; } // v3.19
   if(a === 'delclass' && !ownCls((DASH.classes || {})[c])){ toast('Seul le prof de la classe ou le responsable peut la supprimer'); return; }
   if(a === 'codel'){ if(!ownCls((DASH.classes || {})[c])) return; if(!armed(t, 'Retirer ?')) return; await G('classes/' + c + '/co/' + k).remove().catch(err => toast('Erreur : ' + err.code)); await accesClasse(c, [k]); return; }
   try{
@@ -4084,7 +4094,9 @@ async function dashClick(e){
       case 'delclass': await corbcAsk(c); break; // v4.12 : fenêtre de confirmation + corbeille 30 jours
       case 'add': { const nom = ($('#dnewname').value || '').trim(), pk = $('#dnewpack') ? +$('#dnewpack').value : 0, nm = mailNorm(($('#dnewmail') || {}).value); if(nom.length < 2){ toast('Écris le prénom et le nom'); break; } if(!mailOk(nm)){ toast('Écris son e-mail : il sert à se connecter (v3.29, obligatoire)'); break; } if(await mailDejaPris(nm)) break; { const pris = await nomPris(nom); if(pris){ nomDejaPris(pris); break; } } const code = genCode(); const f = DASH.filtre; const cls = f !== '*' && f !== '-' ? { [f]:true } : null; await G('eleves/' + code).set(clean({ nom, actif:true, cree:Date.now(), credits:!isAdmin() ? 0 : pk > 0 ? pk : null, classes:cls, prof:emailKey(S.profEmail || '') || null, profNom:profName(), niveau:DASH.f.niv !== '*' && DASH.f.niv !== '-' ? DASH.f.niv : null })); nomsMaj(null, nom); await mailFicheAdd(code, nm, true); $('#dnewname').value = ''; if($('#dnewmail')) $('#dnewmail').value = ''; copyText(stuLink(code, nom)); toast(nom + ' ajouté' + (cls ? ' dans ' + f : '') + ' : lien copié'); break; }
       case 'pack': { await essaiConvert(k); const cur = (DASH.eleves[k] || {}).credits; const n = (cur == null ? 0 : Math.max(0, cur)) + (+t.dataset.n); await ref('credits').set(n); await ref('actif').set(true); await ref('raison').remove(); await ref('finPack').remove(); delete packSwept[k]; toast('+' + t.dataset.n + ' cours (' + n + ' restants)'); break; }
-      case 'unl': await essaiConvert(k); await ref('credits').remove(); await ref('actif').set(true); await ref('raison').remove(); await ref('finPack').remove(); delete packSwept[k]; toast('Illimité'); break;
+      case 'abo': { await essaiConvert(k); let fin = 0; await ref('').transaction(e => { if(!e) return e; fin = e.abo = prolonger(e.abo, 1, Date.now()); e.credits = Math.max(0, +e.credits || 0); e.actif = true; delete e.raison; delete e.finPack; return e; }); delete packSwept[k]; toast('Abonné jusqu\'au ' + fmtDay(dayKey(new Date(fin)))); break; }
+      case 'abofin': if(!armed(t, 'Arrêter maintenant ?')) break; await ref('abo').set(Date.now() - ABO_GRACE); toast('Abonnement arrêté'); break;
+      case 'unl': await ref('abo').remove(); await essaiConvert(k); await ref('credits').remove(); await ref('actif').set(true); await ref('raison').remove(); await ref('finPack').remove(); delete packSwept[k]; toast('Illimité'); break;
       case 'off': await ref('actif').set(false); await ref('raison').set('manuel'); break;
       case 'on': await ref('actif').set(true); await ref('raison').remove(); break;
       case 'del': corbAsk(k); break; // v3.45 : vraie fenêtre de confirmation (avant : 2e clic perdu dès que la liste se mettait à jour) + corbeille 30 jours
@@ -4253,7 +4265,7 @@ function dashCSV(){
   const lines = [['Nom', 'Cours', 'Niveau', 'Prof', 'Statut', 'Arrivée', 'Cours suivis', 'Cours restants', 'Dernier cours', 'Grade', 'Solo (min)', 'Tabata (min)', 'Workout (min)', 'Échauffement (min)', 'Gemmes', 'Dernier solo', 'Sons les plus travaillés', 'Jardin (fleurs)', 'Devoirs validés', 'Passages (scène)', 'Battles V-N-D', 'Note', 'Lien personnel', 'Type', 'Langue', 'Âge', 'Date de naissance', 'Source', 'Statut de relance', 'Date d\'essai', 'Date de conversion'].map(cell).join(';')];
   dashRows().map(r => [r.code, r.e]).forEach(([code, e]) => {
     const st = DASH.stats[code] || {}, s2 = stuStatus(e);
-    lines.push([e.nom, Object.keys(e.classes || {}).map(clsN).join(', '), e.niveau || '', e.profNom || '', e.archive ? 'Archivé' : s2 === 'on' ? 'Actif' : s2 === 'pack' ? 'Pack terminé' : 'Désactivé', e.cree ? fmtDay(dayKey(new Date(e.cree))) : '', st.n || 0, e.credits == null ? 'Illimité' : e.credits, fmtDay(st.last), st.n ? GRADES[Math.max(0, st.g)] : '', ((DASH.solo || {})[code] || {}).min || 0, ...['tabata', 'qr', 'echauffement'].map(t => Math.round((((DASH.solo || {})[code] || {}).types || {})[t] / 60) || 0), ((DASH.solo || {})[code] || {}).gems || 0, fmtDay(((DASH.solo || {})[code] || {}).last), Object.entries((((DASH.solo || {})[code] || {}).sons) || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => n + ' ' + Math.round(v / 60) + 'min').join(', '), Object.entries((DASH.jardin || {})[code] || {}).filter(([n, j]) => j.etat === 'fleur').map(([n, j]) => n + (j.bpm ? ' (' + j.bpm + ' BPM)' : '')).join(', '), Object.values((DASH.devoirs || {})[code] || {}).filter(d => d.statut === 'ok').length, sceneSum((DASH.scene || {})[code]).total, (r => r.V + '-' + r.N + '-' + r.D)(sceneSum((DASH.scene || {})[code])), e.note || '', stuLink(code), stuType(e) === 'essai' ? 'Essai' : 'Payant', stuLang(code, e), ageOf(e) || '', naissFr(e.naiss), ((DASH.contacts || {})[code] || {}).source || '', (REL_ST[essaiState(code, e)] || [''])[0], e.essaiLe ? fmtDay(e.essaiLe) : '', e.convertiLe ? fmtDay(dayKey(new Date(e.convertiLe))) : ''].map(cell).join(';'));
+    lines.push([e.nom, Object.keys(e.classes || {}).map(clsN).join(', '), e.niveau || '', e.profNom || '', e.archive ? 'Archivé' : s2 === 'on' ? 'Actif' : s2 === 'pack' ? 'Pack terminé' : 'Désactivé', e.cree ? fmtDay(dayKey(new Date(e.cree))) : '', st.n || 0, aboOn(e) ? 'Abonné jusqu\'au ' + aboFin(e) : e.credits == null ? 'Illimité' : e.credits, fmtDay(st.last), st.n ? GRADES[Math.max(0, st.g)] : '', ((DASH.solo || {})[code] || {}).min || 0, ...['tabata', 'qr', 'echauffement'].map(t => Math.round((((DASH.solo || {})[code] || {}).types || {})[t] / 60) || 0), ((DASH.solo || {})[code] || {}).gems || 0, fmtDay(((DASH.solo || {})[code] || {}).last), Object.entries((((DASH.solo || {})[code] || {}).sons) || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => n + ' ' + Math.round(v / 60) + 'min').join(', '), Object.entries((DASH.jardin || {})[code] || {}).filter(([n, j]) => j.etat === 'fleur').map(([n, j]) => n + (j.bpm ? ' (' + j.bpm + ' BPM)' : '')).join(', '), Object.values((DASH.devoirs || {})[code] || {}).filter(d => d.statut === 'ok').length, sceneSum((DASH.scene || {})[code]).total, (r => r.V + '-' + r.N + '-' + r.D)(sceneSum((DASH.scene || {})[code])), e.note || '', stuLink(code), stuType(e) === 'essai' ? 'Essai' : 'Payant', stuLang(code, e), ageOf(e) || '', naissFr(e.naiss), ((DASH.contacts || {})[code] || {}).source || '', (REL_ST[essaiState(code, e)] || [''])[0], e.essaiLe ? fmtDay(e.essaiLe) : '', e.convertiLe ? fmtDay(dayKey(new Date(e.convertiLe))) : ''].map(cell).join(';'));
   });
   const blob = new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'eleves-bbx-live-' + dayKey() + '.csv'; a.click();
@@ -4761,7 +4773,7 @@ function switchToProf(){
   if(IS_GRATUIT && !HAS_SALLE && !CODE) return essaiRoute(); // v2.89 : lien fixe du funnel → classe gratuite du jour
   if(CODE){
     const el = await Sync.readCode(CODE);
-    if(el && el.credits === 0 && el.actif !== false && el.finPack && el.finPack < dayKey()){ el.actif = false; el.raison = 'pack'; } // pack terminé (cours précédent)
+    if(packOver(el)){ el.actif = false; el.raison = 'pack'; } // pack terminé (cours précédent)
     if(el){ applyEleveLvl(el, false); watchEleve(CODE); }
     let mine = Object.keys((el && el.classes) || {});
     if(el && isEssai(el) && el.essaiLe && el.essaiLe < dayKey()){ // v2.90 : un seul cours gratuit, l'élève d'essai ne revient pas aux séances suivantes
@@ -5353,7 +5365,7 @@ function histAddSheet(id){
   const d = document.createElement('div'); d.className = 'sheet';
   d.innerHTML = `<div class="card" style="max-width:520px"><div class="row"><b class="f" style="font-size:1.15rem">Ajouter un élève à ce cours</b><span class="sp"></span><button class="mini b-ghost" data-x>Annuler</button></div>
     <div class="consigne">${esc(h.titre || 'Cours')} du ${esc(fmtDay(h.jour))}. Coche l'élève oublié : il est compté comme s'il avait été là (présence, cours du pack, série et gemmes, temps, jardin, devoir de la classe).</div>
-    ${L.length ? `<div class="preslist" style="margin-top:8px">${L.map(([c, e]) => `<label class="presrow"><input type="checkbox" value="${esc(c)}"> <span>${esc(e.nom || c)}</span> <span class="small muted">${(e.classes || {})[ROOM] ? 'dans la classe' : 'pas encore dans la classe : il y sera ajouté'}${e.credits != null ? ' · ' + e.credits + ' cours restant' + (e.credits > 1 ? 's' : '') : ''}</span></label>`).join('')}</div>` : '<div class="small muted">Tous les élèves sont déjà comptés dans ce cours.</div>'}
+    ${L.length ? `<div class="preslist" style="margin-top:8px">${L.map(([c, e]) => `<label class="presrow"><input type="checkbox" value="${esc(c)}"> <span>${esc(e.nom || c)}</span> <span class="small muted">${(e.classes || {})[ROOM] ? 'dans la classe' : 'pas encore dans la classe : il y sera ajouté'}${aboOn(e) ? ' · abonné' : e.credits != null ? ' · ' + e.credits + ' cours restant' + (e.credits > 1 ? 's' : '') : ''}</span></label>`).join('')}</div>` : '<div class="small muted">Tous les élèves sont déjà comptés dans ce cours.</div>'}
     <div class="row" style="gap:8px;margin-top:12px"><button class="b-pink" data-haddok="1">Ajouter</button></div></div>`;
   document.body.appendChild(d);
   d.addEventListener('click', async ev => {
@@ -5766,7 +5778,7 @@ async function studentHome(el, mine){
 // l'élève revient lui-même du cours (?home=1) : pas de renvoi automatique dans le cours, il garde le bouton « Entrer »
 // v3.97 : seulement si le cours était déjà ouvert à son arrivée. S'il attendait dans son espace (connexion par e-mail, icône), il entre tout seul à l'ouverture
 const HOME_BACK = (() => { try{ const q = new URLSearchParams(location.search); if(!q.has('home')) return false; q.delete('home'); history.replaceState(null, '', location.pathname + '?' + q.toString()); return true; }catch(e){ return false; } })();
-const homePackFini = () => { const e = HOME.el || {}; return e.actif === false && e.raison === 'pack'; };
+const homePackFini = () => { const e = HOME.el || {}; return (e.actif === false && e.raison === 'pack') || packOver(e); };
 function onLiveChange(c){
   if(HERO.el){ if(!homePackFini()) heroLive(c); return; } // v3.65 : on ne coupe pas une partie en cours
   if(homePackFini()){ if($('#home')) renderHome(); return; } // v3.54 : pack terminé = pas d'entrée auto dans le cours
@@ -7943,7 +7955,7 @@ function presSheet(){
   d.innerHTML = `<div class="card" style="max-width:520px"><div class="row"><b class="f" style="font-size:1.15rem">Cours en présentiel</b><span class="sp"></span><button class="mini b-ghost" data-x>Annuler</button></div>
     <div class="consigne">Coche les élèves qui sont avec toi dans la salle. Ils n'ont pas besoin d'être connectés : leur présence, leur cours du pack, leur temps de travail par activité, leurs sons du jardin et le devoir comptent quand même.</div>
     ${L.length ? `<div class="row small" style="gap:8px;margin:8px 0"><button class="mini b-ghost" data-presall="1">Tout cocher</button><button class="mini b-ghost" data-presall="0">Tout décocher</button></div>
-    <div class="preslist">${L.map(([c, e]) => `<label class="presrow"><input type="checkbox" value="${esc(c)}"${PSL.codes[c] || !Object.keys(PSL.codes).length || (presAutoCls() && !(c in PSL.codes)) ? ' checked' : ''}> <span>${esc(e.nom || c)}</span> <span class="small muted">${esc(lvlName(presLvl(c)))}${e.credits != null ? ' · ' + e.credits + ' cours restant' + (e.credits > 1 ? 's' : '') : ''}</span></label>`).join('')}</div>`
+    <div class="preslist">${L.map(([c, e]) => `<label class="presrow"><input type="checkbox" value="${esc(c)}"${PSL.codes[c] || !Object.keys(PSL.codes).length || (presAutoCls() && !(c in PSL.codes)) ? ' checked' : ''}> <span>${esc(e.nom || c)}</span> <span class="small muted">${esc(lvlName(presLvl(c)))}${aboOn(e) ? ' · abonné' : e.credits != null ? ' · ' + e.credits + ' cours restant' + (e.credits > 1 ? 's' : '') : ''}</span></label>`).join('')}</div>`
     : '<div class="small muted">Aucun élève dans cette classe. Ajoute-les dans École.</div>'}
     <div class="row" style="gap:8px;margin-top:12px"><button class="b-pink" data-presok="1">Valider</button></div></div>`;
   document.body.appendChild(d);
@@ -7968,14 +7980,16 @@ function packHomeHTML(){
   const e = HOME.el || {}, fini = homePackFini();
   if(homeEssai()) return graCardHTML(); // v3.93 : inscrit au cours gratuit
   if(e.inscritSeul && !(HOME.mine || []).length && !fini && !isEssai(e)) return `<div class="card inscrok"><b>Ton inscription est bien reçue</b><div class="small">Ton prof va te mettre dans ta classe : ton prochain cours apparaîtra ici, et tu y entreras directement. En attendant, ton espace est ouvert : entraîne-toi avec le Tabata du jour.</div></div>`; // v3.57
+  if(!fini && aboOn(e)) return Date.now() < e.abo ? '' : `<div class="card packlow"><b>Ton abonnement est à renouveler</b><div class="small">Ton dernier mois payé s'est terminé le ${aboFin(e)}.</div><div class="small">Sans paiement, les cours en direct se ferment le ${fmtDay(dayKey(new Date(e.abo + ABO_GRACE)))}.</div></div>`; // v4.27
   if(!fini && (e.credits == null || e.credits > 1)) return '';
   const o = packOffreOf(HOME.mine);
+  if(fini && e.abo && !e.finPack) return `<div class="card packend"><b>Ton abonnement est terminé</b><div class="small">Ton espace reste ouvert : jardin des sons, devoirs et entraînement. Pour revenir aux cours en direct, renouvelle ton abonnement ou vois avec ton prof.</div>${o ? `<a class="b-pink btn packbuy" href="${esc(o)}" target="_blank" rel="noopener">Voir l'offre</a>` : ''}</div>`;
   if(fini || e.credits <= 0) return `<div class="card packend"><b>🎟 Ton pack de cours est terminé</b><div class="small">Merci d'avoir suivi tous tes cours ! Ton espace reste ouvert : jardin des sons, devoirs et entraînement. Pour revenir aux cours en direct, rachète des cours${o ? '' : ' sur la plateforme'} ou vois avec ton prof.</div>${o ? `<a class="b-pink btn packbuy" href="${esc(o)}" target="_blank" rel="noopener">🎟 Racheter des cours</a>` : ''}</div>`;
   return `<div class="card packlow"><b>🎟 Il te reste 1 cours dans ton pack</b><div class="small">Pense à le renouveler pour continuer sans pause.</div>${o ? `<a class="b-cyan btn packbuy" href="${esc(o)}" target="_blank" rel="noopener">Voir l'offre</a>` : ''}</div>`;
 }
 const PACKO = { o:null, l:false };
 function packEndHTML(){
-  const e = S.elv || {}; if(e.credits == null || e.credits > 1) return '';
+  const e = S.elv || {}; if(aboOn(e) || e.credits == null || e.credits > 1) return '';
   if(!PACKO.l && Sync.mode === 'firebase'){ PACKO.l = true; Sync.db.ref('classes/' + ROOM + '/offre').once('value').then(sn => { PACKO.o = safeUrl(sn.val()) || ''; lastHTML = ''; }).catch(() => {}); }
   const o = PACKO.o;
   if(e.credits <= 0) return `<div class="packend"><b>🎟 C'était le dernier cours de ton pack !</b><div class="small">Pour continuer, rachète des cours${o ? '' : ' sur la plateforme'} ou vois avec ton prof.</div>${o ? `<a class="b-pink btn packbuy" href="${esc(o)}" target="_blank" rel="noopener">🎟 Racheter des cours</a>` : ''}</div>`;
@@ -8642,7 +8656,7 @@ document.addEventListener('click', async e => {
   try{ await msgsLoad(); }catch(err){}
   const ty = typeof stuType === 'function' ? stuType(el) : '', keys = [];
   if(ty === 'essai') keys.push('essai_j1', 'essai_j3', 'essai_j7', 'essai_absent');
-  else { if(el.actif === false) keys.push('pack_fini'); else if(el.credits != null && el.credits <= 1) keys.push('pack_bas'); keys.push('solo', 'absent'); if(!keys.includes('pack_fini')) keys.push('pack_fini'); }
+  else { if(el.actif === false) keys.push('pack_fini'); else if(el.credits != null && el.credits <= 1 && !aboOn(el)) keys.push('pack_bas'); keys.push('solo', 'absent'); if(!keys.includes('pack_fini')) keys.push('pack_fini'); }
   let ct = null; try{ ct = (await G('contacts/' + code).once('value')).val(); }catch(err){}
   const cts = ct ? Object.entries(ct).filter(([k, v]) => typeof v === 'string' && v && !/^(t|maj|cree|prof)$/.test(k)).map(([k, v]) => `<b>${esc(k)}</b> ${esc(v)}`).join(' · ') : '';
   const d = document.createElement('div'); d.className = 'sheet';
@@ -11131,7 +11145,7 @@ function contactHTML(code, e){
 function essaiRowHTML(code, e){
   const own = ownStu(e), s = essaiState(code, e);
   if(!isEssai(e)){ // payant : messages de relance « pack » ou « absent »
-    const st = (DASH.stats || {})[code] || {}, s2 = stuStatus(e), k = s2 === 'pack' ? 'pack_fini' : (s2 === 'on' && e.credits != null && e.credits <= 1) ? 'pack_bas' : (s2 === 'on' && st.n && dayDiff(st.last) > 30) ? 'absent' : '';
+    const st = (DASH.stats || {})[code] || {}, s2 = stuStatus(e), k = s2 === 'pack' ? 'pack_fini' : (s2 === 'on' && !aboOn(e) && e.credits != null && e.credits <= 1) ? 'pack_bas' : (s2 === 'on' && st.n && dayDiff(st.last) > 30) ? 'absent' : '';
     return k && own ? `<div class="essrow"><button class="mini" data-essmsg="${k}" data-k="${code}">📋 Copier le message (${esc(MSG_LAB[k])})</button>${contactHTML(code, e)}</div>` : '';
   }
   const rl = e.relance || {}, due = essaiDue(code, e), sg = typeof rsSuggest === 'function' ? rsSuggest(code, e) : null;
@@ -11831,7 +11845,7 @@ const inscrCoursTxt = e => e.inscritCours === 'solo' ? 'cours individuel' : e.in
 function inscrTodoHTML(nv){
   if(!nv.length) return '';
   return `<div class="card"><b class="f" style="font-size:1.1rem">Nouveaux inscrits (${nv.length})</b><div class="small muted">Ils ont créé leur espace eux-mêmes avec leur e-mail. Mets-les dans une classe. Un achat fait sur Lyrebird avec ce mail est déjà compté (« cours payés ») ; sinon, ajoute leurs cours depuis leur fiche.</div>
-    <div class="pick">${nv.map(([c, e]) => `<span class="pchip"><button class="mini b-ghost" data-gostu="${esc(c)}" style="border:none;padding:0;background:none"><b>${esc(e.nom)}</b> <span class="small muted">${esc([fmtDay(dayKey(new Date(e.inscritSeul))), ageTxt(e), inscrCoursTxt(e), e.achats && e.credits ? e.credits + ' cours payés' : ''].filter(Boolean).join(' · '))}</span></button> <button class="mini" data-inscvu="${esc(c)}" title="Le retirer de cette liste">C'est noté</button></span>`).join('')}</div></div>`;
+    <div class="pick">${nv.map(([c, e]) => `<span class="pchip"><button class="mini b-ghost" data-gostu="${esc(c)}" style="border:none;padding:0;background:none"><b>${esc(e.nom)}</b> <span class="small muted">${esc([fmtDay(dayKey(new Date(e.inscritSeul))), ageTxt(e), inscrCoursTxt(e), aboOn(e) ? 'abonnement payé' : e.achats && e.credits ? e.credits + ' cours payés' : ''].filter(Boolean).join(' · '))}</span></button> <button class="mini" data-inscvu="${esc(c)}" title="Le retirer de cette liste">C'est noté</button></span>`).join('')}</div></div>`;
 }
 function inscrBtnHTML(){
   if(!isAdmin()) return ''; const n = inscrNouv().length;
@@ -12008,10 +12022,17 @@ document.addEventListener('click', async ev => {
 /* =====================================================================
    v3.63 : ACHATS DU SITE LYREBIRD (WooCommerce) → COURS AJOUTÉS TOUT SEULS
    La fonction Google « achatsLyrebird » (dossier functions/ du dépôt) reçoit les commandes payées, signées par le site,
-   et ajoute les cours à l'élève qui a ce mail. Le nombre de cours vient de l'UGS du produit : CLASSROOM-4, RETOURS-5.
+   et ajoute les cours à l'élève qui a ce mail. Le nombre de cours vient de l'UGS du produit : ABO-1 (1 mois d'accès), CLASSROOM-4, RETOURS-5.
    Ici : réglage (clé secrète gardée en base, responsable seul), commandes à attribuer à la main, historique, remboursements.
-   Données : crm/achats (règles v66, rien à changer) + eleves/{code}/achats/{id} = { c, r, t } (une commande ne compte qu'une fois).
+   Données : crm/achats (règles v66, rien à changer) + eleves/{code}/achats/{id} = { c, r, m, t } (une commande ne compte qu'une fois).
    ===================================================================== */
+Object.assign(I18N_DICT, {
+  "Ton abonnement est à renouveler":{ "en":"Your subscription needs renewing", "ja":"サブスクリプションの更新が必要だよ" },
+  "Ton dernier mois payé s'est terminé le {0}.":{ "en":"Your last paid month ended on {0}.", "ja":"お支払い済みの期間は{0}に終わったよ。" },
+  "Sans paiement, les cours en direct se ferment le {0}.":{ "en":"Without payment, live classes close on {0}.", "ja":"お支払いがないと、ライブレッスンは{0}に参加できなくなるよ。" },
+  "Ton abonnement est terminé":{ "en":"Your subscription has ended", "ja":"サブスクリプションが終了したよ" },
+  "Ton espace reste ouvert : jardin des sons, devoirs et entraînement. Pour revenir aux cours en direct, renouvelle ton abonnement ou vois avec ton prof.":{ "en":"Your space stays open: sound garden, homework and training. To come back to live classes, renew your subscription or talk to your teacher.", "ja":"マイスペースはそのまま使えるよ：音の庭、宿題、トレーニング。ライブレッスンに戻るには、サブスクリプションを更新するか先生に相談してね。" }
+});
 const ACH_URL = 'https://europe-west1-' + FIREBASE_CONFIG.projectId + '.cloudfunctions.net/achatsLyrebird';
 const ACH = { on:0, d:undefined };
 const ACH_RAISON = { plusieurs:'Plusieurs élèves ont ce mail', commandes:'Plusieurs commandes attendaient ce mail', illimite:'Cet élève est en illimité', desactive:'Le lien de cet élève est désactivé' };
@@ -12026,17 +12047,17 @@ function achStart(){
 const achList = () => Object.entries((ACH.d || {}).commandes || {}).filter(([, a]) => a && a.t).sort((x, y) => y[1].t - x[1].t);
 // à traiter : à attribuer (tout de suite si le mail est connu, après 2 jours si personne ne s'est inscrit) ou remboursée après coup
 const achTodo = () => isAdmin() ? achList().filter(([, a]) => a.rembourse ? a.statut === 'ok' && !a.rembVu : !a.vu && (a.statut === 'choix' || (a.statut === 'attente' && Date.now() - a.t > 2 * 864e5))) : [];
-const achQte = a => [a.c ? a.c + ' cours' : '', a.r ? a.r + ' retour' + (a.r > 1 ? 's' : '') : ''].filter(Boolean).join(' + ');
+const achQte = a => [a.m ? a.m + ' mois d\'accès' : '', a.c ? a.c + ' cours' : '', a.r ? a.r + ' retour' + (a.r > 1 ? 's' : '') : ''].filter(Boolean).join(' + ');
 const achNom = c => ((DASH.allE || {})[c] || {}).nom || 'élève supprimé';
 // Même calcul que crediter() dans functions/index.js
 function achCrediter(e, id, a){
   if(!e || (e.achats && e.achats[id])) return e;
-  if(a.c){
-    e.credits = Math.max(0, +e.credits || 0) + a.c; e.actif = true; delete e.raison; delete e.finPack;
+  if(a.c || a.m){
+    e.credits = Math.max(0, +e.credits || 0) + (a.c || 0); if(a.m) e.abo = prolonger(e.abo, a.m, a.t || Date.now()); e.actif = true; delete e.raison; delete e.finPack;
     if(e.type === 'essai'){ e.type = 'payant'; e.convertiLe = Date.now(); e.relance = { ...(e.relance || {}), statut:'converti' }; if(e.niveau === 'Essai') e.niveau = 'Débutant'; }
   }
   if(a.r) e.retoursPlus = Math.max(0, +e.retoursPlus || 0) + a.r;
-  e.achats = { ...(e.achats || {}), [id]:clean({ c:a.c || null, r:a.r || null, t:Date.now() }) };
+  e.achats = { ...(e.achats || {}), [id]:clean({ c:a.c || null, r:a.r || null, m:a.m || null, t:Date.now() }) };
   return e;
 }
 function achLigne(id, a){
@@ -12070,7 +12091,7 @@ function achCardHTML(){
     <div class="hint">Quand une commande est payée sur le site, les cours s'ajoutent tout seuls à l'élève qui a le même e-mail. S'il n'a pas encore d'espace, ils l'attendent et arrivent dès son inscription.</div>
     <div class="small" style="margin-top:6px">${etat}</div>
     ${D.secret ? `<details style="margin-top:6px"${D.vu ? '' : ' open'}><summary class="small" style="cursor:pointer">Réglages à donner au gérant du site</summary>
-      <div class="small" style="margin-top:6px">WooCommerce › Réglages › Avancé › Webhooks › Ajouter : statut « Actif », sujet « Commande mise à jour », puis ces deux valeurs. Sur chaque produit, mettre l'UGS : <b>CLASSROOM-4</b> pour 4 cours, <b>RETOURS-5</b> pour 5 retours.</div>
+      <div class="small" style="margin-top:6px">WooCommerce › Réglages › Avancé › Webhooks › Ajouter : statut « Actif », sujet « Commande mise à jour », puis ces deux valeurs. Sur chaque produit, mettre l'UGS : <b>ABO-1</b> pour 1 mois d'accès à tous les cours (abonnement), <b>CLASSROOM-4</b> pour 4 cours, <b>RETOURS-5</b> pour 5 retours.</div>
       <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="mini b-cyan" data-ach="url">Copier l'URL de livraison</button><button class="mini b-cyan" data-ach="cle">Copier la clé secrète</button><button class="mini b-ghost" data-ach="new">Changer la clé</button></div>
       <div class="hint">La clé secrète s'envoie en message privé seulement.</div></details>`
       : '<div class="row" style="margin-top:6px"><button class="mini b-pink" data-ach="new">Créer la clé secrète</button></div>'}
@@ -12095,7 +12116,7 @@ document.addEventListener('click', async ev => {
     if(a === 'retire'){
       b.disabled = true;
       const r = await G(P + '/rembVu').transaction(v => v ? undefined : Date.now()); if(!r.committed) return;
-      await G('eleves/' + o.code).transaction(e => { if(!e || !(e.achats && e.achats[id])) return e; if(o.c && e.credits != null) e.credits = Math.max(0, e.credits - o.c); if(o.r) e.retoursPlus = Math.max(0, (+e.retoursPlus || 0) - o.r) || null; delete e.achats[id]; return e; });
+      await G('eleves/' + o.code).transaction(e => { if(!e || !(e.achats && e.achats[id])) return e; if(o.c && e.credits != null) e.credits = Math.max(0, e.credits - o.c); if(o.m && e.abo) e.abo = moisPlus(e.abo, -o.m); if(o.r) e.retoursPlus = Math.max(0, (+e.retoursPlus || 0) - o.r) || null; delete e.achats[id]; return e; });
       toast(achQte(o) + ' : retiré à ' + achNom(o.code)); return;
     }
     if(a === 'donne'){
@@ -14421,7 +14442,7 @@ function renderProfsTab(){
     if(!open) return `<div class="card">${head}</div>`;
     const clsRows = d.cls.map(([c, x]) => `<div class="rrow" style="flex-wrap:wrap;gap:6px"><span class="rname"><b>${esc(x.nom || c)}</b> <span class="small muted">${esc(x.horaire || '')}</span></span><span class="small">${nEl(c)} élève${nEl(c) > 1 ? 's' : ''}${x.essai ? ' · cours d\'essai' : ''}${Object.keys(x.co || {}).length ? ' · remplaçant : ' + esc(Object.keys(x.co).map(ptName).join(', ')) : ''}</span><span class="sp"></span><a class="mini b-ghost" href="${esc(baseURL() + '?prof&salle=' + encodeURIComponent(c))}">Piloter</a></div>`).join('') || '<div class="hint">Aucune classe.</div>';
     const remRows = d.rempl.map(([c, x]) => `<span class="pchip static">${esc(x.nom || c)} (classe de ${esc(ptName(x.prof))})</span>`).join(' ');
-    const elRows = d.el.sort((a, b) => String(a[1].nom || '').localeCompare(String(b[1].nom || ''))).map(([c, e]) => { const st = stuStatus(e); return `<span class="pchip static" title="${esc(Object.keys(e.classes || {}).map(x => (C[x] || {}).nom || x).join(', ') || 'sans classe')}">${esc(e.nom || c)}${e.credits != null ? ' · ' + e.credits + ' cours' : ''}${st === 'pack' ? ' · pack fini' : st === 'off' ? ' · désactivé' : ''}</span>`; }).join(' ') || '<div class="hint">Aucun élève.</div>';
+    const elRows = d.el.sort((a, b) => String(a[1].nom || '').localeCompare(String(b[1].nom || ''))).map(([c, e]) => { const st = stuStatus(e); return `<span class="pchip static" title="${esc(Object.keys(e.classes || {}).map(x => (C[x] || {}).nom || x).join(', ') || 'sans classe')}">${esc(e.nom || c)}${aboOn(e) ? ' · abonné' : e.credits != null ? ' · ' + e.credits + ' cours' : ''}${st === 'pack' ? ' · pack fini' : st === 'off' ? ' · désactivé' : ''}</span>`; }).join(' ') || '<div class="hint">Aucun élève.</div>';
     const histRows = d.hist.slice(0, 8).map(([id, h]) => `<div class="rrow" style="gap:8px"><b class="small" style="white-space:nowrap">${fmtDay(h.jour || String(id).split('_')[1] || '')}</b><span class="small">${esc((C[h.salle] || {}).nom || h.salle || '')}${h.titre || (h.plan || {}).titre ? ' · ' + esc(h.titre || h.plan.titre) : ''}</span><span class="sp"></span><span class="small muted">${h.n != null ? h.n + ' présent' + (h.n > 1 ? 's' : '') : ''}</span></div>`).join('') || '<div class="hint">Aucun cours donné pour l\'instant.</div>';
     const libRows = d.lib.slice(0, 12).map(([, c]) => `<span class="pchip static">${esc(c.titre || c.nom || 'Cours')}</span>`).join(' ');
     return `<div class="card" style="border:2px solid #f06292">${head}
@@ -14747,7 +14768,7 @@ function statsCompute(per, scope){
     bump(ES.lang, stuLang(c, e).toUpperCase()); { const ag = ageOf(e); bump(ES.age, !ag ? '?' : ag < 14 ? '- de 14' : ag < 18 ? '14-17' : ag <= 24 ? '18-24' : '25 +'); } bump(ES.prof, e.prof || '-'); Object.keys(e.classes || {}).forEach(x => bump(ES.cls, x)); });
   mine.forEach(c => { const e = E[c], st = S2[c] || {}, s2 = stuStatus(e);
     if(isEssai(e)){ if(essaiDue(c, e)) A.essRel.push(c); if(essaiState(c, e) === 'absent') A.essAbs.push(c); return; } // les essais ne sont ni des packs ni des absents
-    if(s2 === 'on' && e.credits != null && e.credits <= 1) A.packBas.push(c);
+    if(s2 === 'on' && !aboOn(e) && e.credits != null && e.credits <= 1) A.packBas.push(c);
     if(s2 === 'pack') A.packFini.push(c);
     if(s2 === 'on' && st.n && dayDiff(st.last) > 30) A.absents.push(c);
     if(s2 === 'on' && !st.n && e.cree && Date.now() - e.cree > 7 * 864e5) A.jamais.push(c);

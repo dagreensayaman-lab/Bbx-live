@@ -2,15 +2,16 @@
 
    WooCommerce appelle cette fonction à chaque commande modifiée (webhook « Commande mise à jour », signé).
    Le nombre de cours vient de l'UGS (SKU) du produit : CLASSROOM-4 = 4 cours, RETOURS-5 = 5 retours du prof en plus
+   ABO-1 = 1 mois d'accès à tous les cours (abonnement) : chaque paiement prolonge d'un mois.
    (une fin libre est permise : CLASSROOM-4-FEVRIER). Tout autre produit est ignoré et rien n'en est gardé.
 
    Base (nœud crm : lisible et modifiable seulement par le responsable) :
      crm/achats/secret, debut          réglés par l'appli (carte « Achats Lyrebird »)
      crm/achats/vu                     dernier appel valable reçu du site
-     crm/achats/commandes/{id}         { num, mail, k, nom, produits, c, r, t, statut, raison, code, credite, rembourse }
+     crm/achats/commandes/{id}         { num, mail, k, nom, produits, c, r, m, t, statut, raison, code, credite, rembourse }
                                        statut : attente (pas encore d'espace avec ce mail) | choix (Marc décide) | ok
      crm/achats/attente/{mailKey}/{id} commandes à reprendre quand ce mail ouvre un espace
-     eleves/{code}/achats/{id}         { c, r, t } écrit en même temps que les crédits : une commande ne compte qu'une fois */
+     eleves/{code}/achats/{id}         { c, r, m, t } écrit en même temps que les crédits : une commande ne compte qu'une fois */
 const crypto = require('crypto');
 const { initializeApp } = require('firebase-admin/app');
 const { getDatabase } = require('firebase-admin/database');
@@ -25,11 +26,11 @@ const emailKey = m => m.replace(/\./g, ',');
 const keyOk = k => !!k && k.length <= 100 && !/[.#$/[\]\x00-\x1f\x7f]/.test(k);
 
 function lireProduits(items){
-  const out = { c:0, r:0, produits:[] };
+  const out = { c:0, r:0, m:0, produits:[] };
   for(const it of Array.isArray(items) ? items : []){
-    const m = /^(CLASSROOM|RETOURS)-(\d{1,3})(?:-.*)?$/i.exec(String((it && it.sku) || '').trim()); if(!m) continue;
+    const m = /^(CLASSROOM|RETOURS|ABO)-(\d{1,3})(?:-.*)?$/i.exec(String((it && it.sku) || '').trim()); if(!m) continue;
     const n = +m[2] * Math.max(0, Math.floor(+it.quantity || 0)); if(!n) continue;
-    out[m[1].toUpperCase() === 'CLASSROOM' ? 'c' : 'r'] += n;
+    out[{ CLASSROOM:'c', RETOURS:'r', ABO:'m' }[m[1].toUpperCase()]] += n;
     out.produits.push(String(it.name || it.sku).slice(0, 80));
   }
   return out;
@@ -40,15 +41,21 @@ function signatureOk(raw, sig, secret){
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+// Abonnement : même calcul que moisPlus() et prolonger() dans index.html. Un paiement en retard de moins de 5 jours
+// prolonge depuis la fin du mois précédent ; au-delà, le nouveau mois part du jour du paiement.
+const ABO_GRACE = 5 * 864e5;
+function moisPlus(t, n){ const d = new Date(t), j = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n); d.setUTCDate(Math.min(j, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate())); return d.getTime(); }
+const prolonger = (abo, n, paye) => moisPlus(abo && paye < abo + ABO_GRACE ? abo : paye, n);
+
 // Même calcul que achCrediter() dans index.html
 function crediter(e, id, a){
   if(!e || (e.achats && e.achats[id])) return e;
-  if(a.c){
-    e.credits = Math.max(0, +e.credits || 0) + a.c; e.actif = true; delete e.raison; delete e.finPack;
+  if(a.c || a.m){
+    e.credits = Math.max(0, +e.credits || 0) + (a.c || 0); if(a.m) e.abo = prolonger(e.abo, a.m, a.t || Date.now()); e.actif = true; delete e.raison; delete e.finPack;
     if(e.type === 'essai'){ e.type = 'payant'; e.convertiLe = Date.now(); e.relance = { ...(e.relance || {}), statut:'converti' }; if(e.niveau === 'Essai') e.niveau = 'Débutant'; }
   }
   if(a.r) e.retoursPlus = Math.max(0, +e.retoursPlus || 0) + a.r;
-  e.achats = { ...(e.achats || {}), [id]:{ c:a.c || null, r:a.r || null, t:Date.now() } };
+  e.achats = { ...(e.achats || {}), [id]:{ c:a.c || null, r:a.r || null, m:a.m || null, t:Date.now() } };
   return e;
 }
 
@@ -63,7 +70,7 @@ async function traiter(id, plusieurs){
   const [code, e] = L[0];
   const raison = L.length > 1 ? 'plusieurs'                                              // frères et sœurs avec le même mail
     : plusieurs ? 'commandes'                                                            // plusieurs commandes attendaient ce mail
-    : a.c && e.credits == null && e.type !== 'essai' ? 'illimite'                        // un pack lui retirerait l'illimité
+    : (a.c || a.m) && e.credits == null && e.type !== 'essai' ? 'illimite'                        // un pack lui retirerait l'illimité
     : e.actif === false && e.raison !== 'pack' ? 'desactive' : null;
   if(!raison) await ref('eleves/' + code).transaction(x => crediter(x, id, a));
   await ref().update(raison
@@ -80,13 +87,13 @@ async function commande(o){
     await ref().update(up); return 'remboursee';
   }
   if(!PAYEE.includes(o.status)) return 'ignoree';
-  const pr = lireProduits(o.line_items); if(!pr.c && !pr.r) return 'ignoree';
+  const pr = lireProduits(o.line_items); if(!pr.c && !pr.r && !pr.m) return 'ignoree';
   // commandes d'avant le branchement : déjà ajoutées à la main
   const debut = +(await ref(`${ACH}/debut`).once('value')).val() || 0, d = o.date_paid_gmt || o.date_created_gmt;
   const paye = d ? Date.parse(String(d).replace(/Z?$/, 'Z')) : Date.now(); if(paye < debut) return 'ancienne';
   const b = o.billing || {}, mail = mailNorm(b.email).slice(0, 100), k = emailKey(mail);
   const r = await ref(p).transaction(x => x ? undefined : { num:String(o.number || id).slice(0, 30), mail, k, nom:`${b.first_name || ''} ${b.last_name || ''}`.trim().slice(0, 60),
-    produits:pr.produits.join(' + ').slice(0, 200), c:pr.c, r:pr.r, t:paye, statut:'attente' });
+    produits:pr.produits.join(' + ').slice(0, 200), c:pr.c, r:pr.r, m:pr.m, t:paye, statut:'attente' });
   const a = r.snapshot.val();
   if(a.statut !== 'attente') return 'deja';
   // l'attente est notée AVANT de chercher l'élève : s'il s'inscrit au même moment, un des deux côtés le trouve
@@ -118,4 +125,4 @@ exports.achatsLyrebird = async (req, res) => {
     return res.status(200).send(await commande(JSON.parse(raw.toString('utf8'))));
   }catch(e){ console.error('achats', e); return res.status(500).send('erreur'); }
 };
-Object.assign(exports.achatsLyrebird, { lireProduits, crediter });
+Object.assign(exports.achatsLyrebird, { lireProduits, crediter, prolonger });
