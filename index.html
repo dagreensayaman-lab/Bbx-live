@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.27"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.28"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -96,6 +96,7 @@ body:has(.actbar) .bgchibi{bottom:66px}
 .dvrec{background:var(--soft);border-radius:14px;padding:8px 10px;margin-top:6px;display:flex;flex-direction:column;gap:6px}
 .dvb{display:flex;flex-direction:column;gap:8px}.dvbtask{background:var(--soft);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}.dvbchips{display:flex;flex-wrap:wrap;gap:4px}.dvbchip{border:none;cursor:pointer;font-size:.8rem;padding:2px 10px;opacity:.55}.dvbchip.on{opacity:1;box-shadow:0 0 0 3px var(--dark)}.dvbpat .dvin{flex:1}
 .dvinfo{background:#e3f9ee;border-radius:10px;padding:6px 10px;font-weight:700}
+.bbmic{border-radius:12px;padding:8px 14px;margin:0 auto 10px;border:2px solid #c9d6de;background:#fff;color:var(--dark);text-align:center;max-width:640px}.bbmic .small{margin-top:2px}.bbmic.ok{border-color:#2fb36d;background:#eafaf0;color:#145c36}.bbmic.non{border-color:#f2b705;background:#fff8e1;color:#5c4400}.bbmic button{margin-top:6px}
 .dvjug{border-radius:12px;padding:8px 12px;margin:6px 0;border:2px solid #2fb36d;background:#eafaf0;color:#145c36;text-align:left}.dvjug.non{border-color:#f2b705;background:#fff8e1;color:#5c4400}.dvjug .ctag{margin-left:6px}#dvfin{width:100%;text-align:left}.rygrid .rylg{height:auto;background:none}#dvmic{background:#fff;color:var(--dark);border-radius:12px;padding:6px 12px;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}.dvokmsg{background:#d9f7e6;border:2px solid #2fb36d;color:#145c36;border-radius:12px;padding:8px 12px;margin:6px 0;font-size:.92rem}.dvnew{margin-top:10px;border-top:1px dashed #c9d6de;padding-top:8px}.dvsend{margin-top:6px}.dvchoix{display:flex;flex-direction:column;gap:4px;width:100%}.lvbtn small{font-weight:600;opacity:.75}
 .ptags{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0}.ptg{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;padding:2px;border-radius:10px}.ptg.son{background:#fdf0f5}.ptg.rythme{background:#eef6fb}.ptg.prise{background:#f4f1e8}.ptg.bien{background:#eafaf0}.ptg.ana{background:#f3eefc;font-size:.78rem;padding:2px 6px}
 .ptag{font:inherit;font-size:.74rem;font-weight:700;border:1.5px solid #d5e2ea;background:#fff;border-radius:9px;padding:2px 7px;cursor:pointer;color:#45606f}.ptag.on{background:#29AADC;border-color:#29AADC;color:#fff}.ptcomme{font:inherit;font-size:.74rem;border-radius:9px;border:1.5px solid #d5e2ea;padding:2px 4px}.ptcomme.on{background:#29AADC;color:#fff}.ptags.stu .ptag{cursor:default}
@@ -947,6 +948,7 @@ Object.assign(I18N_DICT, {"Faire mon devoir": {"en": "Do my homework", "ja": "�
 Object.assign(I18N_DICT, {"Ton passage :": {"en": "Your turn:", "ja": "きみの演奏："}, "bien": {"en": "good", "ja": "いいね"}, "presque": {"en": "nearly", "ja": "おしい"}, "raté": {"en": "missed", "ja": "ミス"}});
 Object.assign(I18N_DICT, {"Plusieurs sons ne sont pas les bons.": {"en": "Several sounds are not the right ones.", "ja": "ちがう音がいくつかあります。"}, "Regarde les sons en violet, réécoute la phrase, puis recommence.": {"en": "Look at the purple sounds, listen to the phrase again, then try again.", "ja": "紫色の音を見て、フレーズをもう一度聴いてからやってみよう。"}, "mauvais son": {"en": "wrong sound", "ja": "ちがう音"}, "Rythme": {"en": "Rhythm", "ja": "リズム"}, "Bons sons": {"en": "Right sounds", "ja": "正しい音"}});
 Object.assign(I18N_DICT, {"Séance finie": {"en": "Session finished", "ja": "練習終了"}, "On n'entend aucun son.": {"en": "We can't hear any sound.", "ja": "音が聞こえません。"}, "Vérifie que ton micro marche, approche-toi un peu, puis recommence.": {"en": "Check that your mic works, get a little closer, then try again.", "ja": "マイクが動いているか確認して、少し近づいてもう一度やってみよう。"}, "On n'entend presque pas de sons.": {"en": "We can hardly hear any sounds.", "ja": "音がほとんど聞こえません。"}, "Joue un peu plus fort et plus près du micro, puis recommence.": {"en": "Play a bit louder and closer to the mic, then try again.", "ja": "もう少し大きく、マイクの近くで、もう一度やってみよう。"}, "C'est trop court.": {"en": "It's too short.", "ja": "短すぎます。"}, "Joue au moins 5 secondes, puis recommence.": {"en": "Play for at least 5 seconds, then try again.", "ja": "5秒以上やってみよう。"}, "Il manque une partie de la phrase.": {"en": "Part of the phrase is missing.", "ja": "フレーズの一部が足りません。"}, "Joue la phrase en entier, au moins une fois.": {"en": "Play the whole phrase at least once.", "ja": "フレーズを最後まで、1回以上やってみよう。"}, "Il manque trop de sons.": {"en": "Too many sounds are missing.", "ja": "足りない音が多すぎます。"}, "Écoute la phrase, baisse la vitesse si c'est trop dur, puis recommence.": {"en": "Listen to the phrase, slow it down if it's too hard, then try again.", "ja": "フレーズを聴いて、難しければ速さを下げて、もう一度やってみよう。"}, "Il y a trop de sons en plus.": {"en": "There are too many extra sounds.", "ja": "余分な音が多すぎます。"}, "Joue seulement les sons de la phrase, dans un endroit calme.": {"en": "Play only the sounds of the phrase, in a quiet place.", "ja": "静かな場所で、フレーズの音だけをやってみよう。"}, "Tes sons ne tombent pas encore sur le clic.": {"en": "Your sounds aren't landing on the click yet.", "ja": "まだ音がクリックに合っていません。"}, "Écoute bien le clic, baisse la vitesse si c'est trop dur, puis recommence.": {"en": "Listen closely to the click, slow it down if it's too hard, then try again.", "ja": "クリックをよく聴いて、難しければ速さを下げて、もう一度やってみよう。"}, "Tous tes sons se ressemblent.": {"en": "All your sounds are alike.", "ja": "どの音も同じように聞こえます。"}, "Fais bien la différence entre chaque son, puis recommence.": {"en": "Make each sound clearly different, then try again.", "ja": "それぞれの音の違いをはっきり出して、もう一度やってみよう。"}, "Ce son ne ressemble pas à celui du devoir.": {"en": "This doesn't sound like the homework sound.", "ja": "宿題の音と違うようです。"}, "Réécoute le modèle, puis recommence.": {"en": "Listen to the example again, then try again.", "ja": "お手本をもう一度聴いて、やり直してみよう。"}, "On n'a pas pu écouter ton micro.": {"en": "We couldn't listen to your mic.", "ja": "マイクの音を聴けませんでした。"}, "Autorise le micro, puis recommence.": {"en": "Allow the mic, then try again.", "ja": "マイクを許可して、もう一度やってみよう。"}, "Tu t'es arrêté avant la fin.": {"en": "You stopped before the end.", "ja": "最後まで終わっていません。"}, "Va jusqu'au bout du Workout pour que l'appli puisse le valider.": {"en": "Go all the way through the Workout so the app can validate it.", "ja": "アプリが確認できるように、ワークアウトを最後までやってみよう。"}, "Devoir réussi, mais pas enregistré.": {"en": "Homework passed, but not saved.", "ja": "宿題は合格ですが、保存できませんでした。"}, "Vérifie ta connexion, puis réessaie.": {"en": "Check your connection, then try again.", "ja": "接続を確認して、もう一度試してね。"}, "Réessayer": {"en": "Try again", "ja": "もう一度"}, "Devoir fait, à retravailler": {"en": "Homework done, keep working on it", "ja": "宿題完了、もう少し練習しよう"}, "Devoir validé !": {"en": "Homework validated!", "ja": "宿題クリア！"}, "+10 gemmes": {"en": "+10 gems", "ja": "+10 ジェム"}, "Tu as essayé plusieurs fois, ton travail compte.": {"en": "You tried several times, and your work counts.", "ja": "何度も挑戦したね。その努力はちゃんと認められるよ。"}, "Pas besoin de l'envoyer à ton prof.": {"en": "No need to send it to your teacher.", "ja": "先生に送らなくても大丈夫。"}, "Pas encore validé": {"en": "Not validated yet", "ja": "まだクリアしていません"}, "L'appli t'écoute pour valider ton devoir. Rien n'est enregistré.": {"en": "The app is listening to validate your homework. Nothing is recorded.", "ja": "宿題を確認するためにアプリが聴いています。録音はされません。"}, "Envoyer quand même au prof": {"en": "Send to teacher anyway", "ja": "それでも先生に送る"}, "Enregistre-toi puis touche Stop : l'appli écoute et valide ton devoir. L'envoyer au prof est facultatif.": {"en": "Record yourself, then tap Stop: the app listens and validates your homework. Sending it to your teacher is optional.", "ja": "録音してストップを押すと、アプリが聴いて宿題を確認します。先生に送るかどうかは自由です。"}, "C'est bon": {"en": "Done", "ja": "OK"}, "Devoirs validés par l'appli": {"en": "Homework validated by the app", "ja": "アプリが確認した宿題"}, "à retravailler": {"en": "keep working on it", "ja": "もう少し練習"}, "Enregistrement libre": {"en": "Free recording", "ja": "自由録音"}, "🥁 Pattern : touche « Faire mon devoir ». Le prof joue la phrase, tu réponds, 4 mesures, et l'appli valide. Si ton prof t'a laissé le choix, choisis ta version (N1, N2 ou N3) sur la carte.": {"en": "🥁 Pattern: tap “Do my homework”. The teacher plays the phrase, you answer, 4 bars, and the app validates it. If your teacher left you the choice, pick your version (N1, N2 or N3) on the card.", "ja": "🥁 パターン：「宿題をやる」を押してね。先生のフレーズに4小節こたえると、アプリが確認します。先生が選ばせてくれた場合は、カードで自分のバージョン（N1・N2・N3）を選んでね。"}, "🌸 Son et 🎤 Libre : enregistre-toi (60 s max). L'appli vérifie qu'on t'entend et valide ton devoir.": {"en": "🌸 Sound and 🎤 Free: record yourself (60 s max). The app checks that we can hear you and validates your homework.", "ja": "🌸 音と🎤 自由：録音してね（最大60秒）。音が聞こえるかアプリが確認して、宿題をクリアにします。"}, "Pas validé ? L'appli te dit pourquoi, et tu recommences autant que tu veux.": {"en": "Not validated? The app tells you why, and you can try again as often as you like.", "ja": "クリアできなかったら、アプリが理由を教えてくれます。何度でもやり直せるよ。"}, "✅ Tu peux aussi envoyer ton enregistrement à ton prof : il écoute et te répond avec un petit mot. Un son qu'il valide fleurit dans ton jardin.": {"en": "✅ You can also send your recording to your teacher, who listens and replies with a short note. A sound your teacher validates blooms in your garden.", "ja": "✅ 録音を先生に送ることもできます。先生が聴いてひとこと返してくれます。先生が認めた音は庭で花が咲くよ。"}, "Réponds à la phrase apprise en cours, comme avec ton prof.": {"en": "Answer the phrase you learned in class, just like with your teacher.", "ja": "レッスンで習ったフレーズに、先生のときと同じようにこたえよう。"}, "Réponds aux phrases apprises en cours, comme avec ton prof.": {"en": "Answer the phrases you learned in class, just like with your teacher.", "ja": "レッスンで習ったフレーズに、先生のときと同じようにこたえよう。"}});
+Object.assign(I18N_DICT, {"Beatboxe avec l'appli pour gagner tes gemmes": {"en": "Beatbox along with the app to earn your gems", "ja": "アプリに合わせてビートボックスしてジェムをゲットしよう"}, "Ton micro sert à t'entendre. Rien n'est enregistré.": {"en": "Your mic is only used to hear you. Nothing is recorded.", "ja": "マイクは音を聴くためだけに使うよ。録音はしないよ。"}, "On t'entend beatboxer : ça compte !": {"en": "We can hear you beatboxing: it counts!", "ja": "ビートボックスが聞こえてるよ。カウント中！"}, "On ne t'entend pas beatboxer": {"en": "We can't hear you beatboxing", "ja": "ビートボックスが聞こえないよ"}, "Pour que ton Tabata compte, il faut beatboxer. Tu le fais déjà ? Rapproche-toi du micro, baisse le son de l'appli ou mets un casque.": {"en": "You have to beatbox for your Tabata to count. Already doing it? Move closer to the mic, turn the app's volume down or use headphones.", "ja": "タバタをカウントするには、ビートボックスをしよう。もうやっているなら、マイクに近づくか、アプリの音量を下げるか、ヘッドホンを使ってね。"}, "On entend du bruit, mais pas tes sons": {"en": "We can hear noise, but not your sounds", "ja": "雑音は聞こえるけど、キミの音が聞こえないよ"}, "Pour que ton Tabata compte, il faut beatboxer : joue le son affiché, bien sur le clic.": {"en": "You have to beatbox for your Tabata to count: play the sound shown, right on the click.", "ja": "タバタをカウントするには、ビートボックスをしよう。表示された音をクリックに合わせて鳴らしてね。"}, "Ton micro s'est coupé, on le relance…": {"en": "Your mic cut out, we're restarting it…", "ja": "マイクが切れたよ。再起動中…"}, "Sans micro, ce Tabata ne compte pas": {"en": "Without a mic, this Tabata doesn't count", "ja": "マイクがないと、このタバタはカウントされないよ"}, "Sans micro, ton Tabata ne compte pas": {"en": "Without a mic, your Tabata doesn't count", "ja": "マイクがないと、タバタはカウントされないよ"}, "L'appli a besoin de t'entendre beatboxer.": {"en": "The app needs to hear you beatboxing.", "ja": "アプリがキミのビートボックスを聴く必要があるよ。"}, "Jouer quand même, sans gemmes": {"en": "Play anyway, without gems", "ja": "ジェムなしでそのままやる"}, "Ce Tabata ne compte pas": {"en": "This Tabata doesn't count", "ja": "このタバタはカウントされないよ"}, "Minutes qui comptent : {0} sur {1}": {"en": "Minutes that count: {0} out of {1}", "ja": "カウントされた時間：{1}分中{0}分"}, "Ton micro s'est coupé pendant le Tabata": {"en": "Your mic cut out during the Tabata", "ja": "タバタの途中でマイクが切れたよ"}, "Ferme les autres applis qui utilisent le micro, puis recommence.": {"en": "Close other apps that use the mic, then try again.", "ja": "マイクを使っている他のアプリを閉じて、もう一度やってみてね。"}, "On ne t'a pas entendu beatboxer": {"en": "We didn't hear you beatboxing", "ja": "ビートボックスが聞こえなかったよ"}, "On ne t'a pas entendu beatboxer tout le temps": {"en": "We didn't hear you beatboxing the whole time", "ja": "ビートボックスが聞こえない時間があったよ"}, "L'appli t'écoute pendant ton Tabata : seul le temps où tu beatboxes compte. Rien n'est enregistré.": {"en": "The app listens during your Tabata: only the time you spend beatboxing counts. Nothing is recorded.", "ja": "タバタ中はアプリが音を聴いているよ。ビートボックスをしている時間だけカウントされるよ。録音はしないよ。"}});
 Object.assign(I18N_DICT, {"+{0} gemmes": {"en": "+{0} gems", "ja": "+{0} ジェム"}, "+{0} XP": {"en": "+{0} XP", "ja": "+{0} XP"}, "Chaque minute de Tabata te donne 10 gemmes et 1 XP.": {"en": "Every minute of Tabata gives you 10 gems and 1 XP.", "ja": "タバタ1分ごとに10ジェムと1XPがもらえるよ。"}, "Tu gagnes aussi des gemmes et de l'XP avec tes cours (+10), ta série de jours, tes devoirs réussis (+10) et tes sons enregistrés (+2).": {"en": "You also earn gems and XP with your lessons (+10), your day streak, completed homework (+10) and recorded sounds (+2).", "ja": "レッスン（+10）、連続日数、できた宿題（+10）、録音した音（+2）でもジェムとXPがもらえるよ。"}, "Une validation donne +10 💎 à l'élève, ou +2 💎 pour un son seul (une seule fois par enregistrement).": {"en": "A validation gives the student +10 💎, or +2 💎 for a single sound (once per recording).", "ja": "合格ごとに生徒に+10 💎、単独の音は+2 💎（録音1つにつき1回）。"}, "Le premier enregistrement de chaque son arrive ici avec l'étiquette « Premier son ». Il ne compte pas dans les retours de l'élève.": {"en": "The first recording of each sound arrives here with the “First sound” tag. It doesn't count towards the student's feedback allowance.", "ja": "各音の最初の録音は「最初の音」のラベル付きでここに届きます。生徒のフィードバック回数には数えません。"}, "Premier son": {"en": "First sound", "ja": "最初の音"}, "Ton premier enregistrement de ce son": {"en": "Your first recording of this sound", "ja": "この音の最初の録音"}, "Ton prof l'écoute et le valide. C'est offert, même sans retour restant. Ensuite, tu te réenregistres quand tu veux.": {"en": "Your teacher listens and validates it. It's free, even with no feedback left. After that, record yourself again whenever you like.", "ja": "先生が聴いて認定するよ。フィードバックが残っていなくても無料。そのあとは好きなときに録り直せるよ。"}, "Envoyer à mon prof (offert)": {"en": "Send to my teacher (free)", "ja": "先生に送る（無料）"}, "C'est ton premier enregistrement de ce son : envoie-le à ton prof pour qu'il le valide.": {"en": "This is your first recording of this sound: send it to your teacher to validate it.", "ja": "この音の最初の録音だよ。先生に送って認定してもらおう。"}, "Le premier envoi de chaque son est offert.": {"en": "The first recording of each sound is free to send.", "ja": "各音の最初の送信は無料だよ。"}});
 Object.assign(I18N_DICT, {"Avant d'enregistrer tes sons": {"en": "Before you record your sounds", "ja": "音を録音する前に"}, "Tu as moins de 18 ans : demande à tes parents si c'est d'accord de garder tes enregistrements dans ton jardin.": {"en": "You are under 18: ask your parents if it's OK to keep your recordings in your garden.", "ja": "18歳未満のきみへ：録音をガーデンに残してもいいか、おうちの人に聞いてね。"}, "Si tu as moins de 18 ans, demande à tes parents si c'est d'accord de garder tes enregistrements dans ton jardin.": {"en": "If you are under 18, ask your parents if it's OK to keep your recordings in your garden.", "ja": "18歳未満なら、録音をガーデンに残してもいいか、おうちの人に聞いてね。"}, "Dans l'appli, seuls toi et tes profs peuvent les écouter. Les autres élèves ne les voient pas.": {"en": "In the app, only you and your teachers can listen to them. Other students don't see them.", "ja": "アプリで聞けるのは、きみと先生だけ。ほかの生徒には見えないよ。"}, "Ce son rejoindra ton jardin quand ton prof l'aura validé.": {"en": "This sound will join your garden once your teacher approves it.", "ja": "先生がOKしたら、この音がガーデンに入るよ。"}, "Enregistrer ce son": {"en": "Record this sound", "ja": "この音を録音する"}, "Joue le son seul, plusieurs fois, sans autre son. 15 secondes maximum. Tu peux recommencer autant que tu veux avant de le garder.": {"en": "Play the sound on its own, several times, with no other sound. 15 seconds maximum. You can start again as often as you like before keeping it.", "ja": "この音だけを何回か出してね。最長15秒。保存する前に何度でもやり直せるよ。"}, "Garder dans mon jardin": {"en": "Keep in my garden", "ja": "ガーデンに保存"}, "Garder et envoyer à mon prof": {"en": "Keep and send to my teacher", "ja": "保存して先生に送る"}, "Envoyer à mon prof": {"en": "Send to my teacher", "ja": "先生に送る"}, "Ton premier enregistrement est toujours gardé. Ensuite, le nouveau remplace le dernier, et on en garde un tous les 3 mois.": {"en": "Your first recording is always kept. After that, the new one replaces the last one, and one is kept every 3 months.", "ja": "最初の録音はずっと残るよ。そのあとは新しい録音が前のものと入れ替わり、3か月に1つ残るよ。"}, "Envoyé à ton prof": {"en": "Sent to your teacher", "ja": "先生に送ったよ"}, "Enregistré par toi": {"en": "Recorded by you", "ja": "自分で録音"}, "En attente d'écoute": {"en": "Waiting to be heard", "ja": "先生が聞くのを待っているよ"}, "Pas encore d'enregistrement de ce son.": {"en": "No recording of this sound yet.", "ja": "この音の録音はまだないよ。"}, "C'est dans ton jardin !": {"en": "It's in your garden!", "ja": "ガーデンに入ったよ！"}, "Envoyé à ton prof !": {"en": "Sent to your teacher!", "ja": "先生に送ったよ！"}, "Déjà envoyé à ton prof": {"en": "Already sent to your teacher", "ja": "もう先生に送ってあるよ"}, "Plus de retour disponible ce mois": {"en": "No feedback left this month", "ja": "今月のフィードバックはもうないよ"}, "Enregistrés, ton prof va les écouter :": {"en": "Recorded, your teacher will listen:", "ja": "録音済み、先生が聞くよ："}, "Le son à chaque stade : la graine, c'est le son du début.": {"en": "The sound at each stage: the seed is how it sounded at the start.", "ja": "段階ごとの音：たねは最初のころの音だよ。"}, "M'enregistrer": {"en": "Record", "ja": "録音する"}, "Enregistrements": {"en": "Recordings", "ja": "録音"}, "Recommencer": {"en": "Start again", "ja": "やり直す"}, "▶ Le son": {"en": "▶ The sound", "ja": "▶ 音だけ"}, "▶ Enregistrement complet": {"en": "▶ Full recording", "ja": "▶ 録音全体"}, "le plus récent": {"en": "latest", "ja": "最新"}, "Écoute du plus ancien au plus récent pour entendre ta progression.": {"en": "Listen from oldest to newest to hear your progress.", "ja": "古い順に聞くと、上達がわかるよ。"}, "Enregistre tes sons quand tu veux avec le bouton M'enregistrer : ils se rangent ici, tu peux les réécouter, et ton prof aussi. Tu peux ensuite les envoyer à ton prof pour avoir son retour (1 envoi = 1 retour).": {"en": "Record your sounds whenever you like with the Record button: they are stored here, you can listen again, and so can your teacher. You can then send them to your teacher for feedback (1 send = 1 feedback).", "ja": "「録音する」ボタンでいつでも音を録音できるよ。ここに保存され、きみも先生も聞けるよ。先生に送ってフィードバックをもらうこともできるよ（1回送る＝1フィードバック）。"}});
 /* ---------- langues (FR / EN / JA) : traduction automatique de l'interface ---------- */
@@ -8762,7 +8764,7 @@ function soloStatsHTML(so, opts){
 const soloCkKey = () => 'bbx-solock-' + CODE;
 function soloCkData(){
   const run = S.soloRun; if(!run || !S.state) return null;
-  return { id:run.id, kind:run.kind || null, step:run.step, total:run.total, b:Math.max(0, beatAt(S.state, Sync.now())), secs:Math.round(Math.min(run.total, Math.max(0, (Date.now() - run.t0 - 1500) / 1000))), day:dayKey(new Date(run.t0)), t:Date.now() };
+  return { id:run.id, kind:run.kind || null, step:run.step, total:run.total, b:Math.max(0, beatAt(S.state, Sync.now())), secs:Math.round(Math.min(run.total, Math.max(0, (Date.now() - run.t0 - 1500) / 1000))), day:dayKey(new Date(run.t0)), t:Date.now(), ...(run.bb ? { bb:bbPart(run.bb) } : {}) };
 }
 function soloCkSave(force){
   const d = soloCkData(); if(!d) return;
@@ -8915,21 +8917,22 @@ document.addEventListener('click', async e => {
   }
 });
 // ---------- séance solo ----------
-function soloStart(step, kind, dv){ // dv : tâche du devoir jugée par l'appli à la fin (v4.15)
+function soloStart(step, kind, dv, mic){ // dv : tâche du devoir jugée par l'appli à la fin (v4.15) · mic : Tabata, micro déjà demandé ('oui' / 'non')
+  if(step.type === 'tabata' && !dv && !mic) return bbDepart(step, kind);
   ensureAudio(); loadSamples(); if(S.sound === undefined || S.sound === false) S.sound = true;
   try{ navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); }catch(e){}
   if(dv){ delete RYL.res.x_0; RYL.on = true; if(RYL.cap) RYL.err = ''; }
-  S.solo = true; S.soloRun = { kind, step, dv:dv || null, t0:Date.now(), id:'s' + Date.now().toString(36), total:Math.round(getTL(step).total * 60 / stepBpm(step)) };
+  S.solo = true; S.soloRun = { kind, step, dv:dv || null, bb:mic ? { mic:mic === 'oui', P:{}, done:{}, q:[] } : null, t0:Date.now(), id:'s' + Date.now().toString(36), total:Math.round(getTL(step).total * 60 / stepBpm(step)) };
   clearInterval(S.soloCkT); S.soloCkT = setInterval(soloCkSave, 5000);
   S.plan = { titre:'Solo', steps:[step], fiches:{} };
   S.state = { step:0, running:true, startAt:Sync.now() + 1500, beat0:0, bpm:stepBpm(step), rev:Date.now(), v:APP_VERSION };
   lastHTML = '';
   $('#app').innerHTML = `<div class="top">${LOGO}<span class="sp"></span><span class="chip w" style="background:${(LVL[S.level] || LVL[1]).c};color:${LVL_INK}">${esc(lvlName(S.level))}</span></div>
     <div class="card hlive" id="livealert" hidden></div>
-    <main class="stu"><div class="card stage" id="stage"></div>${dv ? '<div class="small" id="dvmic" style="text-align:center;margin-top:8px"></div>' : ''}
+    <main class="stu">${mic ? '<div class="bbmic" id="bbmic" role="status"></div>' : ''}<div class="card stage" id="stage"></div>${dv ? '<div class="small" id="dvmic" style="text-align:center;margin-top:8px"></div>' : ''}
     <div class="row" style="justify-content:center;margin-top:10px"><button class="b-ghost" data-home="stop">■ Arrêter</button></div></main>`;
-  startFrames();
-  clearInterval(S.soloT); S.soloT = setInterval(() => { if(!S.soloRun) return clearInterval(S.soloT); const tl = getTL(step); const bs = beatAt(S.state, Sync.now()), sf = dv && RYL.cap ? (bs - tl.total) * 60 / stepBpm(step) : 9; if(bs >= tl.total + 1 && (sf > 6 || (sf > 1.8 && !RYL.jobs))) soloFinish(true); }, 500); // devoir : on laisse le temps d'analyser le dernier passage
+  startFrames(); bbBox();
+  clearInterval(S.soloT); S.soloT = setInterval(() => { if(!S.soloRun) return clearInterval(S.soloT); const tl = getTL(step); const bs = beatAt(S.state, Sync.now()), sf = (dv || mic) && RYL.cap ? (bs - tl.total) * 60 / stepBpm(step) : 9; if(bs >= tl.total + 1 && (sf > 6 || (sf > 1.8 && !RYL.jobs))) soloFinish(true); }, 500); // devoir : on laisse le temps d'analyser le dernier passage
 }
 /* ---------- série de jours (Tabata solo OU cours) + bonus 💎 ---------- */
 /* v4.23 (demande de Marc) : une minute de Tabata = 10 gemmes à dépenser et toujours 1 XP (les statuts gardent leur valeur) ; un son enregistré = SON_GEMS au lieu de 10.
@@ -8969,9 +8972,11 @@ function weekHTML(so, st){
 }
 // Enregistre une séance solo (fin normale, ou séance interrompue retrouvée plus tard) : une seule fois par séance (id)
 async function soloSave(r){
-  const step = r.step, full = !!r.full, bEnd = full ? getTL(step).total : Math.max(0, r.b || 0);
-  const secs = full ? r.total : Math.min(r.total || 0, Math.max(0, r.secs || 0));
+  const bb = r.bb == null ? 1 : Math.max(0, Math.min(1, +r.bb || 0)); // v4.28 : part du Tabata où l'élève beatboxe vraiment (1 = tout compte)
+  const step = r.step, fini = !!r.full, full = fini && bb === 1, bEnd = fini ? getTL(step).total : Math.max(0, r.b || 0);
+  const tout = fini ? r.total : Math.min(r.total || 0, Math.max(0, r.secs || 0)), secs = tout * bb;
   const min = Math.floor(secs / 60), day = r.day || dayKey(), use = soloUsage(step, bEnd), id = r.id || ('s' + Date.now().toString(36));
+  if(bb < 1){ use.secs = Math.round(use.secs * bb); Object.keys(use.sons).forEach(k => { use.sons[k] *= bb; }); }
   const so = HOME.solo || {}, firstToday = !(so.jours && so.jours[day]);
   const plus = r.kind === 'tabata' ? min * (TAB_GEMS - 1) : 0; let gems = min > 0 ? min + (firstToday ? 3 : 0) + (full ? 2 : 0) : 0, sb = { bonus:0, perfect:0, n:0 }, saved = false;
   if((min > 0 || use.secs >= 20) && Sync.mode === 'firebase'){
@@ -8985,7 +8990,7 @@ async function soloSave(r){
       const sons = { ...(cur.sons || {}) }; Object.entries(use.sons).forEach(([k, v]) => { sons[k] = Math.round((sons[k] || 0) + v); });
       const wasOn = actOn(cur, day), nx = { ...cur, jours };
       sb = actOn(nx, day) ? dayBonus(nx, day, wasOn) : sb; gems += sb.bonus + sb.perfect;
-      const sea = { ...(cur.seances || {}) }; sea[id] = clean({ t:r.t || Date.now(), jour:day, type:r.kind || use.type, sons:r.kind === 'tabata' ? sonsList(step.sons) : null, full:!!full, min, reprise:r.reprise || null });
+      const sea = { ...(cur.seances || {}) }; sea[id] = clean({ t:r.t || Date.now(), jour:day, type:r.kind || use.type, sons:r.kind === 'tabata' ? sonsList(step.sons) : null, full:!!full, min, reprise:r.reprise || null, bb:bb < 1 ? Math.round(100 * bb) : null });
       const ks = Object.keys(sea).sort(); while(ks.length > 80) delete sea[ks.shift()];
       HOME.solo = { ...cur, seances:sea }; const auto = { ...(cur.devoirsAuto || {}) }; // devoirs « Tabata » terminés : validés tout seuls
       dvAll().forEach(dv => dvTasks(dv).forEach((t, i) => { const k2 = dv.id + '_' + i; if(t.type === 'tabata' && !auto[k2] && taskStatus(dv, i).k === 'ok'){ auto[k2] = Date.now(); gems += 10; DV.autoDone = (DV.autoDone || 0) + 1; } }));
@@ -9000,16 +9005,18 @@ async function soloFinish(full){
   const b = Math.max(0, beatAt(S.state, Sync.now()));
   S.state = { ...S.state, running:false }; stopFuture();
   const dfAv = DF.wk ? dfMoi(HOME.solo || {}, DF.wk) : 0;
-  if(run.dv) rylCapStop();
-  const res = await soloSave({ id:run.id, step:run.step, kind:run.kind, full, b, total:run.total, secs:(Date.now() - run.t0 - 1500) / 1000, day:dayKey() });
+  if(run.dv || run.bb) rylCapStop();
+  const bb = run.bb ? bbPart(run.bb) : null, faites = Math.floor((full ? run.total : Math.max(0, Math.min(run.total, (Date.now() - run.t0 - 1500) / 1000))) / 60), rate = bb != null && bb < 1 && faites > 0;
+  const res = await soloSave({ id:run.id, bb, step:run.step, kind:run.kind, full, b, total:run.total, secs:(Date.now() - run.t0 - 1500) / 1000, day:dayKey() });
   if(!res.err){ soloCkClear(run.id); } // sinon le point de sauvegarde reste : la séance sera comptée au prochain retour en ligne
   if(DF.wk) await Promise.race([dfSync(), new Promise(r => setTimeout(r, 2500))]); // hors ligne : on n'attend pas
   const gems = res.gems, sb = res.sb, min = res.min;
   const jg = run.dv ? dvRunJuge(run.dv, full) : null; if(jg){ await dvValide(run.dv, jg, 'workout'); DV.jug = null; DV.blob = null; } // v4.15
   const before = gemTier((HOME.solo.gems || 0) - gems - ((jg && jg.gems) || 0)), after = gemTier(HOME.solo.gems || 0);
   $('#app').innerHTML = `<div class="join">${LOGO}<div class="card" style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
-    ${jg && !jg.ok ? '' : confettiHTML()}<div class="h1">${jg && !jg.ok ? 'Séance finie' : full ? 'Bravo !' : min > 0 ? 'Bien joué !' : 'Séance arrêtée'}</div>
-    <div class="consigne"${jg && !min ? ' hidden' : ''}>${min > 0 ? `${min} minute${min > 1 ? 's' : ''} d'entraînement` : 'Moins d\'une minute : pas de 💎 cette fois.'}</div>
+    ${(jg && !jg.ok) || rate ? '' : confettiHTML()}<div class="h1">${rate && !bb ? 'Ce Tabata ne compte pas' : (jg && !jg.ok) || rate ? 'Séance finie' : full ? 'Bravo !' : min > 0 ? 'Bien joué !' : 'Séance arrêtée'}</div>
+    <div class="consigne"${(jg || (rate && !bb)) && !min ? ' hidden' : ''}>${rate ? `Minutes qui comptent : ${min} sur ${faites}` : min > 0 ? `${min} minute${min > 1 ? 's' : ''} d'entraînement` : 'Moins d\'une minute : pas de 💎 cette fois.'}</div>
+    ${rate ? bbFinHTML(run.bb) : ''}
     ${gems ? `<div class="gnum big" style="font-size:1.7rem">+${gems + (res.plus || 0)} gemmes</div><div class="small muted">+${gems} XP</div>` : ''}
     ${DV.autoDone ? `<div class="gradeup">✅ Devoir Tabata réussi ! +${10 * DV.autoDone} 💎</div>` : ''}${(DV.autoDone = 0, '')}
     ${jg ? `<div id="dvfin">${dvFinHTML(jg)}</div>` : ''}
@@ -10583,9 +10590,9 @@ const INFO = {
   niveaux:{ t:"Niveaux N1, N2, N3", l:["Dans chaque cours, l'élève suit N1 Débutant (vert), N2 Intermédiaire (bleu) ou N3 Avancé (rose).", "L'élève choisit la 1re fois. Tu peux fixer son niveau (🔒) : il ne peut plus changer seul et t'envoie une demande.", "Accepte ou refuse la demande ; ses derniers ressentis t'aident à décider."] },
   ressentis:{ t:"Ressentis des élèves", l:["À la fin du cours, chaque élève dit : 😌 trop facile, 👌 ça va ou 🥵 trop dur, avec un petit mot s'il veut.", "Les ressentis sont gardés avec le niveau choisi et servent aux suggestions de niveau (onglet Élèves)."] },
   backup:{ t:"Sauvegarde", l:["Le fichier contient toute la base de l'école (élèves, classes, cours, devoirs…).", "Garde-le dans ton Google Drive. Une fois par semaine, c'est l'idéal.", "Pour restaurer : console Firebase › Realtime Database › ⋮ › Importer JSON."] },
-  gems:{ t:"Gemmes, XP et statuts", l:["Chaque minute de Tabata te donne 10 gemmes et 1 XP.", "Tu gagnes aussi des gemmes et de l'XP avec tes cours (+10), ta série de jours, tes devoirs réussis (+10) et tes sons enregistrés (+2).", "L'XP ne baisse jamais : elle te fait passer de Bois à Mythique, et chaque statut donne des récompenses.", "Ton statut ouvre des persos, il ne les donne pas : achète-les dans la boutique ou trouve-les dans un coffre.", "Les gemmes sont ta monnaie : achète des persos et des coffres dans la boutique.", "Ton grade (⭐) monte avec le nombre de cours suivis. 🔥 = semaines de cours d'affilée."] },
+  gems:{ t:"Gemmes, XP et statuts", l:["Chaque minute de Tabata te donne 10 gemmes et 1 XP.", "L'appli t'écoute pendant ton Tabata : seul le temps où tu beatboxes compte. Rien n'est enregistré.", "Tu gagnes aussi des gemmes et de l'XP avec tes cours (+10), ta série de jours, tes devoirs réussis (+10) et tes sons enregistrés (+2).", "L'XP ne baisse jamais : elle te fait passer de Bois à Mythique, et chaque statut donne des récompenses.", "Ton statut ouvre des persos, il ne les donne pas : achète-les dans la boutique ou trouve-les dans un coffre.", "Les gemmes sont ta monnaie : achète des persos et des coffres dans la boutique.", "Ton grade (⭐) monte avec le nombre de cours suivis. 🔥 = semaines de cours d'affilée."] },
   semaine:{ t:"Ma semaine", l:["Un jour compte si tu fais un Tabata ou un exercice seul, ou si tu suis un cours.", "Série de jours : bonus de 💎 chaque jour (+1, +2… jusqu'à +6). Semaine parfaite (7/7) : +10 💎.", "Les jours de cours sont en violet."] },
-  tabataJour:{ t:"Mon Tabata du jour", l:["Choisis de 1 à 10 sons de ton jardin (dès la graine). Chaque son passe 3 tours : Contrôle, Puissance, Rapidité.", "Tu peux y mettre tes sons à toi : enregistre-les ici ou dans l'onglet Jardin, 2 par statut.", "Choisis le tempo : lent, moyen ou rapide.", "Fais-le jusqu'au bout pour qu'il compte dans les Tabata de tes devoirs."] },
+  tabataJour:{ t:"Mon Tabata du jour", l:["Choisis de 1 à 10 sons de ton jardin (dès la graine). Chaque son passe 3 tours : Contrôle, Puissance, Rapidité.", "Tu peux y mettre tes sons à toi : enregistre-les ici ou dans l'onglet Jardin, 2 par statut.", "Choisis le tempo : lent, moyen ou rapide.", "L'appli t'écoute pendant ton Tabata : seul le temps où tu beatboxes compte. Rien n'est enregistré.", "Fais-le jusqu'au bout pour qu'il compte dans les Tabata de tes devoirs."] },
   jardin:{ t:"Mon jardin des sons", l:["Tes sons arrivent avec les cours (🌰 graine). Tu peux les travailler dans ton Tabata tout de suite.", "Ton prof les fait pousser quand il écoute tes devoirs : 🌱 pousse, puis 🌸 fleur.", "Seules les fleurs entrent dans ton jardin. Touche un son pour voir son tuto.", "Enregistre tes sons quand tu veux avec le bouton M'enregistrer : ils se rangent ici, tu peux les réécouter, et ton prof aussi. Tu peux ensuite les envoyer à ton prof pour avoir son retour (1 envoi = 1 retour).", "🔒 Un son pas encore à toi ? Touche-le pour le débloquer : tuto, enregistrement, ton prof valide."] },
   entrainement:{ t:"Mon entraînement", l:["Le temps que tu as vraiment passé à t'entraîner seul, par type d'exercice et par son.", "Ton prof le voit aussi : il sait quels sons tu travailles le plus."] },
   mescours:{ t:"Mes cours", l:["Les derniers cours de ta classe, exercice par exercice : refais-les à ton rythme avec les sons de l'app.", "Le dernier cours est aussi proposé en attendant que le prof lance le cours suivant."] },
@@ -12672,6 +12679,22 @@ const RY = (() => {
     const clic = z => { if(hl != null) return (z.ton || 0) >= 30 || (z.nr != null && z.nr < .25); if((z.ton || 0) < 15) return false; y = y || notch(x, sr, CLICK_F); return en(y, z.s) < .35 * en(x, z.s); }; // le clic du haut-parleur n'est pas un son de l'élève
     return l.filter(z => z.db > -40 && !clic(z)).map(z => [+z.t.toFixed(3), +haut(y ? features(y, sr, z.s) : z).toFixed(2)]);
   }
+  // v4.28 : Tabata seul, sons joués par l'élève (le clic du haut-parleur n'en est pas un : toute son énergie est sur ses propres fréquences). t0 à t1 : partie écoutée (s). Renvoie [moment, hauteur, volume]
+  function bbx(x, sr, o){
+    const l = [], ms = k => Math.round(k * sr / 1000), niv = (a, i, j) => { let e = 1e-12, n = 0; for(let k = Math.max(0, i), m = Math.min(a.length, j); k < m; k++, n++) e += a[k] * a[k]; return Math.sqrt(e / Math.max(1, n)); }; let y = null;
+    onsets(x, sr).forEach(z => { if(z.t < o.t0 || z.t >= o.t1) return; let f = z;
+      if(z.clk >= .1 || z.ton >= 15){ // le clic est là : seul, ou avec un son de l'élève ? Le clic est fini au bout de 20 ms, un son dure plus longtemps
+        y = y || notch(x, sr, CLICK_F); const q = niv(y, z.s + ms(20), z.s + ms(60)); if(q < 2 * niv(y, z.s - ms(45), z.s - ms(5)) || q < .6 * niv(x, z.s + ms(20), z.s + ms(60))) return; // ce qui dure est encore du clic (écho de la pièce)
+        f = features(y, sr, z.s + ms(20)); }
+      if(f.db > -45) l.push([+z.t.toFixed(3), +haut(f).toFixed(2), f.db]); });
+    const v = l.map(z => z[2]).sort((p, q) => p - q), top = v.length ? v[Math.floor(.8 * (v.length - 1))] : 0; return l.filter(z => z[2] > top - 14);
+  }
+  // un palier du Tabata : F = passages écoutés [{ s: sons, b: début (s), n: sons attendus }], c = durée d'une case (s). ok : ça beatboxe · rien : on n'entend pas (assez) de sons · autre : des bruits, mais ni en rythme ni toujours le même son
+  function bbxJuge(F, c){
+    let n = 0, e = 0, X = 0, Y = 0; const h = []; F.forEach(f => { e += f.n; f.s.forEach(z => { const a = 2 * Math.PI * (z[0] - f.b) / c; n++; X += Math.cos(a); Y += Math.sin(a); h.push(z[1]); }); });
+    const r = e ? n / e : 0, z = n ? (X * X + Y * Y) / n : 0; h.sort((p, q) => p - q); const et = n > 2 ? h[Math.floor(.8 * (n - 1))] - h[Math.floor(.2 * (n - 1))] : 9;
+    return { k:r < .2 || (r < .3 && z < 3.5) ? 'rien' : (z >= 3.5 && r < 3.2) || (r < 1.7 && (et <= .5 || (et <= 1 && z >= .8))) ? 'ok' : 'autre', r:+r.toFixed(2), z:+z.toFixed(1), et:+et.toFixed(2), n };
+  }
   function famSep(r){ const s = famStats(famVecs(r.hits)); return s ? Math.min(s.sep, 6) : 0; }
   function famCheck(r){
     const V = famVecs(r.hits), s = famStats(V); if(!s || s.sep < 1.2) return { pct:null, sep:s ? s.sep : 0, bad:[] };
@@ -12778,7 +12801,7 @@ const RY = (() => {
     for(let k = 0; k < ch; k++){ const d = ab.getChannelData(k); chans.push(Float32Array.from(d)); for(let i = 0; i < n; i++) x[i] += d[i] / ch; }
     return { x, sr:ab.sampleRate, chans };
   }
-  return { V, FAM, FAM_LAB, famOf, isLong, onsets, notch, features, findClicks, grid, match, analyze, live, clickLag, compact, cellOf, decode, quality, fft, vecs, diff, viv, calib, faux, sonsOk, tourne, hautV };
+  return { V, FAM, FAM_LAB, famOf, isLong, onsets, notch, features, findClicks, grid, match, analyze, live, clickLag, compact, cellOf, decode, quality, fft, vecs, diff, viv, calib, faux, sonsOk, tourne, hautV, bbx, bbxJuge };
 })();
 /* ===== fin RYTHME ===== */
 // ---------- analyse rythmique des devoirs (élève avant l'envoi, prof à l'écoute) ----------
@@ -13071,7 +13094,7 @@ function rylWorker(){
   if(rylW !== null) return rylW; rylW = false;
   try{ const A = 'const RY = (() => {', Z = '/* ===== fin RYTHME ===== */', src = [...document.scripts].map(s => s.textContent).find(t => t.includes(A) && t.includes(Z)); if(!src) return rylW;
     const a = src.indexOf(A), b = src.indexOf(Z); if(a < 0 || b < a) return rylW;
-    const w = new Worker(URL.createObjectURL(new Blob([src.slice(a, b) + '\nonmessage=e=>{let r;try{const O=e.data.o;if(O.probe){r={cl:RY.clickLag(e.data.x,e.data.sr,O.bpm)};postMessage({id:e.data.id,r});return;}if(O.viv){postMessage({id:e.data.id,r:{t:RY.viv(e.data.x,e.data.sr,O)}});return;}const a=O.live?RY.live(e.data.x,e.data.sr,O):RY.analyze(e.data.x,e.data.sr,O);r=RY.compact(a);if(r&&O.fv)r.fv=RY.vecs(a);if(r&&e.data.o.ons&&a._ons)r.on=a._ons.map(z=>Math.round(z.t*1000));}catch(err){r={err:1};}postMessage({id:e.data.id,r});};'], { type:'application/javascript' })));
+    const w = new Worker(URL.createObjectURL(new Blob([src.slice(a, b) + '\nonmessage=e=>{let r;try{const O=e.data.o;if(O.probe){r={cl:RY.clickLag(e.data.x,e.data.sr,O.bpm)};postMessage({id:e.data.id,r});return;}if(O.bbx){postMessage({id:e.data.id,r:{s:RY.bbx(e.data.x,e.data.sr,O)}});return;}if(O.viv){postMessage({id:e.data.id,r:{t:RY.viv(e.data.x,e.data.sr,O)}});return;}const a=O.live?RY.live(e.data.x,e.data.sr,O):RY.analyze(e.data.x,e.data.sr,O);r=RY.compact(a);if(r&&O.fv)r.fv=RY.vecs(a);if(r&&e.data.o.ons&&a._ons)r.on=a._ons.map(z=>Math.round(z.t*1000));}catch(err){r={err:1};}postMessage({id:e.data.id,r});};'], { type:'application/javascript' })));
     w.onmessage = e => { const cb = rylWcb[e.data.id]; delete rylWcb[e.data.id]; if(cb) cb(e.data.r); };
     w.onerror = () => { Object.keys(rylWcb).forEach(k => { const cb = rylWcb[k]; delete rylWcb[k]; cb({ err:1 }); }); };
     rylW = w; }catch(e){ rylW = false; }
@@ -13079,9 +13102,76 @@ function rylWorker(){
 }
 function rylAnalyze(x, sr, o){
   return new Promise(ok => { const w = rylWorker();
-    if(!w){ setTimeout(() => { let r; try{ if(o.probe){ ok({ cl:RY.clickLag(x, sr, o.bpm) }); return; } if(o.viv){ ok({ t:RY.viv(x, sr, o) }); return; } const a0 = o.live ? RY.live(x, sr, o) : RY.analyze(x, sr, o); r = RY.compact(a0); if(r && o.fv) r.fv = RY.vecs(a0); if(r && o.ons && a0._ons) r.on = a0._ons.map(z => Math.round(z.t * 1000)); }catch(e){ r = { err:1 }; } ok(r); }, 0); return; }
+    if(!w){ setTimeout(() => { let r; try{ if(o.probe){ ok({ cl:RY.clickLag(x, sr, o.bpm) }); return; } if(o.bbx){ ok({ s:RY.bbx(x, sr, o) }); return; } if(o.viv){ ok({ t:RY.viv(x, sr, o) }); return; } const a0 = o.live ? RY.live(x, sr, o) : RY.analyze(x, sr, o); r = RY.compact(a0); if(r && o.fv) r.fv = RY.vecs(a0); if(r && o.ons && a0._ons) r.on = a0._ons.map(z => Math.round(z.t * 1000)); }catch(e){ r = { err:1 }; } ok(r); }, 0); return; }
     const id = ++rylWid; rylWcb[id] = ok; setTimeout(() => { if(rylWcb[id]){ delete rylWcb[id]; ok({ err:1 }); } }, 20000); w.postMessage({ id, x, sr, o }, [x.buffer]); });
 }
+/* ---------- v4.28 : il faut beatboxer pour que le Tabata compte ----------
+   Demande de Marc : un élève ne doit pas gagner des gemmes en lançant le Tabata puis en partant jouer.
+   Le micro est écouté sur place (rien n'est enregistré ni envoyé). Toutes les 2 mesures, hors de l'exemple joué par l'appli, on compte les sons de l'élève ;
+   chaque palier est jugé (RY.bbxJuge) : ok / rien / autre. Au moins BB_TOUT des paliers bons = tout le Tabata compte (on ne punit pas une pause pour respirer) ;
+   sous BB_RIEN = rien ne compte ; entre les deux, seulement la part jouée. L'appli ne juge ni la qualité du son ni le calage, c'est l'oreille du prof. */
+const BB_TOUT = .7, BB_RIEN = .2;
+let bbOuvre = false;
+async function bbDepart(step, kind){ // le micro s'ouvre AVANT le départ (sinon la question « Autoriser ? » tombe pendant l'exercice)
+  ensureAudio(); if(bbOuvre){ toast(T('Autorise le micro si ta page le demande')); return; }
+  const chez = !!$('#home'), on0 = RYL.on; bbOuvre = true; let cap = RYL.cap; if(!cap) toast(T('Ouverture du micro…'));
+  try{ cap = cap || await rylCapStart(); }catch(e){ RYL.errE = e; } bbOuvre = false; RYL.on = on0; if(cap) RYL.err = '';
+  if(S.soloRun || S.joined || (chez && !$('#home'))){ if(cap && !S.soloRun && !S.joined) rylCapStop(); return; } // parti ailleurs pendant ce temps
+  Object.assign(RYH, { n:0, next:0, muet:0, busy:false, dit:false });
+  if(cap) return soloStart(step, kind, null, 'oui');
+  micFail(RYL.errE); const c = document.querySelector('#micaide .card'); if(!c) return soloStart(step, kind, null, 'non');
+  const d = document.createElement('div'); d.className = 'bbmic non'; d.innerHTML = '<b>Sans micro, ton Tabata ne compte pas</b><div class="small">L\'appli a besoin de t\'entendre beatboxer.</div><button class="mini b-ghost">Jouer quand même, sans gemmes</button>';
+  c.insertBefore(d, c.querySelector('.row')); d.querySelector('button').addEventListener('click', () => { micClose(); if(!S.soloRun) soloStart(step, kind, null, 'non'); });
+}
+function bbPart(bb){ // part du Tabata qui compte (0 à 1)
+  if(!bb.mic) return 0; let ok = 0, non = 0, cut = 0;
+  Object.values(bb.P).forEach(p => { cut += p.cut; ok += p.err; if(p.k === 'ok') ok += p.n; else non += p.n; });
+  const t = ok + non + cut; if(!t) return 1; const r = (ok + Math.min(cut, ok)) / t; // micro coupé en route : compté seulement si l'élève beatboxait le reste du temps
+  return r >= BB_TOUT ? 1 : r < BB_RIEN ? 0 : +r.toFixed(2);
+}
+const BB_TXT = {
+  att:['', 'Beatboxe avec l\'appli pour gagner tes gemmes', 'Ton micro sert à t\'entendre. Rien n\'est enregistré.'],
+  ok:['ok', 'On t\'entend beatboxer : ça compte !', ''],
+  rien:['non', 'On ne t\'entend pas beatboxer', 'Pour que ton Tabata compte, il faut beatboxer. Tu le fais déjà ? Rapproche-toi du micro, baisse le son de l\'appli ou mets un casque.'],
+  autre:['non', 'On entend du bruit, mais pas tes sons', 'Pour que ton Tabata compte, il faut beatboxer : joue le son affiché, bien sur le clic.'],
+  coupe:['non', 'Ton micro s\'est coupé, on le relance…', ''],
+  sans:['non', 'Sans micro, ce Tabata ne compte pas', 'L\'appli a besoin de t\'entendre beatboxer.']
+};
+function bbBox(){
+  const el = $('#bbmic'), bb = S.soloRun && S.soloRun.bb; if(!el || !bb) return;
+  const k = !bb.mic ? 'sans' : RYH.dit ? 'coupe' : bb.k || 'att'; if(el.dataset.k === k) return; el.dataset.k = k;
+  const t = BB_TXT[k]; el.className = 'bbmic ' + t[0]; el.innerHTML = `<b>${esc(T(t[1]))}</b>${t[2] ? `<div class="small">${esc(T(t[2]))}</div>` : ''}`;
+}
+function bbFinHTML(bb){
+  const v = Object.values(bb.P), n = k => v.filter(p => p.k === k).length, cut = v.reduce((a, p) => a + p.cut, 0), k = !bb.mic ? 'sans' : cut > v.reduce((a, p) => a + p.n, 0) ? 'mic' : n('autre') > n('rien') ? 'autre' : 'rien';
+  const t = k === 'mic' ? ['', 'Ton micro s\'est coupé pendant le Tabata', 'Ferme les autres applis qui utilisent le micro, puis recommence.'] : k === 'rien' ? ['', bbPart(bb) ? 'On ne t\'a pas entendu beatboxer tout le temps' : 'On ne t\'a pas entendu beatboxer', BB_TXT.rien[2]] : BB_TXT[k];
+  return `<div class="bbmic non" style="margin-bottom:0"><b>${esc(T(t[1]))}</b><div class="small">${esc(T(t[2]))}</div></div>`;
+}
+function bbTick(){
+  const run = S.solo && S.soloRun, bb = run && run.bb, st = S.state; if(!bb || !bb.mic || !st || !st.running || !ac) return;
+  if(RYL.cap) rylVeille(false);
+  else if(!RYH.busy && Date.now() >= RYH.next){ RYH.dit = true; RYH.n++; RYH.next = Date.now() + Math.min(30000, 1500 * Math.pow(2, RYH.n)); RYH.busy = true; rylCapStart().then(() => { RYH.busy = false; if(!S.soloRun) rylCapStop(); }); }
+  if(ac.state !== 'running') ensureAudio();
+  const step = run.step, mpb = 60000 / st.bpm, spb = mpb / 1000, now = Sync.now(), acNow = ac.currentTime, acAt = b => acNow + (st.startAt + (b - st.beat0) * mpb - now) / 1000, bNow = beatAt(st, now), demo = wantDemo(step);
+  getTL(step).segs.forEach((sg, i) => {
+    if(sg.kind !== 'grid' || sg.start > bNow || bb.done[i]) return;
+    const g = sg.grids[S.level] || sg.grids[1], end = sg.start + sg.len, p = bb.P[i] = bb.P[i] || { F:[], n:0, cut:0, err:0, k:'', b:sg.start + (demo ? 4 : 0) }; // l'exemple joué par l'appli (1re mesure) n'est pas l'élève
+    if(p.b + 4 > end){ bb.done[i] = 1; return; }
+    const b = p.b, bB = Math.min(end, b + 8); if(bNow < bB) return;
+    const att = g.tok.filter(t => t && t !== '.' && t !== '-').length * (bB - b) * g.div / g.tok.length, t0 = acAt(b), t1 = acAt(bB), cap = RYL.cap; if(!att){ p.b = bB; return; }
+    const lc = cap && cap.ch[cap.ch.length - 1], tard = (now - st.startAt - (bB - st.beat0) * mpb) / 1000;
+    if(tard < .4 || (cap && tard < 3 && (!lc || lc.f + lc.d.length < (t1 + .35) * cap.sr))) return; // la fin du passage n'est pas encore arrivée du micro
+    p.b = bB; const x = cap && ac.state === 'running' && tard < 20 ? rylClip(cap, t0 - .3, t1 + .35) : null, long = bB - b; if(!x){ p.cut += long; return; }
+    RYL.jobs++; rylAnalyze(x, cap.sr, { bbx:1, t0:.24, t1:.24 + long * spb }).then(r => { RYL.jobs--;
+      if(!r || r.err || !r.s){ p.err += long; return; } // panne de l'appli, pas de l'élève
+      p.F.push({ s:r.s, b:.3, n:att }); p.n += long; p.k = RY.bbxJuge(p.F, spb / g.div).k;
+      const moi = RY.bbxJuge(p.F.slice(-1), spb / g.div).k; // ce qu'on vient d'entendre
+      if(moi === 'ok' || moi === 'rien') bb.k = moi; else if(p.k === 'ok') bb.k = 'ok'; else if(bb.flou || p.F.length > 1) bb.k = 'autre'; // un doute isolé ne déclenche pas de message
+      bb.flou = moi === 'autre'; if(S.soloRun === run) bbBox(); });
+  });
+  bbBox();
+}
+setInterval(() => { try{ bbTick(); }catch(e){ console.warn('tabata écouté', e); } }, 250);
 const rylCs = st => st && csFresh(st.courseStart) ? st.courseStart : 0;
 // v3.60 : retard du micro au casque = mesure (corrigée si la sortie son a changé, ex. casque Bluetooth branché après) ou, sans mesure, estimation donnée par le navigateur
 const rylOut = () => (ac && (ac.outputLatency || 0) + (ac.baseLatency || 0)) || 0;
