@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.30"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.31"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -517,7 +517,7 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 .avbtn{position:relative;background:none;border:none;box-shadow:none;padding:6px;cursor:pointer}.avedit{position:absolute;right:-2px;bottom:-2px;background:#fff;border-radius:50%;width:24px;height:24px;font-size:.75rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 /* v4.17 : profil des élèves */
 .people .pcg{background:var(--c);color:#17324a;padding:0 8px;margin:0}.people .pcgw{background:none;padding:0}.vit{display:flex;flex-direction:column;gap:9px}.vitg{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.vitg button{background:none;box-shadow:none;color:#17324a;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;min-width:0}.vitg button:hover{background:var(--soft)}.vitg button>b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem}
-.vitp{padding:10px 0 12px 10px;gap:20px!important}.vitg button{gap:10px!important}.vitst{display:inline-flex;align-items:center;gap:4px}.vitca{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vitap{border:2px solid var(--border);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}.vitk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 12px}.vitk .chk,.vitt{min-height:36px}.pchipav[data-vit]{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.vitp{padding:10px 0 12px 10px;gap:20px!important}.vitg button{gap:10px!important}.vitpa{display:inline-flex;cursor:pointer;border-radius:50%}.vitpts{border:2px solid var(--border);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}.vitst{display:inline-flex;align-items:center;gap:4px}.vitca{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vitap{border:2px solid var(--border);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px}.vitk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 12px}.vitk .chk,.vitt{min-height:36px}.pchipav[data-vit]{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .avsheet{max-width:560px;width:100%;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .avprev{display:flex;align-items:center;gap:16px;padding:8px}
 .avgrid{display:flex;flex-wrap:wrap;gap:6px}.avgrid button{width:48px;height:48px;border-radius:14px;font-size:1.6rem;padding:0;background:var(--soft);box-shadow:none;border:2px solid transparent}.avgrid button img{width:100%;height:100%;object-fit:cover;border-radius:12px}
@@ -2618,7 +2618,7 @@ function profcCard(c, e){
   const bd = Object.keys(st.badges || {}).filter(k => BADGES[k]).map(k => `<span class="ctag">${esc(BADGES[k].nom)}</span>`).join('');
   const on = (S.parts || []).find(p => p.code === c), tr = (typeof TRACK !== 'undefined' && TRACK[c]) || null;
   const line = (k, v) => `<div class="pcl"><span class="muted">${k}</span><b>${v}</b></div>`;
-  return `<div class="pcard"><div class="row" style="gap:10px;align-items:center">${profcAv(c, e.nom, 56)}<div class="f"><b style="font-size:1.05rem">${esc(e.nom || c)}</b> ${typeTag(e)}<div class="small muted">${ageTxt(e) ? esc(ageTxt(e)) + ' · ' : ''}${e.niveau ? esc(e.niveau) + ' · ' : ''}arrivé le ${fmtDay(e.cree ? dayKey(new Date(e.cree)) : '')}</div></div><button class="mini b-ghost" data-act="pcopen" data-c="${esc(c)}">Fermer</button></div>
+  return `<div class="pcard"><div class="row" style="gap:10px;align-items:center">${profcAv(c, e.nom, 56)}<div class="f"><b style="font-size:1.05rem">${esc(e.nom || c)}</b> ${typeTag(e)}<div class="small muted">${ageTxt(e) ? esc(ageTxt(e)) + ' · ' : ''}${e.niveau ? esc(e.niveau) + ' · ' : ''}arrivé le ${fmtDay(e.cree ? dayKey(new Date(e.cree)) : '')}</div></div><button class="mini b-cyan" data-vitp="${esc(c)}">Voir son profil</button><button class="mini b-ghost" data-act="pcopen" data-c="${esc(c)}">Fermer</button></div>
     <div class="pcgrid">
       ${line('Statut', `<span style="color:${T[3]}">${esc(T[1])}</span> · ${d.g} XP${N ? ` <span class="muted small">(${esc(N[1])} à ${N[0]})</span>` : ''}`)}
       ${line('Grade', g >= 0 ? `${esc(GRADES[g])} · ${st.n} cours suivi${st.n > 1 ? 's' : ''}${nextG ? ` <span class="muted small">(${esc(GRADES[g + 1])} à ${nextG})</span>` : ''}` : 'Premier cours')}
@@ -4054,7 +4054,7 @@ function renderDashList(){
       const pend = Object.values((DASH.devoirs || {})[code] || {}).filter(d => d && d.statut === 'attente').length, dem = dmPend((DASH.demandes || {})[code]), due = isEssai(e) && essaiDue(code, e);
       const badge = e.archive ? '<span class="sbadge off">📦 Archivé</span>' : status === 'on' ? '<span class="sbadge on">Actif</span>' : status === 'pack' ? '<span class="sbadge pack">Pack terminé</span>' : '<span class="sbadge off">Désactivé</span>';
       return `<div class="drow ${status}${isOpen ? ' open' : ''}">
-        <div class="dhead" data-dash="det" data-k="${code}" title="${isOpen ? 'Fermer la fiche' : 'Ouvrir la fiche'}">${avatarHTML((DASH.profil || {})[code], e.nom, gemTier(((DASH.solo || {})[code] || {}).gems || 0), 34)}
+        <div class="dhead" data-dash="det" data-k="${code}" title="${isOpen ? 'Fermer la fiche' : 'Ouvrir la fiche'}"><span class="vitpa" role="button" tabindex="0" data-vitp="${esc(code)}" title="Voir son profil">${avatarHTML((DASH.profil || {})[code], e.nom, gemTier(((DASH.solo || {})[code] || {}).gems || 0), 34)}</span>
           <div class="dmeta"><b>${esc(e.nom)}</b>${e.moi ? '' : ' ' + vxTag(code)}${e.moi ? ' <span class="ctag">compte élève de ' + esc(profLabel(e.moi)) + '</span>' : ''} ${typeTag(e)}${inscrTagHTML(code, e)}${naissTagHTML(code, e)} ${gradeTag(st, true)} <span class="ctag" data-noi18n title="${esc(T('Langue de l\'élève'))}">${stuLang(code, e).toUpperCase()}</span><div class="small muted">${e.niveau ? esc(e.niveau) + ' · ' : ''}${e.lvlFixe ? nChip(e.lvl) + ' 🔒 · ' : ''}${esc(mine.map(clsN).join(', ') || 'sans classe')} · <span class="${cr != null && cr <= 1 ? 'warn' : ''}">${credTxt}</span> · dernier cours : ${fmtDay(st.last)}</div></div>
           ${pend ? `<span class="dflag" title="Devoirs à écouter">🎧 ${pend}</span>` : ''}${dem ? '<span class="dflag" title="Demande de changement de niveau">🙋</span>' : ''}${due ? '<span class="dflag" title="Relance à faire aujourd\'hui">🔔</span>' : ''}${DASH.mdOk && !e.archive && !e.moi && !mailHas(code) ? '<span class="dflag nomail" title="Pas d\'e-mail de connexion : ajoute-le sur sa fiche">sans e-mail</span>' : ''}
           ${badge}<button class="mini b-ghost dexp" data-dash="det" data-k="${code}">${isOpen ? '▾' : '▸'}</button></div>
@@ -4069,6 +4069,7 @@ function renderDashList(){
           <input class="dnote" data-note="${code}" value="${esc(e.note || '')}" placeholder="Note (e-mail, téléphone, paiement…)"></div>
         <div class="dstat">${all ? badge : ''}</div>
         <div class="dact">
+          <button class="mini b-cyan" data-vitp="${esc(code)}" title="Son profil : XP, statut, gemmes et tout ce qu'il a gagné">Voir son profil</button>
           <button class="mini b-cyan" data-dash="copy" data-u="${esc(stuLink(code))}" title="Copier son lien personnel">🔗 Lien</button><button class="mini" data-wmsg="${code}" title="Préparer un message pour cet élève">✉️ Écrire</button>
           ${own && !isAdmin() ? pdReqHTML(code, e, status) : own ? `<button class="mini" data-dash="pack" data-k="${code}" data-n="4" title="Ajouter un pack de 4 cours (réactive si besoin)">+4</button>
           <button class="mini" data-dash="pack" data-k="${code}" data-n="1" title="Ajouter 1 cours">+1</button>
@@ -6356,7 +6357,7 @@ async function vitInit(){ // ouverture de l'espace élève
 }
 function vitSoon(){ if(VIT.pid){ clearTimeout(VIT.tm); VIT.tm = setTimeout(() => vitSync().then(vitPaint).catch(e => console.warn('profils', e)), 1500); } } // avatar changé, séance finie…
 const vitImg = v => typeof v === 'string' && (v.startsWith('chibi:') || CF_ITEMS[v]) ? v : null; // seulement nos dessins, jamais une adresse extérieure
-const vitAv = (x, s) => { return avatarHTML({ img:vitImg(x.p), fond:avBg(x.f) ? x.f : null, cadre:x.cd == null ? null : +x.cd, cadreC:vitImg(x.cc) }, x.n, gemTier(+x.xp || 0), s); };
+const vitAv = (x, s) => { return avatarHTML({ ...(x.ph ? { photo:x.ph } : {}), img:vitImg(x.p), fond:avBg(x.f) ? x.f : null, cadre:x.cd == null ? null : +x.cd, cadreC:vitImg(x.cc) }, x.n, gemTier(+x.xp || 0), s); };
 const vitGens = c => Object.entries(VIT.c[c] || {}).filter(([id, x]) => id !== VIT.pid && x && x.n && Date.now() - x.t < VIT_J * 864e5).sort((a, b) => String(a[1].n).localeCompare(String(b[1].n)));
 function vitCardHTML(){ return '<div id="vitcard"></div>'; }
 function vitPaint(){
@@ -6366,12 +6367,12 @@ function vitPaint(){
     ${l.map(c => { const g = vitGens(c); return `${l.length > 1 ? `<div class="sec dark" data-noi18n>${esc(HOME.classes[c].nom || c)}</div>` : ''}${g.length ? `<div class="vitg">${g.map(([id, x]) => `<button data-vit="${esc(id)}" data-c="${esc(c)}">${vitAv(x, 58)}<b data-noi18n>${esc(x.n)}</b></button>`).join('')}</div>` : '<div class="small muted">Tes camarades apparaissent ici dès qu\'ils ouvrent leur espace.</div>'}`; }).join('')}
     ${cache ? '<div class="small muted">Ton profil est caché : les autres ne te voient pas ici.</div>' : ''}</div>`;
 }
-function vitHTML(x){
+function vitHTML(x, pts){ // pts : bloc des points, seulement pour le prof
   const T = x.xp == null ? null : GEM_TIERS[gemTier(+x.xp)], g = x.nc == null ? -1 : gradeIdx(+x.nc), L = s => String(s || '').split(' ').filter(Boolean), ca = L(x.ca).filter(i => CF_ITEMS[i]), ba = L(x.ba).filter(b => BADGES[b]), so = L(x.so);
   const mi = +x.mi || 0, tu = (v, t) => `<div><b>${v}</b><span>${t}</span></div>`;
-  const tuiles = [x.xp != null && tu(+x.xp, 'XP'), x.nc != null && tu(+x.nc, 'cours suivis'), x.se > 0 && tu(+x.se, 'semaines d\'affilée'), mi > 0 && tu(mi < 60 ? mi + ' min' : Math.floor(mi / 60) + ' h' + (mi % 60 ? ' ' + String(mi % 60).padStart(2, '0') : ''), 'd\'entraînement'), x.sc > 0 && tu(+x.sc, 'passages sur scène'), x.bv > 0 && tu(+x.bv, 'battles gagnées')].filter(Boolean).join('');
+  const tuiles = [x.xp != null && !pts && tu(+x.xp, 'XP'), x.nc != null && tu(+x.nc, 'cours suivis'), x.se > 0 && tu(+x.se, 'semaines d\'affilée'), mi > 0 && tu(mi < 60 ? mi + ' min' : Math.floor(mi / 60) + ' h' + (mi % 60 ? ' ' + String(mi % 60).padStart(2, '0') : ''), 'd\'entraînement'), x.sc > 0 && tu(+x.sc, 'passages sur scène'), x.bv > 0 && tu(+x.bv, 'battles gagnées')].filter(Boolean).join('');
   return `<div class="pphead vitp">${vitAv(x, 92)}<div style="min-width:0"><div class="h2" style="margin:0" data-noi18n>${esc(x.n)}</div><div class="row" style="gap:6px;margin-top:4px">${T ? `<span class="vitst">${palBadge(gemTier(+x.xp), 34)}<b>${esc(T[1])}</b></span>` : ''}${g >= 0 ? `<span class="gtag">${esc(GRADES[g])}</span>` : ''}</div></div></div>
-    ${tuiles ? `<div class="ppstats">${tuiles}</div>` : ''}
+    ${pts || ''}${tuiles ? `<div class="ppstats">${tuiles}</div>` : ''}
     ${so.length ? `<div class="sec dark">Sons validés</div><div class="row" style="gap:4px">${so.map(tagHTML).join('')}</div>` : ''}
     ${ba.length ? `<div class="sec dark">Badges</div><div class="row" style="gap:4px">${ba.map(b => `<span class="ctag" title="${esc(BADGES[b].txt)}">${esc(BADGES[b].nom)}</span>`).join('')}</div>` : ''}
     ${ca.length ? `<div class="sec dark">Persos et cadeaux gagnés</div><div class="vitca">${ca.map(i => vitCadeau(i, x)).join('')}</div>` : ''}`;
@@ -6381,6 +6382,26 @@ async function vitOpen(c, id){ // profil d'un camarade : relu au moment de l'ouv
   let x = (VIT.c[c] || {})[id]; try{ x = (await Sync.db.ref('vitrine/c/' + c + '/' + id).once('value')).val(); }catch(e){}
   if(!x || !x.n) return toast('Ce profil n\'est pas visible'); bqSheet('vitbox', `<div class="row"><span class="sp"></span><button class="mini b-ghost" data-bqx>Fermer</button></div>${vitHTML(x)}`);
 }
+/* v4.31 : le prof ouvre le profil d'un élève et voit tout, aussi les gemmes et ce que l'élève cache à ses camarades. Lecture seule, relu au moment d'ouvrir (aucune règle changée). */
+async function vitProf(c){
+  if(!IS_PROF || Sync.mode !== 'firebase' || !codVrai(c)) return;
+  const D = k => ((DASH[k] || {})[c]) || {}, e = { ...profcEl(c), ...((DASH.allE || {})[c] || {}), ...D('eleves') };
+  const rd = async k => { try{ return (await Sync.db.ref(k + '/' + c).once('value')).val() || {}; }catch(err){ console.warn('profil ' + k, err); return DASH[k] ? D(k) : null; } };
+  const [so, p0, st0, jd, sc0] = await Promise.all(['solo', 'profil', 'stats', 'jardin', 'scene'].map(rd));
+  if(!so) return toast('Profil illisible, réessaie dans un instant');
+  const p = p0 || {}, st = st0 || {}, sc = sceneSum(sc0 || {}), inv = cfInv(so), xp = +so.gems || 0, ti = gemTier(xp), N = GEM_TIERS[ti + 1], T0 = GEM_TIERS[ti], k = vitCache(so);
+  const x = { n:e.nom || 'Élève', p:avImg(p) || null, f:p.fond || null, cc:p.cadreC || null, cd:p.cadre == null ? null : p.cadre, xp, nc:+st.n || 0, se:+st.flamme || 0, mi:Math.round(+so.min || 0), ph:/^data:image\//.test(p.photo || '') && (!isMinor(e) || e.photoAuto) ? esc(p.photo) : null,
+    so:Object.entries(jd || {}).filter(([, j]) => j && j.etat === 'fleur').map(([n]) => n).join(' '), ba:Object.keys(st.badges || {}).join(' '), ca:Object.keys(CF_ITEMS).filter(i => cfPerso(i) ? CF_ITEMS[i][2] >= 0 && cfA(i, so) : inv[i]).join(' '), sc:sc.total, bv:sc.V };
+  const cache = k.tout ? ['Tout son profil'] : VIT_K.filter(([a]) => k[a]).map(([, t]) => t);
+  const pts = `<div class="sec dark">Ses points</div><div class="vitpts"><div class="ppstats" style="margin:0"><div><b>${xp}</b><span>XP</span></div><div><b>${bqSolde(so)}</b><span>gemmes à dépenser</span></div></div>
+      ${N ? `<div class="bar"><i style="width:${Math.min(100, Math.round(100 * (xp - T0[0]) / (N[0] - T0[0])))}%"></i></div><div class="small"><b>${N[0] - xp}</b> <span>XP avant le statut</span> <b>${esc(N[1])}</b></div>` : '<div class="small">Statut le plus haut atteint</div>'}
+      <div class="small muted"><span>Dernier entraînement :</span> <span>${so.last ? fmtDay(so.last) : 'pas encore'}</span></div></div>`;
+  bqSheet('vitbox', `<div class="row"><span class="sp"></span><button class="mini b-ghost" data-bqx>Fermer</button></div>${vitHTML(x, pts)}
+    ${cache.length ? `<div class="small muted"><span>Caché à ses camarades :</span> ${cache.map(t => `<span class="ctag">${t}</span>`).join(' ')}</div>` : ''}`);
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vitp]'); if(!b) return; e.preventDefault(); e.stopPropagation(); vitProf(b.dataset.vitp); }, true); // avant la ligne de la liste, qui ouvre la fiche
+document.addEventListener('keydown', e => { const b = e.key === 'Enter' && e.target.matches && e.target.matches('span[data-vitp]') ? e.target : null; if(b){ e.preventDefault(); vitProf(b.dataset.vitp); } });
+Object.assign(I18N_DICT, { 'Voir son profil':{ en:'See their profile', ja:'プロフィールを見る' }, 'Ses points':{ en:'Their points', ja:'ポイント' }, 'gemmes à dépenser':{ en:'gems to spend', ja:'使えるジェム' }, 'XP avant le statut':{ en:'XP until', ja:'XPで次のステータス：' }, 'Statut le plus haut atteint':{ en:'Highest status reached', ja:'最高ステータスです。' }, 'Dernier entraînement :':{ en:'Last practice:', ja:'最後の練習：' }, 'Caché à ses camarades :':{ en:'Hidden from classmates:', ja:'クラスメイトに非表示：' }, 'Tout son profil':{ en:'Their whole profile', ja:'プロフィール全体' }, 'Profil illisible, réessaie dans un instant':{ en:'Can\'t read the profile, try again in a moment', ja:'プロフィールを読み込めません。少し後でもう一度お試しください' } });
 function vitMoi(){ // mon profil comme les autres le voient + ce que je cache
   const k = vitCache(), o = $('#vitbox .avsheet'), y = o ? o.scrollTop : 0;
   const d = bqSheet('vitbox', `<div class="row"><b class="h2" style="margin:0">Mon profil</b><span class="sp"></span><button class="mini b-ghost" data-bqx>Fermer</button></div>
