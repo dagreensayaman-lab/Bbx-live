@@ -6209,7 +6209,7 @@ document.addEventListener('change', async e => {
    Persos : rangés dans CF_ITEMS (id p_…) = [sorte, nom, rareté (-1 = offert), fond, statut qui l'ouvre (rien = dès le départ)].
    v4.25 (demande de Marc) : le statut ne donne jamais un perso, il donne seulement le droit de l'acheter ou de le trouver dans un coffre. Gagné = offert (robot, chat) ou dans solo/{code}/coffre/inv. */
 const BQ_DEBUT = '2026-12-25'; // premier jour travaillé à partir de cette date = aucune ancienne gemme à convertir
-const BQ_COFFRE = 300, BQ_PRIX = [250, 600, 1500]; // prix en gemmes : coffre ; perso commun, rare, épique
+const BQ_COFFRE = 100, BQ_PRIX = [250, 600, 1500]; // prix en gemmes : coffre ; perso commun, rare, épique
 const persoOuv = (id, so) => gemTier((so || HOME.solo || {}).gems) >= (CF_ITEMS[id][4] || 0); // statut atteint : achetable et trouvable dans les coffres
 const PAL_COFFRES = [0, 0, 0, 1, 1, 1, 1, 2, 3]; // coffres offerts en arrivant à chaque statut
 const cfPerso = id => (CF_ITEMS[id] || [])[0] === 'perso';
