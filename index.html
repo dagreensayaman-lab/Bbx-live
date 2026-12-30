@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.33"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.34"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -169,6 +169,7 @@ select.lvsel.fix{border-color:var(--c);color:var(--c)}.dmtag{border-color:var(--
 .stalerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.stalerts>div{background:var(--soft);border-radius:14px;padding:8px 10px}.stalerts .pick{margin-top:6px}
 .sttable{display:flex;flex-direction:column;gap:4px;overflow-x:auto}.sthead,.strow{display:grid;grid-template-columns:1.6fr .6fr .8fr 2fr .6fr .8fr;gap:8px;align-items:center;min-width:560px}.sthead{font-size:.7rem;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:0 10px}.strow{background:var(--soft);border-radius:12px;padding:7px 10px;font-weight:700}
 .sthead.c7,.strow.c7{grid-template-columns:2fr 1.2fr .6fr .8fr .8fr .6fr .8fr}.sthead.c8,.strow.c8{grid-template-columns:1.8fr .6fr .6fr .6fr 1fr .8fr 1.2fr .8fr}
+.sthead.c9,.strow.c9{grid-template-columns:1.8fr .6fr .7fr .9fr .8fr .6fr .9fr .9fr;min-width:680px}.cpel{max-height:560px;overflow:auto;margin-top:8px}.cpel .sthead{position:sticky;top:0;background:#fff;z-index:1;padding-top:4px;padding-bottom:4px}.cpenom{all:unset;cursor:pointer;font-weight:900}.cpenom:focus-visible{outline:3px solid var(--cyan);border-radius:6px}.cpedet{min-width:660px;padding:4px 10px 12px;border-left:4px solid var(--cyan);margin-left:6px}.cpec{display:grid;grid-template-columns:1.1fr .6fr 1.5fr 1fr 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)}.cpec select{min-width:0;width:100%}#cpe .ctag,#cpe .hint,#cpe .muted,#cpe .sthead{color:#5B7080}@media(max-width:640px){#cpeq{flex:1 1 100%;max-width:none!important}.cpedet{min-width:0;max-width:calc(100vw - 100px)}.cpec{grid-template-columns:1fr 1fr}.cpec>:nth-child(3){grid-column:1/-1}}
 .strow a{color:var(--dark)}.strow .warn,.sttable .warn{color:var(--pink);font-weight:900}.stadmin{border:3px solid var(--yellow)}
 
 .dsearch{border:2px solid var(--border);border-radius:12px;padding:7px 10px;font-weight:700;flex:1;min-width:120px;background:#fff}
@@ -5333,10 +5334,10 @@ async function histFinish(elig){
 function histDetail(elig, ex){
   const ok = new Set(elig.map(([c]) => c)), el = { ...((ex && ex.eleves) || {}) }, day = dayKey();
   Object.entries(typeof TRACK !== 'undefined' ? TRACK : {}).forEach(([c, t]) => { const e = (S.elevesAll || {})[c] || (S.eleves || {})[c]; if(!t || !e || e.moi) return; const st = (S.stats || {})[c] || {};
-    el[c] = clean({ nom:e.nom || t.nom || c, min:Math.round((t.ms || 0) / 60000), lv:t.lv || null, lv0:t.lv0 || null, compte:ok.has(c) || null, essai:isEssai(e) || null, premier:(!st.n || (st.n === 1 && st.last === day)) || null }); });
+    el[c] = clean({ nom:e.nom || t.nom || c, min:Math.round((t.ms || 0) / 60000), lv:t.lv || null, lv0:t.lv0 || null, compte:ok.has(c) || null, pres:t.pres || null, essai:isEssai(e) || null, premier:(!st.n || (st.n === 1 && st.last === day)) || null }); });
   const run = courseRun(), steps = arr(S.plan && S.plan.steps);
   const jouees = run ? Object.keys(run.seen).map(Number).sort((a, b) => a - b).map(i => steps[i] ? stepTitle(steps[i]) : '').filter(Boolean) : null;
-  return clean({ eleves:Object.keys(el).length ? el : null, jouees:jouees && jouees.length ? jouees : (ex && ex.jouees) || null });
+  return clean({ presentiel:(PSL.on || Object.values(el).some(x => x && x.pres) || (ex && ex.presentiel)) ? true : null, eleves:Object.keys(el).length ? el : null, jouees:jouees && jouees.length ? jouees : (ex && ex.jouees) || null });
 }
 function histForCourse(id){
   const l = Object.values(HIST.list).filter(h => h && h.libId === id).sort((a, b) => (b.debut || 0) - (a.debut || 0));
@@ -10648,7 +10649,7 @@ const INFO = {
   prep:{ t:"Préparer le cours", l:["Ajoute, déplace (glisser-déposer), désactive ou duplique les étapes. La durée estimée se calcule toute seule.", "Le cours s'enregistre tout seul dans ta bibliothèque (s'il est à toi).", "🎓 Tuto des sons : les sons enseignés arrivent dans le jardin des élèves présents et dans le devoir.", "Workout : place les sons dans les cases ; N2 et N3 sont des ajouts par rapport au niveau du dessous.", "📝 Le devoir après le cours se remplit tout seul d'après tes étapes. Tu peux le modifier.", "Langue des élèves : langue d'affichage par défaut ; chaque élève peut changer la sienne."] },
   biblio:{ t:"Bibliothèque", l:["Classe = les élèves (qui vient). Cours = le déroulé que tu donnes (quoi). Ouvre la classe dans Pilotage, puis le cours ici.", "Cours : tes cours sont enregistrés en ligne et rangés par dossiers. « Ranger mes dossiers » : créer, renommer, mettre dans l'ordre (ex. Gratuit, Présentiel, Débutant level 1…). « Renommer » sur une carte change le nom du cours sans l'ouvrir. Dans un dossier, les cours sont numérotés dans l'ordre où tu les donnes (↑ ↓).", "Chaque cours est « En ligne » ou « Présentiel ». En présentiel, les élèves de la classe sont cochés présents tout seuls à l'ouverture.", "Quand une classe est ouverte, « Prochain pour cette classe » montre le cours suivant du dossier qu'elle n'a pas encore eu. Partage tes cours pour que les autres profs puissent les copier.", "Un cours partagé par un autre prof ne se modifie pas : copie-le dans ta bibliothèque.", "Sons : chaque son a une fiche (nom, notation, zone, tuto, conseils, erreurs) et un audio.", "✅ Tuto prêt : coche-le quand la fiche est relue. Ces sons arrivent tout seuls dans les jardins après un cours (en plus des sons de l'étape Tuto et du devoir).", "Les sons de base ne peuvent être modifiés que par le responsable.", "🕘 Historique : tous les cours donnés, par classe et par date, pour les refaire."] },
   eleves:{ t:"Élèves et classes", l:["Crée une classe (nom, horaire, fuseau horaire), puis choisis ses élèves.", "🔗 Chaque élève a un lien perso unique, valable pour toutes ses classes. Envoie-le une fois.", "Packs : +4 / +1 / ∞ cours. Un cours est décompté à chaque présence ; à 0, le lien se désactive le lendemain.", "Niveau : 🔒 fixe le niveau N1/N2/N3 ; l'élève ne peut alors que demander à changer.", "Archiver = caché de la liste sans rien perdre. Supprimer = définitif.", "Packs, archivage et suppression : seulement le prof référent de l'élève ou le responsable.", "Clique sur le nom d'un élève pour ouvrir sa fiche : jardin, devoirs perso, enregistrements, travail solo."] },
-  stats:{ t:"Stats", l:["Choisis la période et le périmètre (tes cours, ou toute l'école pour le responsable).", "Taux de présence = présences ÷ (cours × élèves inscrits). En rose sous 50 %.", "🔔 À traiter : packs à renouveler, absents, jamais venus, demandes de niveau, devoirs à écouter et en retard. Clique sur un nom pour ouvrir sa fiche.", "Export Excel : toutes les stats de la période dans un fichier."] },
+  stats:{ t:"Stats", l:["Choisis la période et le périmètre (tes cours, ou toute l'école pour le responsable).", "Taux de présence = présences ÷ (cours × élèves inscrits). En rose sous 50 %.", "🔔 À traiter : packs à renouveler, absents, jamais venus, demandes de niveau, devoirs à écouter et en retard. Clique sur un nom pour ouvrir sa fiche.", "Cours par élève : combien de cours, en ligne ou en présentiel, en collectif ou solo, avec les jours et les minutes. Clique sur un élève pour le détail, « Exporter (Excel) » pour le fichier.", "Export Excel (en haut) : toutes les stats de la période dans un fichier."] },
   ecoute:{ t:"Écouter et valider", l:["▶ écoute l'enregistrement (re-clique pour arrêter). Le clic au tempo du niveau s'entend dedans.", "Pour un son, choisis le stade : 🌸 Fleur (acquis), 🌱 Pousse (en progrès), 🌰 Graine (début). Seules les fleurs apparaissent dans le jardin de l'élève.", "↺ À refaire : l'élève recommence. Ajoute un petit mot et/ou 🎤 un retour audio (60 s max).", "Une validation donne +10 💎 à l'élève, ou +2 💎 pour un son seul (une seule fois par enregistrement).", "Le premier enregistrement de chaque son arrive ici avec l'étiquette « Premier son ». Il ne compte pas dans les retours de l'élève."] },
   jardinProf:{ t:"Jardin des sons", l:["Retirer : enlève un son arrivé par erreur. Une confirmation est demandée ; ses enregistrements et les devoirs sont gardés et reviennent si tu remets le son.", "🌰 Graine : le son vient d'arriver (cours, devoir ou ajout à la main). L'élève peut déjà le travailler dans son Tabata.", "🌱 Pousse : en progrès. 🌸 Fleur : acquis, validé par un prof. Seules les fleurs apparaissent dans le jardin de l'élève.", "BPM : vitesse max tenue proprement, testée en cours.", "▶ suivi d'un nombre : les enregistrements de ce son, ceux que l'élève fait seul et ceux que tu as validés. Écouter ne compte pas comme un retour.", "➕ Ajouter un son à la main : pour donner un son sans passer par un cours."] },
   niveaux:{ t:"Niveaux N1, N2, N3", l:["Dans chaque cours, l'élève suit N1 Débutant (vert), N2 Intermédiaire (bleu) ou N3 Avancé (rose).", "L'élève choisit la 1re fois. Tu peux fixer son niveau (🔒) : il ne peut plus changer seul et t'envoie une demande.", "Accepte ou refuse la demande ; ses derniers ressentis t'aident à décider."] },
@@ -14867,8 +14868,8 @@ function stPresRows(hist, E, inR){
       if(!id && hist[sj] && !used.has(sj)) id = sj;
       if(!id) id = (bySJ[sj] || []).find(x => !used.has(x)) || null;
       if(id) used.add(id);
-      const h = id ? hist[id] : null, mc = v.mc || {};
-      out.push({ code, jour:j, key:id || (sj + (ck ? '_' + ck : '')), h, salle:h ? h.salle : v.salle, prof:h ? h.prof : (E[code] || {}).prof, min:ck && mc[ck] != null ? +mc[ck] || 0 : (i === 0 ? v.min || 0 : 0) });
+      const h = id ? hist[id] : null, mc = v.mc || {}, su = ck && ((((hist[(v.salle || '') + '_' + j] || {}).suivi) || {})[ck]) || null;
+      out.push({ code, jour:j, id, ck, su, key:id || (sj + (ck ? '_' + ck : '')), h, salle:(h && h.salle) || v.salle, prof:(h && h.prof) || (su && su.prof) || (E[code] || {}).prof, min:ck && mc[ck] != null ? +mc[ck] || 0 : (i === 0 ? v.min || 0 : 0) });
     });
   }));
   return out;
@@ -14973,6 +14974,7 @@ function renderStats(){
   const tile = (n, l, sub) => `<div class="sttile"><b>${n}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
   const moy = R.withP.length ? R.P.length / R.withP.length : 0;
   const A = R.A, top = R.pg.slice(0, 8);
+  const cpeF = document.activeElement && document.activeElement.id === 'cpeq', cpeY = ($('#cpel') || {}).scrollTop || 0;
   const sonsL = Object.entries(R.sons).sort((a, b) => b[1] - a[1]), oublies = LIB_SOUNDS.filter(n => !R.sons[n]);
   el.innerHTML = `<div class="card">
       <div class="row"><b class="f" style="font-size:1.2rem">📊 Stats ${iBtn('stats')}</b><span class="sp"></span>
@@ -14988,6 +14990,7 @@ function renderStats(){
         ${tile(A.packBas.length + A.packFini.length, 'packs à renouveler', A.packFini.length ? A.packFini.length + ' terminé' + (A.packFini.length > 1 ? 's' : '') : '')}
       </div>
     </div>
+    ${cpeHTML()}
     ${essaiStatsHTML(R)}
     ${R.LV && R.LV.length ? `<div class="card"><div class="sec dark">📊 Ressenti en direct par partie du cours ${iBtn('liveRs')}</div><div class="hint">Sur la période : est-ce que chaque partie est adaptée au niveau des classes ?</div>${lrsPartsHTML(R.LV)}
       ${(() => { const cl = [...new Set(R.LV.map(x => x.salle))]; return cl.length > 1 ? cl.map(c => `<div class="small" style="margin-top:6px"><b>${esc(clsN(c))}</b></div>${lrsPartsHTML(R.LV.filter(x => x.salle === c))}`).join('') : ''; })()}</div>` : ''}
@@ -15019,6 +15022,8 @@ function renderStats(){
       ${R.cls.length ? `<div class="sttable"><div class="sthead c7"><span>Classe</span><span>Prof</span><span>Cours</span><span>Présences</span><span>Moy./cours</span><span>Taux</span><span>Dernier</span></div>${R.cls.map(x => `<div class="strow c7"><span><b>${esc(clsN(x.salle))}</b> <span class="muted small">${x.inscrits} inscrit${x.inscrits > 1 ? 's' : ''}</span></span><span class="small">${[...x.profs].map(k => esc(stProfName(k))).join(', ') || '–'}</span><span>${x.cours}</span><span>${x.pres}</span><span>${nf(x.moy, 1)}</span><span>${x.taux == null ? '–' : `<span class="${x.taux < .5 ? 'warn' : ''}">${Math.round(x.taux * 100)} %</span>`}</span><span class="small">${fmtDay(x.last)}</span></div>`).join('')}</div><div class="hint">Taux = présences ÷ (cours × élèves de la classe : inscrits actifs + venus sur la période). En dessous de 50 %, il est en rose.</div>` : '<div class="hint">Aucun cours sur cette période.</div>'}</div>
     ${statsMoreHTML(R, STATS.scope, STATS.per)}
     ${adm ? statsAdminHTML() : ''}`;
+  if($('#cpel')) $('#cpel').scrollTop = cpeY;
+  if(cpeF && $('#cpeq')){ const q = $('#cpeq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
 // v2.56 : tout quantifier — l'école en chiffres + temps passé sur chaque son (enseigné en cours / travaillé par les élèves)
 function statsMoreHTML(R, scope, per){
@@ -15068,6 +15073,93 @@ function statsMoreHTML(R, scope, per){
         ${stuL.length ? `<div class="sbars">${stuL.map(([n, v]) => `<div class="sbar"><span class="tag" data-snd="${esc(n)}" style="--c:${colorOf(n) || '#9bb'}">${esc(n)}</span><div class="bar"><i style="width:${Math.round(100 * v / mx)}%"></i></div><span class="tiny">${fmtDur(v)}</span></div>`).join('')}</div>` : '<div class="small muted">Pas encore de temps mesuré.</div>'}</div>
     </div>`;
 }
+/* ---------- v4.34 : cours par élève (Stats) ----------
+   Une ligne par élève : cours suivis, en ligne / présentiel, collectif / solo, temps, dernier cours ; clic = chaque cours. Export Excel (Résumé + Détail).
+   Lieu : corrigé à la main (historique/{id}/type/lieu), sinon élèves cochés en présentiel (historique ou suivi), sinon type du cours, sinon nom de la classe.
+   Format : corrigé à la main (type/format), sinon 2 élèves ou plus = collectif ; un seul présent = solo, sauf si sa classe a déjà eu des cours à plusieurs ou a plusieurs inscrits.
+   Aucune règle Firebase changée. */
+const CPE = { q:'', open:null };
+const CPE_L = { l:'En ligne', p:'Présentiel' }, CPE_F = { c:'Collectif', s:'Solo' };
+function cpeRows(per, scope){
+  const [d0, d1] = statsRange(per), who = scope === 'me' ? myKey() : scope, E = DASH.eleves || {}, all = stPresRows(HIST.list || {}, E, j => !!j).filter(r => !isSelfStu(r.code));
+  const nb = {}, grp = {};
+  all.forEach(r => { nb[r.key] = (nb[r.key] || 0) + 1; });
+  const nOf = r => Math.max(nb[r.key] || 0, Object.keys((r.h || {}).presents || {}).length);
+  all.forEach(r => { if(nOf(r) > 1) grp[r.salle] = 1; });
+  Object.values(E).forEach(e => { if(e && !e.moi && !e.archive) Object.keys(e.classes || {}).forEach(c => { grp['n' + c] = (grp['n' + c] || 0) + 1; }); });
+  return all.filter(r => r.jour >= d0 && r.jour <= d1 && (scope === 'all' || r.prof === who)).map(r => {
+    const h = r.h || {}, su = r.su || {}, ty = h.type || {}, pl = h.plan || {}, x = (h.eleves || {})[r.code] || {}, nomC = clsN(r.salle || ''), n = nOf(r);
+    const auP = h.presentiel || [h.eleves, su.eleves].some(o => Object.values(o || {}).some(y => y && y.pres)) || pl.mode === 'presentiel' || (pl.mode !== 'enligne' && /pr[ée]sentiel/i.test(nomC));
+    const auS = n < 2 && (/\bsolo\b|individuel|particulier|one to one/i.test(nomC) || !(grp[r.salle] || grp['n' + r.salle] > 1));
+    const t = r.ck ? +r.ck.slice(1) : +h.debut || 0;
+    return { code:r.code, nom:(E[r.code] || {}).nom || x.nom || (h.presents || {})[r.code] || ((su.eleves || {})[r.code] || {}).nom || r.code, jour:r.jour, t, min:r.min || +x.min || 0,
+      lieu:CPE_L[ty.lieu] ? ty.lieu : auP ? 'p' : 'l', format:CPE_F[ty.format] ? ty.format : auS ? 's' : 'c', id:r.id || '', key:r.key, classe:nomC, titre:h.titre || su.titre || '', prof:r.prof || '', n };
+  }).sort((a, b) => b.jour.localeCompare(a.jour) || b.t - a.t);
+}
+function cpeGroup(rows){
+  const g = {};
+  rows.forEach(r => { const x = g[r.code] = g[r.code] || { code:r.code, nom:r.nom, L:[], min:0, l:0, p:0, c:0, s:0, lc:0, ls:0, pc:0, ps:0 }; x.L.push(r); x.min += r.min; x[r.lieu]++; x[r.format]++; x[r.lieu + r.format]++; });
+  return Object.values(g).sort((a, b) => b.L.length - a.L.length || String(a.nom).localeCompare(String(b.nom)));
+}
+const cpeHeure = t => t ? String(new Date(t).getHours()).padStart(2, '0') + ':' + String(new Date(t).getMinutes()).padStart(2, '0') : '';
+function cpeHTML(){
+  const rows = cpeRows(STATS.per, STATS.scope), C = Object.values(Object.fromEntries(rows.map(r => [r.key, r]))), k = f => C.filter(f).length;
+  return `<div class="card" id="cpe"><div class="row"><b class="f" style="font-size:1.1rem">Cours par élève</b><span class="sp"></span>${rows.length ? `<input class="dsearch" id="cpeq" type="search" placeholder="Chercher un élève" aria-label="Chercher un élève" value="${esc(CPE.q)}" style="max-width:220px"><button class="mini b-cyan" data-cpe="xls">Exporter (Excel)</button>` : ''}</div>
+    ${rows.length ? `<div class="small" style="margin-top:6px"><span class="ctag">En ligne : ${k(r => r.lieu === 'l')} cours</span> <span class="ctag">Présentiel : ${k(r => r.lieu === 'p')} cours</span> <span class="ctag">Collectif : ${k(r => r.format === 'c')} cours</span> <span class="ctag">Solo : ${k(r => r.format === 's')} cours</span></div>
+    <div class="hint">Clique sur un élève pour voir chaque cours, et corriger s'il le faut.</div><div class="cpel" id="cpel">${cpeListHTML(rows)}</div>` : '<div class="hint">Aucun cours sur cette période.</div>'}</div>`;
+}
+function cpeListHTML(rows){
+  const q = CPE.q.trim().toLowerCase(), G2 = cpeGroup(rows).filter(x => !q || String(x.nom).toLowerCase().includes(q)), z = v => v || '–';
+  if(!G2.length) return '<div class="small muted">Aucun élève à ce nom.</div>';
+  const sel = (r, champ, O) => r.id ? `<select class="ctag" data-cpec="${champ}" data-id="${esc(r.id)}" aria-label="${champ === 'lieu' ? 'En ligne ou présentiel' : 'Collectif ou solo'}">${Object.entries(O).map(([v, l]) => `<option value="${v}"${r[champ] === v ? ' selected' : ''}>${l}</option>`).join('')}</select>` : `<span>${O[r[champ]]}</span>`;
+  return `<div class="sttable" style="overflow:visible"><div class="sthead c9"><span>Élève</span><span>Cours</span><span>En ligne</span><span>Présentiel</span><span>Collectif</span><span>Solo</span><span>Temps</span><span>Dernier</span></div>${G2.map(x => { const op = CPE.open === x.code;
+    return `<div class="strow c9"><span><button class="cpenom" data-cpe="open" data-k="${esc(x.code)}" aria-expanded="${op}">${op ? '▾' : '▸'} ${esc(x.nom)}</button></span><span><b>${x.L.length}</b></span><span>${z(x.l)}</span><span>${z(x.p)}</span><span>${z(x.c)}</span><span>${z(x.s)}</span><span>${x.min ? fmtDur(x.min * 60) : '–'}</span><span class="small">${fmtDay(x.L[0].jour)}</span></div>` +
+      (op ? `<div class="cpedet">${x.L.map(r => `<div class="cpec"><span><b>${fmtDay(r.jour)}</b> <span class="muted small">${cpeHeure(r.t)}</span></span><span>${r.min ? r.min + ' min' : '–'}</span><span class="small">${esc(r.classe)}${r.titre ? ' · ' + esc(r.titre) : ''}${STATS.scope === 'all' ? ' · ' + esc(stProfName(r.prof)) : ''}</span>${sel(r, 'lieu', CPE_L)}${sel(r, 'format', CPE_F)}</div>`).join('')}
+        <div class="row" style="gap:6px;margin-top:8px">${(DASH.eleves || {})[x.code] ? `<button class="mini b-ghost" data-st="stu" data-k="${esc(x.code)}">Ouvrir sa fiche</button>` : ''}<button class="mini b-ghost" data-cpe="xls" data-k="${esc(x.code)}">Exporter ses cours</button></div></div>` : ''); }).join('')}</div>`;
+}
+const cpeRedraw = () => { const l = $('#cpel'); if(l) l.innerHTML = cpeListHTML(cpeRows(STATS.per, STATS.scope)); };
+function cpeExport(code){
+  const rows = cpeRows(STATS.per, STATS.scope).filter(r => !code || r.code === code), D = j => ({ d:j });
+  const nomF = code && rows[0] ? '-' + (String(rows[0].nom).normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'eleve') : '-par-eleve';
+  xlsxSave('cours' + nomF + '-' + dayKey() + '.xlsx', [
+    { nom:'Résumé', larg:[24, 9, 10, 11, 10, 8, 18, 14, 20, 16, 15, 14, 14], rows:[['Élève', 'Cours', 'En ligne', 'Présentiel', 'Collectif', 'Solo', 'En ligne collectif', 'En ligne solo', 'Présentiel collectif', 'Présentiel solo', 'Minutes', 'Premier cours', 'Dernier cours'],
+      ...cpeGroup(rows).map(x => [x.nom, x.L.length, x.l, x.p, x.c, x.s, x.lc, x.ls, x.pc, x.ps, x.min, D(x.L[x.L.length - 1].jour), D(x.L[0].jour)])] },
+    { nom:'Détail', larg:[24, 13, 9, 10, 12, 12, 24, 32, 18], rows:[['Élève', 'Date', 'Heure', 'Minutes', 'Lieu', 'Format', 'Classe', 'Cours', 'Prof'],
+      ...rows.map(r => [r.nom, D(r.jour), cpeHeure(r.t), r.min || '', CPE_L[r.lieu], CPE_F[r.format], r.classe, r.titre, stProfName(r.prof)])] }]);
+}
+// petit fichier Excel (.xlsx) sans bibliothèque : 1re ligne en gras, figée, avec filtres. Cellule = texte, nombre ou { d:'AAAA-MM-JJ' }
+function xlsxSave(nom, sheets){
+  const enc = new TextEncoder(), H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', X = v => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', RN = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', RP = 'http://schemas.openxmlformats.org/package/2006/relationships', CT = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const cell = (v, ref, head) => { if(v === '' || v == null) return ''; if(typeof v === 'number') return `<c r="${ref}"><v>${v}</v></c>`;
+    if(v.d){ const [y, m, d] = v.d.split('-').map(Number); return `<c r="${ref}" s="2"><v>${Date.UTC(y, m - 1, d) / 864e5 + 25569}</v></c>`; }
+    return `<c r="${ref}" t="inlineStr"${head ? ' s="1"' : ''}><is><t xml:space="preserve">${X(v)}</t></is></c>`; };
+  const col = i => String.fromCharCode(65 + i), F = {};
+  F['[Content_Types].xml'] = `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${CT}worksheet+xml"/>`).join('')}</Types>`;
+  F['_rels/.rels'] = `<Relationships xmlns="${RP}"><Relationship Id="rId1" Type="${RN}/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  F['xl/workbook.xml'] = `<workbook ${NS} xmlns:r="${RN}"><sheets>${sheets.map((s, i) => `<sheet name="${X(s.nom)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`;
+  F['xl/_rels/workbook.xml.rels'] = `<Relationships xmlns="${RP}">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="${RN}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${RN}/styles" Target="styles.xml"/></Relationships>`;
+  F['xl/styles.xml'] = `<styleSheet ${NS}><numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\.mm\\.yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  sheets.forEach((s, i) => { F['xl/worksheets/sheet' + (i + 1) + '.xml'] = `<worksheet ${NS}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${s.larg.map((w, j) => `<col min="${j + 1}" max="${j + 1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${s.rows.map((r, y) => `<row r="${y + 1}">${r.map((v, x) => cell(v, col(x) + (y + 1), !y)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${col(s.larg.length - 1)}${s.rows.length}"/></worksheet>`; });
+  const crcT = Array.from({ length:256 }, (_, n) => { for(let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }), crc = b => { let c = 0xFFFFFFFF; for(const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const hd = (sig, f, off) => { const cen = off != null, b = new DataView(new ArrayBuffer(cen ? 46 : 30)); let p = 0; const w2 = v => { b.setUint16(p, v, true); p += 2; }, w4 = v => { b.setUint32(p, v, true); p += 4; };
+    w4(sig); if(cen) w2(20); w2(20); w2(0x800); w2(0); w2(0); w2(0x21); w4(f.crc); w4(f.data.length); w4(f.data.length); w2(f.name.length); w2(0); if(cen){ w2(0); w2(0); w2(0); w4(0); w4(off); } return new Uint8Array(b.buffer); };
+  const out = [], cen = []; let off = 0;
+  Object.entries(F).forEach(([n, x]) => { const f = { name:enc.encode(n), data:enc.encode(H + x) }; f.crc = crc(f.data); cen.push(hd(0x02014b50, f, off), f.name); out.push(hd(0x04034b50, f), f.name, f.data); off += 30 + f.name.length + f.data.length; });
+  const cs = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22)), nF = Object.keys(F).length; e.setUint32(0, 0x06054b50, true); e.setUint16(8, nF, true); e.setUint16(10, nF, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([...out, ...cen, e.buffer], { type:CT + 'sheet' })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+document.addEventListener('input', e => { if(e.target.id === 'cpeq'){ CPE.q = e.target.value; cpeRedraw(); } });
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-cpe]'); if(!b || !IS_PROF) return;
+  if(b.dataset.cpe === 'xls') cpeExport(b.dataset.k || '');
+  else { const k = b.dataset.k; CPE.open = CPE.open === k ? null : k; cpeRedraw(); const n = [...document.querySelectorAll('#cpel .cpenom')].find(x => x.dataset.k === k); if(n) n.focus({ preventScroll:true }); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target; if(!t.dataset || !t.dataset.cpec || !IS_PROF) return;
+  try{ await G('historique/' + t.dataset.id + '/type/' + t.dataset.cpec).set(t.value); toast('Corrigé pour tous les élèves de ce cours'); }catch(err){ toast('Pas corrigé : ' + (err.code || err.message)); cpeRedraw(); }
+});
+Object.assign(I18N_DICT, {"Cours par élève":{"en":"Lessons per student","ja":"生徒ごとのレッスン"},"Chercher un élève":{"en":"Find a student","ja":"生徒を探す"},"Exporter (Excel)":{"en":"Export (Excel)","ja":"書き出し（Excel）"},"En ligne : {0} cours":{"en":"Online: {0} lessons","ja":"オンライン：{0}回"},"Présentiel : {0} cours":{"en":"In person: {0} lessons","ja":"対面：{0}回"},"Collectif : {0} cours":{"en":"Group: {0} lessons","ja":"グループ：{0}回"},"Solo : {0} cours":{"en":"One to one: {0} lessons","ja":"個人：{0}回"},"Clique sur un élève pour voir chaque cours, et corriger s'il le faut.":{"en":"Click a student to see each lesson, and correct it if needed.","ja":"生徒をクリックすると各レッスンを確認・修正できます。"},"Aucun élève à ce nom.":{"en":"No student with this name.","ja":"この名前の生徒はいません。"},"Collectif":{"en":"Group","ja":"グループ"},"Présentiel":{"en":"In person","ja":"対面"},"En ligne":{"en":"Online","ja":"オンライン"},"Temps":{"en":"Time","ja":"時間"},"Ouvrir sa fiche":{"en":"Open their profile","ja":"生徒カードを開く"},"Exporter ses cours":{"en":"Export their lessons","ja":"レッスンを書き出す"},"Corrigé pour tous les élèves de ce cours":{"en":"Corrected for every student in this lesson","ja":"このレッスンの生徒全員に反映しました"}});
 // Conversion des essais
 function essaiStatsHTML(R){
   const ES = R.ES; if(!ES || !ES.list.length) return '';
