@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.34"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.35"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -4782,6 +4782,7 @@ function switchToProf(){
   if(IS_GRATUIT && !HAS_SALLE && !CODE) return essaiRoute(); // v2.89 : lien fixe du funnel → classe gratuite du jour
   if(CODE){
     const el = await Sync.readCode(CODE);
+    if(el && el.aCompleter && el.actif !== false && !VUE) return inscrForm('', null, { code:CODE, e:el }); // v4.35 : espace créé par l'achat Lyrebird
     if(packOver(el)){ el.actif = false; el.raison = 'pack'; } // pack terminé (cours précédent)
     if(el){ applyEleveLvl(el, false); watchEleve(CODE); }
     let mine = Object.keys((el && el.classes) || {});
@@ -11619,14 +11620,15 @@ async function mailAccueil(m){
    puis mails/ + mailDe/ (règles v65). Règles v67 : création seulement avec 0 crédit, sans classe ni prof. Pas de doublon :
    un mail qui a déjà un espace l'ouvre directement ; un parent peut inscrire un 2e enfant (nom différent).
    L'appli du responsable range ensuite le contact parent dans contacts/, rend le nom unique et liste les « nouveaux inscrits ». */
-function inscrForm(m, dejaNoms){
+// v4.35 : achat = { code, e } → espace déjà créé par un achat Lyrebird, l'élève complète seulement sa fiche (première visite)
+function inscrForm(m, dejaNoms, achat){
   const lg = I18N.lang;
   mailBox(`<div class="h2">${dejaNoms ? 'Inscrire un autre élève' : 'Bienvenue sur Classroom'}</div>
-    <div class="small muted">Connecté avec ${esc(m)}</div>
-    <div class="consigne" style="font-size:1rem">${dejaNoms ? 'Il aura son propre espace, ouvert avec le même mail.' : graOn() ? 'Crée ton espace en 30 secondes : tu peux jouer tout de suite, et tu entres tout seul dans le cours gratuit le jour venu.' : 'Aucun espace n\'est encore relié à ce mail. Crée ton espace élève en 30 secondes : ton prof te met ensuite dans ta classe.'}</div>
+    ${m ? `<div class="small muted">Connecté avec ${esc(m)}</div>` : ''}
+    <div class="consigne" style="font-size:1rem">${achat ? 'Ton achat est bien reçu et ton espace est prêt. Dis-nous juste qui va suivre les cours. Si tu es le parent, écris le nom de ton enfant.' : dejaNoms ? 'Il aura son propre espace, ouvert avec le même mail.' : graOn() ? 'Crée ton espace en 30 secondes : tu peux jouer tout de suite, et tu entres tout seul dans le cours gratuit le jour venu.' : 'Aucun espace n\'est encore relié à ce mail. Crée ton espace élève en 30 secondes : ton prof te met ensuite dans ta classe.'}</div>
     <div class="hint" style="color:#17324a" data-grq hidden></div>
     <div class="essaiform" style="text-align:left">
-      <label class="fld">Prénom et nom de l'élève<input id="inom" maxlength="30" autocomplete="name" placeholder="Ex. Léa Martin" value="${esc(dejaNoms ? '' : graParam('prenom').slice(0, 30))}"></label>
+      <label class="fld">Prénom et nom de l'élève<input id="inom" maxlength="30" autocomplete="name" placeholder="Ex. Léa Martin" value="${esc(achat ? (achat.e.nom === 'Élève' ? '' : achat.e.nom) : dejaNoms ? '' : graParam('prenom').slice(0, 30))}"></label>
       <div class="row" style="gap:8px">${naissPick('in', '', 'Date de naissance de l\'élève')}</div>
       <div class="row" style="gap:8px"><label class="fld" style="flex:1">Langue de l'élève<select id="ilang" data-noi18n>${langOpts(lg)}</select></label></div>
       <label class="fld">WhatsApp (facultatif)<input id="itel" type="tel" inputmode="tel" maxlength="30" placeholder="Ex. +41 79 123 45 67"></label>
@@ -11635,10 +11637,10 @@ function inscrForm(m, dejaNoms){
         <label class="chk"><input type="checkbox" id="iparok"> Je suis le parent, ou mes parents sont d'accord</label>
         <label class="fld">Contact d'un parent (e-mail ou téléphone)<input id="iparc" maxlength="80" placeholder="Ex. parent@mail.com"></label></div></div>
     <div class="hint" style="text-align:left">Les audios de devoirs et les retours audio du prof sont gardés 1 mois après la correction, puis effacés. L'élève peut les télécharger avant.</div>
-    <button class="b-pink b-xl" id="igo">Créer mon espace</button>
-    ${dejaNoms ? '<button class="mini b-ghost" id="iback">Retour</button>' : `<div class="hint" style="text-align:left">Tu es déjà élève ? Ton prof a peut-être un autre de tes e-mails (essaie celui de Lyrebird), ou ouvre une fois ton lien personnel et touche « Relier mon e-mail ».</div>
+    <button class="b-pink b-xl" id="igo">${achat ? 'Ouvrir mon espace' : 'Créer mon espace'}</button>
+    ${achat ? '' : dejaNoms ? '<button class="mini b-ghost" id="iback">Retour</button>' : `<div class="hint" style="text-align:left">Tu es déjà élève ? Ton prof a peut-être un autre de tes e-mails (essaie celui de Lyrebird), ou ouvre une fois ton lien personnel et touche « Relier mon e-mail ».</div>
     ${graOn() ? '' : `<div class="small" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="${baseURL()}?gratuit&email=${encodeURIComponent(m)}">Je veux d'abord le cours d'essai gratuit</a></div>`}`}
-    <button class="mini b-ghost" id="mlout">Utiliser un autre e-mail</button>`);
+    ${achat ? '' : '<button class="mini b-ghost" id="mlout">Utiliser un autre e-mail</button>'}`);
   mailOutBind(); graDates();
   naissBind('in', n => { const v = ageNaiss(n); $('#iminor').hidden = !(v > 0 && v < AGE_PARENT); if(!$('#iminor').hidden && !$('#iparc').value) $('#iparc').value = m; });
   const bk = $('#iback'); if(bk) bk.onclick = () => mailAccueil(m);
@@ -11652,9 +11654,15 @@ function inscrForm(m, dejaNoms){
     if((dejaNoms || []).some(n => nomKey(n) === nomKey(nom))){ toast('Cet élève a déjà un espace avec ce mail'); return; }
     const b = $('#igo'); b.disabled = true; b.textContent = 'Création…';
     const lgE = LANGS[$('#ilang').value] ? $('#ilang').value : 'fr';
+    if(achat) return achCompleter(achat.code, { nom, naiss, langue:lgE, tel, parentContact:pc, parentOk:minor, tz:String(myTZ() || '') }, b);
     try{ const code = await inscrCreate(m, { nom, age, naiss, langue:lgE, tel, parentContact:pc, minor, source:(($('#isrc') || {}).value || '').slice(0, 20) }); langChoix(lgE); mailGoHome(code); }
     catch(e){ b.disabled = false; b.textContent = 'Créer mon espace'; toast(e && e.code === 'PERMISSION_DENIED' || /permission/i.test((e && e.message) || '') ? 'L\'inscription n\'est pas encore ouverte. Écris à ton prof : il crée ton espace.' : mailErr(e)); }
   };
+}
+async function achCompleter(code, f, b){
+  let r = ''; try{ r = await (await fetch(ACH_URL, { method:'POST', credentials:'omit', headers:{ 'Content-Type':'text/plain' }, body:'completer=' + JSON.stringify({ code, ...f }) })).text(); }catch(e){}
+  if(r === 'ok' || r === 'deja'){ langChoix(f.langue); location.reload(); return; }
+  b.disabled = false; b.textContent = 'Ouvrir mon espace'; toast('Impossible pour le moment. Vérifie ta connexion internet et réessaie.');
 }
 async function inscrCreate(m, f){
   const u = mailUser(); if(!u || mailNorm(u.email) !== mailNorm(m)) throw { code:'auth/user-mismatch' };
@@ -11916,8 +11924,8 @@ const inscrNouv = () => isAdmin() ? Object.entries(DASH.eleves || {}).filter(([,
 const inscrCoursTxt = e => e.inscritCours === 'solo' ? 'cours individuel' : e.inscritCours === 'collectif' ? 'cours collectif' : e.inscritCours === 'gratuit' ? 'cours gratuit' : '';
 function inscrTodoHTML(nv){
   if(!nv.length) return '';
-  return `<div class="card"><b class="f" style="font-size:1.1rem">Nouveaux inscrits (${nv.length})</b><div class="small muted">Ils ont créé leur espace eux-mêmes avec leur e-mail. Mets-les dans une classe. Un achat fait sur Lyrebird avec ce mail est déjà compté (« cours payés ») ; sinon, ajoute leurs cours depuis leur fiche.</div>
-    <div class="pick">${nv.map(([c, e]) => `<span class="pchip"><button class="mini b-ghost" data-gostu="${esc(c)}" style="border:none;padding:0;background:none"><b>${esc(e.nom)}</b> <span class="small muted">${esc([fmtDay(dayKey(new Date(e.inscritSeul))), ageTxt(e), inscrCoursTxt(e), aboOn(e) ? 'abonnement payé' : e.achats && e.credits ? e.credits + ' cours payés' : ''].filter(Boolean).join(' · '))}</span></button> <button class="mini" data-inscvu="${esc(c)}" title="Le retirer de cette liste">C'est noté</button></span>`).join('')}</div></div>`;
+  return `<div class="card"><b class="f" style="font-size:1.1rem">Nouveaux inscrits (${nv.length})</b><div class="small muted">Ils se sont inscrits avec leur e-mail ou en achetant sur Lyrebird. Mets-les dans une classe. Un achat fait sur Lyrebird avec ce mail est déjà compté (« cours payés ») ; sinon, ajoute leurs cours depuis leur fiche.</div>
+    <div class="pick">${nv.map(([c, e]) => `<span class="pchip"><button class="mini b-ghost" data-gostu="${esc(c)}" style="border:none;padding:0;background:none"><b>${esc(e.nom)}</b> <span class="small muted">${esc([fmtDay(dayKey(new Date(e.inscritSeul))), ageTxt(e), e.aCompleter ? 'pas encore venu dans son espace' : '', inscrCoursTxt(e), aboOn(e) ? 'abonnement payé' : e.achats && e.credits ? e.credits + ' cours payés' : ''].filter(Boolean).join(' · '))}</span></button> <button class="mini" data-inscvu="${esc(c)}" title="Le retirer de cette liste">C'est noté</button></span>`).join('')}</div></div>`;
 }
 function inscrBtnHTML(){
   if(!isAdmin()) return ''; const n = inscrNouv().length;
@@ -11926,6 +11934,7 @@ function inscrBtnHTML(){
 }
 function inscrTagHTML(code, e){
   if(!e.inscritSeul) return '';
+  if(e.aCompleter) return ' <span class="ctag" title="Espace créé par son achat Lyrebird. À sa première visite, il complète son nom, sa date de naissance et l\'accord d\'un parent.">Inscrit par son achat, pas encore venu</span>';
   const t = 'Inscrit seul le ' + fmtDay(dayKey(new Date(e.inscritSeul))) + (inscrCoursTxt(e) ? ' (' + inscrCoursTxt(e) + ')' : '');
   return ` <span class="ctag" title="${esc(t)}">${inscrGratuit(e) ? 'Attend son cours gratuit' : inscrEstNouv(e) ? 'Nouvel inscrit' : 'Inscrit seul'}</span>`;
 }
@@ -11939,7 +11948,8 @@ const INSCR = { done:{} };
 async function inscrSync(all){
   if(!isAdmin() || Sync.mode !== 'firebase') return;
   for(const [code, e] of Object.entries(all || {})){
-    if(!e || !e.inscritSeul || e.inscritRange || INSCR.done[code]) continue; INSCR.done[code] = 1;
+    if(!e || !e.inscritSeul || e.aCompleter || e.inscritRange || INSCR.done[code]) continue; // v4.35 : inscrit par son achat = rangé quand il a complété sa fiche
+    INSCR.done[code] = 1;
     try{
       const i = e.inscription || {};
       if(i.parentContact || i.tel || i.source){ const ct = (await G('contacts/' + code).once('value')).val() || {}; await G('contacts/' + code).update({ parentContact:ct.parentContact || i.parentContact || null, parentOk:ct.parentOk || e.parentOk || null, tel:ct.tel || i.tel || null, source:ct.source || i.source || 'inscription', t:ct.t || Date.now() }); }
@@ -12099,6 +12109,9 @@ document.addEventListener('click', async ev => {
    Données : crm/achats (règles v66, rien à changer) + eleves/{code}/achats/{id} = { c, r, m, t } (une commande ne compte qu'une fois).
    ===================================================================== */
 Object.assign(I18N_DICT, {
+  "Ton achat est bien reçu et ton espace est prêt. Dis-nous juste qui va suivre les cours. Si tu es le parent, écris le nom de ton enfant.":{ "en":"We got your order and your space is ready. Just tell us who will take the classes. If you're the parent, write your child's name.", "ja":"ご購入を確認しました。スペースの準備ができたよ。レッスンを受ける人を教えてね。保護者の方はお子さんの名前を書いてください。" },
+  "Ouvrir mon espace":{ "en":"Open my space", "ja":"スペースを開く" },
+  "Impossible pour le moment. Vérifie ta connexion internet et réessaie.":{ "en":"Not possible right now. Check your internet connection and try again.", "ja":"今はできません。インターネット接続を確認して、もう一度試してね。" },
   "Ton abonnement est à renouveler":{ "en":"Your subscription needs renewing", "ja":"サブスクリプションの更新が必要だよ" },
   "Ton dernier mois payé s'est terminé le {0}.":{ "en":"Your last paid month ended on {0}.", "ja":"お支払い済みの期間は{0}に終わったよ。" },
   "Sans paiement, les cours en direct se ferment le {0}.":{ "en":"Without payment, live classes close on {0}.", "ja":"お支払いがないと、ライブレッスンは{0}に参加できなくなるよ。" },
@@ -12107,7 +12120,7 @@ Object.assign(I18N_DICT, {
 });
 const ACH_URL = 'https://europe-west1-' + FIREBASE_CONFIG.projectId + '.cloudfunctions.net/achatsLyrebird';
 const ACH = { on:0, d:undefined };
-const ACH_RAISON = { plusieurs:'Plusieurs élèves ont ce mail', commandes:'Plusieurs commandes attendaient ce mail', illimite:'Cet élève est en illimité', desactive:'Le lien de cet élève est désactivé' };
+const ACH_RAISON = { plusieurs:'Plusieurs élèves ont ce mail', commandes:'Plusieurs commandes attendaient ce mail', illimite:'Cet élève est en illimité', desactive:'Le lien de cet élève est désactivé', archive:'Ancien élève, rangé dans les archives : désarchive-le d\'abord' };
 // Un mail vient d'être relié à un espace : les commandes payées qui attendaient ce mail sont reprises.
 function achReprise(m){ try{ if(Sync.mode === 'firebase') fetch(ACH_URL, { method:'POST', mode:'no-cors', keepalive:true, credentials:'omit', headers:{ 'Content-Type':'text/plain' }, body:'mail=' + encodeURIComponent(mailNorm(m)) }).catch(() => {}); }catch(e){} }
 function achStart(){
@@ -12160,7 +12173,7 @@ function achCardHTML(){
   const D = ACH.d, L = achList(), ouv = LS.get('bbx-ach-tout', false);
   const etat = !D.secret ? '<b>Pas encore branché.</b>' : D.vu ? `Branché. Dernier signal du site : ${esc(fmtDay(dayKey(new Date(D.vu))))} à ${esc(new Date(D.vu).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' }))}.` : '<b>Clé créée, en attente du premier signal du site.</b>';
   return `<div class="card"><div class="row"><b class="f" style="font-size:1.1rem">Achats Lyrebird</b></div>
-    <div class="hint">Quand une commande est payée sur le site, les cours s'ajoutent tout seuls à l'élève qui a le même e-mail. S'il n'a pas encore d'espace, ils l'attendent et arrivent dès son inscription.</div>
+    <div class="hint">Quand une commande est payée sur le site, les cours s'ajoutent tout seuls à l'élève qui a le même e-mail. S'il n'a pas encore d'espace, il est créé tout de suite : l'élève se connecte avec l'e-mail de sa commande et complète sa fiche.</div>
     <div class="small" style="margin-top:6px">${etat}</div>
     ${D.secret ? `<details style="margin-top:6px"${D.vu ? '' : ' open'}><summary class="small" style="cursor:pointer">Réglages à donner au gérant du site</summary>
       <div class="small" style="margin-top:6px">WooCommerce › Réglages › Avancé › Webhooks › Ajouter : statut « Actif », sujet « Commande mise à jour », puis ces deux valeurs. Sur chaque produit, mettre l'UGS : <b>ABO-1</b> pour 1 mois d'accès à tous les cours (abonnement), <b>CLASSROOM-4</b> pour 4 cours, <b>RETOURS-5</b> pour 5 retours.</div>

@@ -11,7 +11,11 @@
      crm/achats/commandes/{id}         { num, mail, k, nom, produits, c, r, m, t, statut, raison, code, credite, rembourse }
                                        statut : attente (pas encore d'espace avec ce mail) | choix (Marc décide) | ok
      crm/achats/attente/{mailKey}/{id} commandes à reprendre quand ce mail ouvre un espace
-     eleves/{code}/achats/{id}         { c, r, m, t } écrit en même temps que les crédits : une commande ne compte qu'une fois */
+     crm/achats/espaces/{mailKey}      { code, id, t } espace créé par l'achat (évite deux espaces si deux commandes arrivent ensemble)
+     eleves/{code}/achats/{id}         { c, r, m, t } écrit en même temps que les crédits : une commande ne compte qu'une fois
+
+   Mail inconnu : l'espace de l'élève est créé tout de suite, avec ses cours (eleves/{code}/aCompleter). À sa première visite,
+   l'élève complète son nom, sa date de naissance et l'accord d'un parent (envoyés ici par l'appli, « completer »). */
 const crypto = require('crypto');
 const { initializeApp } = require('firebase-admin/app');
 const { getDatabase } = require('firebase-admin/database');
@@ -59,23 +63,62 @@ function crediter(e, id, a){
   return e;
 }
 
+const choix = (id, a, raison) => ref().update({ [`${ACH}/commandes/${id}/statut`]:'choix', [`${ACH}/commandes/${id}/raison`]:raison, [`${ACH}/attente/${a.k}/${id}`]:null });
+const marquerOk = (id, a, code) => ref().update({ [`${ACH}/commandes/${id}/statut`]:'ok', [`${ACH}/commandes/${id}/code`]:code, [`${ACH}/commandes/${id}/credite`]:Date.now(), [`${ACH}/attente/${a.k}/${id}`]:null });
+
+// Même format que genCode() dans index.html
+function genCode(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from(crypto.randomBytes(7), x => A[x % A.length]).join(''); }
+const creable = async a => keyOk(a.k) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.mail) && !(await ref('profs/' + a.k).once('value')).exists();
+async function creer(id, a){
+  // deux commandes en même temps, ou une reprise après une coupure : toujours le même espace
+  const r = await ref(`${ACH}/espaces/${a.k}`).transaction(x => x && (x.id === id || Date.now() - x.t < 120e3) ? undefined : { code:genCode(), id, t:Date.now() });
+  const code = r.snapshot.val().code;
+  await ref('eleves/' + code).transaction(x => crediter(x || { nom:(a.nom || 'Élève').slice(0, 30), actif:true, cree:Date.now(), credits:0, inscritSeul:Date.now(), inscritPar:a.k, aCompleter:true }, id, a));
+  await ref().update({ [`mails/${a.k}/${code}`]:true, [`mailDe/${code}/${a.k}`]:a.mail });
+  return code;
+}
+
+// Première visite d'un élève inscrit par son achat : il complète sa fiche, une seule fois. Son code personnel fait foi,
+// comme pour ouvrir son espace.
+const txt = (v, n) => String(v == null ? '' : v).replace(/[\x00-\x1f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+function ageDe(naiss){
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(naiss), d = m && new Date(naiss + 'T00:00:00Z'); if(!d || isNaN(d) || d.toISOString().slice(0, 10) !== naiss) return -1;
+  const n = new Date(); return n.getUTCFullYear() - +m[1] - (n.getUTCMonth() + 1 < +m[2] || (n.getUTCMonth() + 1 === +m[2] && n.getUTCDate() < +m[3]) ? 1 : 0);
+}
+async function completer(f){
+  const code = String(f.code || ''); if(!/^[A-Z0-9]{7}$/.test(code)) return 'refus';
+  const nom = txt(f.nom, 30), naiss = String(f.naiss || ''), age = ageDe(naiss), parent = txt(f.parentContact, 80), tel = txt(f.tel, 30), mineur = age < 16;
+  if(nom.length < 2 || !(age >= 5 && age <= 99) || (mineur && (f.parentOk !== true || parent.length < 5))) return 'incomplet';
+  let fait = false;
+  await ref('eleves/' + code).transaction(e => {
+    fait = false; if(!e || !e.aCompleter) return e;
+    fait = true; delete e.aCompleter;
+    Object.assign(e, { nom, naiss, age, naissPar:'eleve', langue:['fr', 'en', 'ja'].includes(f.langue) ? f.langue : 'fr', tz:txt(f.tz, 40) || null, parentOk:mineur ? true : null,
+      inscription:(mineur && parent) || tel ? { parentContact:mineur ? parent : null, tel:tel || null } : null });
+    return e;
+  });
+  return fait ? 'ok' : 'deja';
+}
+
 // Cherche l'élève d'une commande et ajoute ses cours ; sinon la laisse en attente ou au choix du responsable
 async function traiter(id, plusieurs){
   const a = (await ref(`${ACH}/commandes/${id}`).once('value')).val();
-  if(!a || a.statut === 'ok' || a.rembourse) return;
+  if(!a || a.statut === 'ok' || a.rembourse || a.vu) return;
   const codes = keyOk(a.k) ? Object.keys((await ref('mails/' + a.k).once('value')).val() || {}) : [];
-  const L = [];
-  for(const code of codes){ const e = (await ref('eleves/' + code).once('value')).val(); if(e && !e.archive && !e.moi) L.push([code, e]); }
-  if(!L.length) return; // reste en attente
+  const L = []; let prof = false, archive = false;
+  for(const code of codes){ const e = (await ref('eleves/' + code).once('value')).val(); if(!e) continue; if(e.moi) prof = true; else if(e.archive) archive = true; else L.push([code, e]); }
+  if(!L.length){
+    if(archive) return choix(id, a, 'archive'); // ancien élève qui revient : pas de deuxième espace
+    if(prof || (!a.c && !a.m) || !(await creable(a))) return; // reste en attente
+    return marquerOk(id, a, await creer(id, a));
+  }
   const [code, e] = L[0];
   const raison = L.length > 1 ? 'plusieurs'                                              // frères et sœurs avec le même mail
     : plusieurs ? 'commandes'                                                            // plusieurs commandes attendaient ce mail
     : (a.c || a.m) && e.credits == null && e.type !== 'essai' ? 'illimite'                        // un pack lui retirerait l'illimité
     : e.actif === false && e.raison !== 'pack' ? 'desactive' : null;
   if(!raison) await ref('eleves/' + code).transaction(x => crediter(x, id, a));
-  await ref().update(raison
-    ? { [`${ACH}/commandes/${id}/statut`]:'choix', [`${ACH}/commandes/${id}/raison`]:raison, [`${ACH}/attente/${a.k}/${id}`]:null }
-    : { [`${ACH}/commandes/${id}/statut`]:'ok', [`${ACH}/commandes/${id}/code`]:code, [`${ACH}/commandes/${id}/credite`]:Date.now(), [`${ACH}/attente/${a.k}/${id}`]:null });
+  return raison ? choix(id, a, raison) : marquerOk(id, a, code);
 }
 
 async function commande(o){
@@ -111,9 +154,11 @@ async function reprise(k){
 
 exports.achatsLyrebird = async (req, res) => {
   try{
+    res.set('Access-Control-Allow-Origin', '*'); // l'appli lit la réponse de « completer »
     if(req.method !== 'POST') return res.status(200).send('Classroom : ok');
     const raw = req.rawBody || Buffer.alloc(0), sig = req.get('x-wc-webhook-signature');
     if(!sig){
+      if(raw.length < 2000 && raw.subarray(0, 10).toString() === 'completer=') return res.status(200).send(await completer(JSON.parse(raw.subarray(10).toString('utf8'))));
       const m = /^mail=([^\s]{3,300})$/.exec(raw.toString('utf8').slice(0, 400));
       if(m) await reprise(emailKey(mailNorm(decodeURIComponent(m[1]))));
       return res.status(200).send('ok'); // aussi l'essai envoyé par WooCommerce à la création du webhook (webhook_id=…)
