@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.39"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.40"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -5639,7 +5639,7 @@ function onLiveRs(v){
     if(first || !layer || Sync.now() - x.t > 8000) return; const d = document.createElement('div'); d.className = 'rxfloat lrsfloat'; d.style.left = (10 + Math.random() * 75) + '%';
     d.innerHTML = `<span class="e">${AVIS[a0] ? AVIS[a0].e : '?'}</span><span class="nm">${esc(String(r.nom || '').split(' ')[0])}</span>`; layer.appendChild(d); setTimeout(() => d.remove(), 2600); }));
   renderLiveRsBar(); renderRessentis();
-  if(S.state && !S.state.closed && PL.on && HIST.done[histId()] && lrsToday().length){ clearTimeout(onLiveRs.sv); onLiveRs.sv = setTimeout(lrsSave, 6000); } // v4.39 : gardé au fur et à mesure, même si le prof oublie « Terminer le cours »
+  if(S.state && !S.state.closed && PL.on && HIST.done[histId()] && lrsToday().length){ clearTimeout(onLiveRs.sv); onLiveRs.sv = setTimeout(lrsSave, 6000); } // v4.40 : gardé au fur et à mesure, même si le prof oublie « Terminer le cours »
   if(S.state && S.state.closed && Date.now() - S.state.closed < 15 * 60e3){ clearTimeout(onLiveRs.sv); onLiveRs.sv = setTimeout(lrsSave, 2500); } // réponses de fin du dernier module après « Terminer »
 }
 function renderLiveRsBar(){
@@ -5700,7 +5700,7 @@ document.addEventListener('click', async e => {
 // Fin du cours : bilan gardé dans l'historique + dans le retour de chaque élève
 async function lrsSave(){
   if(Sync.mode !== 'firebase' || !lrsToday().length) return;
-  const steps = {}; (S.plan ? S.plan.steps : []).forEach((s, i) => { const x = lrsStep(i); if(x.n) steps[i] = { t:stepTitle(s), ty:s.type, facile:x.facile, ok:x.ok, dur:x.dur, fin:x.fin, k:rsmKey(s), d:rsmDesc(s), bpm:+s.bpm || null, v:x.who.map(w => ({ c:w.code || null, n:w.nom || '', a:w.a, l:+w.l || 1 })) }; }); // v4.39 : contenu de l'exercice + chaque réponse avec son niveau
+  const steps = {}; (S.plan ? S.plan.steps : []).forEach((s, i) => { const x = lrsStep(i); if(x.n) steps[i] = { t:stepTitle(s), ty:s.type, facile:x.facile, ok:x.ok, dur:x.dur, fin:x.fin, k:rsmKey(s), d:rsmDesc(s), bpm:+s.bpm || null, v:x.who.map(w => ({ c:w.code || null, n:w.nom || '', a:w.a, l:+w.l || 1 })) }; }); // v4.40 : contenu de l'exercice + chaque réponse avec son niveau
   try{ await G('historique/' + histId() + '/live').set(clean({ steps, eleves:lrsStudents().map(b => ({ nom:b.nom || '', code:b.code || null, facile:b.f, dur:b.d, n:b.n, lvl:b.lvl })) })); }catch(e){}
   for(const b of lrsStudents()) if(b.code && b.code !== 'invité'){ try{ await G('retours/' + b.code + '/' + dayKey() + '/live').set({ facile:b.f, ok:b.n - b.f - b.d, dur:b.d, lvl:b.lvl }); }catch(e){} }
 }
@@ -15214,9 +15214,9 @@ function statsMoreHTML(R, scope, per){
         ${stuL.length ? `<div class="sbars">${stuL.map(([n, v]) => `<div class="sbar"><span class="tag" data-snd="${esc(n)}" style="--c:${colorOf(n) || '#9bb'}">${esc(n)}</span><div class="bar"><i style="width:${Math.round(100 * v / mx)}%"></i></div><span class="tiny">${fmtDur(v)}</span></div>`).join('')}</div>` : '<div class="small muted">Pas encore de temps mesuré.</div>'}</div>
     </div>`;
 }
-/* ---------- v4.39 : ressenti par cours et par exercice ----------
+/* ---------- v4.40 : ressenti par cours et par exercice ----------
    Demande de Marc : savoir le pourcentage « trop facile / ça va / trop dur » de chaque cours et de chaque exercice (Workout, Tabata, jeu…), par niveau.
-   En cours : historique/{id}/ressentis (fin de cours) et historique/{id}/live/steps (chaque exercice ; depuis la v4.39 avec le contenu et le niveau de chaque réponse).
+   En cours : historique/{id}/ressentis (fin de cours) et historique/{id}/live/steps (chaque exercice ; depuis la v4.40 avec le contenu et le niveau de chaque réponse).
    Seul (entraînement, devoir, jeu) : solo/{code}/rsm/{id} = { t, j, k, ty, n, d, bpm, l, a, o } écrit par l'élève. Aucune règle Firebase changée.
    Un même exercice est reconnu par son contenu (rsmKey), pas par son nom ni sa vitesse. */
 const RSM_MIN = 3, RSM_MAX = 300; // réponses avant de donner un avis · réponses gardées par élève
@@ -15277,7 +15277,7 @@ const rsmBar = x => `<div class="strs" style="height:12px">${Object.entries(AVIS
 function rsmCoursVotes(h){
   const P = arr((h.plan || {}).steps), out = [];
   Object.entries((h.live || {}).steps || {}).forEach(([i, x]) => { if(!x) return;
-    const s = P[i] && P[i].type === x.ty && stepTitle(P[i]) === x.t ? P[i] : null; // cours d'avant la v4.39 : le contenu vient du déroulé gardé
+    const s = P[i] && P[i].type === x.ty && stepTitle(P[i]) === x.t ? P[i] : null; // cours d'avant la v4.40 : le contenu vient du déroulé gardé
     const m = { k:x.k || (s ? rsmKey(s) : x.ty + '_' + heroHash(x.t || '')), ty:x.ty, t:x.t || rsmType(x.ty), d:x.d != null ? x.d : rsmDesc(s), jour:h.jour, salle:h.salle, o:'cours' };
     if(arr(x.v).length) arr(x.v).forEach(v => { if(v && !isSelfStu(v.c)) out.push({ ...m, a:v.a, l:+v.l || 1, w:1, code:v.c, nom:v.n }); });
     else ['facile', 'ok', 'dur'].forEach(a => { if(+x[a]) out.push({ ...m, a, l:0, w:+x[a] }); });
@@ -15338,7 +15338,7 @@ function rsmStatsHTML(){
 }
 function rsmFicheHTML(code){ // fiche élève : depuis le début
   const V = [...Object.values(HIST.list || {}).filter(Boolean).flatMap(rsmCoursVotes).filter(v => v.code === code), ...rsmSoloVotes(code, j => !!j)];
-  if(!V.length) return '<div class="small muted">Pas encore de réponse (compté par élève depuis la v4.39).</div>';
+  if(!V.length) return '<div class="small muted">Pas encore de réponse (compté par élève depuis la v4.40).</div>';
   const tot = V.reduce((z, v) => rsmAdd(z, v.a, v.w), rsmZ()), M = rsmMods(V).sort((a, b) => b.last.localeCompare(a.last));
   return `${rsmBar(tot)}${M.slice(0, 12).map(m => rsmModHTML(m, true)).join('')}`;
 }
@@ -15347,7 +15347,7 @@ document.addEventListener('click', e => { if(!IS_PROF) return;
   const o = e.target.closest('[data-rsmo]'); if(o){ RSM.o = RSM.o === o.dataset.rsmo ? null : o.dataset.rsmo; renderStats(); return; }
   const c = e.target.closest('[data-rsmc]'); if(c){ RSM.c = RSM.c === c.dataset.rsmc ? null : c.dataset.rsmc; renderStats(); } });
 document.addEventListener('change', e => { const t = e.target; if(!IS_PROF || !t.dataset || !t.dataset.rsmf) return; RSM.f[t.dataset.rsmf] = t.value; renderStats(); });
-INFO.rsm = { t:'Ressenti des élèves', l:['Par cours : ce que les élèves répondent à la fin du cours. Si personne n\'a répondu à la fin, on prend leurs réponses après chaque exercice.', 'Par exercice : la question est posée après chaque exercice en cours, et à la fin d\'un entraînement seul ou d\'une partie de BBX Hero.', 'Un exercice est « trop dur » dès 35 % de réponses « trop dur », « trop facile » dès 50 % de « trop facile », à partir de 3 réponses. C\'est calculé aussi pour chaque niveau.', 'Un même exercice est reconnu par ses sons ou ses phrases, même si tu changes son nom ou sa vitesse.', 'Le niveau et le nom de chaque réponse sont gardés depuis la v4.39 ; les cours d\'avant comptent seulement dans le total.'] };
+INFO.rsm = { t:'Ressenti des élèves', l:['Par cours : ce que les élèves répondent à la fin du cours. Si personne n\'a répondu à la fin, on prend leurs réponses après chaque exercice.', 'Par exercice : la question est posée après chaque exercice en cours, et à la fin d\'un entraînement seul ou d\'une partie de BBX Hero.', 'Un exercice est « trop dur » dès 35 % de réponses « trop dur », « trop facile » dès 50 % de « trop facile », à partir de 3 réponses. C\'est calculé aussi pour chaque niveau.', 'Un même exercice est reconnu par ses sons ou ses phrases, même si tu changes son nom ou sa vitesse.', 'Le niveau et le nom de chaque réponse sont gardés depuis la v4.40 ; les cours d\'avant comptent seulement dans le total.'] };
 /* ---------- v4.34 : cours par élève (Stats) ----------
    Une ligne par élève : cours suivis, en ligne / présentiel, collectif / solo, temps, dernier cours ; clic = chaque cours. Export Excel (Résumé + Détail).
    Lieu : corrigé à la main (historique/{id}/type/lieu), sinon élèves cochés en présentiel (historique ou suivi), sinon type du cours, sinon nom de la classe.
