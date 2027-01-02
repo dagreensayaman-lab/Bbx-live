@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.38"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.39"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -527,7 +527,7 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 .lock{font-size:.72rem;font-weight:800;color:var(--muted);text-transform:none;letter-spacing:0}.avup{cursor:pointer}
 .avup.dis{opacity:.4;pointer-events:none}
 .btvs{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0;font-family:'Nunito',sans-serif;font-weight:900;font-size:1.3rem;flex-wrap:wrap}.btvs b{color:var(--muted)}
-.btn-a{color:#fff;background:var(--pink);border-radius:14px;padding:4px 14px}.btn-b{color:#fff;background:var(--cyan);border-radius:14px;padding:4px 14px}
+.btn-a{color:#fff;background:var(--pink);border-radius:14px;padding:4px 14px}.btn-b{color:#17324a;background:var(--cyan);border-radius:14px;padding:4px 14px}
 .btcount{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(4rem,22vw,9rem);line-height:1;animation:pop .35s}.btcount.small{font-size:2.6rem}
 .btclock{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:8px}.btclock span{font-family:'Nunito',sans-serif;font-weight:900;font-size:clamp(3.5rem,18vw,7rem);color:var(--c);line-height:1}
 .btbar{width:100%;height:14px;background:var(--soft);border-radius:8px;overflow:hidden}.btbar i{display:block;height:100%;background:var(--c);transition:width .25s linear}
@@ -535,6 +535,11 @@ body:has(.actbar) main.stu{padding-bottom:96px}
 .btrow{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center}.btrow.win{border-top:2px dashed var(--border);padding-top:8px}.btrow b{font-size:.9rem}
 .btduo{display:flex;align-items:center;gap:6px;font-weight:900}.btbar2{flex:1;height:16px;border-radius:8px;overflow:hidden;display:flex;background:var(--soft)}.btbar2 .a{background:var(--pink)}.btbar2 .b{background:var(--cyan)}
 .btprof{background:#fff7d6;border-radius:10px;padding:1px 8px;font-size:.8rem;white-space:nowrap}.stars{color:#e8b923;font-size:1.2rem;letter-spacing:2px}.stars small{color:var(--muted);font-size:.75rem;letter-spacing:0}
+.vbp{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(42%,300px);min-width:0;font-size:1rem}.vbp>small{font-size:.8rem;color:#5B7080;font-weight:800}.btvs.vbt:has(.vbp){align-items:flex-start}.btvs.vbt:has(.vbp)>b{margin-top:clamp(52px,13vw,110px)}.btvs.vbt .vbp .vslot{width:100%}.vbp>.btn-a,.vbp>.btn-b{max-width:100%;overflow-wrap:anywhere;text-align:center;line-height:1.2}
+.vbp .vslot .pcav{margin:0}.vbp .vslot .havatar{width:min(24vw,104px)!important;height:min(24vw,104px)!important;font-size:min(11vw,48px)!important}.vbp .vini{font-size:min(14vw,64px);font-weight:900;color:#fff;line-height:1}#vslotlayer .vtile.nonom .vnm{display:none}
+.btdeux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}.btj{border:2px solid var(--border);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff;min-width:0}.btj>b{align-self:flex-start;max-width:100%;overflow-wrap:anywhere}.btj .crl{font-weight:800;font-size:.9rem;margin-bottom:3px}
+.btn10{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}.btn10 button{padding:0;min-width:0;height:42px;border-radius:10px;font-weight:900;font-size:.95rem;background:#fff;color:var(--dark);border:2px solid var(--border);box-shadow:none}.btn10.a button.on{background:var(--pink);border-color:var(--pink);color:#fff}.btn10.b button.on{background:var(--cyan);border-color:var(--cyan);color:#17324a}
+.btsc{display:flex;justify-content:space-between;gap:10px}.btsc>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid var(--border);border-radius:18px;padding:8px}.btsc>div.gg{border-color:var(--yellow);background:#fffbe9}.btsc>div>span:first-child{font-weight:900;max-width:100%;overflow-wrap:anywhere;text-align:center}.btsc strong{font:900 2.4rem/1 'Nunito',sans-serif}.btsc strong small{font-size:1rem;color:#5B7080}.btcmp{display:grid;grid-template-columns:2.4em 1fr 1fr 2.4em;gap:6px;align-items:center;font-weight:900}.btcmp .l{grid-column:1/-1;text-align:center;font-size:.9rem;margin-bottom:-4px}.btcmp span{text-align:center}.btcmp i{height:14px;border-radius:8px;background:var(--soft);display:flex;overflow:hidden}.btcmp i.a{justify-content:flex-end}.btcmp i u{display:block;height:100%;background:var(--cyan)}.btcmp i.a u{background:var(--pink)}
 .btcoms{display:flex;flex-direction:column;gap:4px;background:var(--soft);border-radius:12px;padding:8px}
 .btfrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}.btfrow.win{border-top:2px dashed var(--border);padding-top:6px}
 .btpick{border-radius:12px;padding:6px 12px;font-weight:900;background:#fff;box-shadow:none;border:2px solid var(--border)}.btpick.a.on{background:var(--pink);border-color:var(--pink);color:#fff}.btpick.b.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
@@ -628,7 +633,7 @@ body.visfull #stage .vslot{visibility:hidden}
 .vscene.one .vslot{width:min(80%,420px)}.vslot .vsl{color:#fff;font-weight:900;font-size:1rem;padding:2px 10px;border-radius:10px}
 .btvs.vbt{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;width:100%;align-self:stretch}.btvs.vbt .vslot{width:min(42%,300px)}
 .btcount .btgo{font-size:clamp(2.2rem,12vw,6rem)}
-#vslotlayer{position:fixed;inset:0;pointer-events:none;z-index:30}#vslotlayer .vtile{position:fixed;flex:none;pointer-events:auto}
+#vslotlayer{position:fixed;inset:0;pointer-events:none;z-index:30}.vmir{position:fixed;inset:0;pointer-events:none;z-index:15}.vmir video{position:fixed;object-fit:cover;border:5px solid #fff;border-radius:22px;background:#1d2b4f}.vmir video[hidden]{display:none}#vslotlayer .vtile{position:fixed;flex:none;pointer-events:auto}
 .btpick{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px}.btpick input{width:96px;min-width:0}
 .vis.stu.full #vstage{--fw:min(94vw,1000px,calc(78vh * 4 / 3));left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(10,20,40,.35);z-index:80}
 body.visfull .vbar,body.visfull .vchat,body.visfull #vchat{position:relative;z-index:81}body.visfull .actbar{z-index:82}
@@ -1656,7 +1661,7 @@ const DEF = {
   qr:          () => ({ type:'qr', bpm:85, reps:2, clic:true, demo:'live', phrases:DEFAULT_PHRASES.slice(0, 4).map(p => ({ ...p })) }),
   qrlibre:     () => ({ type:'qrlibre', bpm:85, mesures:1, tours:8, clic:true, texte:'Écoute le prof, puis réponds sur la même durée.' }),
   faq:         () => ({ type:'faq', titre:'Vos questions', texte:'Pose tes questions dans le chat de Meet ou lève la main.', duree:5 }),
-  battle:      () => ({ type:'battle', mode:'battle', tour:90, criteres:'Musicalité, Technique, Originalité, Présence', duree:10 }),
+  battle:      () => ({ type:'battle', mode:'battle', tour:90, sur:10, criteres:'Musicalité, Technique, Originalité, Présence', duree:10 }),
   video:       () => ({ type:'video', nom:'Vidéo', url:'', sons:'', texte:'', duree:5 }),
   tuto:        () => ({ type:'tuto', texte:'Écoute bien chaque son, regarde comment le faire, puis on le travaille ensemble.', sons:'', duree:5 }),
   perso:       () => ({ type:'perso', nom:'Tuto du jour', texte:'Écoute bien le son, puis on le travaille ensemble.', sons:'', duree:5 }),
@@ -4219,7 +4224,7 @@ function dashDetailHTML(code, e, st){
     ${arch.length ? dsec(code, 'arch', `🗂 Enregistrements déjà écoutés (${arch.length}) · progrès par son`, `<div class="small muted">Rangés par son, du premier au dernier · ▶ re-clique pour arrêter</div>${dvGroups(arch).map(G0 => `<details class="dvgrp"><summary>${dvGroupHead(G0).replace(/data-dv="play"/g, 'data-dvp="play"')}</summary>${G0.l.map(([id, d]) => dvProfRow(code, id, d, false)).join('')}</details>`).join('')}`, false) : ''}
     ${dsec(code, 'suivi', '👀 À surveiller', `
       ${neg.length ? `<div class="small">⚠ Sons de ses cours peu travaillés seul (moins de 2 min) : ${neg.map(tagHTML).join(' ')}</div>` : cours.size ? '<div class="small">✓ Il travaille tous les sons de ses cours.</div>' : '<div class="small muted">Pas encore de cours enregistré pour comparer.</div>'}
-      ${(() => { const r = sceneSum((DASH.scene || {})[code]); return `<div class="small" style="margin-top:6px">🎤 Passages devant la classe : <b>${r.total}</b> (micro ${r.micro} · battle ${r.battle} · showcase ${r.showcase})${r.battle ? ` · 🥊 <b>${r.V}</b> victoire${r.V > 1 ? 's' : ''}, <b>${r.N}</b> égalité${r.N > 1 ? 's' : ''}, <b>${r.D}</b> défaite${r.D > 1 ? 's' : ''}` : ''}</div>`; })()}
+      ${(() => { const r = sceneSum((DASH.scene || {})[code]); return `<div class="small" style="margin-top:6px">🎤 Passages devant la classe : <b>${r.total}</b> (micro ${r.micro} · battle ${r.battle} · showcase ${r.showcase})${r.battle ? ` · 🥊 <b>${r.V}</b> victoire${r.V > 1 ? 's' : ''}, <b>${r.N}</b> égalité${r.N > 1 ? 's' : ''}, <b>${r.D}</b> défaite${r.D > 1 ? 's' : ''}` : ''}${r.nb ? ` · <span>note moyenne</span> <b>${btNb(r.moy)}/10</b>` : ''}</div>${Object.values((DASH.scene || {})[code] || {}).filter(x => x && x.type === 'battle' && x.sur).sort((a, b) => a.jour < b.jour ? 1 : -1).slice(0, 5).map(x => `<div class="small muted" data-noi18n>${fmtDay(x.jour)} · ${esc(x.vs || '?')} · ${x.note ? btNb(x.note) + '/' + x.sur : '–'}${x.res ? ' · ' + T({ V:'Victoire', N:'Égalité', D:'Défaite' }[x.res]) : ''} (${x.nv || 0} votes)</div>`).join('')}`; })()}
       <div class="small" style="margin-top:6px">🎓 Cours : <b>${st.n || 0}</b> · dernier : ${fmtDay(st.last)}${st.flamme ? ' · 🔥 ' + st.flamme : ''}</div>
       ${rets.length ? `<div class="small" style="margin-top:6px">💬 Ressentis : ${rets.map(([j, r]) => `<span title="${esc(fmtDay(j) + ' · niv. ' + (r.lvl || 1) + (r.msg ? ' · ' + r.msg : ''))}">${(AVIS[r.avis] || {}).e || '?'}</span>`).join(' ')}</div>` : ''}`, true)}
     ${dsec(code, 'solo', '🏋️ Travail solo', soloStatsHTML(so, { top:10, noSpark:true }), false)}
@@ -4535,7 +4540,7 @@ function fieldsHTML(s, i){
       `<div class="row" style="gap:6px"><button class="mini" data-act="addph" data-i="${i}">+ Phrase</button><button class="mini b-cyan" data-phpick="ed:${i}" title="Ajouter une phrase rangée dans la bibliothèque">📚 Depuis la bibliothèque</button></div>`;
     case 'qrlibre': return `<div class="hint">Juste le clic : tu fais une phrase (voix, beat simple, ce que tu veux), les élèves répondent. Rien n'est écrit à l'écran.</div><div class="row">${bpm()}${F.sel('Durée de chaque phrase', p + 'mesures', s.mesures, [[1,'1 mesure'],[2,'2 mesures'],[4,'4 mesures']])}${F.sel('Échanges', p + 'tours', s.tours, [[4,'4'],[6,'6'],[8,'8'],[12,'12'],[16,'16']])}</div>` + F.txt('Consigne affichée', p + 'texte', s.texte) + F.chk('Clic chez les élèves', p + 'clic', s.clic !== false);
     case 'faq': return F.txt('Titre', p + 'titre', s.titre) + F.area('Message', p + 'texte', s.texte) + `<div class="row">${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 30)}</div>`;
-    case 'battle': return `<div class="hint">Battle : A, B, A, B (3-2-1-BEATBOX avant chaque round, cloche à la fin). Showcase : un seul passage. Tu choisis les beatboxers en direct dans le pilotage. Élèves et prof votent, le vote du prof reste caché jusqu'à ce que tu le révèles.</div>` + `<div class="row"><label class="fld sm"><span>Mode par défaut</span><select data-path="${p}mode">${[['battle','🥊 Battle'],['showcase','🎤 Showcase']].map(([v, l]) => `<option value="${v}"${s.mode === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${F.sel('Durée d\'un round', p + 'tour', s.tour, BT_TOURS)}</div>` + F.txt('Critères de vote (séparés par des virgules)', p + 'criteres', s.criteres) + `<div class="row">${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 60)}</div>`;
+    case 'battle': return `<div class="hint">Battle : A, B, A, B (3-2-1-BEATBOX avant chaque round, cloche à la fin). Showcase : un seul passage. Tu choisis les beatboxers en direct dans le pilotage.</div><div class="hint">Au battle, chaque élève donne une note aux deux joueurs pour chaque critère. Un joueur ne se note jamais lui-même. La meilleure moyenne gagne. Ta note de prof reste cachée jusqu'à ce que tu la révèles.</div>` + `<div class="row"><label class="fld sm"><span>Mode par défaut</span><select data-path="${p}mode">${[['battle','🥊 Battle'],['showcase','🎤 Showcase']].map(([v, l]) => `<option value="${v}"${s.mode === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>${F.sel('Durée d\'un round', p + 'tour', s.tour, BT_TOURS)}${F.sel('Notes du battle', p + 'sur', btSur(s.sur), BT_SUR)}</div>` + F.txt('Critères à noter (séparés par des virgules, vide = une seule note)', p + 'criteres', s.criteres) + `<div class="row">${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 60)}</div>`;
     case 'video': return `<div class="hint">🎬 Une vidéo YouTube (tuto, reportage, battle…) que les élèves regardent dans l'appli, sur leur écran. Tu la lances et la mets en pause pour tout le monde. Le temps regardé par chaque élève est mesuré.</div>` + F.txt('Titre', p + 'nom', s.nom, 'ex. Histoire du beatbox') + F.txt('Lien YouTube', p + 'url', s.url, 'https://youtu.be/…') + (s.url && !ytId(s.url) ? '<div class="small" style="color:#ef5b6e">Lien YouTube non reconnu</div>' : '') + `<div class="fld">Sons travaillés dans la vidéo (facultatif : le temps compte pour ces sons)</div>` + soundPickHTML(i, 'sons', false) + F.area('Infos affichées aux élèves', p + 'texte', s.texte) + `<div class="row">${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 120)}</div>`;
     case 'tuto': return `<div class="hint"><span>📏 Mesure du temps : mets</span> <b>un son par étape Tuto</b> <span>pour un compte exact. Avec plusieurs sons, touche « 🎯 Son en cours » pendant le cours.</span></div><div class="hint">🎓 Choisis les sons que tu enseignes dans ce cours : sons de base ou sons que tu as créés (🎤 pour en enregistrer un nouveau). Les élèves voient la fiche de chaque son. À la fin du cours, ils arrivent dans le jardin des élèves présents et dans le devoir du cours (une tâche 🌸 Son par son).</div>` + `<div class="fld">Sons du tuto</div>` + soundPickHTML(i, 'sons', false) + `<div class="row"><button class="mini b-pink" data-act="rec">🎤 Enregistrer un nouveau son</button></div>` + F.area('Infos / consignes affichées aux élèves', p + 'texte', s.texte) + `<div class="row">${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 60)}</div>`;
     case 'perso': return `<div class="hint">Étape libre : change son nom avec le ✏️ en haut, écris tes infos, et ajoute si tu veux les sons à montrer (ex. le son du tuto du jour).</div>` + F.area('Infos / consignes affichées aux élèves', p + 'texte', s.texte) + `<div class="fld">Sons à montrer (optionnel)</div>` + soundPickHTML(i, 'sons', false) + `<div class="row">${F.num('Durée prévue (min)', p + 'duree', s.duree, 0, 60)}</div>`;
@@ -4834,7 +4839,7 @@ function switchToProf(){
   });
   if(IS_PROF) setInterval(() => { if(S.parts && S.parts.some(p => p.t && Sync.now() - p.t > 180000)) Sync.emit('parts', S.parts); }, 60000);
   ['stats', 'classe'].forEach(k => { Sync.h[k] = []; Sync.on(k, v => { S[k] = v || {}; if(IS_PROF) renderParts(); lastHTML = ''; }); });
-  Sync.h.votes = []; Sync.on('votes', v => { S.votes = v || {}; if(IS_PROF){ const bt = S.state && S.state.bt, n = $('#btn'); if(bt && bt.phase === 'vote' && n) n.textContent = Object.values(S.votes[bt.id] || {}).filter(x => x.role !== 'prof').length; else if(bt && bt.phase !== 'vote') renderCtl(); } });
+  Sync.h.votes = []; Sync.on('votes', v => { S.votes = v || {}; if(IS_PROF){ const bt = S.state && S.state.bt, n = $('#btn'); if(bt && bt.phase === 'vote' && n) n.textContent = btNVotes(bt); else if(bt && bt.phase !== 'vote') renderCtl(); } });
   Sync.h.ressentis = []; Sync.on('ressentis', v => { if(IS_PROF) onRessentis(v); });
   Sync.h.liveRs = []; Sync.on('liveRs', v => { if(IS_PROF) onLiveRs(v); });
   Sync.h.voeux = []; Sync.on('voeux', v => { if(IS_PROF) onVoeux(v); });
@@ -5418,6 +5423,13 @@ function histForCourse(id){
   return { n:l.length, last:l[0] };
 }
 // v2.96 : détail d'une séance (élèves avec leur temps, étapes jouées, devoir). Pour les cours d'avant la v2.96, on reprend le suivi de présence (historique/{SALLE_jour}/suivi).
+// v4.39 : battles et showcases de la séance, avec le vote de chacun
+function btHistHTML(h){
+  const L = Object.values(h.battles || {}).filter(x => x && arr(x.crit).length).sort((a, b) => (a.t || 0) - (b.t || 0)); if(!L.length) return '';
+  const n1 = c => { const l = Object.values(c || {}).map(Number).filter(Boolean); return l.length ? l.reduce((a, b) => a + b, 0) / l.length : 0; };
+  return `<div class="sec dark" style="margin:6px 0 2px">Battles et showcases</div>${L.map(x => { const n = x.crit.length, duo = x.mode === 'battle', r = x.res || {}, m = duo ? btMoy(r.crit, n) : { A:n1(r.crit) }, g = duo ? x.decision || btGagne(m) : '', no = v => v ? btNb(v) : '–';
+    return `<div style="margin:4px 0" data-noi18n><b>${esc(x.a || '?')}</b> ${no(m.A)}/${x.sur || 5}${duo ? ` – <b>${esc(x.b || '?')}</b> ${no(m.B)}/${x.sur || 10}` : ''}${g ? ` · <span>${g === 'N' ? T('Égalité') : T('Vainqueur :') + ' ' + esc(g === 'A' ? x.a : x.b)}</span>` : ''}${arr(x.votes).length ? `<div class="muted">${arr(x.votes).map(v => { const k = duo ? btMoy(v.crit, n) : { A:n1(v.crit) }; return esc(v.nom || '?') + ' : ' + (duo ? (v.side === 'A' ? '–' : no(k.A)) + ' / ' + (v.side === 'B' ? '–' : no(k.B)) : no(k.A)); }).join(' · ')}</div>` : ''}</div>`; }).join('')}`;
+}
 function histDetHTML(h){
   const su = ((HIST.list[(h.salle || '') + '_' + (h.jour || '')] || {}).suivi || {})['c' + (h.debut || '')] || null;
   let el = h.eleves;
@@ -5432,7 +5444,7 @@ function histDetHTML(h){
   return `<details class="small hdet"><summary>Détail de la séance${nEss ? ` · ${nEss} en essai` : ''}${nNew ? ` · ${nNew} nouveau${nNew > 1 ? 'x' : ''}` : ''}</summary>
     <div class="sec dark" style="margin:6px 0 2px">Élèves</div>${L.length ? L.map(([c, x]) => `<div class="hel">${profcAv(c, x.nom, 22)}<b>${esc(x.nom || c)}</b>${x.min != null ? `<span>${x.min} min</span>` : ''}${lv(x) ? `<span class="muted">${esc(lv(x))}</span>` : ''}${x.essai ? '<span class="tytag" style="--c:#F5A623">Essai</span>' : ''}${x.premier && !x.essai ? '<span class="ctag">1er cours</span>' : ''}${x.compte ? '' : '<span class="muted">pas compté (moins de 5 min ou cours non compté)</span>'}</div>`).join('') : '<div class="muted">Pas de présence enregistrée.</div>'}
     <div class="sec dark" style="margin:6px 0 2px">Étapes jouées</div>${jouees && jouees.length ? `<ol>${jouees.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : `<div class="muted">${h.plan ? 'Pas enregistré pour ce cours. Déroulé prévu : ' + esc(arr(h.plan.steps).filter(x => x && !x.off).map(stepTitle).join(', ')) : 'Pas enregistré.'}</div>`}
-    ${hbHistHTML(h)}<div class="sec dark" style="margin:6px 0 2px">Chat du cours</div>${arr(h.chat).length ? `<div class="hchat">${arr(h.chat).filter(Boolean).map(x => `<p><span class="muted">${x.t ? new Date(x.t).toTimeString().slice(0, 5) : ''}</span> <b>${esc(x.n || '?')}</b> ${esc(x.m || '')}</p>`).join('')}</div>` : '<div class="muted">Aucun message (le chat est gardé depuis la v3.00).</div>'}
+    ${hbHistHTML(h)}${btHistHTML(h)}<div class="sec dark" style="margin:6px 0 2px">Chat du cours</div>${arr(h.chat).length ? `<div class="hchat">${arr(h.chat).filter(Boolean).map(x => `<p><span class="muted">${x.t ? new Date(x.t).toTimeString().slice(0, 5) : ''}</span> <b>${esc(x.n || '?')}</b> ${esc(x.m || '')}</p>`).join('')}</div>` : '<div class="muted">Aucun message (le chat est gardé depuis la v3.00).</div>'}
     <div class="sec dark" style="margin:6px 0 2px">Devoir donné</div><div>${dv ? esc(dv) : `<span class="muted">${allEssai ? 'Aucun (cours d\'essai)' : 'Aucun devoir enregistré'}</span>`}</div>
   </details>`;
 }
@@ -7691,10 +7703,10 @@ function visRefresh(){
   Object.values(VIS.tiles).forEach(T => T.el.classList.toggle('spot', !!spot && T.el.dataset.vid === spot.id));
   // grande image en haute qualité, vignettes en basse ; élève sans « 👥 » : on ne reçoit pas la vidéo des autres élèves
   try{
-    const rs = {}; ps.forEach(p => { if(!p.local) rs[p.id] = { video:{ layer:p.id === big || (RP.on && (rpAdult(p) || rpImg(p))) ? 2 : IS_PROF && ps.length <= 5 ? 1 : 0 } }; });
+    const rs = {}; ps.forEach(p => { if(!p.local) rs[p.id] = { video:{ layer:inSlot(p.id) ? 1 : p.id === big || (RP.on && (rpAdult(p) || rpImg(p))) ? 2 : IS_PROF && ps.length <= 5 ? 1 : 0 } }; });
     const j = JSON.stringify(rs); if(j !== VIS.rs && j !== '{}'){ VIS.rs = j; VIS.call.updateReceiveSettings(rs); }
-    if(!IS_PROF){ const sub = ps.filter(p => !p.local).map(p => p.id + ':' + (VIS.strip || p.id === big ? 1 : 0)).join();
-      if(sub !== VIS.subs){ VIS.subs = sub; ps.filter(p => !p.local).forEach(p => { try{ VIS.call.updateParticipant(p.id, { setSubscribedTracks:{ audio:true, video:!!(VIS.strip || p.id === big) } }); }catch(e){} }); } }
+    if(!IS_PROF){ const sub = ps.filter(p => !p.local).map(p => p.id + ':' + (VIS.strip || p.id === big || inSlot(p.id) ? 1 : 0)).join();
+      if(sub !== VIS.subs){ VIS.subs = sub; ps.filter(p => !p.local).forEach(p => { try{ VIS.call.updateParticipant(p.id, { setSubscribedTracks:{ audio:true, video:!!(VIS.strip || p.id === big || inSlot(p.id)) } }); }catch(e){} }); } }
   }catch(e){}
   visBar();
 }
@@ -7858,7 +7870,12 @@ function visSceneHTML(step, state){
   if(!ids.length) return '';
   return `<div class="vscene${ids.length + (profSlot ? 1 : 0) === 1 ? ' one' : ''}" data-noi18n>${profSlot}${ids.slice(0, 4).map(u => `<div class="vslot" data-vu="${esc(u)}"><span class="vsl">🎤 ${esc(visNameOf(u).split(' ')[0])}</span></div>`).join('')}</div>`;
 }
-function visBtSlot(bt, side, act){ const w = btWho(bt, side); return `<div class="vslot${act ? ' act' : ''}" data-vc="${esc(w.code || '')}" data-noi18n><span class="vsl ${side === 'A' ? 'btn-a' : 'btn-b'}">${esc(w.name || '?')}</span></div>`; }
+// v4.39 : la place de chaque joueur (1 à gauche, 2 à droite) montre sa vidéo ; sans caméra, sa photo de profil (les camarades voient le perso, jamais la photo : même règle que partout)
+function visBtSlot(bt, side, act, mode){
+  const w = btWho(bt, side), nm = btPre(bt, side), u = btUid(w), ok = w.code && w.code !== 'invité';
+  if(ok){ if(!IS_PROF) codFiches((S.parts || []).filter(p => p.id === u)); if(codVrai(w.code)) profcGet([w.code], profcPaint); }
+  return `<div class="vbp">${mode === 'battle' ? `<small>${side === 'A' ? 'Joueur 1' : 'Joueur 2'}</small>` : ''}<div class="vslot${act ? ' act' : ''}" data-vc="${esc(w.code || '')}"${u ? ` data-vu="${esc(u)}"` : ''} data-noi18n>${ok ? profcAv(w.code, nm, 104) : `<span class="vini">${esc(nm.charAt(0).toUpperCase())}</span>`}</div><span class="${side === 'A' ? 'btn-a' : 'btn-b'}" data-noi18n>${esc(nm)}</span></div>`;
+}
 function visUidOfCode(code){
   if(!code) return '';
   const p = visParts().find(x => x.ud.code === code); if(p && p.ud.uid) return p.ud.uid;
@@ -7867,10 +7884,10 @@ function visUidOfCode(code){
 // chez l'élève : la vignette (vidéo ou avatar) est posée exactement sur son emplacement dans l'écran du cours
 function visSlotLoop(){
   requestAnimationFrame(visSlotLoop);
-  if(IS_PROF) return;
+  if(IS_PROF) return visMiroir();
   const want = new Map();
   if(VIS.joined) document.querySelectorAll('#stage .vslot').forEach(sl => {
-    const id = sl.dataset.vprof ? VIS.profId : sl.dataset.vu ? (VIS.byUid || {})[sl.dataset.vu] : sl.dataset.vc ? (VIS.byCode || {})[sl.dataset.vc] : null;
+    const id = sl.dataset.vprof ? VIS.profId : (sl.dataset.vu && (VIS.byUid || {})[sl.dataset.vu]) || (sl.dataset.vc && (VIS.byCode || {})[sl.dataset.vc]) || null;
     if(id && VIS.tiles[id] && !want.has(id)) want.set(id, sl);
   });
   let layer = document.getElementById('vslotlayer');
@@ -7879,12 +7896,23 @@ function visSlotLoop(){
   let changed = false;
   for(const [id, sl] of want){
     const T = VIS.tiles[id], r = sl.getBoundingClientRect();
-    if(T.el.parentNode !== layer){ layer.appendChild(T.el); T.el.classList.add('inslot'); if(T.video.srcObject) T.video.play().catch(() => {}); changed = true; }
+    if(T.el.parentNode !== layer){ layer.appendChild(T.el); T.el.classList.add('inslot'); T.el.classList.toggle('nonom', !!sl.closest('.vbp')); if(T.video.srcObject) T.video.play().catch(() => {}); changed = true; }
     const st = T.el.style; st.left = r.left + 'px'; st.top = r.top + 'px'; st.width = r.width + 'px'; st.height = r.height + 'px';
   }
-  [...layer.children].forEach(el => { const id = el.dataset.vid; if(!want.has(id)){ el.remove(); el.classList.remove('inslot'); el.style.cssText = ''; changed = true; } });
+  [...layer.children].forEach(el => { const id = el.dataset.vid; if(!want.has(id)){ el.remove(); el.classList.remove('inslot', 'nonom'); el.style.cssText = ''; changed = true; } });
   const keys = [...want.keys()].sort().join();
   if(changed || keys !== VIS.slotKey){ VIS.slotKey = keys; VIS.slotted = new Set(want.keys()); visRefresh(); }
+}
+// v4.39 : chez le prof, l'aperçu du battle montre aussi les joueurs (copie de l'image : les vignettes ancrées ne bougent pas)
+function visMiroir(){
+  let layer = document.getElementById('vmiroir'); const sl = VIS.joined ? [...document.querySelectorAll('#stage .vbp .vslot')] : [];
+  if(!layer){ if(!sl.length) return; layer = document.createElement('div'); layer.id = 'vmiroir'; layer.className = 'vmir'; layer.innerHTML = '<video playsinline autoplay muted></video><video playsinline autoplay muted></video>'; document.body.appendChild(layer); }
+  [...layer.children].forEach((v, i) => {
+    const el = sl[i], id = el && ((el.dataset.vu && (VIS.byUid || {})[el.dataset.vu]) || (VIS.byCode || {})[el.dataset.vc]), T = id && VIS.tiles[id], r = T && T.vt ? el.getBoundingClientRect() : null, on = !!(r && r.width);
+    if(v.hidden === on) v.hidden = !on; const vt = on ? T.vt : null;
+    if(v._vt !== vt){ v._vt = vt; v.srcObject = vt ? new MediaStream([vt]) : null; if(vt) v.play().catch(() => {}); }
+    if(on){ v.style.left = r.left + 'px'; v.style.top = r.top + 'px'; v.style.width = r.width + 'px'; v.style.height = r.height + 'px'; }
+  });
 }
 requestAnimationFrame(visSlotLoop);
 
@@ -9982,7 +10010,31 @@ async function replaySave(){
    ===================================================================== */
 const BT_TOURS = [[30,'30 s'],[45,'45 s'],[60,'1 min'],[90,'1 min 30'],[120,'2 min'],[150,'2 min 30'],[180,'3 min']];
 const BT_COUNT = 4, BT_GAP = 2; // 3-2-1-BEATBOX puis petite pause entre deux rounds
-const btCrit = bt => arr(bt && bt.crit).length ? bt.crit : ['Musicalité','Technique','Originalité','Présence'];
+const btCrit = bt => arr(bt && bt.crit).length ? bt.crit : ['Note globale'];
+/* v4.39 : au battle, les élèves notent les deux joueurs (de 1 à 5… jusqu'à 10, choisi dans « Préparer un cours »). Votes : { crit:{ c0:{ A:7, B:5 }, … } } (c0 = 1er critère).
+   Un joueur ne se note jamais : pas de bouton chez lui, et sa note pour lui-même est ignorée au compte (btAggregate). Résultat et votes gardés dans scene/{code} et historique/{cours}/battles. */
+const BT_SUR = [5,6,7,8,9,10].map(n => [n, 'Sur ' + n]), btSur = v => Math.min(10, Math.max(5, Math.round(+v) || 10));
+const btNb = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '');
+const btPre = (bt, side) => { const f = s => String(btWho(bt, s).name || '?').trim(), p = f(side).split(' ')[0]; return p === f(side === 'A' ? 'B' : 'A').split(' ')[0] ? f(side) : p; };
+const btUid = w => (w && (w.u || ((S.parts || []).find(p => w.code && p.code === w.code) || {}).id)) || '';
+function btSideOf(bt, uid, code, nom){ // de quel côté joue cette personne ('' : elle n'est pas sur scène)
+  const est = k => { const w = btWho(bt, k); if(!w.name) return false; if((uid && btUid(w) === uid) || (codVrai(code) && w.code === code)) return true; return !btUid(w) && !!nom && w.name === nom; };
+  return est('A') ? 'A' : bt && bt.b && est('B') ? 'B' : '';
+}
+const btMaCote = bt => IS_PROF ? '' : btSideOf(bt, Sync.uid(), S.myCode, S.name);
+function btVotes(bt){ // votes des élèves qui comptent vraiment : [{ nom, side (joueur qui note son adversaire), v }]
+  const duo = bt.mode === 'battle', max = duo ? btSur(bt.max) : 5, ok = x => Number.isInteger(x) && x >= 1 && x <= max;
+  return Object.entries((S.votes || {})[bt.id] || {}).filter(([, v]) => v && v.role !== 'prof').map(([uid, v]) => {
+    const side = btSideOf(bt, uid, COD.ses[uid], v.nom), crit = {}; // seulement les notes du barème, jamais la sienne
+    btCrit(bt).forEach((_, i) => { const c = 'c' + i, x = (v.crit || {})[c]; if(!duo){ if(ok(x)) crit[c] = x; return; } const o = {}; ['A', 'B'].forEach(k => { if(k !== side && x && ok(x[k])) o[k] = x[k]; }); if(o.A || o.B) crit[c] = o; });
+    return { nom:v.nom || '?', side, v:{ ...v, crit } }; }).filter(x => !x.side || (bt.selfVote && duo));
+}
+const btAttendus = bt => (S.parts || []).filter(p => p && p.name && p.code !== 'prof').filter(p => !btSideOf(bt, p.id, p.code, p.name) || (bt.selfVote && bt.mode === 'battle')).length;
+const btNVotes = bt => { const n = btVotes(bt).length; return n + ' / ' + Math.max(n, btAttendus(bt)); };
+function btMoy(crit, n){ // moyenne de chaque joueur : { A, B }
+  const o = {}; ['A', 'B'].forEach(k => { const x = Array.from({ length:n }, (_, i) => +((crit || {})['c' + i] || {})[k]).filter(Boolean); o[k] = x.length ? x.reduce((a, b) => a + b, 0) / x.length : 0; }); return o;
+}
+const btGagne = m => !m.A && !m.B ? '' : Math.round(m.A * 10) === Math.round(m.B * 10) ? 'N' : m.A > m.B ? 'A' : 'B';
 const btWho = (bt, side) => codCote(bt && bt[side === 'A' ? 'a' : 'b']);
 function btClock(bt, now){
   if(!bt) return { ph:'none' };
@@ -10016,10 +10068,10 @@ function btStageHTML(step, state, head){
   const bt = state.bt && state.bt.step === state.step ? state.bt : null;
   const mode = bt ? bt.mode : (step.mode || 'battle');
   const title = mode === 'showcase' ? '🎤 SHOWCASE' : '🥊 BATTLE';
-  let vs = bt ? (mode === 'showcase' ? `<div class="btvs"><span class="btn-a">${esc(btWho(bt, 'A').name || '?')}</span></div>` : `<div class="btvs"><span class="btn-a">${esc(btWho(bt, 'A').name || '?')}</span><b>VS</b><span class="btn-b">${esc(btWho(bt, 'B').name || '?')}</span></div>`) : '';
-  if(bt && visOn(S.plan)){ const c0 = btClock(bt, Sync.now()), act = (c0.ph === 'count' || c0.ph === 'round') ? bt.order[c0.ri] : ''; vs = `<div class="btvs vbt">${visBtSlot(bt, 'A', act === 'A')}${mode === 'battle' && bt.b ? `<b>VS</b>${visBtSlot(bt, 'B', act === 'B')}` : ''}</div>`; }
+  const duo = (b, m, act) => `<div class="btvs vbt">${visBtSlot(b, 'A', act === 'A', m)}${m === 'battle' && b.b ? `<b>VS</b>${visBtSlot(b, 'B', act === 'B', m)}` : ''}</div>`;
+  let vs = ''; if(bt){ const c0 = btClock(bt, Sync.now()); vs = duo(bt, mode, c0.ph === 'count' || c0.ph === 'round' ? bt.order[c0.ri] : ''); }
   const pv = (!bt || bt.phase === 'setup') && state.btPrev && state.btPrev.step === state.step ? state.btPrev : null;
-  if(pv && pv.a){ const m2 = pv.mode || mode; vs = visOn(S.plan) ? `<div class="btvs vbt">${visBtSlot(pv, 'A', false)}${m2 === 'battle' && pv.b ? `<b>VS</b>${visBtSlot(pv, 'B', false)}` : ''}</div>` : `<div class="btvs"><span class="btn-a">${esc(btWho(pv, 'A').name || '?')}</span>${m2 === 'battle' && pv.b ? `<b>VS</b><span class="btn-b">${esc(btWho(pv, 'B').name || '?')}</span>` : ''}</div>`; }
+  if(pv && pv.a) vs = duo(pv, pv.mode || mode, '');
   if(!bt || bt.phase === 'setup') return head + `<div class="kicker">${title}</div><div class="h1">${esc(stepTitle(step))}</div>${vs}<div class="consigne">Le prof prépare le prochain passage…</div>`;
   const c = btClock(bt, Sync.now());
   if(c.ph === 'count' || c.ph === 'round' || c.ph === 'gap'){
@@ -10031,7 +10083,7 @@ function btStageHTML(step, state, head){
     return head + `<div class="kicker">${title} · ${esc(lab)}</div>${vs}<div class="h1" style="color:${col};margin:6px 0">${esc(who)}</div>
       <div class="btclock" style="--c:${col}"><span>${fmtClock(c.left)}</span><div class="btbar"><i style="width:${pct}%"></i></div></div>`;
   }
-  if(bt.phase === 'vote' || c.ph === 'over') return head + `<div class="kicker">${title}</div>${vs}<div class="h1">🗳 À vous de voter !</div><div class="consigne">${IS_PROF ? 'Les élèves votent sur leur écran.' : 'Vote juste en dessous.'}</div>`;
+  if(bt.phase === 'vote' || c.ph === 'over') return head + `<div class="kicker">${title}</div>${vs}<div class="h1">🗳 À vous de voter !</div><div class="consigne">${IS_PROF || VUE ? 'Les élèves votent sur leur écran.' : btMaCote(bt) && !(bt.selfVote && mode === 'battle') ? 'La classe est en train de voter.' : 'Vote juste en dessous.'}</div>`;
   if(bt.phase === 'result') return head + `<div class="kicker">${title} · Résultats</div>${vs}${btResultHTML(bt)}`;
   return head;
 }
@@ -10039,38 +10091,41 @@ function btResultHTML(bt){
   const r = bt.res || {}, P = bt.revealProf ? (r.prof || null) : null, crit = btCrit(bt);
   if(bt.mode === 'showcase'){
     const star = v => v ? '★'.repeat(Math.round(v)) + '☆'.repeat(5 - Math.round(v)) : '—';
-    return `<div class="btres">${crit.map(k => `<div class="btrow"><b>${esc(k)}</b><span class="stars">${star((r.crit || {})[k])} <small>${(r.crit || {})[k] ? (r.crit[k]).toFixed(1) : ''}</small></span>${P ? `<span class="btprof">🎓 ${star((P.crit || {})[k])}</span>` : ''}</div>`).join('')}
+    return `<div class="btres">${crit.map((k, i) => { const c = 'c' + i, z = +(r.crit || {})[c] || 0; return `<div class="btrow"><b>${esc(k)}</b><span class="stars">${star(z)} <small>${z ? z.toFixed(1) : ''}</small></span>${P ? `<span class="btprof">🎓 ${star((P.crit || {})[c])}</span>` : ''}</div>`; }).join('')}
       <div class="muted small">${r.n || 0} vote${(r.n || 0) > 1 ? 's' : ''} d'élèves${bt.revealProf ? '' : ' · vote du prof caché'}</div>${btComsHTML(bt)}</div>`;
   }
-  const A = btWho(bt, 'A').name || 'A', B = btWho(bt, 'B').name || 'B';
-  const bar = (a, b, pr) => { const n = (a || 0) + (b || 0) || 1, pa = Math.round(100 * (a || 0) / n); return `<div class="btduo"><span>${a || 0}</span><div class="btbar2"><i class="a" style="width:${pa}%"></i><i class="b" style="width:${100 - pa}%"></i></div><span>${b || 0}</span>${pr ? `<span class="btprof">🎓 ${esc(pr === 'A' ? A : pr === 'B' ? B : '=')}</span>` : ''}</div>`; };
-  const w = r.win || {};
-  return `<div class="btres"><div class="btnames"><span class="btn-a">${esc(A)}</span><span class="btn-b">${esc(B)}</span></div>
-    ${crit.map(k => `<div class="btrow"><b>${esc(k)}</b>${bar(((r.crit || {})[k] || {}).A, ((r.crit || {})[k] || {}).B, P && (P.crit || {})[k])}</div>`).join('')}
-    <div class="btrow win"><b>🏆 Vainqueur</b>${bar(w.A, w.B, P && P.win)}</div>
-    ${bt.decision ? `<div class="btdec">🏆 Décision du prof : <b>${bt.decision === 'N' ? 'Égalité !' : esc(bt.decision === 'A' ? A : B) + ' gagne !'}</b></div>` : ''}
+  const A = btPre(bt, 'A'), B = btPre(bt, 'B'), max = btSur(bt.max), m = btMoy(r.crit, crit.length), pm = P && btMoy(P.crit, crit.length), g = btGagne(m);
+  const carte = (k, n) => `<div class="${g === k ? 'gg' : ''}"><span class="${k === 'A' ? 'btn-a' : 'btn-b'}" data-noi18n>${esc(n)}</span><strong>${m[k] ? btNb(m[k]) : '–'}<small> / ${max}</small></strong>${pm && pm[k] ? `<span class="btprof"><span>Prof :</span> ${btNb(pm[k])}</span>` : ''}</div>`;
+  const x = (i, k) => +((r.crit || {})['c' + i] || {})[k] || 0;
+  return `<div class="btres"><div class="btsc">${carte('A', A)}${carte('B', B)}</div>
+    ${g ? `<div class="btdec">${g === 'N' ? 'Égalité pour la classe' : `<b data-noi18n>${esc(g === 'A' ? A : B)}</b> <span>gagne le vote de la classe</span>`}</div>` : '<div class="btdec">Pas encore de vote</div>'}
+    ${crit.length > 1 ? crit.map((k, i) => `<div class="btcmp"><span class="l">${esc(k)}</span><span>${x(i, 'A') ? btNb(x(i, 'A')) : '–'}</span><i class="a"><u style="width:${100 * x(i, 'A') / max}%"></u></i><i><u style="width:${100 * x(i, 'B') / max}%"></u></i><span>${x(i, 'B') ? btNb(x(i, 'B')) : '–'}</span></div>`).join('') : ''}
+    ${bt.decision ? `<div class="btdec"><span>Décision du prof :</span> <b>${bt.decision === 'N' ? 'Égalité !' : esc(bt.decision === 'A' ? A : B) + ' gagne !'}</b></div>` : ''}
     <div class="muted small">${r.n || 0} vote${(r.n || 0) > 1 ? 's' : ''} d'élèves${bt.revealProf ? '' : ' · vote du prof caché'}</div>${btComsHTML(bt)}</div>`;
 }
 const btComsHTML = bt => bt.showComs && arr((bt.res || {}).coms).length ? `<div class="btcoms">${bt.res.coms.map(c => `<div class="rsmsg">« ${esc(c)} »</div>`).join('')}</div>` : '';
 // ----- formulaire de vote (élève : sous l'écran · prof : dans le panneau) -----
 const BTV = {};  // votes en cours de saisie par battle
 function btFormHTML(bt, who){
-  const v = BTV[bt.id] = BTV[bt.id] || { crit:{}, win:'', aime:'', ameliorer:'', com:'' };
-  const crit = btCrit(bt), A = btWho(bt, 'A').name || 'A', B = btWho(bt, 'B').name || 'B';
-  const pick = (k, val, lab, cls) => `<button class="btpick ${cls}${v.crit[k] === val ? ' on' : ''}" data-bt="c" data-k="${esc(k)}" data-v="${val}">${esc(lab)}</button>`;
+  const v = BTV[bt.id] = BTV[bt.id] || { crit:{}, aime:'', ameliorer:'', com:'' }, crit = btCrit(bt), max = btSur(bt.max), moi = who === 'prof' ? '' : btMaCote(bt);
   return `<div class="h2" style="margin:0">${who === 'prof' ? '🎓 Ton vote de prof (caché)' : '🗳 Ton vote'}</div>
-    ${crit.map(k => `<div class="btfrow"><span>${esc(k)}</span><div class="row" style="gap:4px">${bt.mode === 'showcase' ? [1,2,3,4,5].map(n => `<button class="btstar${(v.crit[k] || 0) >= n ? ' on' : ''}" data-bt="c" data-k="${esc(k)}" data-v="${n}">★</button>`).join('') : pick(k, 'A', A, 'a') + pick(k, 'B', B, 'b')}</div></div>`).join('')}
-    ${bt.mode === 'showcase' ? `<textarea data-bt="aime" rows="2" maxlength="200" placeholder="Ce que j'ai aimé">${esc(v.aime)}</textarea><textarea data-bt="ameliorer" rows="2" maxlength="200" placeholder="À améliorer">${esc(v.ameliorer)}</textarea>`
-      : `<div class="btfrow win"><span>🏆 Mon vainqueur</span><div class="row" style="gap:4px"><button class="btpick a${v.win === 'A' ? ' on' : ''}" data-bt="w" data-v="A">${esc(A)}</button><button class="btpick b${v.win === 'B' ? ' on' : ''}" data-bt="w" data-v="B">${esc(B)}</button></div></div>
+    ${bt.mode === 'showcase' ? crit.map((k, i) => `<div class="btfrow"><span>${esc(k)}</span><div class="row" style="gap:4px">${[1,2,3,4,5].map(n => `<button class="btstar${(v.crit['c' + i] || 0) >= n ? ' on' : ''}" data-bt="c" data-k="c${i}" data-v="${n}">★</button>`).join('')}</div></div>`).join('')
+        + `<textarea data-bt="aime" rows="2" maxlength="200" placeholder="Ce que j'ai aimé">${esc(v.aime)}</textarea><textarea data-bt="ameliorer" rows="2" maxlength="200" placeholder="À améliorer">${esc(v.ameliorer)}</textarea>`
+      : `<div class="small muted">${moi ? 'Note ton adversaire. Tu ne peux pas te noter toi-même.' : `<span>Donne une note aux deux joueurs,</span> <span>de 1 à ${max}.</span>`}</div><div class="btdeux">${['A', 'B'].filter(k => k !== moi).map(k => btNotesHTML(bt, k, v, crit, max)).join('')}</div>
         <textarea data-bt="com" rows="2" maxlength="200" placeholder="Un commentaire ? (facultatif)">${esc(v.com)}</textarea>`}
     <div class="row"><span class="muted small">${v.sent ? '✓ Vote envoyé' : ''}</span><span class="sp"></span><button class="b-pink" data-bt="send" data-who="${who}">${v.sent ? 'Mettre à jour' : 'Envoyer mon vote'}</button></div>`;
 }
+function btNotesHTML(bt, k, v, crit, max){
+  const nm = btPre(bt, k);
+  return `<div class="btj"><b class="${k === 'A' ? 'btn-a' : 'btn-b'}"><span>${k === 'A' ? 'Joueur 1' : 'Joueur 2'}</span> · <span data-noi18n>${esc(nm)}</span></b>${crit.map((c, i) => `<div><div class="crl">${esc(c)}</div><div class="btn10 ${k === 'A' ? 'a' : 'b'}" style="--n:${max}" data-noi18n>${Array.from({ length:max }, (_, n) => { const on = (v.crit['c' + i] || {})[k] === n + 1; return `<button class="${on ? 'on' : ''}" aria-pressed="${on}" aria-label="${esc(nm)}, ${esc(c)} : ${n + 1}/${max}" data-bt="n" data-s="${k}" data-k="c${i}" data-v="${n + 1}">${n + 1}</button>`; }).join('')}</div></div>`).join('')}</div>`;
+}
 function btSend(bt, who){
   const v = BTV[bt.id]; if(!v) return;
-  const crit = btCrit(bt); if(crit.some(k => !v.crit[k]) || (bt.mode !== 'showcase' && !v.win)){ toast('Réponds à chaque critère'); return false; }
+  const crit = btCrit(bt), moi = who === 'prof' ? '' : btMaCote(bt), duo = bt.mode !== 'showcase'; if(moi && !(bt.selfVote && duo)) return false;
+  if(crit.some((k, i) => duo ? ['A', 'B'].some(c => c !== moi && !(v.crit['c' + i] || {})[c]) : !v.crit['c' + i])){ toast(duo && !moi ? 'Note les deux joueurs sur chaque critère' : 'Réponds à chaque critère'); return false; }
   v.sent = true;
-  if(Sync.mode === 'firebase') Sync.ref('votes/' + bt.id + '/' + Sync.uid()).set(clean({ role:who, nom:IS_PROF ? 'Prof' : S.name, crit:v.crit, win:v.win || null, aime:v.aime || '', ameliorer:v.ameliorer || '', com:v.com || '', t:Date.now() })).catch(e => toast('Erreur : ' + (e.code || e.message)));
-  else { S.votes = S.votes || {}; (S.votes[bt.id] = S.votes[bt.id] || {})[Sync.uid() + (IS_PROF ? 'p' : '')] = { role:who, nom:S.name, crit:v.crit, win:v.win, aime:v.aime, ameliorer:v.ameliorer, com:v.com }; }
+  if(Sync.mode === 'firebase') Sync.ref('votes/' + bt.id + '/' + Sync.uid()).set(clean({ role:who, nom:IS_PROF ? 'Prof' : S.name, crit:v.crit, aime:v.aime || '', ameliorer:v.ameliorer || '', com:v.com || '', t:Date.now() })).catch(e => toast('Erreur : ' + (e.code || e.message)));
+  else { S.votes = S.votes || {}; (S.votes[bt.id] = S.votes[bt.id] || {})[Sync.uid() + (IS_PROF ? 'p' : '')] = { role:who, nom:S.name, crit:v.crit, aime:v.aime, ameliorer:v.ameliorer, com:v.com }; }
   return true;
 }
 document.addEventListener('click', e => {
@@ -10078,7 +10133,7 @@ document.addEventListener('click', e => {
   const bt = S.state && S.state.bt; if(!bt) return; const v = BTV[bt.id] = BTV[bt.id] || { crit:{} };
   const a = b.dataset.bt;
   if(a === 'c'){ v.crit[b.dataset.k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; }
-  else if(a === 'w') v.win = b.dataset.v;
+  else if(a === 'n'){ const c = v.crit[b.dataset.k] = { ...(v.crit[b.dataset.k] || {}) }; c[b.dataset.s] = +b.dataset.v; }
   else if(a === 'send'){ if(btSend(bt, b.dataset.who) && !IS_PROF) toast('Merci pour ton vote !'); }
   else return;
   if(IS_PROF) renderCtl(); else btRenderBox(true);
@@ -10088,11 +10143,10 @@ let btBoxId = '';
 function btRenderBox(force){ // élève : carte de vote sous l'écran
   const box = $('#btbox'); if(!box) return;
   const st = S.state, step = S.plan && st && S.plan.steps[st.step], bt = st && st.bt;
-  const show = !!(step && step.type === 'battle' && bt && bt.step === st.step && bt.phase === 'vote');
-  const me = (S.myCode && [btWho(bt, 'A').code, btWho(bt, 'B').code].includes(S.myCode)) || (bt && [btWho(bt, 'A').name, btWho(bt, 'B').name].includes(S.name));
-  if(!show){ if(!box.hidden){ box.hidden = true; btBoxId = ''; } return; }
+  const show = !!(!VUE && step && step.type === 'battle' && bt && bt.step === st.step && bt.phase === 'vote');
+    if(!show){ if(!box.hidden){ box.hidden = true; btBoxId = ''; } return; }
   const first = box.hidden || btBoxId !== bt.id;
-  if(first || force){ box.hidden = false; btBoxId = bt.id; if(first) setTimeout(() => box.scrollIntoView({ behavior:'smooth', block:'center' }), 150); box.innerHTML = me && !bt.selfVote ? `<div class="h2" style="margin:0">Bien joué ! 🔥</div><div class="consigne">Tu étais sur scène : laisse les autres voter.</div>` : btFormHTML(bt, 'eleve'); }
+  if(first || force){ box.hidden = false; btBoxId = bt.id; if(first) setTimeout(() => box.scrollIntoView({ behavior:'smooth', block:'center' }), 150); box.innerHTML = btMaCote(bt) && !(bt.selfVote && bt.mode === 'battle') ? `<div class="h2" style="margin:0">Bien joué ! 🔥</div><div class="consigne">Tu étais sur scène : laisse les autres voter.</div>` : btFormHTML(bt, 'eleve'); }
 }
 // ----- panneau du prof -----
 const BTSET = { a:'', b:'', mode:'', dur:0 };
@@ -10102,11 +10156,12 @@ function btPickHTML(k, lab){
   const other = k === 'a' ? BTSET.b : BTSET.a, free = BTSET[k] && !studs.some(p => p.name === BTSET[k]) ? BTSET[k] : '';
   return `<div class="fld">${lab}</div><div class="btpick">${studs.length ? studs.map(p => `<button class="mini${BTSET[k] === p.name ? ' b-pink' : ''}" data-btpick="${k}" data-n="${esc(p.name)}"${other === p.name ? ' disabled' : ''}>${esc(String(p.name).split(' ')[0])}</button>`).join('') : '<span class="hint">Aucun élève connecté</span>'}<input list="btnames" data-btset="${k}" value="${esc(free)}" placeholder="autre…"></div>`;
 }
+const btPart = n => ((S.parts || []).find(x => x.name === n) || {}).id; // appareil du joueur : sa place et son vote, même sans code (invité)
 function btPreview(){
   const st = S.state, step = curStep(); if(!step || step.type !== 'battle') return;
   const code = n => { const p = (S.parts || []).find(x => x.name === n); return p && p.code && p.code !== 'invité' ? p.code : (codeByName(n) || null); };
   const mode = BTSET.mode || step.mode || 'battle';
-  pushState({ btPrev:clean({ step:st.step, mode, a:BTSET.a ? { name:BTSET.a, code:code(BTSET.a) } : null, b:mode === 'battle' && BTSET.b ? { name:BTSET.b, code:code(BTSET.b) } : null }) });
+  pushState({ btPrev:clean({ step:st.step, mode, a:BTSET.a ? { name:BTSET.a, code:code(BTSET.a), u:btPart(BTSET.a) } : null, b:mode === 'battle' && BTSET.b ? { name:BTSET.b, code:code(BTSET.b), u:btPart(BTSET.b) } : null }) });
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-btpick]'); if(!b || !IS_PROF) return; const k = b.dataset.btpick; BTSET[k] = BTSET[k] === b.dataset.n ? '' : b.dataset.n; btPreview(); renderCtl(); });
 function btCtlHTML(step){
@@ -10117,21 +10172,21 @@ function btCtlHTML(step){
   if(!bt || bt.phase === 'setup') return `<div class="btctl"><div class="row" style="gap:4px"><button class="mini${mode === 'battle' ? ' b-pink' : ''}" data-btc="mode" data-v="battle">🥊 Battle</button><button class="mini${mode === 'showcase' ? ' b-pink' : ''}" data-btc="mode" data-v="showcase">🎤 Showcase</button></div>
     <datalist id="btnames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
     ${btPickHTML('a', mode === 'showcase' ? 'Beatboxer' : 'Beatboxer A')}${mode === 'battle' ? btPickHTML('b', 'Beatboxer B') : ''}
-    <label class="chk"><input type="checkbox" data-btset="selfVote"${BTSET.selfVote ? ' checked' : ''}> Ceux qui passent votent aussi (pratique en petit groupe)</label>
+    ${mode === 'battle' ? `<label class="chk"><input type="checkbox" data-btset="selfVote"${BTSET.selfVote ? ' checked' : ''}> <span>Les deux joueurs notent aussi leur adversaire (petit groupe)</span></label>` : ''}
     <label class="fld"><span>Durée ${mode === 'battle' ? 'de chaque round' : 'du showcase'}</span><select data-btset="dur">${BT_TOURS.map(([v, l]) => `<option value="${v}"${dur === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
     <div class="hint">${mode === 'battle' ? 'A, puis B, puis A, puis B. 3-2-1-BEATBOX avant chaque round, cloche à la fin.' : '3-2-1-BEATBOX, puis le showcase, cloche à la fin.'}</div>
     <button class="b-pink b-xl" data-btc="go">${mode === 'battle' ? '🥊 Lancer le battle' : '🎤 Lancer le showcase'}</button></div>`;
   if(bt.phase === 'run') return `<div class="btctl"><div class="h2" id="btnow" style="margin:0"></div>
     <div class="row"><button class="mini" data-btc="redo">↺ Recommencer le round</button><button class="mini" data-btc="skip">⏭ Round suivant</button><button class="mini b-pink" data-btc="vote">🗳 Passer au vote</button></div></div>`;
-  const votes = Object.values((S.votes || {})[bt.id] || {}), nE = votes.filter(v => v.role !== 'prof').length, mineP = votes.some(v => v.role === 'prof');
-  if(bt.phase === 'vote') return `<div class="btctl"><div class="row"><b>🗳 Votes des élèves : <span id="btn">${nE}</span></b>${mineP ? '<span class="sbadge on">✓ ton vote</span>' : ''}</div>
-    ${bt.selfVote ? '' : '<div class="hint">Les élèves qui viennent de passer ne votent pas (sauf si tu coches « Ceux qui passent votent aussi » avant de lancer).</div>'}
+  const votes = Object.values((S.votes || {})[bt.id] || {}), mineP = votes.some(v => v.role === 'prof');
+  if(bt.phase === 'vote') return `<div class="btctl"><div class="row"><b>🗳 Votes des élèves : <span id="btn">${btNVotes(bt)}</span></b>${mineP ? '<span class="sbadge on">✓ ton vote</span>' : ''}</div>
+    <div class="hint">${bt.selfVote && bt.mode === 'battle' ? 'Chaque joueur note seulement son adversaire, jamais lui-même.' : 'Les élèves qui viennent de passer ne votent pas.'}</div>
     <div class="btform">${btFormHTML(bt, 'prof')}</div>
     <button class="b-cyan b-xl" data-btc="show">📊 Montrer les résultats des élèves</button></div>`;
   return `<div class="btctl"><div class="row"><b>📊 Résultats affichés (${(bt.res || {}).n || 0} votes)</b></div>
     <div class="row"><button class="mini${bt.revealProf ? '' : ' b-pink'}" data-btc="reveal" ${bt.revealProf || !mineP ? 'disabled' : ''}>👀 Révéler le vote du prof</button><button class="mini" data-btc="coms">${bt.showComs ? '🙈 Cacher les commentaires' : '💬 Montrer les commentaires'}</button></div>
     ${!mineP ? '<div class="hint">Tu n\'as pas voté : rien à révéler côté prof.</div>' : ''}
-    ${bt.mode === 'battle' ? `<div class="sec dark">🏆 Décision officielle (facultatif)</div><div class="row" style="gap:4px"><button class="mini${bt.decision === 'A' ? ' b-pink' : ''}" data-btc="dec" data-v="A">${esc(btWho(bt, 'A').name)} gagne</button><button class="mini${bt.decision === 'N' ? ' b-yellow' : ''}" data-btc="dec" data-v="N">Égalité</button><button class="mini${bt.decision === 'B' ? ' b-cyan' : ''}" data-btc="dec" data-v="B">${esc(btWho(bt, 'B').name)} gagne</button><button class="mini b-ghost" data-btc="dec" data-v="">Pas de décision</button></div>` : ''}
+    ${bt.mode === 'battle' ? `<div class="sec dark">🏆 Décision officielle (facultatif)</div><div class="hint">Sans décision de ta part, c'est le vote de la classe qui compte dans les statistiques.</div><div class="row" style="gap:4px"><button class="mini${bt.decision === 'A' ? ' b-pink' : ''}" data-btc="dec" data-v="A">${esc(btWho(bt, 'A').name)} gagne</button><button class="mini${bt.decision === 'N' ? ' b-yellow' : ''}" data-btc="dec" data-v="N">Égalité</button><button class="mini${bt.decision === 'B' ? ' b-cyan' : ''}" data-btc="dec" data-v="B">${esc(btWho(bt, 'B').name)} gagne</button><button class="mini b-ghost" data-btc="dec" data-v="">Pas de décision</button></div>` : ''}
     ${btPrivateComsHTML(bt)}
     <button class="b-pink" data-btc="new">🥊 Nouveau passage</button></div>`;
 }
@@ -10140,15 +10195,21 @@ function btPrivateComsHTML(bt){
   return vs.length ? `<div class="rslist" style="margin-top:6px">${vs.map(v => `<div class="rsrow"><div><b>${esc(v.nom || '?')}</b>${v.com ? `<div class="rsmsg small">« ${esc(v.com)} »</div>` : ''}${v.aime ? `<div class="rsmsg small">👍 ${esc(v.aime)}</div>` : ''}${v.ameliorer ? `<div class="rsmsg small">🔧 ${esc(v.ameliorer)}</div>` : ''}</div></div>`).join('')}</div>` : '';
 }
 function btAggregate(bt){
-  const all = Object.values((S.votes || {})[bt.id] || {}), el = all.filter(v => v.role !== 'prof'), pv = all.find(v => v.role === 'prof');
-  const crit = btCrit(bt), res = { n:el.length, crit:{}, win:{ A:0, B:0 }, coms:[] };
-  crit.forEach(k => {
-    if(bt.mode === 'showcase'){ const xs = el.map(v => +(v.crit || {})[k]).filter(Boolean); res.crit[k] = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0; }
-    else { res.crit[k] = { A:0, B:0 }; el.forEach(v => { const x = (v.crit || {})[k]; if(x === 'A' || x === 'B') res.crit[k][x]++; }); }
-  });
-  el.forEach(v => { if(v.win === 'A' || v.win === 'B') res.win[v.win]++; ['com', 'aime', 'ameliorer'].forEach(f => { if(v[f]) res.coms.push((f === 'aime' ? '👍 ' : f === 'ameliorer' ? '🔧 ' : '') + v[f]); }); });
-  if(pv) res.prof = { crit:pv.crit || {}, win:pv.win || null };
+  const V = btVotes(bt), pv = Object.values((S.votes || {})[bt.id] || {}).find(v => v && v.role === 'prof'), crit = btCrit(bt), res = { n:V.length, crit:{}, coms:[] };
+  const moy = l => l.length ? Math.round(l.reduce((a, b) => a + b, 0) / l.length * 100) / 100 : 0;
+  crit.forEach((k, i) => { const c = 'c' + i;
+    res.crit[c] = bt.mode === 'showcase' ? moy(V.map(x => x.v.crit[c]).filter(Boolean))
+      : Object.fromEntries(['A', 'B'].map(s => [s, moy(V.map(x => (x.v.crit[c] || {})[s]).filter(Boolean))])); });
+  V.forEach(({ v }) => ['com', 'aime', 'ameliorer'].forEach(f => { if(v[f]) res.coms.push((f === 'aime' ? '👍 ' : f === 'ameliorer' ? '🔧 ' : '') + v[f]); }));
+  if(pv) res.prof = { crit:pv.crit || {} };
   return res;
+}
+// v4.39 : le résultat va dans les statistiques de chaque joueur (note reçue, victoire / égalité / défaite : décision du prof, sinon vote de la classe)
+function btStats(bt, decision){
+  const r = btAggregate(bt), n = btCrit(bt).length;
+  if(bt.mode === 'showcase'){ const l = Object.values(r.crit).filter(Boolean); return sceneAdd(btWho(bt, 'A').code, bt.id, { type:'showcase', nv:r.n, note:l.length ? Math.round(l.reduce((a, b) => a + b, 0) / l.length * 10) / 10 : null, sur:5 }); }
+  const m = btMoy(r.crit, n), g = decision || btGagne(m) || null, res = k => !g ? null : g === 'N' ? 'N' : g === k ? 'V' : 'D';
+  ['A', 'B'].forEach(k => sceneAdd(btWho(bt, k).code, bt.id, { type:'battle', vs:btWho(bt, k === 'A' ? 'B' : 'A').name, res:res(k), nv:r.n, note:m[k] ? Math.round(m[k] * 10) / 10 : null, sur:btSur(bt.max) }));
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-btc]'); if(!b || !IS_PROF) return;
@@ -10161,20 +10222,19 @@ document.addEventListener('click', e => {
     ensureAudio(); const bid = 'b' + Date.now().toString(36);
     const cA = code(BTSET.a) || codeByName(BTSET.a), cB = mode === 'battle' ? (code(BTSET.b) || codeByName(BTSET.b)) : null;
     sceneAdd(cA, bid, { type:mode, vs:mode === 'battle' ? BTSET.b : null }); if(cB) sceneAdd(cB, bid, { type:'battle', vs:BTSET.a });
-    return pushState({ bt:clean({ id:bid, step:st.step, mode, dur, a:{ name:BTSET.a, code:cA }, b:mode === 'battle' ? { name:BTSET.b, code:cB } : null, order:mode === 'battle' ? ['A','B','A','B'] : ['A'], selfVote:!!BTSET.selfVote, crit:String(step.criteres || '').split(',').map(x => x.trim()).filter(Boolean), phase:'run', t0:now + 1200, ri0:0 }) });
+    const ca = {}; if(VIS.joined) [BTSET.a, mode === 'battle' ? BTSET.b : ''].forEach(n => { const u = n && btPart(n), t = u && VIS.tiles[(VIS.byUid || {})[u]]; if(t && !t.vt && !visCamLock(u)) ca[u] = now; }); // joueurs sans caméra : on la leur propose tout de suite
+    return pushState({ ...(Object.keys(ca).length ? { vis:{ ...visVs(), camask:{ ...(visVs().camask || {}), ...ca } } } : {}), bt:clean({ id:bid, step:st.step, mode, dur, max:btSur(step.sur), a:{ name:BTSET.a, code:cA, u:btPart(BTSET.a) }, b:mode === 'battle' ? { name:BTSET.b, code:cB, u:btPart(BTSET.b) } : null, order:mode === 'battle' ? ['A','B','A','B'] : ['A'], selfVote:!!BTSET.selfVote, crit:String(step.criteres || '').split(',').map(x => x.trim()).filter(Boolean), phase:'run', t0:now + 1200, ri0:0 }) });
   }
   if(!bt) return;
   const c = btClock(bt, now);
   if(a === 'redo' && c.ri != null) return pushState({ bt:{ ...bt, t0:now + 800, ri0:c.ri } });
   if(a === 'skip') return c.ri != null && c.ri + 1 < bt.order.length ? pushState({ bt:{ ...bt, t0:now + 800, ri0:c.ri + 1 } }) : pushState({ bt:{ ...bt, phase:'vote' } });
   if(a === 'vote') return pushState({ bt:{ ...bt, phase:'vote' } });
-  if(a === 'show'){ const res = btAggregate(bt); pushState({ bt:{ ...bt, phase:'result', res:{ ...res, prof:null }, revealProf:false } }); btSaveHist(); return; }
+  if(a === 'show'){ const res = btAggregate(bt); pushState({ bt:{ ...bt, phase:'result', res:{ ...res, prof:null }, revealProf:false } }); btSaveHist(); btStats(bt); return; }
   if(a === 'reveal'){ const res = btAggregate(bt); pushState({ bt:{ ...bt, res:{ ...bt.res, prof:res.prof || null }, revealProf:true } }); btSaveHist(); return; }
   if(a === 'coms') return pushState({ bt:{ ...bt, showComs:!bt.showComs, res:{ ...bt.res, coms:btAggregate(bt).coms } } });
   if(a === 'dec'){
-    const v = b.dataset.v || null, rA = v === 'A' ? 'V' : v === 'B' ? 'D' : v === 'N' ? 'N' : null, rB = v === 'B' ? 'V' : v === 'A' ? 'D' : v === 'N' ? 'N' : null;
-    sceneAdd(btWho(bt, 'A').code, bt.id, { type:'battle', vs:btWho(bt, 'B').name, res:rA }); sceneAdd(btWho(bt, 'B').code, bt.id, { type:'battle', vs:btWho(bt, 'A').name, res:rB });
-    return pushState({ bt:{ ...bt, decision:v } });
+    const v = b.dataset.v || null; btStats(bt, v); pushState({ bt:{ ...bt, decision:v } }); btSaveHist(); return;
   }
   if(a === 'new'){ BTSET.a = BTSET.b = ''; return pushState({ bt:null, btPrev:null }); }
 });
@@ -10183,7 +10243,7 @@ document.addEventListener('input', e => { const t = e.target.closest('input[data
 function btSaveHist(){
   const bt = S.state.bt; if(!bt || Sync.mode !== 'firebase' || typeof libOn !== 'function' || !libOn()) return;
   const res = btAggregate(bt);
-  G('historique/' + histId() + '/battles/' + bt.id).set(clean({ mode:bt.mode, a:btWho(bt, 'A').name, b:bt.mode === 'battle' ? btWho(bt, 'B').name : null, dur:bt.dur, res })).catch(() => {});
+  G('historique/' + histId() + '/battles/' + bt.id).set(clean({ mode:bt.mode, a:btWho(bt, 'A').name, b:bt.mode === 'battle' ? btWho(bt, 'B').name : null, dur:bt.dur, res, t:+bt.t0 || null, sur:bt.mode === 'battle' ? btSur(bt.max) : 5, crit:btCrit(bt), decision:bt.decision || null, votes:btVotes(bt).map(x => ({ nom:x.nom, side:x.side || null, crit:x.v.crit })) })).catch(() => {});
 }
 setInterval(() => { // libellé du round en cours chez le prof
   const el = $('#btnow'); if(!el) return; const bt = S.state && S.state.bt; if(!bt) return;
@@ -14419,11 +14479,12 @@ function sceneAdd(code, id, data){
   Sync.db.ref('scene/' + code + '/' + id).once('value').then(sn => Sync.db.ref('scene/' + code + '/' + id).set(clean({ ...(sn.val() || {}), salle:ROOM, jour:dayKey(), ...data }))).catch(() => {});
 }
 function sceneSum(sc){
-  const r = { micro:0, battle:0, showcase:0, V:0, N:0, D:0 };
-  Object.values(sc || {}).forEach(x => { if(!x) return; if(r[x.type] != null) r[x.type]++; if(x.res && r[x.res] != null) r[x.res]++; });
+  const r = { micro:0, battle:0, showcase:0, V:0, N:0, D:0, nb:0, moy:0 };
+  Object.values(sc || {}).forEach(x => { if(!x) return; if(r[x.type] != null) r[x.type]++; if(['V', 'N', 'D'].includes(x.res)) r[x.res]++; if(x.type === 'battle' && +x.note && +x.sur){ r.nb++; r.moy += 10 * x.note / x.sur; } });
+  r.moy = r.nb ? r.moy / r.nb : 0; // note moyenne reçue en battle, ramenée sur 10
   r.total = r.micro + r.battle + r.showcase; return r;
 }
-const sceneTxt = r => `🎤 ${r.total} passage${r.total > 1 ? 's' : ''}${r.battle ? ` · 🥊 ${r.V}V ${r.N}N ${r.D}D` : ''}`;
+const sceneTxt = r => `🎤 ${r.total} passage${r.total > 1 ? 's' : ''}${r.battle ? ` · 🥊 ${r.V}V ${r.N}N ${r.D}D${r.nb ? ' · ' + btNb(r.moy) + '/10' : ''}` : ''}`;
 
 
 // ---------- v3.34 : petit groupe (sous-salle) pendant le cours ----------
@@ -15298,6 +15359,7 @@ document.addEventListener('change', async e => {
   const t = e.target; if(!t.dataset || !t.dataset.cpec || !IS_PROF) return;
   try{ await G('historique/' + t.dataset.id + '/type/' + t.dataset.cpec).set(t.value); toast('Corrigé pour tous les élèves de ce cours'); }catch(err){ toast('Pas corrigé : ' + (err.code || err.message)); cpeRedraw(); }
 });
+Object.assign(I18N_DICT, {"Au battle, chaque élève donne une note aux deux joueurs pour chaque critère. Un joueur ne se note jamais lui-même. La meilleure moyenne gagne. Ta note de prof reste cachée jusqu'à ce que tu la révèles.":{"en":"In a battle, each student scores both players on every criterion. A player never scores themselves. The best average wins. Your own score stays hidden until you reveal it.","ja":"バトルでは、生徒が両プレイヤーを項目ごとに採点します。自分自身は採点できません。平均点が高いほうの勝ち。先生の点は公開するまで非表示です。"},"Battle : A, B, A, B (3-2-1-BEATBOX avant chaque round, cloche à la fin). Showcase : un seul passage. Tu choisis les beatboxers en direct dans le pilotage.":{"en":"Battle: A, B, A, B (3-2-1-BEATBOX before each round, bell at the end). Showcase: a single turn. You pick the beatboxers live in Control.","ja":"バトル：A、B、A、B（各ラウンド前に3-2-1-BEATBOX、最後にゴング）。ショーケース：1回のみ。出演者は操作画面でその場で選びます。"},"Notes du battle":{"en":"Battle scores","ja":"バトルの採点"},"Critères à noter (séparés par des virgules, vide = une seule note)":{"en":"Criteria to score (separated by commas, empty = one single score)","ja":"採点項目（カンマ区切り、空欄＝総合点のみ）"},"Note globale":{"en":"Overall score","ja":"総合点"},"Joueur 1":{"en":"Player 1","ja":"プレイヤー1"},"Joueur 2":{"en":"Player 2","ja":"プレイヤー2"},"Prof :":{"en":"Teacher:","ja":"先生："},"Égalité pour la classe":{"en":"The class calls it a tie","ja":"クラスの判定は引き分け"},"gagne le vote de la classe":{"en":"wins the class vote","ja":"がクラス投票で勝利"},"Pas encore de vote":{"en":"No votes yet","ja":"まだ投票がありません"},"Décision du prof :":{"en":"Teacher's decision:","ja":"先生の判定："},"La classe est en train de voter.":{"en":"The class is voting.","ja":"クラスが投票中です。"},"Note ton adversaire. Tu ne peux pas te noter toi-même.":{"en":"Score your opponent. You can't score yourself.","ja":"相手を採点してね。自分は採点できません。"},"Donne une note aux deux joueurs,":{"en":"Score both players,","ja":"両プレイヤーを採点してね："},"Note les deux joueurs sur chaque critère":{"en":"Score both players on every criterion","ja":"すべての項目で両プレイヤーを採点してね"},"Les deux joueurs notent aussi leur adversaire (petit groupe)":{"en":"Both players also score their opponent (small group)","ja":"プレイヤーも相手を採点する（少人数向け）"},"Chaque joueur note seulement son adversaire, jamais lui-même.":{"en":"Each player only scores their opponent, never themselves.","ja":"プレイヤーは相手だけを採点し、自分は採点しません。"},"Les élèves qui viennent de passer ne votent pas.":{"en":"Students who just performed don't vote.","ja":"出演した生徒は投票しません。"},"Sans décision de ta part, c'est le vote de la classe qui compte dans les statistiques.":{"en":"If you make no decision, the class vote counts in the statistics.","ja":"先生が判定しない場合、クラスの投票が統計に反映されます。"},"Battles et showcases":{"en":"Battles and showcases","ja":"バトルとショーケース"},"Vainqueur :":{"en":"Winner:","ja":"勝者："},"Victoire":{"en":"Win","ja":"勝ち"},"Défaite":{"en":"Loss","ja":"負け"},"Égalité":{"en":"Tie","ja":"引き分け"},"note moyenne":{"en":"average score","ja":"平均点"},"Sur 5":{"en":"Out of 5","ja":"5点満点"},"de 1 à 5.":{"en":"from 1 to 5.","ja":"1〜5点。"},"Sur 6":{"en":"Out of 6","ja":"6点満点"},"de 1 à 6.":{"en":"from 1 to 6.","ja":"1〜6点。"},"Sur 7":{"en":"Out of 7","ja":"7点満点"},"de 1 à 7.":{"en":"from 1 to 7.","ja":"1〜7点。"},"Sur 8":{"en":"Out of 8","ja":"8点満点"},"de 1 à 8.":{"en":"from 1 to 8.","ja":"1〜8点。"},"Sur 9":{"en":"Out of 9","ja":"9点満点"},"de 1 à 9.":{"en":"from 1 to 9.","ja":"1〜9点。"},"Sur 10":{"en":"Out of 10","ja":"10点満点"},"de 1 à 10.":{"en":"from 1 to 10.","ja":"1〜10点。"}}); // v4.39 : vote au battle
 Object.assign(I18N_DICT, {"Cours par élève":{"en":"Lessons per student","ja":"生徒ごとのレッスン"},"Chercher un élève":{"en":"Find a student","ja":"生徒を探す"},"Exporter (Excel)":{"en":"Export (Excel)","ja":"書き出し（Excel）"},"En ligne : {0} cours":{"en":"Online: {0} lessons","ja":"オンライン：{0}回"},"Présentiel : {0} cours":{"en":"In person: {0} lessons","ja":"対面：{0}回"},"Collectif : {0} cours":{"en":"Group: {0} lessons","ja":"グループ：{0}回"},"Solo : {0} cours":{"en":"One to one: {0} lessons","ja":"個人：{0}回"},"Clique sur un élève pour voir chaque cours, et corriger s'il le faut.":{"en":"Click a student to see each lesson, and correct it if needed.","ja":"生徒をクリックすると各レッスンを確認・修正できます。"},"Aucun élève à ce nom.":{"en":"No student with this name.","ja":"この名前の生徒はいません。"},"Collectif":{"en":"Group","ja":"グループ"},"Présentiel":{"en":"In person","ja":"対面"},"En ligne":{"en":"Online","ja":"オンライン"},"Temps":{"en":"Time","ja":"時間"},"Ouvrir sa fiche":{"en":"Open their profile","ja":"生徒カードを開く"},"Exporter ses cours":{"en":"Export their lessons","ja":"レッスンを書き出す"},"Corrigé pour tous les élèves de ce cours":{"en":"Corrected for every student in this lesson","ja":"このレッスンの生徒全員に反映しました"}});
 // Conversion des essais
 function essaiStatsHTML(R){
