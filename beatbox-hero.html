@@ -3248,7 +3248,8 @@ function duelFx(w, big){
    DANS CLASSROOM (v62) — le jeu ouvert par-dessus BBX Classroom (beatbox-hero.html?classroom=1 dans une iframe de la même adresse).
    Échanges par postMessage, seulement avec la page parente de la même origine :
      jeu → Classroom : { bbxHero:'pret', v } · { bbxHero:'resultat', defi, pct, stars, score, miss, extra, leak, dead } · { bbxHero:'fermer' } · { bbxHero:'micro', name, message } (micro refusé : Classroom affiche son aide)
-     Classroom → jeu : { bbxHero:'init', nom, defi? }   defi = { id, nom, phrase:{ n, t, txt, bpm, cyc, niv } } (même format que « Mes cours »)
+     Classroom → jeu : { bbxHero:'init', nom, defi?, partie? } · { bbxHero:'go', dans } (v4.39 de Classroom : partie tous ensemble, le 1er clic tombe dans « dans » ms ; avant, le jeu envoie { bbxHero:'partie' } = « je suis prêt »)
+         defi = { id, nom, phrase:{ n, t, txt, bpm, cyc, niv } } (même format que « Mes cours »)
    La progression (localStorage) est gérée par Classroom : il la range par élève avant d'ouvrir le jeu et après chaque partie.
    Un défi est une phrase du cours « Défis de la classe » (id « classe ») : jouée par crsLaunch, elle reste rejouable dans Mes cours.
    ===================================================================== */
@@ -3257,18 +3258,22 @@ const CLS_ID = 'classe', CLS_MAX = 12, CLS_LAT = 120, CLS_CAL = 7 * 864e5; // la
 const clsPost = m => { if(CLS.on) try{ window.parent.postMessage(m, location.origin); }catch(e){} };
 function clsInit(){ if(!CLS.on) return;
   document.body.classList.add('cls'); const s = document.createElement('div'); s.id = 'clsS'; s.className = 'scr'; s.innerHTML = '<h1>🎮 BBX Hero</h1><div id="clsB"></div>'; $('.wrap').appendChild(s);
-  window.addEventListener('message', e => { if(e.source !== window.parent || e.origin !== location.origin || !e.data) return; if(e.data.bbxHero === 'init') clsStart(e.data); });
+  window.addEventListener('message', e => { if(e.source !== window.parent || e.origin !== location.origin || !e.data) return; if(e.data.bbxHero === 'init') clsStart(e.data); else if(e.data.bbxHero === 'go' && CLS.pret){ CLS.goAt = Date.now() + (+e.data.dans || 0); clsGo(); } });
   clsPost({ bbxHero:'pret', v:VERSION }); }
 function clsStart(d){ if(d.nom && !LS.get('bbx-hero-name', '')) LS.set('bbx-hero-name', String(d.nom).slice(0, 14));
-  if(!d.defi) return; let P; try{ P = crsNormPhrase(d.defi.phrase, 1); }catch(e){ alert('Ce défi est illisible : ' + (e.message || e)); return; }
+  CLS.partie = d.partie || ''; if(!d.defi) return; let P; try{ P = crsNormPhrase(d.defi.phrase, 1); }catch(e){ alert('Ce défi est illisible : ' + (e.message || e)); return; }
   P.id = String(d.defi.id); let C = CRS.courses.find(c => c.id === CLS_ID); if(!C){ C = { id:CLS_ID, nom:'Défis de la classe', niv:1, phrases:[] }; CRS.courses.push(C); }
   C.phrases = C.phrases.filter(p => p.id !== P.id).concat(P).slice(-CLS_MAX); crsSave(); CLS.defi = P; clsShow(); }
+/* partie tous ensemble : « Je suis prêt » ouvre le son et le micro d'avance, puis on attend le départ donné par le prof */
+function clsStartT0(){ const t = CLS.goAt; CLS.goAt = 0; return t ? Math.max(.9, (t - Date.now()) / 1000) : .9; }
+async function clsPret(){ const b = $('#clsGo'); b.disabled = true; ensure(); try{ const m = await micOpen(() => {}); await sleep(200); m.close(); }catch(e){ b.disabled = false; if(!clsMic(e)) alert('Micro indisponible : ' + (e.message || e)); return; }
+  CLS.pret = true; const c = $('#clsCal'); if(c) c.style.display = 'none'; b.textContent = 'Prêt ! La partie va commencer…'; b.style.cssText = 'opacity:1;background:#17324a;color:#fff'; clsPost({ bbxHero:'partie' }); }
 function clsShow(){ const P = CLS.defi, B = $('#clsB'); if(!P) return; CLS.pend = false; show('clsS'); const sn = [...new Set(P.m.map(z => z[1]).join(' ').split(' ').filter(x => x !== '.').map(stripInt))], bb = CRS.b[CLS_ID + ':' + P.id], ok = clsReady(), lv = Math.max(1, Math.min(3, P.niv || 1)); // niveau 1 : les sons ne sont jamais vérifiés, le test ne servirait à rien
   B.innerHTML = `<div class="card"><h2 style="margin:0">${escH(P.n)}</h2>${P.t ? `<div class="small" style="margin-top:4px">${escH(P.t)}</div>` : ''}<div class="d" style="margin:10px 0">${sn.map(t => `<span class="tk" style="--c:${tokCol(t, HERO.laneOf(t))}">${escH(t)}</span>`).join(' ')} <b>${P.bpm} BPM</b></div>
     ${bb != null ? `<div class="small" style="font-weight:800">Ton record : ${bb} %</div>` : ''}<div class="small muted" style="margin:8px 0">🎧 Mets ton casque si tu en as un : le jeu entend mieux tes sons.</div>
-    <div class="row"><button class="b-pink big" id="clsGo">▶ Jouer</button><button class="b-ghost" id="clsX">Retour au cours</button></div>
+    <div class="row"><button class="b-pink big" id="clsGo">${CLS.partie === 'tous' ? 'Je suis prêt' : '▶ Jouer'}</button><button class="b-ghost" id="clsX">Retour au cours</button></div>
     <div class="small muted" style="margin-top:12px">${lv < 2 ? 'Le jeu vérifie ton rythme.' : (ok ? 'Le jeu connaît tes sons : il vérifie le rythme et le son.' : 'Le jeu vérifie ton rythme.') + ` <button class="b-ghost" id="clsCal" style="font-size:.85em">${ok ? 'Refaire le test de sons' : 'Vérifier aussi mes sons (facultatif, 30 s)'}</button>`}</div></div>`;
-  $('#clsGo').onclick = () => { ensure(); clsGo(); }; $('#clsX').onclick = () => clsPost({ bbxHero:'fermer' }); const c = $('#clsCal'); if(c) c.onclick = clsCal; }
+  $('#clsGo').onclick = () => { if(CLS.partie === 'tous'){ clsPret(); return; } ensure(); clsGo(); }; $('#clsX').onclick = () => clsPost({ bbxHero:'fermer' }); const c = $('#clsCal'); if(c) c.onclick = clsCal; }
 const clsCalGood = c => !!c && Date.now() - c.t < CLS_CAL && !(ac && c.sr && c.sr !== ac.sampleRate);
 const clsReady = () => !getCal().auto;
 /* JOUER TOUT DE SUITE (v67) : aucun réglage demandé à l'élève.
@@ -3893,7 +3898,7 @@ async function startGame0(){
   }catch(e){ if(G === g && !g.done){ if(!clsMic(e)) alert('Micro indisponible : ' + (e.message || e)); quitGame(true); } return; }
   if(g.done || G !== g || START_SES !== SES){ try{ g.mic && g.mic.close(); }catch(e){} return; }
   g.bus = ac.createGain(); g.bus.connect(ac.destination); AUD.add(g.bus);
-  g.board = boardKey(); g.mk = []; if(!ADV && CFG.style === 'song'){ const F = songFlat(); for(let c = 0; c < cycles; c++) F.marks.forEach(m => g.mk.push({ beat:4 + c * B.P + m.b, name:m.name.toUpperCase() })); } else for(let k = 1; k < cycles; k++) g.mk.push({ beat:4 + k * B.P, name:'TOUR ' + (k + 1) + ' / ' + cycles }); g.T0 = ac.currentTime + (ADV && ADV.duel ? duelStartT0() : .9);
+  g.board = boardKey(); g.mk = []; if(!ADV && CFG.style === 'song'){ const F = songFlat(); for(let c = 0; c < cycles; c++) F.marks.forEach(m => g.mk.push({ beat:4 + c * B.P + m.b, name:m.name.toUpperCase() })); } else for(let k = 1; k < cycles; k++) g.mk.push({ beat:4 + k * B.P, name:'TOUR ' + (k + 1) + ' / ' + cycles }); g.T0 = ac.currentTime + (ADV && ADV.duel ? duelStartT0() : clsStartT0());
   // clics posés pile sur un échantillon ; le même clic, tel que le micro l'entend, est appris pendant le décompte puis enlevé avant de chercher les sons
   const nClk = (ADV ? ADV.clk : CFG.clk !== false) ? B.endBeat : 4, sr = ac.sampleRate, clks = []; // sans clic : décompte seulement
   for(let b = 0; b < nClk; b++) clks.push({ f:Math.round((g.T0 + b * spb) * sr), acc:b % 4 === 0 });
