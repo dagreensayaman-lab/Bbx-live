@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.42"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.43"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -122,7 +122,7 @@ body:has(.actbar) .bgchibi{bottom:66px}
 .hbx .hbd{flex-basis:100%;margin-left:38px;font-size:.78rem;color:#5B7080;font-weight:700}.hbup{color:#0a7a4c;font-weight:900}.hbon{background:var(--dark);color:#fff;border-radius:10px;padding:1px 8px;font-size:.75rem}.hbmsg{text-align:center;font-weight:800;margin:8px 0}
 /* v3.85 : BBX Hero en direct */
 .hdslot:empty{display:none}#herodirect{width:100%}.hdslot .hdir{margin:0 0 12px}.hdir{box-sizing:border-box;width:100%;max-width:720px;margin:12px auto;background:#141a33;color:#fff;border-radius:16px;padding:10px 12px;text-align:left}.hdir canvas{display:block;width:100%;height:210px;border-radius:10px;margin-top:8px}
-.hdir .row{gap:6px;align-items:center}.hdir .hdet{font-size:.85rem;font-weight:800;color:#bfe9ff}.hdir .hdkpi{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;font-weight:800;margin-top:8px}.hdir .mini.on{background:var(--pink);color:#fff}
+.hdir .row{gap:6px;align-items:center}.hdir .hdet{font-size:.85rem;font-weight:800;color:#bfe9ff}.hdir .hdkpi{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;font-weight:800;margin-top:8px}main.stu #stage .hdir canvas{height:170px}.hpwin{text-align:center;font-weight:900;font-size:1.35rem;margin:6px 0 10px;color:var(--dark)}.hptag{font-size:.75rem;font-weight:800;border-radius:10px;padding:2px 9px;background:#eef4f8;color:#40566a}.hptag.on{background:var(--dark);color:#fff}#hpctl{margin:10px 0}#hpctl .list,#hpctl .hbx{max-width:none}#hpctl .bigbtns{margin-top:10px}.hpl li{align-items:center;flex-wrap:wrap;gap:6px}.hpl li.me{outline:3px solid var(--pink)}.hdir .mini.on{background:var(--pink);color:#fff}
 .hdbil{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.hdbil span{min-width:34px;text-align:center;border-radius:8px;padding:4px 3px;font-weight:900;font-size:.9rem;line-height:1.15;color:#10203a}.hdbil small{display:block;font-size:.68rem}
 /* v3.65 : BBX Hero */
 #herobox{position:fixed;inset:0;z-index:10000;background:#141a33;display:flex;flex-direction:column}#herobox iframe{flex:1;width:100%;border:0;min-height:0}body.herolock{overflow:hidden}
@@ -931,6 +931,8 @@ Object.assign(I18N_DICT, {"Jour": {"en": "Day", "ja": "日"}, "Mois": {"en": "Mo
 Object.assign(I18N_DICT, {"Bonne nouvelle, il y a une nouvelle version ! Recharge ta page pour en profiter.":{"en":"Good news, there's a new version! Reload your page to enjoy it.","ja":"新しいバージョンが出たよ！ページを再読み込みして使ってみてね。"},"Recharger":{"en":"Reload","ja":"再読み込み"}});
 // v3.85 : BBX Hero en direct
 Object.assign(I18N_DICT, {"Mets ton casque. Ton prof peut te voir jouer en direct.":{"en":"Put your headphones on. Your teacher can watch you play live.","ja":"ヘッドホンをつけてね。先生はきみのプレイをリアルタイムで見られるよ。"},"En direct":{"en":"Live","ja":"ライブ"},"En train de jouer":{"en":"Playing","ja":"プレイ中"},"Règle ses sons":{"en":"Setting up their sounds","ja":"音を設定中"},"Partie finie":{"en":"Game finished","ja":"プレイ終了"},"Partie perdue":{"en":"Game lost","ja":"ゲームオーバー"},"Dans le menu du jeu":{"en":"In the game menu","ja":"ゲームのメニュー"},"Jeu fermé":{"en":"Game closed","ja":"ゲームを閉じました"},"Plus de nouvelles de son appareil":{"en":"No news from their device","ja":"生徒の端末から応答がありません"},"Bien":{"en":"Good","ja":"グッド"},"Raté":{"en":"Missed","ja":"ミス"},"Mauvais son":{"en":"Wrong sound","ja":"違う音"},"En trop":{"en":"Extra","ja":"余分な音"},"Plutôt en retard":{"en":"Rather late","ja":"遅れぎみ"},"Plutôt en avance":{"en":"Rather early","ja":"走りぎみ"},"Le petit chiffre : + en retard, - en avance (millisecondes).":{"en":"The small number: + late, - early (milliseconds).","ja":"小さい数字：＋は遅れ、－は早い（ミリ秒）。"}});
+// v4.43 : BBX Hero en classe
+Object.assign(I18N_DICT, {"Jouer en classe":{"en":"Play as a class","ja":"クラスで遊ぶ"},"Tous ensemble":{"en":"All together","ja":"みんなで一緒に"},"Un joueur, la classe regarde":{"en":"One player, the class watches","ja":"1人がプレイ、みんなは観戦"},"Tous ensemble : même départ, le meilleur score gagne. Un joueur : la classe le voit et l'entend, puis au suivant.":{"en":"All together: same start, best score wins. One player: the class sees and hears them, then the next one plays.","ja":"みんなで一緒に：同時スタート、最高スコアの勝ち。1人プレイ：クラスが見て聞いて、次の人へ。"},"Nouvelle partie":{"en":"New game","ja":"もう一回"},"prêts":{"en":"ready","ja":"準備OK"},"prêt":{"en":"ready","ja":"準備OK"},"pas encore prêt":{"en":"not ready yet","ja":"まだ"},"Aucun élève connecté":{"en":"No student connected","ja":"接続中の生徒はいません"},"Lancer la partie ▶":{"en":"Start the game ▶","ja":"ゲーム開始 ▶"},"Ceux qui ne sont pas prêts regarderont les scores.":{"en":"Those who aren't ready will watch the scores.","ja":"準備ができていない人はスコアを見ます。"},"Partie en cours":{"en":"Game in progress","ja":"プレイ中"},"fini":{"en":"done","ja":"終了"},"Ça commence…":{"en":"Starting…","ja":"はじまるよ…"},"Arrêter la partie":{"en":"Stop the game","ja":"ゲームを止める"},"Qui joue ?":{"en":"Who plays?","ja":"だれがプレイする？"},"à lui de jouer":{"en":"their turn","ja":"この人の番"},"Faire jouer":{"en":"Let them play","ja":"プレイさせる"},"Ce joueur n'est pas dans la visio : la classe ne l'entendra pas.":{"en":"This player isn't in the video call: the class won't hear them.","ja":"このプレイヤーはビデオ通話にいないので、クラスには聞こえません。"},"Entre dans la visio pour que tout le monde entende le joueur.":{"en":"Join the video call so everyone can hear the player.","ja":"みんなにプレイヤーの音が聞こえるように、ビデオ通話に入ってください。"},"Au suivant :":{"en":"Next up:","ja":"次の人："},"Voir le gagnant":{"en":"Show the winner","ja":"勝者を見る"},"Pas encore de gagnant : on recommence ?":{"en":"No winner yet: try again?","ja":"まだ勝者なし。もう一回やる？"},"Égalité :":{"en":"Tie:","ja":"同点："},"gagne la partie !":{"en":"wins the game!","ja":"の勝ち！"},"On joue tous ensemble !":{"en":"Let's all play together!","ja":"みんなで一緒にプレイ！"},"Le meilleur score gagne.":{"en":"Best score wins.","ja":"最高スコアの人が勝ち。"},"Je joue ▶":{"en":"I'm in ▶","ja":"参加する ▶"},"Scores en direct":{"en":"Live scores","ja":"ライブスコア"},"Scores de la partie":{"en":"Game scores","ja":"ゲームのスコア"},"Tu joueras la prochaine partie.":{"en":"You'll play the next game.","ja":"次のゲームで参加してね。"},"Bravo, c'est joué !":{"en":"Well done, you played!","ja":"よくできました！"},"Parties en classe":{"en":"Class games","ja":"クラスでのゲーム"},"gagnées :":{"en":"won:","ja":"勝利："},"BBX Hero, parties en classe :":{"en":"BBX Hero, class games:","ja":"BBX Hero、クラスでのゲーム："},"meilleur score :":{"en":"best score:","ja":"ベストスコア："},"Chacun son tour":{"en":"Take turns","ja":"順番にプレイ"},"Le prof choisit qui joue.":{"en":"The teacher picks who plays.","ja":"先生がプレイする人を選びます。"},"C'est ton tour !":{"en":"It's your turn!","ja":"きみの番だよ！"},"Au tour de":{"en":"Now playing:","ja":"プレイヤー："},"La classe te voit et t'entend jouer.":{"en":"The class can see and hear you play.","ja":"クラスのみんながきみのプレイを見て聞いているよ。"},"Entre dans la visio pour entendre le joueur.":{"en":"Join the video call to hear the player.","ja":"プレイヤーの音を聞くにはビデオ通話に入ってね。"},"Se prépare":{"en":"Getting ready","ja":"準備中"},"M'entraîner ▶":{"en":"Practise ▶","ja":"練習する ▶"},"La partie est finie":{"en":"The game is over","ja":"ゲーム終了"},"Le prof a arrêté la partie":{"en":"The teacher stopped the game","ja":"先生がゲームを止めました"},"On regarde un élève jouer":{"en":"We're watching a student play","ja":"生徒のプレイを見よう"},"La partie a déjà commencé : tu joueras la prochaine":{"en":"The game has already started: you'll play the next one","ja":"ゲームはもう始まっています。次に参加してね"},"Pendant le cours, dans Pilotage : « Tous ensemble » (le meilleur score gagne) ou « Un joueur, la classe regarde ».":{"en":"During class, in the control tab: “All together” (best score wins) or “One player, the class watches”.","ja":"レッスン中は操作画面で「みんなで一緒に」（最高スコアの勝ち）か「1人がプレイ、みんなは観戦」を選べます。"}});
 // v3.79 : classement BBX Hero
 Object.assign(I18N_DICT, {"Classement du défi":{"en":"Challenge ranking","ja":"チャレンジのランキング"},"BBX Hero : classement du mois":{"en":"BBX Hero: ranking of the month","ja":"BBX Hero：今月のランキング"},"Chaque défi joué en cours rapporte ton meilleur %, donc 100 points au maximum.":{"en":"Each challenge played in class earns your best %, so 100 points at most.","ja":"レッスンで遊んだチャレンジごとに、ベストの％がポイントになるよ（最大100ポイント）。"},"Joue la phrase pour entrer dans le classement !":{"en":"Play the phrase to get into the ranking!","ja":"フレーズをプレイしてランキングに入ろう！"},"Tu es en tête ! Rejoue pour garder ta place.":{"en":"You're in the lead! Play again to keep your spot.","ja":"トップだよ！もう一度プレイして順位を守ろう。"},"Encore {0} % pour rattraper":{"en":"{0}% more to catch up with","ja":"あと{0}％で追いつく："},"Même score : gagne une étoile de plus pour dépasser":{"en":"Same score: earn one more star to pass","ja":"同じスコア：星をもう1つ取れば追いこせる："},"Plus belle progression :":{"en":"Biggest progress:","ja":"いちばん伸びた人："},"Ta place : {0} sur {1}":{"en":"Your place: {0} of {1}","ja":"順位：{1}人中{0}位"},"(toi)":{"en":"(you)","ja":"（きみ）"},"points":{"en":"points","ja":"ポイント"},"joue":{"en":"playing","ja":"プレイ中"},"Montrer aux élèves":{"en":"Show to students","ja":"生徒に見せる"},"Cacher aux élèves":{"en":"Hide from students","ja":"生徒に隠す"},"Classement caché aux élèves":{"en":"Ranking hidden from students","ja":"ランキングを生徒に非表示"},"Les élèves voient le classement":{"en":"Students can see the ranking","ja":"生徒にランキングを表示中"},"dernier : {0} %":{"en":"last: {0}%","ja":"前回のプレイ：{0}％"},"au cours d'avant : {0} %":{"en":"previous class: {0}%","ja":"前のレッスン：{0}％"},"{0} raté, {1} en trop":{"en":"{0} missed, {1} extra","ja":"ミス{0}、余分{1}"},"{0} ratés, {1} en trop":{"en":"{0} missed, {1} extra","ja":"ミス{0}、余分{1}"},"{0} défi":{"en":"{0} challenge","ja":"{0}チャレンジ"},"{0} défis":{"en":"{0} challenges","ja":"{0}チャレンジ"},"Résultats BBX Hero":{"en":"BBX Hero results","ja":"BBX Hero の結果"}});
 // v3.66 : aide micro
@@ -1423,31 +1425,32 @@ function heroMicTrack(){
   const p = VIS.call.participants().local, t = p && p.tracks && p.tracks.audio && p.tracks.audio.persistentTrack;
   return t && t.readyState === 'live' && t.enabled ? t.clone() : null;
 }
-async function heroOpen(defi, si){
+async function heroOpen(defi, si, hp){
   if(HERO.el || HERO.busy) return; HERO.busy = true;
   try{
     try{ rylCapStop(); }catch(e){}
     const d = document.createElement('div'); d.id = 'herobox';
     d.innerHTML = `<div class="herobar"><b>BBX Hero</b><span class="herolive" id="herolive"></span><span class="sp"></span><button class="mini" data-hero="close">✕ Fermer le jeu</button></div><div class="heroload">Le jeu se charge…</div>`;
-    document.body.appendChild(d); document.body.classList.add('herolock'); if(!S.joined) mz('hero'); HERO.el = d; HERO.defi = defi || null; HERO.si = si == null ? null : si; HERO.ferme = (S.state && S.state.closed) || 0; HERO.t0 = Date.now(); if(defi && si != null){ HERO.k = heroKey(S.state, defi.id); heroOn(1); }
+    document.body.appendChild(d); document.body.classList.add('herolock'); if(!S.joined) mz('hero'); HERO.el = d; HERO.defi = defi || null; HERO.hp = hp || null; HERO.si = si == null ? null : si; HERO.ferme = (S.state && S.state.closed) || 0; HERO.t0 = Date.now(); if(defi && si != null){ HERO.k = heroKey(S.state, defi.id); heroOn(1); }
     await heroLoad(); if(HERO.el !== d) return;
     const f = document.createElement('iframe'); f.title = 'BBX Hero'; f.allow = 'microphone; autoplay; fullscreen; screen-wake-lock'; f.src = 'beatbox-hero.html?classroom=1&v=' + APP_VERSION;
     HERO.fr = f; d.appendChild(f); f.onload = () => { const l = d.querySelector('.heroload'); if(l) l.remove(); try{ f.contentWindow.focus(); }catch(e){} };
   } finally{ HERO.busy = false; }
 }
 function heroClose(){
-  const d = HERO.el; if(!d) return; if(!HERO.k && HERO.si == null && $('#home') && Date.now() - HERO.t0 > 60e3) setTimeout(rsmHero, 400); if(HERO.k){ hdSend({ s:{ e:'ferme' } }); heroOn(0); HERO.k = null; } HERO.el = null; HERO.fr = null; HERO.defi = null; HERO.si = null; HERO.live = ''; d.remove(); document.body.classList.remove('herolock');
+  const d = HERO.el; if(!d) return; if(HERO.hp && HP.done !== HERO.hp) hpSend({ e:'parti' }); HERO.hp = null; if(!HERO.k && HERO.si == null && $('#home') && Date.now() - HERO.t0 > 60e3) setTimeout(rsmHero, 400); if(HERO.k){ hdSend({ s:{ e:'ferme' } }); heroOn(0); HERO.k = null; } HERO.el = null; HERO.fr = null; HERO.defi = null; HERO.si = null; HERO.live = ''; d.remove(); document.body.classList.remove('herolock');
   setTimeout(visReveil, 300); // la visio reprend tout de suite
   heroSave().then(() => { if($('#home') && !S.soloRun) renderHome(); }); lastHTML = '';
 }
 window.addEventListener('message', e => {
   if(!HERO.fr || e.source !== HERO.fr.contentWindow || e.origin !== location.origin || !e.data || !e.data.bbxHero) return;
   const m = e.data;
-  if(m.bbxHero === 'pret') HERO.fr.contentWindow.postMessage(clean({ bbxHero:'init', nom:String(S.name || '').split(' ')[0], defi:HERO.defi }), location.origin);
+  if(m.bbxHero === 'pret') HERO.fr.contentWindow.postMessage(clean({ bbxHero:'init', nom:String(S.name || '').split(' ')[0], defi:HERO.defi, partie:HERO.hp ? ((hpCur() || {}).m || 'tous') : null }), location.origin);
   else if(m.bbxHero === 'fermer') heroClose();
   else if(m.bbxHero === 'micro') micFail(micErr(m.name || 'Error', m.message));
-  else if(m.bbxHero === 'direct') hdSend(m);
-  else if(m.bbxHero === 'resultat'){ if(!S.joined) mz('herop'); heroSave(); if(HERO.defi && m.defi === HERO.defi.id) heroResult(m); }
+  else if(m.bbxHero === 'partie'){ if(HERO.hp){ HP.pret = HERO.hp; hpSend({ e:'pret' }); } }
+  else if(m.bbxHero === 'direct'){ hdSend(m); hpLive(m.s); }
+  else if(m.bbxHero === 'resultat'){ if(!S.joined) mz('herop'); heroSave(); if(HERO.defi && m.defi === HERO.defi.id){ heroResult(m); if(HERO.hp && HP.done !== HERO.hp) hpFini(m); } }
 });
 window.addEventListener('pagehide', () => { if(HERO.el) heroSave(); });
 /* ---------- étape de cours « BBX Hero » ---------- */
@@ -1487,9 +1490,10 @@ function heroStageHTML(step, state, isProf, film){
   const top = `<div class="h1" style="margin-top:14px">${esc(stepTitle(step))}</div>${cons}`;
   if(P.err) return top + `<div class="consigne muted">${isProf ? esc(P.err) : 'Le prof prépare la phrase…'}</div>`;
   const grid = heroGridHTML(P.m) + `<div class="small muted" style="margin:6px 0 12px">${HERO_BPM(step)} BPM</div>`;
+  const hp = film ? null : hpCur(); if(hp && !isProf) return (hp.m === 'tour' && hp.u && hp.ph !== 'fin' ? '' : top) + hpStageHTML(hp) + (hp.ph === 'fin' ? grid + `<button class="b-pink b-xl" data-hero="defi"${VUE ? ' disabled' : ''}>M'entraîner ▶</button>` : hp.m === 'tour' && hp.u && hp.u !== rylUid() ? '' : grid);
   if(isProf){
     const mine = HERO.mine[heroKey(state, D.id)], play = `<button class="b-pink b-xl" data-hero="defi">${mine ? 'Rejouer' : 'Jouer'} ▶</button><div class="small muted" style="margin:8px 0 12px">${mine ? `<b>${mine.pct} %</b> ${heroStar(mine.stars)}` : '<span>Les élèves ont le même bouton sur leur écran.</span>'}</div>`;
-    return top + '<div id="herodirect"></div>' + grid + play + hbProfHTML(heroKey(state, D.id));
+    return top + '<div id="herodirect"></div>' + (hp ? hpStageHTML(hp) : '') + grid + (hp && hp.ph !== 'fin' ? '' : play) + hbProfHTML(heroKey(state, D.id));
   }
   const r = HERO.mine[heroKey(state, D.id)];
   return top + grid + (r ? `<div class="h2">${heroStar(r.stars)} ${r.pct} %</div>` : '') + `<button class="b-pink b-xl" data-hero="defi"${VUE ? ' disabled' : ''}>${r ? 'Rejouer' : 'Jouer'} ▶</button><div class="small muted" style="margin-top:8px">${VUE ? 'Vue élève : on joue depuis l\'écran prof ou depuis l\'appareil d\'un élève.' : 'Mets ton casque. Ton prof peut te voir jouer en direct.'}</div>` + (film ? '' : hbStuHTML(heroKey(state, D.id)));
@@ -1522,7 +1526,7 @@ document.addEventListener('click', e => {
 });
 function heroEdHTML(s, i){
   const p = 'steps.' + i + '.', P = heroParse(s.txt), ph = S.plan.steps.flatMap((x, a) => x.type === 'qr' ? arr(x.phrases).map((q, b) => ({ v:a + ':' + b, l:stepTitle(x) + ' · phrase ' + (b + 1) + ' : ' + String(q.niv1 || '').slice(0, 40) })) : []);
-  return `<div class="hint">Chaque élève joue cette phrase dans BBX Hero, à son rythme, autant de fois qu'il veut. Tu vois le meilleur essai de chacun sur ton écran. Passe à l'étape suivante pour refermer le jeu chez tout le monde.</div>
+  return `<div class="hint">Chaque élève joue cette phrase dans BBX Hero, à son rythme, autant de fois qu'il veut. Tu vois le meilleur essai de chacun sur ton écran. Passe à l'étape suivante pour refermer le jeu chez tout le monde.</div><div class="hint">Pendant le cours, dans Pilotage : « Tous ensemble » (le meilleur score gagne) ou « Un joueur, la classe regarde ».</div>
     ${F.txt('Consigne affichée aux élèves', p + 'texte', s.texte || '')}
     <div data-heroclip="${i}">${heroClipHTML(i)}</div>
     ${ph.length ? `<label class="fld"><span>Ou choisir une phrase du Workout de ce cours</span><select data-heropick="${i}"><option value="">Choisir…</option>${ph.map(x => `<option value="${x.v}">${esc(x.l)}</option>`).join('')}</select></label>` : ''}
@@ -1546,6 +1550,7 @@ document.addEventListener('click', e => {
   else if(a === 'cours'){ const c = b.dataset.c; heroClose(); goClass(c); }
   else if(a === 'essai' && IS_PROF){ const s = S.plan.steps[+b.dataset.i], D = s && heroDefi(s); if(D) heroOpen(D); else toast('Écris d\'abord une phrase'); }
   else if(a === 'defi' && !VUE){ const st = S.state, step = st && S.plan && S.plan.steps[st.step], D = step && step.type === 'hero' && heroDefi(step); if(D) heroOpen(D, st.step); }
+  else if(a === 'partie' && !VUE && !IS_PROF){ const h = hpCur(); if(h && h.ph !== 'fin') heroOpen(hpD(S.state), S.state.step, hpKey(h)); }
 });
 // en cours : le jeu se referme quand le prof change d'étape ou ferme le cours ; côté prof : écoute les résultats de chaque élève
 setInterval(() => { try{
@@ -1557,7 +1562,7 @@ setInterval(() => { try{
    Élève : le jeu raconte la partie (direct.js, projet BBX Hero), rangée dans salles/{salle}/rythme/{uid}/direct = { k, g (la phrase), s (où il en est) }.
    Prof : écoute un seul élève à la fois (celui qui joue, ou celui qu'il choisit) et redessine la partie. Aucune règle changée.
    L'affichage a HD_RET secondes de retard : le temps que la réponse de l'élève arrive, une note est donc déjà jugée quand elle passe la ligne. */
-const HD = { w:null, auto:true, r:null, cb:null, d:null, el:null, base:null, id:'', html:'', recu:0, last:null }, HD_RET = .6;
+const HD = { w:null, auto:true, r:null, cb:null, d:null, el:null, base:null, id:'', html:'', recu:0, last:null }, HD_RET = .6, HD_RET2 = .3; // en classe, on entend le joueur en même temps : moins de retard
 const HD_COL = { p:'#38d67a', g:'#ffd84d', m:'#ff4d6d', w:'#c07bff' };
 function hdSend(m){ if(!HERO.k || IS_PROF || VUE || !rylNet()) return;
   if(m.s.e === 'ferme') m = { s:{ ...(HERO.dir || {}), e:'ferme' } }; HERO.dir = m.s.e === 'ferme' ? null : m.s; // jeu fermé : le bilan reste chez le prof
@@ -1569,6 +1574,7 @@ function hdStop(){ if(HD.r) try{ HD.r.off('value', HD.cb); }catch(e){} Object.as
 function hdWatch(u){ if(HD.w === u) return; hdStop(); if(!u) return; HD.w = u; HD.r = Sync.ref('rythme/' + u + '/direct');
   HD.cb = HD.r.on('value', s => { if(HD.w === u) hdRecu(s.val()); }, e => console.warn('jeu en direct', e)); }
 function hdRecu(v){
+  hpRelais(v);
   const s = v && v.s; if(!s){ HD.d = null; return; } HD.recu = performance.now();
   if(s.id !== HD.id){ HD.id = s.id || ''; HD.base = null; }
   const g = v.g && v.g.id === s.id ? v.g : null;
@@ -1595,7 +1601,7 @@ function hdDraw(cv){
   const d = HD.d, g = d.g, s = d.s, W = cv.clientWidth, H = cv.clientHeight, r = Math.min(2, window.devicePixelRatio || 1); if(!W) return;
   if(cv.width !== Math.round(W * r)){ cv.width = Math.round(W * r); cv.height = Math.round(H * r); }
   const c = cv.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0);
-  const spb = 60 / (+g.bpm || 80), t = performance.now(); let p = s.e === 'joue' && HD.base != null ? HD.base + Math.min(t, HD.recu + 5000) / 1000 - HD_RET : +s.p || 0;
+  const spb = 60 / (+g.bpm || 80), t = performance.now(); let p = s.e === 'joue' && HD.base != null ? HD.base + Math.min(t, HD.recu + 5000) / 1000 - (hpTour() ? HD_RET2 : HD_RET) : +s.p || 0;
   if(HD.last && HD.last.id === g.id && p < HD.last.p && HD.last.p - p < 1.5) p = HD.last.p; HD.last = { id:g.id, p }; // jamais de saut en arrière
   const x0 = W * .62, px = Math.max(70, Math.min(130, W / 5)) / spb, X = u => x0 + (u - p) * px, y0 = 24, lh = (H - y0 - 6) / 3, Y = l => y0 + (2 - l) * lh + lh / 2;
   c.fillStyle = '#0d1129'; c.fillRect(0, 0, W, H); c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -1608,21 +1614,23 @@ function hdDraw(cv){
     c.fillStyle = R ? HD_COL[R.v] : colorOf(n.tok) || '#9bb'; c.globalAlpha = R || x > x0 ? 1 : .45; c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - h / 2, w, h, 8) : c.rect(x - w / 2, y - h / 2, w, h); c.fill();
     c.fillStyle = '#10203a'; c.font = '900 ' + (w < 24 ? 10 : 15) + 'px system-ui'; c.fillText(n.tok || '♪', x, R && hdMs(R) && h > 28 ? y - 6 : y); if(R && hdMs(R) && w >= 24 && h > 28){ c.font = '800 10px system-ui'; c.fillText(hdMs(R), x, y + 10); } c.globalAlpha = 1; });
 }
-function hdFrame(){ requestAnimationFrame(hdFrame); try{
+function hdFrame(){ requestAnimationFrame(hdFrame); hdRend(); }
+function hdRend(){ try{
   const st0 = $('#herodirect'); if(!st0){ if(HD.el && HD.el.parentNode) HD.el.remove(); return; }
   const box = VIS.joined || window.innerWidth <= 920 ? $('#hdslot') || st0 : st0; // visio ou petit écran : en haut du Pilotage, sinon la vidéo pousse la partie hors de l'écran
   if(!HD.el){ HD.el = document.createElement('div'); HD.el.className = 'hdir'; HD.html = null; }
-  const st = S.state, step = st && S.plan && S.plan.steps[st.step], D = step && step.type === 'hero' && (HD.D && HD.D.t === step.txt + step.bpm + step.tours + step.niv ? HD.D.v : (HD.D = { t:step.txt + step.bpm + step.tours + step.niv, v:heroDefi(step) }).v), h = D ? hdHTML(heroKey(st, D.id)) : '';
+  const st = S.state, step = st && S.plan && S.plan.steps[st.step], D = step && step.type === 'hero' && (HD.D && HD.D.t === step.txt + step.bpm + step.tours + step.niv ? HD.D.v : (HD.D = { t:step.txt + step.bpm + step.tours + step.niv, v:heroDefi(step) }).v), tr = IS_PROF ? null : hpTour(), h = tr ? (tr.u ? hpDirectHTML(tr) : '') : D && IS_PROF ? hdHTML(heroKey(st, D.id)) : '';
   if(h !== HD.html){ // le dessin en cours est gardé : pas de clignotement
     const o = HD.el.querySelector('canvas'); HD.el.innerHTML = h; HD.html = h; const n = HD.el.querySelector('canvas'); if(o && n) n.replaceWith(o); }
   if(!h){ if(HD.el.parentNode) HD.el.remove(); return; }
   if(HD.el.parentNode !== box) box.appendChild(HD.el); // l'écran du cours est redessiné : on remet le même bloc
   const cv = HD.el.querySelector('canvas'); if(cv && HD.d && HD.d.g) hdDraw(cv);
 }catch(e){ if(!HD.err){ HD.err = 1; console.warn('jeu en direct', e); } } }
+requestAnimationFrame(hdFrame);
 if(IS_PROF){
-  requestAnimationFrame(hdFrame);
   setInterval(() => { try{ if(!rylNet()) return; // qui regarder : le choix du prof, sinon celui qui joue
     const st = S.state, step = st && S.plan && S.plan.steps[st.step], D = step && step.type === 'hero' && heroDefi(step); if(!D){ if(HD.w) hdStop(); HD.auto = true; return; }
+    const tr = hpTour(); if(tr){ if(tr.u) hdWatch(tr.u); return; }
     const k = heroKey(st, D.id), P = hdParts(), ici = P.some(p => p.id === HD.w); if(HD.w && !ici){ hdStop(); HD.auto = true; }
     if(HD.w && (hdJoue(HD.w, k) || !HD.auto)) return; const j = P.find(p => hdJoue(p.id, k)); if(j) hdWatch(j.id);
   }catch(e){ console.warn('jeu en direct', e); } }, 500);
@@ -1714,7 +1722,10 @@ function hbProfMois(){ const L = hbDuMois(); return L.length ? `<div class="hbx"
 // fin du cours : le classement du mois, si le jeu était au programme
 function hbFinHTML(plan, prof){ if(!arr(plan && plan.steps).some(s => s && s.type === 'hero' && !s.off)) return ''; if(prof) return hbProfMois(); const H = (S.classe || {}).hero || {}, h = H.off ? '' : hbMoisHTML(H); return h ? `<div class="hbx">${h}</div>` : ''; }
 // Bibliothèque > Historique > Détail de la séance
-function hbHistHTML(h){ const E = Object.entries(h.hero || {}); if(!E.length) return '';
+function hbHistHTML(h){ return hbHistDefis(h) + hpHistHTML(h); }
+function hpHistHTML(h){ const E = Object.values(h.parties || {}).filter(x => x && x.r).sort((a, b) => (a.d || 0) - (b.d || 0)); if(!E.length) return '';
+  return `<div class="sec dark" style="margin:6px 0 2px">Parties en classe</div>` + E.map(d => `<div class="small muted"><span>${esc(d.t || 'BBX Hero')}</span> · <span>${d.m === 'tous' ? 'Tous ensemble' : 'Chacun son tour'}</span></div>` + Object.values(d.r).sort((a, b) => (+b.sc || 0) - (+a.sc || 0)).map(x => `<div class="hel">${x.r ? hbRang(x.r) : ''}<b data-noi18n>${esc(x.nom || '?')}</b><span><b>${+x.sc || 0}</b> <span>points</span></span><span>${+x.p || 0} %</span>${heroStar(Math.max(0, Math.min(3, +x.s || 0)))}</div>`).join('')).join(''); }
+function hbHistDefis(h){ const E = Object.entries(h.hero || {}); if(!E.length) return '';
   return `<div class="sec dark" style="margin:6px 0 2px">Résultats BBX Hero</div>` + E.map(([, d]) => `<div class="small muted"><span>${esc(d.t || 'BBX Hero')}</span>${d.bpm ? ` <span>${+d.bpm} BPM</span>` : ''}</div>` + hbPlaces(Object.values(d.r || {}).map(x => ({ ...x })), x => +x.p || 0).map(x => `<div class="hel">${hbRang(x.r)}<b data-noi18n>${esc(x.nom || '?')}</b><span>${+x.p || 0} %</span>${heroStar(Math.max(0, Math.min(3, +x.s || 0)))}<span class="muted">${+x.n || 0} essai${x.n > 1 ? 's' : ''}</span></div>`).join('')).join(''); }
 setInterval(() => { try{
   const st = S.state, step = st && S.plan && S.plan.steps[st.step], D = step && step.type === 'hero' && heroDefi(step);
@@ -1728,7 +1739,7 @@ setInterval(() => { try{
   if(!HERO.mine[k] && !HERO.got[k]){ HERO.got[k] = 1; Sync.ref('rythme/' + rylUid() + '/hero').once('value').then(s => { const v = s.val(); if(v && v.k === k && +v.n > 0 && !HERO.mine[k]){ delete v.on; HERO.mine[k] = v; lastHTML = ''; } }).catch(() => {}); }
   // pendant la partie : sa place dans la barre du jeu
   const H = (S.classe || {}).hero || {}, el = HERO.el && HERO.si != null && $('#herolive');
-  if(el){ const L = !H.off && H.k === k ? arr(H.l).filter(Boolean) : [], me = L.find(x => x.u && x.u === rylUid()), t = me ? `Ta place : ${me.r} sur ${L.length}` : ''; if(el.dataset.t !== t){ el.dataset.t = t; el.textContent = t; } }
+  if(el){ const hp = S.classe && S.classe.heroP, L = HERO.hp ? (hp && hp.id === HERO.hp.split('|')[0] ? arr(hp.l).filter(Boolean) : []) : !H.off && H.k === k ? arr(H.l).filter(Boolean) : [], me = L.find(x => x.u && x.u === rylUid()), t = me ? `Ta place : ${me.r} sur ${L.length}` : ''; if(el.dataset.t !== t){ el.dataset.t = t; el.textContent = t; } }
 }catch(e){ console.warn('classement', e); } }, 900);
 // espace élève : le cours commence pendant qu'il joue → un bouton dans la barre du jeu, on ne coupe pas sa partie
 function heroLive(c){ const el = $('#herolive'); if(!el || !HOME.live[c]) return; el.innerHTML = `Ton cours commence ! <button class="mini b-pink" data-hero="cours" data-c="${esc(c)}">Entrer ▶</button>`; }
@@ -1739,6 +1750,121 @@ function heroHomeHTML(){
     <div class="row" style="margin-top:10px"><button class="b-pink b-xl" data-hero="jeu">Jouer ▶</button></div>
     <div class="small muted" style="margin-top:8px">Mets ton casque. La première fois, le jeu règle ton micro (1 à 2 minutes).</div></div>`;
 }
+/* ---------- v4.43 : BBX HERO EN CLASSE ----------
+   Deux façons de jouer ensemble, lancées par le prof dans l'étape BBX Hero ; sans ça, chacun joue à son rythme comme avant.
+   - « Tous ensemble » (m:'tous') : chacun touche « Je suis prêt », le prof lance, le décompte part au même moment partout, le meilleur score gagne.
+   - « Un joueur, la classe regarde » (m:'tour') : le prof choisit le joueur, son micro de visio s'ouvre, les autres voient sa partie et l'entendent. Puis au suivant.
+   state.hp = { id, k (étape + phrase), m, ph:'pret'|'go'|'fin', at (départ), u, n (joueur), t (début de son tour), fait:{uid:1} }
+   rythme/{uid}/partie (élève → prof) = { id, t, e:'pret'|'joue'|'fin'|'parti', sc, p, s }
+   classe/heroP (prof → élèves) = { id, pr (prêts), l:[{ u, n, sc, p, s, r, e }] } ; classe/heroD = la partie en direct du joueur, recopiée par le prof. Aucune règle changée. */
+const HP = { d:{}, subs:{}, fin:{}, noms:{}, sent:'', gid:'', vu:'', pret:'', go:'', done:'', best:null, tl:0, scene:'', codes:{}, note:{}, last:null };
+function hpD(st){ const s = st && S.plan && S.plan.steps[st.step]; if(!s || s.type !== 'hero') return null; const q = [s.txt, s.bpm, s.tours, s.niv, s.texte, s.titre].join('/'); if(HP.q !== q){ HP.q = q; HP.D = heroDefi(s); } return HP.D; }
+function hpCur(){ const st = S.state, h = st && st.hp; if(!h || st.closed) return null; const D = hpD(st); return D && h.k === heroKey(st, D.id) ? h : null; }
+const hpKey = h => h.id + '|' + (h.t || 0);
+const hpTour = () => { const h = hpCur(); return h && h.m === 'tour' && h.ph !== 'fin' ? h : null; };
+const hpMoi = () => { const h = !IS_PROF && !VUE && hpTour(); return !!h && h.u === rylUid(); };
+/* --- élève --- */
+function hpSend(o){ const [id, t] = String(HERO.hp || '').split('|'); if(!id || IS_PROF || VUE || !rylNet()) return; Sync.ref('rythme/' + rylUid() + '/partie').set(clean({ id, t:+t || 0, ...o })).catch(e => console.warn('partie', e)); }
+function hpLive(s){ if(!HERO.hp || HP.done === HERO.hp || !s || s.e !== 'joue' || Date.now() - HP.tl < 900) return; HP.tl = Date.now(); hpSend({ e:'joue', sc:+s.sc || 0, p:+s.pct || 0 }); }
+function hpFini(m){ const key = HERO.hp, id = key.split('|')[0], el = HERO.el, r = { id, sc:Math.max(0, Math.round(+m.score || 0)), p:Math.max(0, Math.min(100, Math.round(+m.pct || 0))), s:+m.stars || 0 };
+  if(!HP.best || HP.best.id !== id || r.sc > HP.best.sc) HP.best = r; HP.done = key; hpSend({ e:'fin', sc:HP.best.sc, p:HP.best.p, s:HP.best.s });
+  setTimeout(() => { if(HERO.el === el && HERO.hp === key) heroClose(); }, 4500); } // le temps de voir son résultat, puis retour à l'écran de la classe
+function hpEleve(){
+  const h = hpCur(), st = S.state, key = h ? hpKey(h) : '', moi = !!h && h.ph !== 'fin' && (h.m === 'tous' || h.u === rylUid());
+  if(HERO.el && HERO.hp && HP.done !== HERO.hp && (!h || key !== HERO.hp || h.ph === 'fin')){ heroClose(); toast(h ? 'La partie est finie' : 'Le prof a arrêté la partie'); return; }
+  if(HERO.el && HERO.si != null && !HERO.hp && h && h.ph !== 'fin'){ heroClose(); if(!moi) toast('On regarde un élève jouer'); return; } // il s'entraînait seul
+  if(moi && !HERO.el && !HERO.busy && HP.vu !== key && !st.pause && (h.m === 'tour' || h.ph === 'pret')){ HP.vu = key; heroOpen(hpD(st), st.step, key); return; }
+  if(h && h.ph === 'go' && HP.go !== key && HERO.hp === key && HP.pret === key && HERO.fr){ HP.go = key; const d = h.at - Sync.now(); if(d > -300) HERO.fr.contentWindow.postMessage({ bbxHero:'go', dans:d }, location.origin); else { heroClose(); toast('La partie a déjà commencé : tu joueras la prochaine'); } }
+  const T0 = hpTour(), w = T0 && T0.u && !hpMoi() ? T0.u + '|' + T0.t : ''; if(w !== (HP.w || '')){ HP.w = w; hdStop(); if(w) hpRegarde(T0); }
+}
+function hpRegarde(h){ HD.w = h.u; HD.r = Sync.ref('classe/heroD'); HD.cb = HD.r.on('value', s => { const v = s.val(), ok = v && v.t === h.t && v.s; if(HD.w === h.u) hdRecu(ok ? v : null); }, e => console.warn('partie en direct', e)); }
+/* --- prof --- */
+function hpBoard(h){ // classement de la partie : le score du jeu, puis la précision
+  const P = hdParts(); hbNoms(P.map(p => ({ nom:p.name, u:p.id }))).forEach(x => { HP.noms[x.u] = x.pn; });
+  const L = []; Object.entries(HP.d).forEach(([u, d]) => { if(!d || d.id !== h.id) return; const f = HP.fin[h.id + u], x = d.e === 'fin' ? d : h.m === 'tour' ? f : d.e === 'joue' || (d.e === 'parti' && f) ? f || d : null; if(x) L.push({ u, nom:HP.noms[u] || 'Élève', sc:+x.sc || 0, p:+x.p || 0, s:+x.s || 0, e:x.e }); });
+  return hbPlaces(L, x => x.sc * 1000 + x.p); }
+const hpPrets = h => hdParts().filter(p => { const d = HP.d[p.id]; return d && d.id === h.id && d.e === 'pret'; });
+function hpPublie(h){ const v = clean({ id:h.id, pr:h.ph === 'pret' ? hpPrets(h).length : null, l:hpListe(hpBoard(h)) }), js = JSON.stringify(v); if(js === HP.sent) return; HP.sent = js; Sync.ref('classe/heroP').set(v).catch(e => { HP.sent = ''; console.warn('partie', e); }); }
+function hpRelais(v){ // la partie du joueur, recopiée pour la classe (la phrase une seule fois par partie)
+  const h = hpTour(); if(!IS_PROF || PILOT.passive || !h || HD.w !== h.u || !v || !v.s || !((+v.s.t || 0) >= h.t)) return;
+  const g = v.g && v.g.id === v.s.id && HP.gid !== h.t + v.g.id ? v.g : null; if(g) HP.gid = h.t + g.id;
+  Sync.ref('classe/heroD').update(clean({ t:h.t, ...(g ? { g } : {}), s:v.s })).catch(e => console.warn('partie en direct', e)); }
+const hpDuree = h => { const D = hpD(S.state), n = D ? D.phrase.txt.split('|').length * D.phrase.cyc * 4 + 4 : 40; return n * 60000 / (D ? D.phrase.bpm : 80); };
+function hpScene(u){ // micro de visio : seulement le joueur ; hors partie, on ne touche à rien
+  HP.scene = u || ''; const vs = visVs(); return { vis:{ ...vs, stage:u ? { [u]:true } : {}, mm:u ? { [u]:'bb' } : {}, spot:u || '' } }; }
+function hpNew(m){
+  if(PILOT.passive && !SG.pilot){ pushState({}); return; }
+  if(!PL.on && !TRY && Sync.mode === 'firebase' && !SG.pilot){ tryAsk(() => hpNew(m)); return; }
+  const st = S.state, D = hpD(st); if(!D){ toast('Écris d\'abord une phrase'); return; }
+  const cs = csFresh(st.courseStart) ? st.courseStart : Sync.now(), k = heroKey({ ...st, courseStart:cs }, D.id); histTouch();
+  pushState({ courseStart:cs, closed:0, pause:false, hp:{ id:'p' + Date.now().toString(36), k, m, ph:m === 'tour' ? 'choix' : 'pret' }, ...hpScene('') }); hpPaint(); }
+function hpJoueur(u){ const h = hpCur(), p = hdParts().find(x => x.id === u); if(!h || !p) return; hpBoard(h); // range les prénoms
+  Sync.ref('classe/heroD').set(null).catch(() => {}); hdStop(); pushState({ hp:{ ...h, ph:'joue', u, n:HP.noms[u] || p.name, t:Sync.now(), fait:{ ...(h.fait || {}), [u]:1 } }, ...hpScene(u) }); hpPaint(); }
+const hpSuivant = h => hdParts().filter(p => !(h.fait || {})[p.id]).sort((a, b) => String(a.name).localeCompare(String(b.name)))[0];
+const hpListe = L => L.map(x => ({ u:x.u, n:HP.noms[x.u] || x.nom, sc:x.sc, p:x.p, s:x.s, r:x.r, e:x.e }));
+function hpFin(){ const h = hpCur(); if(h){ const L = hpBoard(h); hpNote(h, 1); pushState({ hp:clean({ ...h, ph:'fin', l:hpListe(L) }), ...hpScene('') }); } hpPaint(); }
+/* chaque partie est gardée : scene/{code}/{partie} = { type:'hero', mode, sc, p, s, r (place), nj (joueurs), t } (fiche élève, export),
+   et historique/{cours}/parties/{partie} = { m, t, d, r:{ code:{ nom, sc, p, s, r } } } (détail de la séance). fin = la place est connue. */
+function hpNote(h, fin){
+  if(PILOT.passive || TRY || Sync.mode !== 'firebase') return; const s = S.plan.steps[h.step != null ? h.step : S.state.step], t = s && s.type === 'hero' ? stepTitle(s) : 'BBX Hero', L = hpBoard(h).filter(x => x.e === 'fin').map(x => ({ ...x, c:((S.parts || []).find(p => p.id === x.u) || {}).code || HP.codes[x.u] })).filter(x => /^[A-Z0-9]+$/.test(x.c || ''));
+  if(!L.length) return; const seul = L.length < 2;
+  L.forEach(x => { const v = clean({ type:'hero', mode:h.m, sc:x.sc, p:x.p, s:x.s, t, ...(fin && !seul ? { r:x.r, nj:L.length } : {}) }), js = JSON.stringify(v), k = h.id + x.c; if(HP.note[k] === js) return; HP.note[k] = js; sceneAdd(x.c, h.id, v); });
+  if(libOn()){ const v = clean({ m:h.m, t, d:parseInt(h.id.slice(1), 36), r:Object.fromEntries(L.map(x => [x.c, clean({ nom:x.nom, sc:x.sc, p:x.p, s:x.s, r:seul ? null : x.r })])) }), js = JSON.stringify(v); if(HP.note[h.id] !== js){ HP.note[h.id] = js; histTouch().then(() => G('historique/' + histId() + '/parties/' + h.id).set(v)).catch(e => { HP.note[h.id] = ''; console.warn('partie non rangée', e); }); } }
+}
+function hpProf(){
+  (S.parts || []).forEach(p => { if(!p.id || p.code === 'prof' || HP.subs[p.id]) return; HP.subs[p.id] = 1; Sync.ref('rythme/' + p.id + '/partie').on('value', s => { const d = HP.d[p.id] = s.val(); if(d && d.e === 'fin') HP.fin[d.id + p.id] = d; }, () => {}); });
+  (S.parts || []).forEach(p => { if(p.id && p.code) HP.codes[p.id] = p.code; });
+  if(PILOT.passive) return; const h = hpCur();
+  if(HP.last && (!h || h.id !== HP.last.id)){ hpNote(HP.last, 1); HP.last = null; } if(h && h.ph !== 'fin'){ HP.last = { ...h, step:S.state.step }; if(h.m === 'tour') hpNote(h); } // étape changée en pleine partie : les résultats sont gardés quand même
+  if(h && h.m === 'tour' && h.u && h.ph !== 'fin') HP.scene = h.u; else if(!h && HP.scene){ const vs = visVs(); if((vs.stage || {})[HP.scene]) pushState(hpScene('')); HP.scene = ''; } // étape changée : le micro du joueur se referme
+  if(!h){ HP.sent = ''; return; }
+  if(h.m === 'tous' && h.ph === 'go' && Sync.now() > h.at + 3000){ const E = hdParts().map(p => HP.d[p.id]).filter(d => d && d.id === h.id), reste = E.some(d => d.e === 'pret' || d.e === 'joue'); if(!reste || Sync.now() > h.at + hpDuree(h) + 12000){ hpFin(); return; } }
+  hpPublie(h);
+}
+const hpTag = (t, on) => `<span class="hptag${on ? ' on' : ''}">${t}</span>`;
+function hpCtlHTML(){
+  const h = hpCur(), P = hdParts().sort((a, b) => String(a.name).localeCompare(String(b.name))); if(!hpD(S.state)) return '';
+  if(!h) return `<div class="sec dark">Jouer en classe</div><div class="bigbtns"><button class="b-purple" data-hp="tous">Tous ensemble</button><button class="b-purple" data-hp="tour">Un joueur, la classe regarde</button></div><div class="small muted">Tous ensemble : même départ, le meilleur score gagne. Un joueur : la classe le voit et l'entend, puis au suivant.</div>`;
+  const nom = p => `<b data-noi18n>${esc(p.name || 'Élève')}</b>`, L = h.ph === 'fin' ? arr(h.l).filter(Boolean) : hpBoard(h), sc = u => { const x = L.find(y => y.u === u); return x ? `<span class="small"><b>${x.sc}</b> <span>points</span> · ${x.p} %</span>` : ''; };
+  if(h.ph === 'fin') return `<div class="sec dark">Partie finie</div>${hpPodium(h, L)}<div class="bigbtns"><button class="b-pink" data-hp="${h.m}">Nouvelle partie</button><button class="b-ghost" data-hp="off">Fermer</button></div>`;
+  if(h.m === 'tous'){ const pr = hpPrets(h);
+    if(h.ph === 'pret') return `<div class="sec dark"><span>Tous ensemble</span></div><div class="small"><b>${pr.length} / ${P.length}</b> <span>prêts</span></div><ul class="list hpl">${P.map(p => `<li>${nom(p)}<span class="sp"></span>${pr.includes(p) ? hpTag('prêt', 1) : hpTag('pas encore prêt')}</li>`).join('') || '<li class="muted">Aucun élève connecté</li>'}</ul>
+      <div class="bigbtns"><button class="b-pink b-xl" data-hp="go"${pr.length ? '' : ' disabled'}>Lancer la partie ▶</button><button class="b-ghost" data-hp="off">Annuler</button></div><div class="small muted">Ceux qui ne sont pas prêts regarderont les scores.</div>`;
+    return `<div class="sec dark">Partie en cours</div><ul class="list hpl">${L.map(x => `<li>${hbRang(x.r)}<b data-noi18n>${esc(x.nom)}</b><span class="sp"></span>${x.e === 'fin' ? hpTag('fini', 1) : ''}${sc(x.u)}</li>`).join('') || '<li class="muted">Ça commence…</li>'}</ul><div class="bigbtns"><button class="b-ghost" data-hp="fin">Arrêter la partie</button></div>`; }
+  const sv = hpSuivant(h), vu = h.u && VIS.joined && !(VIS.byUid || {})[h.u];
+  return `<div class="sec dark">Qui joue ?</div><ul class="list hpl">${P.map(p => `<li${h.u === p.id ? ' class="me"' : ''}>${nom(p)}<span class="sp"></span>${sc(p.id)}${h.u === p.id && !(HP.d[p.id] && HP.d[p.id].t === h.t && HP.d[p.id].e === 'fin') ? hpTag('à lui de jouer', 1) : `<button class="mini b-cyan" data-hpu="${esc(p.id)}">${(h.fait || {})[p.id] ? 'Rejouer' : 'Faire jouer'}</button>`}</li>`).join('') || '<li class="muted">Aucun élève connecté</li>'}</ul>
+    ${vu ? '<div class="small" style="color:#c0392b;font-weight:800">Ce joueur n\'est pas dans la visio : la classe ne l\'entendra pas.</div>' : VIS.url && !VIS.joined ? '<div class="small muted">Entre dans la visio pour que tout le monde entende le joueur.</div>' : ''}
+    <div class="bigbtns">${sv ? `<button class="b-pink" data-hpu="${esc(sv.id)}"><span>Au suivant :</span> <span data-noi18n>${esc(HP.noms[sv.id] || sv.name)}</span></button>` : ''}<button class="${sv ? 'b-ghost' : 'b-pink'}" data-hp="${L.length ? 'fin' : 'off'}">${L.length > 1 ? 'Voir le gagnant' : L.length ? 'Terminer' : 'Annuler'}</button></div>`;
+}
+function hpPaint(){ const el = $('#hpctl'); if(el) visSetH(el, hpCtlHTML()); }
+/* --- écran partagé (élèves, 2e écran, aperçu du prof) --- */
+const hpVal = x => `<span style="white-space:nowrap"><b><span>${+x.sc || 0}</span> points</b> <span class="small">${+x.p || 0} %</span></span>`;
+function hpPodium(h, L){ const G1 = L.filter(x => x.r === 1 && x.sc > 0), nm = x => `<b data-noi18n>${esc(x.n || x.nom)}</b>`;
+  const t = !G1.length ? '<span>Pas encore de gagnant : on recommence ?</span>' : L.length === 1 ? `<span>Bravo</span> ${nm(G1[0])} !` : G1.length > 1 ? `<span>Égalité :</span> ${G1.map(nm).join(', ')}` : `${nm(G1[0])} <span>gagne la partie !</span>`;
+  return `<div class="hpwin">${t}</div>${L.length ? hbListe(L.map(x => ({ ...x, n:x.n || x.nom })), hpVal) : ''}`; }
+function hpStageHTML(h){
+  const H = (S.classe || {}).heroP || {}, L = h.ph === 'fin' ? arr(h.l).filter(Boolean) : IS_PROF ? hpBoard(h) : H.id === h.id ? arr(H.l).filter(Boolean) : [], box = x => `<div class="hbx">${x}</div>`, moi = !IS_PROF && !VUE;
+  const liste = (t) => L.length ? `<div class="sec dark">${t}</div>${hbListe(L.map(x => ({ ...x, n:x.n || x.nom })), hpVal)}` : '';
+  if(h.ph === 'fin') return box(hpPodium(h, L));
+  if(h.m === 'tous'){
+    if(h.ph === 'pret') return box(`<div class="hpwin">On joue tous ensemble !</div><div class="consigne" style="text-align:center">Le meilleur score gagne.</div>${moi ? '<div style="text-align:center"><button class="b-pink b-xl" data-hero="partie">Je joue ▶</button></div>' : ''}${!IS_PROF && +H.pr > 0 && H.id === h.id ? `<div class="small muted" style="text-align:center"><b>${+H.pr}</b> <span>prêts</span></div>` : ''}`);
+    return box(`<div class="hpwin">Partie en cours</div>${liste('Scores en direct')}${moi && HP.done !== hpKey(h) && !HERO.el ? '<div class="small muted" style="text-align:center">Tu joueras la prochaine partie.</div>' : ''}`);
+  }
+  if(!h.u) return box(`<div class="hpwin">Chacun son tour</div><div class="consigne" style="text-align:center">Le prof choisit qui joue.</div>`);
+  const me = moi && h.u === rylUid();
+  return box(`<div class="hpwin">${me ? (HP.done === hpKey(h) ? 'Bravo, c\'est joué !' : 'C\'est ton tour !') : `<span>Au tour de</span> <b data-noi18n>${esc(h.n || 'Élève')}</b>`}</div>${me ? (HP.done === hpKey(h) ? '' : '<div style="text-align:center"><button class="b-pink b-xl" data-hero="partie">Jouer ▶</button></div><div class="small muted" style="text-align:center">La classe te voit et t\'entend jouer.</div>') : ''}`) + (me || IS_PROF ? '' : '<div id="herodirect"></div>' + (moi && visOn(S.plan) && !VIS.joined ? '<div class="small muted">Entre dans la visio pour entendre le joueur.</div>' : '')) + box(liste('Scores de la partie'));
+}
+function hpDirectHTML(h){ // spectateurs : le joueur en direct, sans la liste de ses erreurs
+  const d = HD.d, s = d && d.s, cv = s && d.g && (s.e === 'joue' || s.e === 'pause'), fini = s && (s.e === 'fin' || (s.e === 'ferme' && d.R && d.R.some(Boolean)));
+  const et = !s ? 'Se prépare' : cv ? (s.e === 'pause' ? 'En pause' : performance.now() - HD.recu > 5000 ? 'Plus de nouvelles de son appareil' : 'En train de jouer') : s.e === 'cal' ? 'Règle ses sons' : fini ? 'Partie finie' : 'Se prépare', n = { p:0, g:0 }; if(d && d.R) d.R.forEach(r => { if(r && n[r.v] != null) n[r.v]++; });
+  return `<div class="row"><b data-noi18n>${esc(h.n || 'Élève')}</b><span class="hdet">${et}</span></div>${cv ? '<canvas></canvas>' : ''}${cv || fini ? `<div class="hdkpi"><span style="font-size:1.05rem"><span>${+s.sc || 0}</span> points</span><span>${+s.pct || 0} %</span><span style="color:${HD_COL.p}"><span>Parfait</span> ${n.p}</span><span style="color:${HD_COL.g}"><span>Bien</span> ${n.g}</span></div>` : ''}`; }
+setInterval(() => { try{ if(!S.state || !S.plan || !rylNet()) return; if(IS_PROF){ hpProf(); hpPaint(); } else if(VUE){ const h = hpTour(), w = h && h.u ? h.u + '|' + h.t : ''; if(w !== (HP.w || '')){ HP.w = w; hdStop(); if(w) hpRegarde(h); } } else if(S.joined || SIMU) hpEleve(); }catch(e){ console.warn('partie', e); } }, 400);
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-hp],[data-hpu]'); if(!t || !IS_PROF || t.disabled) return;
+  if(t.dataset.hpu){ hpJoueur(t.dataset.hpu); return; } const a = t.dataset.hp, h = hpCur();
+  if(a === 'tous' || a === 'tour') hpNew(a);
+  else if(a === 'go' && h && h.ph === 'pret'){ pushState({ hp:{ ...h, ph:'go', at:Sync.now() + 5000 } }); hpPaint(); }
+  else if(a === 'fin') hpFin();
+  else if(a === 'off'){ pushState({ hp:null, ...(h && h.m === 'tour' ? hpScene('') : {}) }); hpPaint(); } });
 /* ===== fin BBX HERO ===== */
 
 /* ---------- contenu par défaut ---------- */
@@ -2068,7 +2194,7 @@ const Sync = {
     try{ this.bc = new BroadcastChannel(ch); this.bc.onmessage = e => this.recv(e.data); }catch(e){}
     addEventListener('storage', e => { if(e.key === ch + '-msg' && e.newValue){ try{ this.recv(JSON.parse(e.newValue)); }catch(_){} } });
     this.connected = true;
-    if(SIMU){ this.ref = p => SIMU.ref('salles/' + ROOM + '/' + p, window); this.db = { ref:p => SIMU.ref(p, window) }; setTimeout(() => grWatch(), 300); }
+    if(SIMU){ this.ref = p => SIMU.ref('salles/' + ROOM + '/' + p, window); this.db = { ref:p => SIMU.ref(p, window) }; setTimeout(() => grWatch(), 300); this.ref('classe').on('value', x => this.emit('classe', x.val() || {})); }
     if(!IS_PROF){ const p = LS.get(ch + '-plan', null), s = LS.get(ch + '-state', null), so = LS.get(ch + '-sounds', null); if(so) this.emit('sounds', so); if(p) this.emit('plan', p); if(s) this.emit('state', s); }
     else setInterval(() => this.pruneParts(), 3000);
   },
@@ -3254,7 +3380,7 @@ function frame(){
   const b = st ? beatAt(st, Sync.now() - delay) : 0;
   const html = stageHTML({ plan:S.plan, state:st, b, level:S.level, isProf:IS_PROF, parts:S.parts });
   const el = $('#stage');
-  if(el && html !== lastHTML){ el.innerHTML = html; lastHTML = html; }
+  if(el && html !== lastHTML){ el.innerHTML = html; lastHTML = html; hdRend(); } // v4.43 : la partie en direct est remise tout de suite, sans clignoter
   ytSync();
   recapSeen(); // chez le prof aussi : le récap de fin s'affiche sur les deux écrans
   if(!IS_PROF){ stuClockTick(); btRenderBox(false); const cb = $('#calbar'); const ty = st && S.plan && S.plan.steps[st.step] && S.plan.steps[st.step].type; if(cb) cb.hidden = ty !== 'calage'; const rb = $('#rsbox'); if(rb){ const show = (ty === 'fin' || !!(st && st.closed && Sync.now() - st.closed < 6 * 3600e3)) && Sync.mode === 'firebase'; if(rb.hidden === show){ rb.hidden = !show; if(show){ const lv = rb.querySelector('.muted.small'); if(lv) lv.textContent = 'Tu étais en ' + lvlName(S.level) + '. Ton avis aide le prof à te proposer le bon niveau.'; } } if(show && !rb.querySelector('.vxbox') && arr((S.plan || {}).voeux).length && !rb.contains(document.activeElement)) rb.innerHTML = rsBoxHTML(); } }
@@ -3566,7 +3692,7 @@ const A = {
   },
   qcstop(){ pushState({ qc:null }); },
   pause(){ const st = S.state; if(!st.running) return; pushState({ running:false, beat0:Math.max(0, beatAt(st, Sync.now())) }); },
-  go(i){ reopenIfClosed(); if(S.state.closed) S.state.closed = 0; i = Math.max(0, Math.min(S.plan.steps.length - 1, i)); { const L = S.plan.steps; let k = i; while(k < L.length - 1 && L[k].off) k++; if(L[k].off){ k = i; while(k > 0 && L[k].off) k--; } i = k; } pushState({ step:i, running:false, beat0:0, startAt:0, bpm:stepBpm(S.plan.steps[i]), micName:'', tutoSon:'', vid:null, stepAt:Sync.now() }); chronoMark(); renderQuick(); },
+  go(i){ reopenIfClosed(); if(S.state.closed) S.state.closed = 0; i = Math.max(0, Math.min(S.plan.steps.length - 1, i)); { const L = S.plan.steps; let k = i; while(k < L.length - 1 && L[k].off) k++; if(L[k].off){ k = i; while(k > 0 && L[k].off) k--; } i = k; } pushState({ step:i, running:false, beat0:0, startAt:0, bpm:stepBpm(S.plan.steps[i]), micName:'', tutoSon:'', vid:null, hp:null, stepAt:Sync.now() }); chronoMark(); renderQuick(); },
   prev(){ const st = S.plan.steps; for(let k = S.state.step - 1; k >= 0; k--) if(!st[k].off) return A.go(k); },
   next(){ const st = S.plan.steps; for(let k = S.state.step + 1; k < st.length; k++) if(!st[k].off) return A.go(k); },
   restart(){ pushState({ running:false, beat0:0 }); },
@@ -3658,18 +3784,18 @@ function soundPickHTML(i, field, live){
   return `<div class="spick"><div class="row">${cur.length ? cur.map((n, k) => `<span class="schip" style="--c:${colorOf(n)}">${live ? `<button class="go" data-act="snd-go" data-k="${k}" title="Aller à ce son">${esc(n)}</button>` : `<b>${esc(n)}</b>`}<button class="x" data-act="snd-del" data-i="${i}" data-f="${field}" data-k="${k}" title="Retirer ce son">✕</button></span>`).join('') : '<span class="hint">Aucun son choisi</span>'}</div>
     ${soundGroups(all).map(([lab, ns]) => `<div class="pgrow"><span class="pgcat">${lab}</span>${ns.map(n => `<button class="pal sm" style="--c:${colorOf(n)}" data-act="snd-add" data-i="${i}" data-f="${field}" data-n="${esc(n)}" title="${esc((libSoundByNota(n) || {}).nom || '')}">+ ${esc(n)}</button>`).join('')}</div>`).join('')}<div class="row"><span class="addnota"><input class="newsnd" maxlength="3" placeholder="autre"><button class="mini" data-act="snd-new" data-i="${i}" data-f="${field}">+</button></span><button class="mini b-pink" data-act="rec">🎤</button></div></div>`;
 }
-function renderCtl(){ renderCtl0(); const el = $('#ctl-main'); if(el && !el.querySelector('#ctltime')) el.insertAdjacentHTML('beforeend', `<div class="ctltime small" id="ctltime"></div><div class="kbdhint small muted">⌨️ Espace : lancer / pause · ← → : étapes · M : au micro (1re main levée) · C : clic questions-réponses</div>`); }
+function renderCtl(){ renderCtl0(); hpPaint(); const el = $('#ctl-main'); if(el && !el.querySelector('#ctltime')) el.insertAdjacentHTML('beforeend', `<div class="ctltime small" id="ctltime"></div><div class="kbdhint small muted">⌨️ Espace : lancer / pause · ← → : étapes · M : au micro (1re main levée) · C : clic questions-réponses</div>`); }
 function renderCtl0(){
   const el = $('#ctl-main'); if(!el) return;
   const st = S.state, step = curStep(), timed = TIMED.has(step.type);
   const status = !timed ? 'Écran fixe' : st.running ? 'En cours' : st.beat0 > 0 ? 'En pause' : 'Prêt à lancer';
-  const main = step.type === 'hero' && heroDefi(step) ? '<button class="b-pink b-xl" data-hero="defi">Jouer ▶</button>' : !timed ? '' : st.running ? `<button class="b-yellow b-xl" data-act="pause">⏸ Pause</button>` : `<button class="b-pink b-xl" data-act="launch">▶ ${st.beat0 > 0 ? 'Reprendre' : 'Lancer'}</button>`;
+  const main = step.type === 'hero' && hpCur() && hpCur().ph !== 'fin' ? '' : step.type === 'hero' && heroDefi(step) ? '<button class="b-pink b-xl" data-hero="defi">Jouer ▶</button>' : !timed ? '' : st.running ? `<button class="b-yellow b-xl" data-act="pause">⏸ Pause</button>` : `<button class="b-pink b-xl" data-act="launch">▶ ${st.beat0 > 0 ? 'Reprendre' : 'Lancer'}</button>`;
   el.innerHTML = liveBarHTML() + '<div id="calstat"></div><div id="lrsbarbox"></div>' + `<div class="muted small">Étape ${Math.max(1, activeSteps(S.plan).indexOf(step) + 1)}/${activeSteps(S.plan).length} · ${status} ${iBtn('pilot')}</div>
     <div class="h2">${esc(stepTitle(step))}</div>
     <div class="bigbtns">${main}<button class="b-cyan${main ? '' : ' b-xl'}" data-act="next" ${!S.plan.steps.some((x, k) => k > st.step && !x.off) ? 'disabled' : ''}>Étape suivante ▶</button></div>
     <div class="row"><button class="mini" data-act="prev" ${!S.plan.steps.some((x, k) => k < st.step && !x.off) ? 'disabled' : ''}>◀ Étape préc.</button><button class="mini" data-act="restart">↺ Recommencer l'étape</button></div>
     ${ITEM_LABEL[step.type] ? `<div class="row itemnav"><button class="mini b-purple" data-act="item" data-v="-1">⏮ ${ITEM_LABEL[step.type]} préc.</button><button class="mini b-purple" data-act="item" data-v="1">${ITEM_LABEL[step.type]} suivant ⏭</button></div><div class="muted small" id="ctlnow"></div>` : ''}
-    ${step.type === 'battle' ? btCtlHTML(step) : ''}
+    ${step.type === 'battle' ? btCtlHTML(step) : ''}${step.type === 'hero' ? '<div id="hpctl"></div>' : ''}
     ${(step.type === 'tuto' || step.type === 'perso') && sonsList(step.sons).length > 1 ? `<div class="tutonow"><div class="small"><b>🎯 Son en cours</b> <span>(le temps de chaque élève compte pour ce son)</span> ${iBtn('temps')}</div><div class="row" style="gap:5px">${sonsList(step.sons).map((n, k) => `<button class="mini${(st.tutoSon || sonsList(step.sons)[0]) === n ? ' b-pink' : ''}" data-tutoson="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>` : ''}
     ${stepVideo(S.plan, st) ? `<div class="small muted" style="margin-top:8px">🎬 La vidéo est au-dessus de l'aperçu : ▶ / ⏸ / avance, les élèves suivent sur leur écran. Ne partage pas le son de la vidéo dans Meet (ils l'entendent chez eux).</div><button class="mini" data-ytsync>🔄 Remettre les élèves au même endroit que moi</button>` : ''}
     ${timed && step.type !== 'echauffement' ? `<div class="bpm" style="margin-top:12px"><button class="mini" data-act="bpm" data-v="-5">−5</button><button class="mini" data-act="bpm" data-v="-1">−1</button><b>${st.bpm} BPM</b><button class="mini" data-act="bpm" data-v="1">+1</button><button class="mini" data-act="bpm" data-v="5">+5</button></div>` : ''}
@@ -4348,7 +4474,7 @@ function dashDetailHTML(code, e, st){
     ${arch.length ? dsec(code, 'arch', `🗂 Enregistrements déjà écoutés (${arch.length}) · progrès par son`, `<div class="small muted">Rangés par son, du premier au dernier · ▶ re-clique pour arrêter</div>${dvGroups(arch).map(G0 => `<details class="dvgrp"><summary>${dvGroupHead(G0).replace(/data-dv="play"/g, 'data-dvp="play"')}</summary>${G0.l.map(([id, d]) => dvProfRow(code, id, d, false)).join('')}</details>`).join('')}`, false) : ''}
     ${dsec(code, 'suivi', '👀 À surveiller', `
       ${neg.length ? `<div class="small">⚠ Sons de ses cours peu travaillés seul (moins de 2 min) : ${neg.map(tagHTML).join(' ')}</div>` : cours.size ? '<div class="small">✓ Il travaille tous les sons de ses cours.</div>' : '<div class="small muted">Pas encore de cours enregistré pour comparer.</div>'}
-      ${(() => { const r = sceneSum((DASH.scene || {})[code]); return `<div class="small" style="margin-top:6px">🎤 Passages devant la classe : <b>${r.total}</b> (micro ${r.micro} · battle ${r.battle} · showcase ${r.showcase})${r.battle ? ` · 🥊 <b>${r.V}</b> victoire${r.V > 1 ? 's' : ''}, <b>${r.N}</b> égalité${r.N > 1 ? 's' : ''}, <b>${r.D}</b> défaite${r.D > 1 ? 's' : ''}` : ''}${r.nb ? ` · <span>note moyenne</span> <b>${btNb(r.moy)}/10</b>` : ''}</div>${Object.values((DASH.scene || {})[code] || {}).filter(x => x && x.type === 'battle' && x.sur).sort((a, b) => a.jour < b.jour ? 1 : -1).slice(0, 5).map(x => `<div class="small muted" data-noi18n>${fmtDay(x.jour)} · ${esc(x.vs || '?')} · ${x.note ? btNb(x.note) + '/' + x.sur : '–'}${x.res ? ' · ' + T({ V:'Victoire', N:'Égalité', D:'Défaite' }[x.res]) : ''} (${x.nv || 0} votes)</div>`).join('')}`; })()}
+      ${(() => { const r = sceneSum((DASH.scene || {})[code]); return `<div class="small" style="margin-top:6px">🎤 Passages devant la classe : <b>${r.total}</b> (micro ${r.micro} · battle ${r.battle} · showcase ${r.showcase})${r.battle ? ` · 🥊 <b>${r.V}</b> victoire${r.V > 1 ? 's' : ''}, <b>${r.N}</b> égalité${r.N > 1 ? 's' : ''}, <b>${r.D}</b> défaite${r.D > 1 ? 's' : ''}` : ''}${r.nb ? ` · <span>note moyenne</span> <b>${btNb(r.moy)}/10</b>` : ''}</div>${Object.values((DASH.scene || {})[code] || {}).filter(x => x && x.type === 'battle' && x.sur).sort((a, b) => a.jour < b.jour ? 1 : -1).slice(0, 5).map(x => `<div class="small muted" data-noi18n>${fmtDay(x.jour)} · ${esc(x.vs || '?')} · ${x.note ? btNb(x.note) + '/' + x.sur : '–'}${x.res ? ' · ' + T({ V:'Victoire', N:'Égalité', D:'Défaite' }[x.res]) : ''} (${x.nv || 0} votes)</div>`).join('')}${sceneHeroHTML(r)}`; })()}
       <div class="small" style="margin-top:6px">🎓 Cours : <b>${st.n || 0}</b> · dernier : ${fmtDay(st.last)}${st.flamme ? ' · 🔥 ' + st.flamme : ''}</div>
       ${rets.length ? `<div class="small" style="margin-top:6px">💬 Ressentis : ${rets.map(([j, r]) => `<span title="${esc(fmtDay(j) + ' · niv. ' + (r.lvl || 1) + (r.msg ? ' · ' + r.msg : ''))}">${(AVIS[r.avis] || {}).e || '?'}</span>`).join(' ')}</div>` : ''}`, true)}
     ${dsec(code, 'rsm', 'Ressenti par exercice', rsmFicheHTML(code), false)}
@@ -4475,10 +4601,10 @@ function ecouteMark(rid, fin){
 function ecoSync(){ const on = ((HOME.solo || {}).ecoutes) || {}; Object.entries(ecoLocal()).forEach(([rid, x]) => { const c = on[rid]; if(!c || (x.fin && !c.fin) || (x.n || 0) > (c.n || 0)) ecoPush(rid, x); }); }
 function dashCSV(){
   const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const lines = [['Nom', 'Cours', 'Niveau', 'Prof', 'Statut', 'Arrivée', 'Cours suivis', 'Cours restants', 'Dernier cours', 'Grade', 'Solo (min)', 'Tabata (min)', 'Workout (min)', 'Échauffement (min)', 'Gemmes', 'Dernier solo', 'Sons les plus travaillés', 'Jardin (fleurs)', 'Devoirs validés', 'Passages (scène)', 'Battles V-N-D', 'Note', 'Lien personnel', 'Type', 'Langue', 'Âge', 'Date de naissance', 'Source', 'Statut de relance', 'Date d\'essai', 'Date de conversion'].map(cell).join(';')];
+  const lines = [['Nom', 'Cours', 'Niveau', 'Prof', 'Statut', 'Arrivée', 'Cours suivis', 'Cours restants', 'Dernier cours', 'Grade', 'Solo (min)', 'Tabata (min)', 'Workout (min)', 'Échauffement (min)', 'Gemmes', 'Dernier solo', 'Sons les plus travaillés', 'Jardin (fleurs)', 'Devoirs validés', 'Passages (scène)', 'Battles V-N-D', 'BBX Hero (parties)', 'BBX Hero (gagnées)', 'BBX Hero (meilleur score)', 'Note', 'Lien personnel', 'Type', 'Langue', 'Âge', 'Date de naissance', 'Source', 'Statut de relance', 'Date d\'essai', 'Date de conversion'].map(cell).join(';')];
   dashRows().map(r => [r.code, r.e]).forEach(([code, e]) => {
     const st = DASH.stats[code] || {}, s2 = stuStatus(e);
-    lines.push([e.nom, Object.keys(e.classes || {}).map(clsN).join(', '), e.niveau || '', e.profNom || '', e.archive ? 'Archivé' : s2 === 'on' ? 'Actif' : s2 === 'pack' ? 'Pack terminé' : 'Désactivé', e.cree ? fmtDay(dayKey(new Date(e.cree))) : '', st.n || 0, aboOn(e) ? 'Abonné jusqu\'au ' + aboFin(e) : e.credits == null ? 'Illimité' : e.credits, fmtDay(st.last), st.n ? GRADES[Math.max(0, st.g)] : '', ((DASH.solo || {})[code] || {}).min || 0, ...['tabata', 'qr', 'echauffement'].map(t => Math.round((((DASH.solo || {})[code] || {}).types || {})[t] / 60) || 0), ((DASH.solo || {})[code] || {}).gems || 0, fmtDay(((DASH.solo || {})[code] || {}).last), Object.entries((((DASH.solo || {})[code] || {}).sons) || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => n + ' ' + Math.round(v / 60) + 'min').join(', '), Object.entries((DASH.jardin || {})[code] || {}).filter(([n, j]) => j.etat === 'fleur').map(([n, j]) => n + (j.bpm ? ' (' + j.bpm + ' BPM)' : '')).join(', '), Object.values((DASH.devoirs || {})[code] || {}).filter(d => d.statut === 'ok').length, sceneSum((DASH.scene || {})[code]).total, (r => r.V + '-' + r.N + '-' + r.D)(sceneSum((DASH.scene || {})[code])), e.note || '', stuLink(code), stuType(e) === 'essai' ? 'Essai' : 'Payant', stuLang(code, e), ageOf(e) || '', naissFr(e.naiss), ((DASH.contacts || {})[code] || {}).source || '', (REL_ST[essaiState(code, e)] || [''])[0], e.essaiLe ? fmtDay(e.essaiLe) : '', e.convertiLe ? fmtDay(dayKey(new Date(e.convertiLe))) : ''].map(cell).join(';'));
+    lines.push([e.nom, Object.keys(e.classes || {}).map(clsN).join(', '), e.niveau || '', e.profNom || '', e.archive ? 'Archivé' : s2 === 'on' ? 'Actif' : s2 === 'pack' ? 'Pack terminé' : 'Désactivé', e.cree ? fmtDay(dayKey(new Date(e.cree))) : '', st.n || 0, aboOn(e) ? 'Abonné jusqu\'au ' + aboFin(e) : e.credits == null ? 'Illimité' : e.credits, fmtDay(st.last), st.n ? GRADES[Math.max(0, st.g)] : '', ((DASH.solo || {})[code] || {}).min || 0, ...['tabata', 'qr', 'echauffement'].map(t => Math.round((((DASH.solo || {})[code] || {}).types || {})[t] / 60) || 0), ((DASH.solo || {})[code] || {}).gems || 0, fmtDay(((DASH.solo || {})[code] || {}).last), Object.entries((((DASH.solo || {})[code] || {}).sons) || {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => n + ' ' + Math.round(v / 60) + 'min').join(', '), Object.entries((DASH.jardin || {})[code] || {}).filter(([n, j]) => j.etat === 'fleur').map(([n, j]) => n + (j.bpm ? ' (' + j.bpm + ' BPM)' : '')).join(', '), Object.values((DASH.devoirs || {})[code] || {}).filter(d => d.statut === 'ok').length, sceneSum((DASH.scene || {})[code]).total, (r => r.V + '-' + r.N + '-' + r.D)(sceneSum((DASH.scene || {})[code])), ...(r => [r.hero, r.hv, r.hs || ''])(sceneSum((DASH.scene || {})[code])), e.note || '', stuLink(code), stuType(e) === 'essai' ? 'Essai' : 'Payant', stuLang(code, e), ageOf(e) || '', naissFr(e.naiss), ((DASH.contacts || {})[code] || {}).source || '', (REL_ST[essaiState(code, e)] || [''])[0], e.essaiLe ? fmtDay(e.essaiLe) : '', e.convertiLe ? fmtDay(dayKey(new Date(e.convertiLe))) : ''].map(cell).join(';'));
   });
   const blob = new Blob(['﻿' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'eleves-bbx-live-' + dayKey() + '.csv'; a.click();
@@ -6039,7 +6165,7 @@ function renderHome(){
     <div class="card hprof" style="--tc:${T[3]}">
       <button class="avbtn" data-home="avatar" title="Changer mon avatar">${avatarHTML(HOME.profil, S.name, ti)}<span class="avedit">✏️</span></button>
       <div class="hinfo"><div class="h2" style="margin:0">Salut ${esc(SELF.on ? String(S.name || '').replace(/\s*\(prof\)\s*$/, '') : S.name)} !</div><button class="dvpast" id="dvpast" data-htabgo="devoirs" hidden></button>
-        <div class="row" style="gap:6px;margin-top:4px">${SELF.on ? selfTagsHTML() : `${st.n ? gradeTag(st) : '<span class="gtag">Débutant</span>'}<span class="ctag">⭐ ${st.n || 0} cours</span>`}${sceneSum(HOME.scene).total ? `<span class="ctag">${sceneTxt(sceneSum(HOME.scene))}</span>` : ''}${Object.keys(st.badges || {}).length ? `<span class="ctag">🏅 ${Object.keys(st.badges).length} badge${Object.keys(st.badges).length > 1 ? 's' : ''}</span>` : ''}</div></div>
+        <div class="row" style="gap:6px;margin-top:4px">${SELF.on ? selfTagsHTML() : `${st.n ? gradeTag(st) : '<span class="gtag">Débutant</span>'}<span class="ctag">⭐ ${st.n || 0} cours</span>`}${sceneSum(HOME.scene).total ? `<span class="ctag">${sceneTxt(sceneSum(HOME.scene))}</span>` : ''}${sceneSum(HOME.scene).hero ? `<span class="ctag"><span>BBX Hero, parties en classe :</span> ${sceneSum(HOME.scene).hero}</span>` : ''}${Object.keys(st.badges || {}).length ? `<span class="ctag">🏅 ${Object.keys(st.badges).length} badge${Object.keys(st.badges).length > 1 ? 's' : ''}</span>` : ''}</div></div>
       ${hgemsHTML()}
     </div>
     ${essaiHomeHTML()}${packHomeHTML()}${rapHomeHTML()}${selfBannerHTML()}<div class="hask">${SELF.on ? '' : naissHomeHTML() + mailHomeHTML() + a2hsHTML()}</div>
@@ -7923,7 +8049,7 @@ function visTick(){
   if(!IS_PROF){
     const on = !!(vs.stage || {})[me];
     if(on !== VIS.wasStage){ const was = VIS.wasStage; VIS.wasStage = on;
-      if(on){ visMic(true); toast(T_('🎤 Ton prof t\'a fait monter sur scène : on t\'entend !')); if(!VIS.cam) visCamAsk(); }
+      if(on){ visMic(true); toast(T_('🎤 Ton prof t\'a fait monter sur scène : on t\'entend !')); if(!VIS.cam && !hpMoi()) visCamAsk(); }
       else { if(VIS.mic) visMic(false); if(was) toast(T_('Ton prof a refermé ton micro. Merci !')); } }
     else if(!on && VIS.mic) visMic(false); // garde-fou : micro toujours fermé hors de la scène
     const ca = (vs.camask || {})[me] || 0;
@@ -14610,11 +14736,12 @@ function sceneAdd(code, id, data){
   Sync.db.ref('scene/' + code + '/' + id).once('value').then(sn => Sync.db.ref('scene/' + code + '/' + id).set(clean({ ...(sn.val() || {}), salle:ROOM, jour:dayKey(), ...data }))).catch(() => {});
 }
 function sceneSum(sc){
-  const r = { micro:0, battle:0, showcase:0, V:0, N:0, D:0, nb:0, moy:0 };
-  Object.values(sc || {}).forEach(x => { if(!x) return; if(r[x.type] != null) r[x.type]++; if(['V', 'N', 'D'].includes(x.res)) r[x.res]++; if(x.type === 'battle' && +x.note && +x.sur){ r.nb++; r.moy += 10 * x.note / x.sur; } });
+  const r = { micro:0, battle:0, showcase:0, V:0, N:0, D:0, nb:0, moy:0, hero:0, hv:0, hs:0 };
+  Object.values(sc || {}).forEach(x => { if(!x) return; if(r[x.type] != null) r[x.type]++; if(['V', 'N', 'D'].includes(x.res)) r[x.res]++; if(x.type === 'battle' && +x.note && +x.sur){ r.nb++; r.moy += 10 * x.note / x.sur; } if(x.type === 'hero'){ if(x.r === 1 && x.nj > 1 && x.sc > 0) r.hv++; r.hs = Math.max(r.hs, +x.sc || 0); } });
   r.moy = r.nb ? r.moy / r.nb : 0; // note moyenne reçue en battle, ramenée sur 10
   r.total = r.micro + r.battle + r.showcase; return r;
 }
+const sceneHeroHTML = r => r.hero ? `<div class="small" style="margin-top:4px"><span>BBX Hero, parties en classe :</span> <b>${r.hero}</b> · <span>gagnées :</span> <b>${r.hv}</b> · <span>meilleur score :</span> <b>${r.hs}</b></div>` : ''; // v4.43
 const sceneTxt = r => `🎤 ${r.total} passage${r.total > 1 ? 's' : ''}${r.battle ? ` · 🥊 ${r.V}V ${r.N}N ${r.D}D${r.nb ? ' · ' + btNb(r.moy) + '/10' : ''}` : ''}`;
 
 
