@@ -8,9 +8,10 @@
    Base (nœud crm : lisible et modifiable seulement par le responsable) :
      crm/achats/secret, debut          réglés par l'appli (carte « Achats Lyrebird »)
      crm/achats/vu                     dernier appel valable reçu du site
-     crm/achats/commandes/{id}         { num, mail, k, nom, produits, c, r, m, t, statut, raison, code, credite, rembourse }
+     crm/achats/commandes/{id}         { num, mail, k, nom, produits, ugs, c, r, m, t, statut, raison, code, classe, credite, rembourse }
                                        statut : attente (pas encore d'espace avec ce mail) | choix (Marc décide) | ok
      crm/achats/attente/{mailKey}/{id} commandes à reprendre quand ce mail ouvre un espace
+     crm/achats/classes/{UGS}          classe où ranger l'élève qui achète ce produit (réglé par l'appli)
      crm/achats/espaces/{mailKey}      { code, id, t } espace créé par l'achat (évite deux espaces si deux commandes arrivent ensemble)
      eleves/{code}/achats/{id}         { c, r, m, t } écrit en même temps que les crédits : une commande ne compte qu'une fois
 
@@ -22,7 +23,7 @@ const { getDatabase } = require('firebase-admin/database');
 
 initializeApp({ databaseURL:process.env.DB_URL || 'https://bbx-live-default-rtdb.europe-west1.firebasedatabase.app' });
 const ref = p => getDatabase().ref(p);
-const ACH = 'crm/achats';
+const ACH = 'crm/achats', ADMIN = 'dagreensayaman@gmail,com';
 const PAYEE = ['processing', 'completed'], ANNULEE = ['refunded', 'cancelled'];
 
 const mailNorm = v => String(v || '').trim().toLowerCase();
@@ -30,11 +31,12 @@ const emailKey = m => m.replace(/\./g, ',');
 const keyOk = k => !!k && k.length <= 100 && !/[.#$/[\]\x00-\x1f\x7f]/.test(k);
 
 function lireProduits(items){
-  const out = { c:0, r:0, m:0, produits:[] };
+  const out = { c:0, r:0, m:0, produits:[], ugs:[] };
   for(const it of Array.isArray(items) ? items : []){
     const m = /^(CLASSROOM|RETOURS|ABO)-(\d{1,3})(?:-.*)?$/i.exec(String((it && it.sku) || '').trim()); if(!m) continue;
     const n = +m[2] * Math.max(0, Math.floor(+it.quantity || 0)); if(!n) continue;
     out[{ CLASSROOM:'c', RETOURS:'r', ABO:'m' }[m[1].toUpperCase()]] += n;
+    out.ugs.push(m[0].toUpperCase().slice(0, 60));
     out.produits.push(String(it.name || it.sku).slice(0, 80));
   }
   return out;
@@ -64,7 +66,20 @@ function crediter(e, id, a){
 }
 
 const choix = (id, a, raison) => ref().update({ [`${ACH}/commandes/${id}/statut`]:'choix', [`${ACH}/commandes/${id}/raison`]:raison, [`${ACH}/attente/${a.k}/${id}`]:null });
-const marquerOk = (id, a, code) => ref().update({ [`${ACH}/commandes/${id}/statut`]:'ok', [`${ACH}/commandes/${id}/code`]:code, [`${ACH}/commandes/${id}/credite`]:Date.now(), [`${ACH}/attente/${a.k}/${id}`]:null });
+async function marquerOk(id, a, code){
+  let classe = null; try{ classe = await classer(code, a); }catch(e){ console.error('classe', e); } // les cours sont déjà ajoutés : Marc range l'élève lui-même
+  await ref().update({ [`${ACH}/commandes/${id}/statut`]:'ok', [`${ACH}/commandes/${id}/code`]:code, [`${ACH}/commandes/${id}/classe`]:classe, [`${ACH}/commandes/${id}/credite`]:Date.now(), [`${ACH}/attente/${a.k}/${id}`]:null });
+}
+// Classe réglée pour ce produit. Un élève qui a déjà une classe (hors cours d'essai) y reste : même calcul que achClasser() dans index.html
+async function classer(code, a){
+  const conf = (await ref(`${ACH}/classes`).once('value')).val() || {}, c = (a.ugs || [a.m ? 'ABO-1' : 'CLASSROOM-' + a.c]).map(u => keyOk(u) && conf[u]).find(Boolean); if(!c) return null;
+  const C = (await ref('classes').once('value')).val() || {}, k = C[c]; if(!k) return null;
+  const mine = Object.keys((await ref(`eleves/${code}/classes`).once('value')).val() || {}); if(mine.some(x => C[x] && !C[x].essai)) return null;
+  await ref(`eleves/${code}/classes/${c}`).set(true);
+  // le prof de la classe (et ses remplaçants) voit l'élève tout de suite ; l'appli du responsable tient ensuite cet index à jour
+  for(const p of [k.prof, ...Object.keys(k.co || {})]) if(p && p !== ADMIN) await ref(`acces/${p}/${code}`).transaction(x => x || c);
+  return c;
+}
 
 // Même format que genCode() dans index.html
 function genCode(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from(crypto.randomBytes(7), x => A[x % A.length]).join(''); }
@@ -136,7 +151,7 @@ async function commande(o){
   const paye = d ? Date.parse(String(d).replace(/Z?$/, 'Z')) : Date.now(); if(paye < debut) return 'ancienne';
   const b = o.billing || {}, mail = mailNorm(b.email).slice(0, 100), k = emailKey(mail);
   const r = await ref(p).transaction(x => x ? undefined : { num:String(o.number || id).slice(0, 30), mail, k, nom:`${b.first_name || ''} ${b.last_name || ''}`.trim().slice(0, 60),
-    produits:pr.produits.join(' + ').slice(0, 200), c:pr.c, r:pr.r, m:pr.m, t:paye, statut:'attente' });
+    produits:pr.produits.join(' + ').slice(0, 200), ugs:pr.ugs, c:pr.c, r:pr.r, m:pr.m, t:paye, statut:'attente' });
   const a = r.snapshot.val();
   if(a.statut !== 'attente') return 'deja';
   // l'attente est notée AVANT de chercher l'élève : s'il s'inscrit au même moment, un des deux côtés le trouve

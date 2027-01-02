@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.35"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.36"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -12151,7 +12151,7 @@ function achLigne(id, a){
   if(a.rembourse) act = a.statut !== 'ok' ? '<span class="small muted">remboursée ou annulée avant l\'ajout</span>'
     : a.rembVu ? `<span class="small muted">remboursée ou annulée · ${esc(achNom(a.code))}</span>`
     : `<span class="small" style="color:#d33;font-weight:700">Remboursée ou annulée : ${esc(achNom(a.code))} a déjà reçu ${esc(achQte(a))}</span><button class="mini b-pink" data-ach="retire" data-id="${esc(id)}">Retirer</button><button class="mini b-ghost" data-ach="rembvu" data-id="${esc(id)}">Laisser</button>`;
-  else if(a.statut === 'ok') act = `<span class="small" style="color:#13985b;font-weight:700">ajouté à ${esc(achNom(a.code))}</span>`;
+  else if(a.statut === 'ok') act = `<span class="small" style="color:#13985b;font-weight:700">ajouté à ${esc(achNom(a.code))}${a.classe ? ' · classe ' + esc(achClsNom(a.classe)) : ''}</span>`;
   else if(a.vu) act = '<span class="small muted">mise de côté</span>';
   else {
     const L = Object.entries(DASH.allE || {}).filter(([, e]) => e && !e.archive && !e.moi).sort((x, y) => String(x[1].nom || '').localeCompare(String(y[1].nom || '')));
@@ -12168,6 +12168,27 @@ function achRowHTML(e){
   const L = Object.values(e.achats || {}).filter(a => a && a.t).sort((x, y) => y.t - x.t); if(!L.length) return '';
   return `<div class="rtline small"><b>Achats Lyrebird :</b> ${L.slice(0, 6).map(a => esc('+' + achQte(a) + ' le ' + fmtDay(dayKey(new Date(a.t))))).join(' · ')}</div>`;
 }
+const achClsNom = c => ((DASH.allC || {})[c] || {}).nom || c;
+// v4.36 : classe où ranger l'élève, produit par produit (crm/achats/classes/{UGS}). Même calcul que classer() dans functions/index.js
+async function achClasser(code, a){
+  const conf = (ACH.d || {}).classes || {}, c = (a.ugs || [a.m ? 'ABO-1' : 'CLASSROOM-' + a.c]).map(u => conf[u]).find(Boolean), C = DASH.allC || {}; if(!c || !C[c]) return null;
+  const mine = Object.keys((await G('eleves/' + code + '/classes').once('value')).val() || {}); if(mine.some(x => C[x] && !C[x].essai)) return null;
+  await G('eleves/' + code + '/classes/' + c).set(true); accesSoon(); return c;
+}
+const ACH_UGS = /^(CLASSROOM|ABO)-\d{1,3}(-[A-Z0-9_ -]*)?$/;
+function achClassesHTML(){
+  const conf = (ACH.d || {}).classes || {}, C = Object.entries(DASH.allC || {}).filter(([, k]) => k && !k.essai).sort((x, y) => String(x[1].nom || x[0]).localeCompare(String(y[1].nom || y[0])));
+  const U = [...new Set(['ABO-1', 'CLASSROOM-4', ...achList().flatMap(([, a]) => a.ugs || []), ...Object.keys(conf), ...(ACH.d.plus || [])])].filter(u => ACH_UGS.test(u)).sort();
+  return `<div style="margin-top:10px"><b class="small">Classe selon le produit acheté</b>
+    <div class="hint">L'élève est mis dans cette classe dès le paiement. S'il a déjà une classe (hors cours d'essai), il y reste.</div>
+    ${U.map(u => `<div class="rrow" style="gap:8px;flex-wrap:wrap"><b class="small">${esc(u)}</b><span class="sp"></span><select class="dsearch" data-achcls="${esc(u)}" aria-label="Classe pour ${esc(u)}" style="width:280px;max-width:100%"><option value="">Je choisis moi-même</option>${conf[u] && !C.some(([c]) => c === conf[u]) ? `<option value="${esc(conf[u])}" selected>Classe supprimée : à changer</option>` : ''}${C.map(([c, k]) => `<option value="${esc(c)}"${conf[u] === c ? ' selected' : ''}>${esc((k.nom || c) + (k.horaire ? ' · ' + k.horaire : ''))}</option>`).join('')}</select></div>`).join('')}
+    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><input class="dsearch" id="achugs" maxlength="60" placeholder="Autre UGS (ex. CLASSROOM-4-EN)" style="max-width:280px"><button class="mini b-ghost" data-ach="ugs">Ajouter ce produit</button></div></div>`;
+}
+document.addEventListener('change', async ev => {
+  const t = ev.target.closest && ev.target.closest('[data-achcls]'); if(!t || !isAdmin()) return;
+  const v = t.value, u = t.dataset.achcls; t.blur();
+  try{ await G('crm/achats/classes/' + u).set(v || null); toast(v ? u + ' : classe ' + achClsNom(v) : u + ' : tu choisis la classe toi-même'); }catch(e){ toast('Erreur : ' + (e.code || e.message)); }
+});
 function achCardHTML(){
   if(ACH.d === undefined) return '';
   const D = ACH.d, L = achList(), ouv = LS.get('bbx-ach-tout', false);
@@ -12180,6 +12201,7 @@ function achCardHTML(){
       <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="mini b-cyan" data-ach="url">Copier l'URL de livraison</button><button class="mini b-cyan" data-ach="cle">Copier la clé secrète</button><button class="mini b-ghost" data-ach="new">Changer la clé</button></div>
       <div class="hint">La clé secrète s'envoie en message privé seulement.</div></details>`
       : '<div class="row" style="margin-top:6px"><button class="mini b-pink" data-ach="new">Créer la clé secrète</button></div>'}
+    ${D.secret ? achClassesHTML() : ''}
     ${L.length ? `<div style="margin-top:8px">${L.slice(0, ouv ? 200 : 8).map(([id, a]) => achLigne(id, a)).join('')}</div>${L.length > 8 ? `<button class="mini b-ghost" data-ach="tout">${ouv ? 'Voir moins' : 'Voir les ' + L.length + ' commandes'}</button>` : ''}` : ''}</div>`;
 }
 document.addEventListener('click', async ev => {
@@ -12188,6 +12210,10 @@ document.addEventListener('click', async ev => {
   const copie = (v, t) => (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast(t)).catch(() => toast('Copie impossible sur ce navigateur'));
   try{
     if(a === 'tout'){ LS.set('bbx-ach-tout', !LS.get('bbx-ach-tout', false)); renderProfsTab(); return; }
+    if(a === 'ugs'){
+      const u = String(($('#achugs') || {}).value || '').trim().toUpperCase(); if(!ACH_UGS.test(u)){ toast('Écris une UGS comme CLASSROOM-4-EN ou ABO-1-EN'); return; }
+      ACH.d.plus = [...(ACH.d.plus || []), u]; $('#achugs').value = ''; renderProfsTab(); return;
+    }
     if(a === 'url') return copie(ACH_URL, 'URL copiée');
     if(a === 'cle') return copie(ACH.d.secret, 'Clé copiée : à envoyer en privé');
     if(a === 'new'){
@@ -12209,9 +12235,10 @@ document.addEventListener('click', async ev => {
       b.disabled = true;
       const v = (await G(P).once('value')).val(); if(!v || v.statut === 'ok' || v.rembourse){ toast('Cette commande vient d\'être traitée'); return; }
       await G('eleves/' + code).transaction(e => achCrediter(e, id, v)); delete packSwept[code];
-      await G('crm/achats').update({ ['commandes/' + id + '/statut']:'ok', ['commandes/' + id + '/code']:code, ['commandes/' + id + '/credite']:Date.now(), ['attente/' + v.k + '/' + id]:null });
+      const cl = await achClasser(code, v);
+      await G('crm/achats').update({ ['commandes/' + id + '/statut']:'ok', ['commandes/' + id + '/classe']:cl, ['commandes/' + id + '/code']:code, ['commandes/' + id + '/credite']:Date.now(), ['attente/' + v.k + '/' + id]:null });
       if(v.statut === 'attente') await mailFicheAdd(code, v.mail, true); // le prochain achat avec ce mail sera ajouté tout seul
-      toast(achQte(v) + ' pour ' + achNom(code));
+      toast(achQte(v) + ' pour ' + achNom(code) + (cl ? ', classe ' + achClsNom(cl) : ''));
     }
   }catch(e){ b.disabled = false; toast('Erreur : ' + (e.code || e.message)); }
 });
