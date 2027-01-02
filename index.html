@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.36"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.37"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -12249,12 +12249,34 @@ async function achClasser(code, a){
   await G('eleves/' + code + '/classes/' + c).set(true); accesSoon(); return c;
 }
 const ACH_UGS = /^(CLASSROOM|ABO)-\d{1,3}(-[A-Z0-9_ -]*)?$/;
+// v4.37 : les deux classes des cours payants, créées et reliées aux produits en un clic ; une classe du même nom ou déjà existante est reprise
+const ACH_LG = [['fr', 'Cours collectif en français', ['CLASSROOM-4', 'ABO-1']], ['en', 'Cours collectif en anglais', ['CLASSROOM-4-EN', 'ABO-1-EN']]];
+function achCreerHTML(C){
+  const conf = (ACH.d || {}).classes || {}, L = ACH_LG.filter(([, , u]) => !u.some(x => conf[x])); if(!L.length) return '';
+  return `<div class="hint" style="margin-top:6px">Le mois à 10 € et l'abonnement à 49 € vont dans la même classe. Si tu as déjà cette classe, choisis-la dans la liste au lieu d'en créer une.</div>
+    ${L.map(([lg, nom, u]) => `<div class="rrow" style="gap:8px;flex-wrap:wrap"><b class="small">${lg === 'fr' ? 'Élèves francophones' : 'Élèves anglophones'}</b><span class="sp"></span><select class="dsearch" data-achnv="${lg}" aria-label="${lg === 'fr' ? 'Classe des francophones' : 'Classe des anglophones'}" style="width:320px;max-width:100%"><option value="+">Créer « ${esc(nom)} »</option>${C.map(([c, k]) => `<option value="${esc(c)}"${k.nom === nom ? ' selected' : ''}>${esc((k.nom || c) + (k.horaire ? ' · ' + k.horaire : ''))}</option>`).join('')}<option value="">Pas maintenant</option></select></div>`).join('')}
+    <div class="row" style="margin-top:6px"><button class="mini b-pink" data-ach="classes">Valider ces classes</button></div>`;
+}
+async function achCreer(choix){
+  const up = {}, occ = { ...(DASH.allC || {}), ...CORBC.list }, conf = (await G('crm/achats/classes').once('value')).val() || {}, faits = [];
+  for(const [lg, nom, ugs] of ACH_LG){
+    let c = choix[lg]; if(!c) continue;
+    if(c === '+'){
+      const base = lg === 'fr' ? 'COLLECTIF-FR' : 'COLLECTIF-EN'; let k = 2; c = base; while(occ[c]) c = base + k++;
+      up['classes/' + c] = clean({ nom, cree:Date.now(), prof:myKey() || null, tz:TZ_LIST.some(([z]) => z === myTZ()) ? myTZ() : TZ_SCHOOL });
+    }
+    ugs.forEach(u => { if(!conf[u]) up['crm/achats/classes/' + u] = c; }); faits.push(up['classes/' + c] ? nom : achClsNom(c));
+  }
+  if(faits.length) await Sync.db.ref().update(up); // tout d'un coup : jamais une classe créée sans son produit
+  return faits;
+}
 function achClassesHTML(){
   const conf = (ACH.d || {}).classes || {}, C = Object.entries(DASH.allC || {}).filter(([, k]) => k && !k.essai).sort((x, y) => String(x[1].nom || x[0]).localeCompare(String(y[1].nom || y[0])));
-  const U = [...new Set(['ABO-1', 'CLASSROOM-4', ...achList().flatMap(([, a]) => a.ugs || []), ...Object.keys(conf), ...(ACH.d.plus || [])])].filter(u => ACH_UGS.test(u)).sort();
+  const U = [...new Set([...ACH_LG.flatMap(l => l[2]), ...achList().flatMap(([, a]) => a.ugs || []), ...Object.keys(conf), ...(ACH.d.plus || [])])].filter(u => ACH_UGS.test(u)).sort();
   return `<div style="margin-top:10px"><b class="small">Classe selon le produit acheté</b>
     <div class="hint">L'élève est mis dans cette classe dès le paiement. S'il a déjà une classe (hors cours d'essai), il y reste.</div>
-    ${U.map(u => `<div class="rrow" style="gap:8px;flex-wrap:wrap"><b class="small">${esc(u)}</b><span class="sp"></span><select class="dsearch" data-achcls="${esc(u)}" aria-label="Classe pour ${esc(u)}" style="width:280px;max-width:100%"><option value="">Je choisis moi-même</option>${conf[u] && !C.some(([c]) => c === conf[u]) ? `<option value="${esc(conf[u])}" selected>Classe supprimée : à changer</option>` : ''}${C.map(([c, k]) => `<option value="${esc(c)}"${conf[u] === c ? ' selected' : ''}>${esc((k.nom || c) + (k.horaire ? ' · ' + k.horaire : ''))}</option>`).join('')}</select></div>`).join('')}
+    ${achCreerHTML(C)}
+    ${U.filter(u => !ACH_LG.some(([, , g]) => g.includes(u) && !g.some(x => conf[x]))).map(u => `<div class="rrow" style="gap:8px;flex-wrap:wrap"><b class="small">${esc(u)}</b><span class="sp"></span><select class="dsearch" data-achcls="${esc(u)}" aria-label="Classe pour ${esc(u)}" style="width:280px;max-width:100%"><option value="">Je choisis moi-même</option>${conf[u] && !C.some(([c]) => c === conf[u]) ? `<option value="${esc(conf[u])}" selected>Classe supprimée : à changer</option>` : ''}${C.map(([c, k]) => `<option value="${esc(c)}"${conf[u] === c ? ' selected' : ''}>${esc((k.nom || c) + (k.horaire ? ' · ' + k.horaire : ''))}</option>`).join('')}</select></div>`).join('')}
     <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><input class="dsearch" id="achugs" maxlength="60" placeholder="Autre UGS (ex. CLASSROOM-4-EN)" style="max-width:280px"><button class="mini b-ghost" data-ach="ugs">Ajouter ce produit</button></div></div>`;
 }
 document.addEventListener('change', async ev => {
@@ -12283,6 +12305,10 @@ document.addEventListener('click', async ev => {
   const copie = (v, t) => (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast(t)).catch(() => toast('Copie impossible sur ce navigateur'));
   try{
     if(a === 'tout'){ LS.set('bbx-ach-tout', !LS.get('bbx-ach-tout', false)); renderProfsTab(); return; }
+    if(a === 'classes'){
+      b.disabled = true; const ch = {}; document.querySelectorAll('[data-achnv]').forEach(x => { ch[x.dataset.achnv] = x.value; });
+      const f = await achCreer(ch); b.disabled = false; toast(f.length ? 'C\'est réglé : ' + f.join(' et ') : 'Aucune classe choisie'); return;
+    }
     if(a === 'ugs'){
       const u = String(($('#achugs') || {}).value || '').trim().toUpperCase(); if(!ACH_UGS.test(u)){ toast('Écris une UGS comme CLASSROOM-4-EN ou ABO-1-EN'); return; }
       ACH.d.plus = [...(ACH.d.plus || []), u]; $('#achugs').value = ''; renderProfsTab(); return;
