@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="app-version" content="4.40"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
+<meta name="app-version" content="4.42"><!-- numéro de version de l'appli : le SEUL endroit à changer. Garder cette ligne tout en haut du fichier (lue à distance pour prévenir l'élève d'une mise à jour) -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>BBX Classroom — Beatbox Classroom</title>
 <meta name="theme-color" content="#29AADC">
@@ -975,6 +975,127 @@ Object.assign(I18N_DICT, {"Tabata en pause": {"en": "Tabata paused", "ja": "タ�
 Object.assign(I18N_DICT, {"+{0} gemmes": {"en": "+{0} gems", "ja": "+{0} ジェム"}, "+{0} XP": {"en": "+{0} XP", "ja": "+{0} XP"}, "Chaque minute de Tabata te donne 10 gemmes et 1 XP.": {"en": "Every minute of Tabata gives you 10 gems and 1 XP.", "ja": "タバタ1分ごとに10ジェムと1XPがもらえるよ。"}, "Tu gagnes aussi des gemmes et de l'XP avec tes cours (+10), ta série de jours, tes devoirs réussis (+10) et tes sons enregistrés (+2).": {"en": "You also earn gems and XP with your lessons (+10), your day streak, completed homework (+10) and recorded sounds (+2).", "ja": "レッスン（+10）、連続日数、できた宿題（+10）、録音した音（+2）でもジェムとXPがもらえるよ。"}, "Une validation donne +10 💎 à l'élève, ou +2 💎 pour un son seul (une seule fois par enregistrement).": {"en": "A validation gives the student +10 💎, or +2 💎 for a single sound (once per recording).", "ja": "合格ごとに生徒に+10 💎、単独の音は+2 💎（録音1つにつき1回）。"}, "Le premier enregistrement de chaque son arrive ici avec l'étiquette « Premier son ». Il ne compte pas dans les retours de l'élève.": {"en": "The first recording of each sound arrives here with the “First sound” tag. It doesn't count towards the student's feedback allowance.", "ja": "各音の最初の録音は「最初の音」のラベル付きでここに届きます。生徒のフィードバック回数には数えません。"}, "Premier son": {"en": "First sound", "ja": "最初の音"}, "Ton premier enregistrement de ce son": {"en": "Your first recording of this sound", "ja": "この音の最初の録音"}, "Ton prof l'écoute et le valide. C'est offert, même sans retour restant. Ensuite, tu te réenregistres quand tu veux.": {"en": "Your teacher listens and validates it. It's free, even with no feedback left. After that, record yourself again whenever you like.", "ja": "先生が聴いて認定するよ。フィードバックが残っていなくても無料。そのあとは好きなときに録り直せるよ。"}, "Envoyer à mon prof (offert)": {"en": "Send to my teacher (free)", "ja": "先生に送る（無料）"}, "C'est ton premier enregistrement de ce son : envoie-le à ton prof pour qu'il le valide.": {"en": "This is your first recording of this sound: send it to your teacher to validate it.", "ja": "この音の最初の録音だよ。先生に送って認定してもらおう。"}, "Le premier envoi de chaque son est offert.": {"en": "The first recording of each sound is free to send.", "ja": "各音の最初の送信は無料だよ。"}});
 Object.assign(I18N_DICT, {"Avant d'enregistrer tes sons": {"en": "Before you record your sounds", "ja": "音を録音する前に"}, "Tu as moins de 18 ans : demande à tes parents si c'est d'accord de garder tes enregistrements dans ton jardin.": {"en": "You are under 18: ask your parents if it's OK to keep your recordings in your garden.", "ja": "18歳未満のきみへ：録音をガーデンに残してもいいか、おうちの人に聞いてね。"}, "Si tu as moins de 18 ans, demande à tes parents si c'est d'accord de garder tes enregistrements dans ton jardin.": {"en": "If you are under 18, ask your parents if it's OK to keep your recordings in your garden.", "ja": "18歳未満なら、録音をガーデンに残してもいいか、おうちの人に聞いてね。"}, "Dans l'appli, seuls toi et tes profs peuvent les écouter. Les autres élèves ne les voient pas.": {"en": "In the app, only you and your teachers can listen to them. Other students don't see them.", "ja": "アプリで聞けるのは、きみと先生だけ。ほかの生徒には見えないよ。"}, "Ce son rejoindra ton jardin quand ton prof l'aura validé.": {"en": "This sound will join your garden once your teacher approves it.", "ja": "先生がOKしたら、この音がガーデンに入るよ。"}, "Enregistrer ce son": {"en": "Record this sound", "ja": "この音を録音する"}, "Joue le son seul, plusieurs fois, sans autre son. 15 secondes maximum. Tu peux recommencer autant que tu veux avant de le garder.": {"en": "Play the sound on its own, several times, with no other sound. 15 seconds maximum. You can start again as often as you like before keeping it.", "ja": "この音だけを何回か出してね。最長15秒。保存する前に何度でもやり直せるよ。"}, "Garder dans mon jardin": {"en": "Keep in my garden", "ja": "ガーデンに保存"}, "Garder et envoyer à mon prof": {"en": "Keep and send to my teacher", "ja": "保存して先生に送る"}, "Envoyer à mon prof": {"en": "Send to my teacher", "ja": "先生に送る"}, "Ton premier enregistrement est toujours gardé. Ensuite, le nouveau remplace le dernier, et on en garde un tous les 3 mois.": {"en": "Your first recording is always kept. After that, the new one replaces the last one, and one is kept every 3 months.", "ja": "最初の録音はずっと残るよ。そのあとは新しい録音が前のものと入れ替わり、3か月に1つ残るよ。"}, "Envoyé à ton prof": {"en": "Sent to your teacher", "ja": "先生に送ったよ"}, "Enregistré par toi": {"en": "Recorded by you", "ja": "自分で録音"}, "En attente d'écoute": {"en": "Waiting to be heard", "ja": "先生が聞くのを待っているよ"}, "Pas encore d'enregistrement de ce son.": {"en": "No recording of this sound yet.", "ja": "この音の録音はまだないよ。"}, "C'est dans ton jardin !": {"en": "It's in your garden!", "ja": "ガーデンに入ったよ！"}, "Envoyé à ton prof !": {"en": "Sent to your teacher!", "ja": "先生に送ったよ！"}, "Déjà envoyé à ton prof": {"en": "Already sent to your teacher", "ja": "もう先生に送ってあるよ"}, "Plus de retour disponible ce mois": {"en": "No feedback left this month", "ja": "今月のフィードバックはもうないよ"}, "Enregistrés, ton prof va les écouter :": {"en": "Recorded, your teacher will listen:", "ja": "録音済み、先生が聞くよ："}, "Le son à chaque stade : la graine, c'est le son du début.": {"en": "The sound at each stage: the seed is how it sounded at the start.", "ja": "段階ごとの音：たねは最初のころの音だよ。"}, "M'enregistrer": {"en": "Record", "ja": "録音する"}, "Enregistrements": {"en": "Recordings", "ja": "録音"}, "Recommencer": {"en": "Start again", "ja": "やり直す"}, "▶ Le son": {"en": "▶ The sound", "ja": "▶ 音だけ"}, "▶ Enregistrement complet": {"en": "▶ Full recording", "ja": "▶ 録音全体"}, "le plus récent": {"en": "latest", "ja": "最新"}, "Écoute du plus ancien au plus récent pour entendre ta progression.": {"en": "Listen from oldest to newest to hear your progress.", "ja": "古い順に聞くと、上達がわかるよ。"}, "Enregistre tes sons quand tu veux avec le bouton M'enregistrer : ils se rangent ici, tu peux les réécouter, et ton prof aussi. Tu peux ensuite les envoyer à ton prof pour avoir son retour (1 envoi = 1 retour).": {"en": "Record your sounds whenever you like with the Record button: they are stored here, you can listen again, and so can your teacher. You can then send them to your teacher for feedback (1 send = 1 feedback).", "ja": "「録音する」ボタンでいつでも音を録音できるよ。ここに保存され、きみも先生も聞けるよ。先生に送ってフィードバックをもらうこともできるよ（1回送る＝1フィードバック）。"}});
 Object.assign(I18N_DICT, {"Gérer mes classes": {"en": "Manage my classes", "ja": "クラスを管理"}, "Ta classe": {"en": "Your class", "ja": "クラス"}, "Changer": {"en": "Switch", "ja": "切り替え"}, "Aucune classe choisie": {"en": "No class selected", "ja": "クラスが選ばれていません"}, "Choisis une classe pour retrouver ses élèves et son cours.": {"en": "Pick a class to get its students and its lesson.", "ja": "クラスを選ぶと、生徒とレッスンが表示されます。"}, "Choisir une classe": {"en": "Pick a class", "ja": "クラスを選ぶ"}, "Tu es ici": {"en": "You are here", "ja": "表示中"}, "Aujourd'hui": {"en": "Today", "ja": "今日"}, "Demain": {"en": "Tomorrow", "ja": "明日"}, "Cours gratuit": {"en": "Free class", "ja": "無料レッスン"}, "Remplacement": {"en": "Substitute", "ja": "代講"}, "Chercher une classe": {"en": "Search for a class", "ja": "クラスを検索"}, "Classes des autres profs ({0})": {"en": "Other teachers' classes ({0})", "ja": "ほかの先生のクラス（{0}）"}, "+ Nouvelle classe": {"en": "+ New class", "ja": "+ 新しいクラス"}, "Nom (ex. Cours Léon)": {"en": "Name (e.g. Leo's class)", "ja": "名前（例：レオのクラス）"}, "Nom de la nouvelle classe": {"en": "Name of the new class", "ja": "新しいクラスの名前"}, "Jour (facultatif)": {"en": "Day (optional)", "ja": "曜日（任意）"}, "Jour du cours": {"en": "Class day", "ja": "レッスンの曜日"}, "Heure du cours": {"en": "Class time", "ja": "レッスンの時間"}, "Créer et ouvrir": {"en": "Create and open", "ja": "作成して開く"}, "Écris un nom avec des lettres ou des chiffres.": {"en": "Type a name with letters or numbers.", "ja": "文字か数字で名前を入力してください。"}, "Impossible de charger tes classes. Vérifie ta connexion, puis réessaie.": {"en": "Could not load your classes. Check your connection, then try again.", "ja": "クラスを読み込めませんでした。接続を確認してもう一度お試しください。"}, "Tu n'as pas encore de classe. Crée la première juste en dessous.": {"en": "You don't have a class yet. Create the first one just below.", "ja": "まだクラスがありません。すぐ下で最初のクラスを作りましょう。"}, "Lundi": {"en": "Monday", "ja": "月曜日"}, "Mardi": {"en": "Tuesday", "ja": "火曜日"}, "Mercredi": {"en": "Wednesday", "ja": "水曜日"}, "Jeudi": {"en": "Thursday", "ja": "木曜日"}, "Vendredi": {"en": "Friday", "ja": "金曜日"}, "Samedi": {"en": "Saturday", "ja": "土曜日"}, "Dimanche": {"en": "Sunday", "ja": "日曜日"}});
+// v4.42 : tout mesurer
+Object.assign(I18N_DICT, (() => { const o = {}; `Ce qui se passe pendant les cours|What happens during lessons|レッスン中のようす
+À quoi sert le temps du cours|How lesson time is used|レッスン時間の使い方
+À quoi a servi le temps|How the time was used|時間の使い方
+Ce que les élèves font dans leur espace|What students do in their space|マイスペースでの活動
+Devoirs, retours et rappels|Homework, feedback and reminders|宿題・フィードバック・リマインド
+Élèves qui restent, mois par mois|Students who stay, month by month|月ごとの継続生徒
+Soucis techniques chez les élèves|Technical problems for students|生徒の技術的な問題
+Achats du site Lyrebird|Lyrebird website purchases|Lyrebirdサイトの購入
+Participation et utilisation de l'appli|Participation and app usage|参加とアプリの利用
+Rien de mesuré pour l'instant sur cette période.|Nothing measured yet for this period.|この期間の記録はまだありません。
+Aucun souci mesuré sur cette période.|No problem measured for this period.|この期間に問題はありません。
+Pas encore de mesure : elles commencent à sa prochaine visite.|No data yet: it starts at their next visit.|まだ記録がありません。次回の利用から始まります。
+Cours mesurés :|Lessons measured:|記録されたレッスン：
+Cours mesurés|Lessons measured|記録されたレッスン
+Prévu mais pas joué :|Planned but not played:|予定していたが未実施：
+Temps par onglet|Time per tab|タブごとの時間
+Page d'accueil|Home page|ホーム画面
+pas fini|not over yet|途中
+Nouveaux|New|新規
+{0} sur {1} commencés|{0} of {1} started|{1}件中{0}件
+{0} sur {1} écoutés|{0} of {1} heard|{1}件中{0}件
+{0} sur {1} relancés|{0} of {1} reminded|{1}人中{0}人
+dont {0} persos|including {0} characters|うちキャラ{0}体
+Les élèves jouent|Students play|生徒が演奏
+Le prof explique|The teacher explains|先生の説明
+Questions et micro ouvert|Questions and open mic|質問・オープンマイク
+Parole au-delà du temps prévu|Talking past the planned time|予定を超えた説明
+Présentation affichée|Presentation shown|プレゼン表示
+Petit groupe à part|Separate small group|少人数グループ
+arrivés en retard|arrived late|遅刻
+partis avant la fin|left before the end|早退
+5 min ou plus|5 min or more|5分以上
+mains levées|hands raised|挙手
+d'élèves au micro|of students on the mic|生徒のマイク時間
+du temps de visio caméra allumée|of video time with camera on|ビデオ中カメラON
+réactions envoyées|reactions sent|送ったリアクション
+messages dans le chat|chat messages|チャットのメッセージ
+de rythme juste|rhythm accuracy|リズムの正確さ
+moyenne des exercices écoutés|average of the exercises heard|聞き取った練習の平均
+par rapport à la durée prévue|versus the planned length|予定時間との差
+en moyenne par cours|on average per lesson|1レッスン平均
+des étapes prévues jouées|of planned steps played|予定ステップの実施率
+jours de venue par élève|days visited per student|生徒1人の利用日数
+dans leur espace|in their space|マイスペースの時間
+hors exercices|excluding exercises|練習を除く
+replays ouverts|replays opened|開いたリプレイ
+des exercices finis|of exercises finished|完了した練習
+Tabata sans beatbox|Tabata without beatbox|ビートボックスなしのタバタ
+pas comptés|not counted|カウント対象外
+fois BBX Hero chez eux|BBX Hero sessions at home|自宅でのBBX Hero
+sons enregistrés au jardin|sounds recorded in the garden|庭に録音した音
+sons inventés|invented sounds|考えた音
+XP gagnés|XP earned|獲得XP
+coffres ouverts|chests opened|開けた宝箱
+gemmes dépensées|gems spent|使ったジェム
+bulles entre élèves|bubbles between students|生徒同士の吹き出し
+profils de camarades ouverts|classmates' profiles opened|見たクラスメイトのプロフィール
+devoirs validés par l'appli|homework validated by the app|アプリが合格にした宿題
+devoirs validés par le prof|homework validated by the teacher|先生が合格にした宿題
+essais à refaire|attempts to redo|やり直しの回数
+pour corriger un devoir|to correct a homework|宿題の添削まで
+une fois sur deux, c'est plus court|half the time it is shorter|半分はこれより短い
+des retours audio écoutés|of audio feedback listened to|聞いた音声フィードバック
+de retour après un rappel|back after a reminder|リマインド後に再開
+micro refusé ou en panne|mic refused or not working|マイク拒否・故障
+entrées en visio ratées|failed video joins|ビデオ参加の失敗
+coupures pendant un cours|drops during a lesson|レッスン中の切断
+de visio avec mauvais réseau|of video on a bad network|通信が悪いビデオ時間
+erreurs de l'appli|app errors|アプリのエラー
+commandes|orders|注文
+mois d'accès|months of access|利用月数
+cours achetés|lessons bought|購入レッスン
+retours achetés|feedbacks bought|購入フィードバック
+remboursées|refunded|返金
+Mois|Month|月
+Venus|Came|参加
+Revenus du mois d'avant|Back from the month before|前月からの継続
+Mesure|Measure|項目
+Arrivé en retard|Arrived late|遅刻
+Parti avant la fin|Left before the end|早退
+Mains levées|Hands raised|挙手
+Temps au micro|Time on the mic|マイク時間
+Caméra allumée|Camera on|カメラON
+Réactions envoyées|Reactions sent|送ったリアクション
+Rythme juste en cours|Rhythm accuracy in lessons|レッスンでのリズム
+Jours de venue|Days visited|利用日数
+Temps dans l'espace|Time in their space|マイスペースの時間
+Replays ouverts|Replays opened|開いたリプレイ
+Temps devant les replays|Time watching replays|リプレイ視聴時間
+Exercices commencés|Exercises started|始めた練習
+Exercices finis|Exercises finished|完了した練習
+Exercices de cours refaits|Lesson exercises replayed|復習したレッスン練習
+Tabata sans beatbox (pas comptés)|Tabata without beatbox (not counted)|ビートボックスなしのタバタ（対象外）
+BBX Hero ouvert chez lui|BBX Hero opened at home|自宅でBBX Heroを開いた回数
+Parties de BBX Hero chez lui|BBX Hero games at home|自宅でのBBX Heroプレイ数
+Temps sur BBX Hero chez lui|Time on BBX Hero at home|自宅でのBBX Hero時間
+Sons enregistrés au jardin|Sounds recorded in the garden|庭に録音した音
+Essais de devoir à refaire|Homework attempts to redo|宿題のやり直し
+Persos achetés|Characters bought|買ったキャラ
+Gemmes dépensées|Gems spent|使ったジェム
+Bulles envoyées aux camarades|Bubbles sent to classmates|送った吹き出し
+Profils de camarades ouverts|Classmates' profiles opened|見たプロフィール
+Micro refusé ou en panne|Mic refused or not working|マイク拒否・故障
+Entrée en visio ratée|Failed video joins|ビデオ参加の失敗
+Coupures de connexion en cours|Connection drops in lessons|レッスン中の切断
+Visio avec mauvais réseau|Video on a bad network|通信が悪いビデオ時間
+Erreurs de l'appli|App errors|アプリのエラー
+Coffres ouverts|Chests opened|開けた宝箱
+Devoirs validés par l'appli|Homework validated by the app|アプリが合格にした宿題
+Sons inventés|Invented sounds|考えた音
+Micro refusé|Mic refused|マイク拒否
+Pas de micro|No mic|マイクなし
+Micro pris par une autre appli|Mic used by another app|他のアプリがマイク使用中
+Navigateur trop ancien|Browser too old|ブラウザが古い
+Ouvert dans une autre appli|Opened inside another app|他のアプリ内で開いた
+Micro muet|Mic muted|マイクがミュート
+Bloqué par le téléphone|Blocked by the phone|端末がブロック
+Demande fermée sans répondre|Request closed without answering|回答せずに閉じた
+Autre cause|Other cause|その他の原因
+Ce que l'appli mesure|What the app measures|アプリが記録すること`.split('\n').forEach(x => { const [f, en, ja] = x.split('|'); if(!o[f] && !I18N_DICT[f]) o[f] = { en, ja }; }); return o; })());
 /* ---------- langues (FR / EN / JA) : traduction automatique de l'interface ---------- */
 const LANGS = { fr:'🇫🇷 FR', en:'🇬🇧 EN', ja:'🇯🇵 日本語' };
 const I18N = { lang:'fr', classLang:'', exact:{}, pats:[], frags:[], cache:new Map(), orig:new WeakMap(), oattr:new WeakMap(), obs:null };
@@ -1308,7 +1429,7 @@ async function heroOpen(defi, si){
     try{ rylCapStop(); }catch(e){}
     const d = document.createElement('div'); d.id = 'herobox';
     d.innerHTML = `<div class="herobar"><b>BBX Hero</b><span class="herolive" id="herolive"></span><span class="sp"></span><button class="mini" data-hero="close">✕ Fermer le jeu</button></div><div class="heroload">Le jeu se charge…</div>`;
-    document.body.appendChild(d); document.body.classList.add('herolock'); HERO.el = d; HERO.defi = defi || null; HERO.si = si == null ? null : si; HERO.ferme = (S.state && S.state.closed) || 0; HERO.t0 = Date.now(); if(defi && si != null){ HERO.k = heroKey(S.state, defi.id); heroOn(1); }
+    document.body.appendChild(d); document.body.classList.add('herolock'); if(!S.joined) mz('hero'); HERO.el = d; HERO.defi = defi || null; HERO.si = si == null ? null : si; HERO.ferme = (S.state && S.state.closed) || 0; HERO.t0 = Date.now(); if(defi && si != null){ HERO.k = heroKey(S.state, defi.id); heroOn(1); }
     await heroLoad(); if(HERO.el !== d) return;
     const f = document.createElement('iframe'); f.title = 'BBX Hero'; f.allow = 'microphone; autoplay; fullscreen; screen-wake-lock'; f.src = 'beatbox-hero.html?classroom=1&v=' + APP_VERSION;
     HERO.fr = f; d.appendChild(f); f.onload = () => { const l = d.querySelector('.heroload'); if(l) l.remove(); try{ f.contentWindow.focus(); }catch(e){} };
@@ -1326,7 +1447,7 @@ window.addEventListener('message', e => {
   else if(m.bbxHero === 'fermer') heroClose();
   else if(m.bbxHero === 'micro') micFail(micErr(m.name || 'Error', m.message));
   else if(m.bbxHero === 'direct') hdSend(m);
-  else if(m.bbxHero === 'resultat'){ heroSave(); if(HERO.defi && m.defi === HERO.defi.id) heroResult(m); }
+  else if(m.bbxHero === 'resultat'){ if(!S.joined) mz('herop'); heroSave(); if(HERO.defi && m.defi === HERO.defi.id) heroResult(m); }
 });
 window.addEventListener('pagehide', () => { if(HERO.el) heroSave(); });
 /* ---------- étape de cours « BBX Hero » ---------- */
@@ -3178,12 +3299,13 @@ function trackCode(code, nom){ if(!code || code === 'invité' || !(S.eleves || {
 function trackTick(){
   if(!IS_PROF || Sync.mode !== 'firebase' || !S.state) return;
   { const ck = csFresh(S.state.courseStart) ? String(S.state.courseStart) : '', kk = 'bbx-track-ck-' + ROOM, old = LS.get(kk, '');
-    if(ck && ck !== old){ LS.set(kk, ck); { const t0 = Date.now(); Object.values(TRACK).forEach(t => { t.ms = 0; t.first = t0; t.micro = t.main = t.ponct = t.n3 = false; t.lv0 = null; }); } } } // nouveau cours le même jour : on recompte le temps de présence
+    if(ck && ck !== old){ LS.set(kk, ck); { const t0 = Date.now(); Object.values(TRACK).forEach(t => { t.ms = 0; t.first = t0; t.micro = t.main = t.ponct = t.n3 = false; t.lv0 = null; t.z = null; }); } } } // nouveau cours le même jour : on recompte le temps de présence
   const started = csFresh(S.state.courseStart), nowT = Date.now(), step = Math.max(0, Math.min(15000, nowT - (trackTick.last || nowT - 10000))); trackTick.last = nowT; // temps réel écoulé depuis le dernier passage
   if(!(typeof PL !== 'undefined' && PL.on) || !started || S.state.closed) return; // v2.90 : la présence ne compte que pendant un cours ouvert (« Ouvrir le cours »), jamais avant ni après
   (S.parts || []).forEach(p => { const t = trackCode(p.code, p.name); if(!t) return; t.ms += step; if(!started || nowT - S.state.courseStart < 180000) t.ponct = true; if(+p.level === 3) t.n3 = true; const lv = +p.level || 1; if(t.lv0 == null) t.lv0 = lv; t.lv = lv; });
   Object.keys(S.mains || {}).forEach(uid => { const p = (S.parts || []).find(x => x.id === uid); const t = p && trackCode(p.code, p.name); if(t) t.main = true; });
   { const con = new Set((S.parts || []).map(p => p.code)); presCodes().forEach(c => { if(con.has(c)) return; const t = trackCode(c, ((S.eleves || {})[c] || {}).nom); if(!t) return; t.ms += step; t.pres = true; if(nowT - S.state.courseStart < 180000) t.ponct = true; const lv = presLvl(c); if(lv === 3) t.n3 = true; if(t.lv0 == null) t.lv0 = lv; t.lv = lv; }); } // v3.39 : élèves cochés présents en présentiel
+  try{ mzTrack(step, nowT); }catch(e){ console.warn('mesures', e); }
   LS.set(trackKey(), TRACK); clogNote(); suiviSave();
 }
 setInterval(trackTick, 10000);
@@ -3605,6 +3727,7 @@ function showReacts(v){
   const layer = $('#rxlayer'); const first = !showReacts.done; showReacts.done = true;
   Object.entries(v).forEach(([uid, r]) => {
     if(!r || rxSeen[uid] === r.t) return; rxSeen[uid] = r.t;
+    if(!first && Sync.now() - r.t <= 8000) mzReact(uid);
     if(first || !layer || Sync.now() - r.t > 8000) return;
     const d = document.createElement('div'); d.className = 'rxfloat';
     d.style.left = (10 + Math.random() * 75) + '%';
@@ -4231,6 +4354,7 @@ function dashDetailHTML(code, e, st){
     ${dsec(code, 'rsm', 'Ressenti par exercice', rsmFicheHTML(code), false)}
     ${dsec(code, 'solo', '🏋️ Travail solo', soloStatsHTML(so, { top:10, noSpark:true }), false)}
     ${dsec(code, 'temps', `⏱ Temps de travail (cours, tutos, vidéos) ${iBtn('temps')}`, tempsHTML((DASH.temps || {})[code], so, jd), false)}
+    ${dsec(code, 'mesures', 'Participation et utilisation de l\'appli', mzFicheHTML(code), false)}
   </div>`;
 }
 // ---------- v2.85 : devoirs de l'élève (faits / à faire), calendrier du mois, écoute des retours audio ----------
@@ -5415,10 +5539,10 @@ async function histFinish(elig){
 function histDetail(elig, ex){
   const ok = new Set(elig.map(([c]) => c)), el = { ...((ex && ex.eleves) || {}) }, day = dayKey();
   Object.entries(typeof TRACK !== 'undefined' ? TRACK : {}).forEach(([c, t]) => { const e = (S.elevesAll || {})[c] || (S.eleves || {})[c]; if(!t || !e || e.moi) return; const st = (S.stats || {})[c] || {};
-    el[c] = clean({ nom:e.nom || t.nom || c, min:Math.round((t.ms || 0) / 60000), lv:t.lv || null, lv0:t.lv0 || null, compte:ok.has(c) || null, pres:t.pres || null, essai:isEssai(e) || null, premier:(!st.n || (st.n === 1 && st.last === day)) || null }); });
+    el[c] = clean({ nom:e.nom || t.nom || c, min:Math.round((t.ms || 0) / 60000), lv:t.lv || null, lv0:t.lv0 || null, compte:ok.has(c) || null, pres:t.pres || null, mz:mzEleve(c, t), essai:isEssai(e) || null, premier:(!st.n || (st.n === 1 && st.last === day)) || null }); });
   const run = courseRun(), steps = arr(S.plan && S.plan.steps);
   const jouees = run ? Object.keys(run.seen).map(Number).sort((a, b) => a - b).map(i => steps[i] ? stepTitle(steps[i]) : '').filter(Boolean) : null;
-  return clean({ presentiel:(PSL.on || Object.values(el).some(x => x && x.pres) || (ex && ex.presentiel)) ? true : null, eleves:Object.keys(el).length ? el : null, jouees:jouees && jouees.length ? jouees : (ex && ex.jouees) || null });
+  return clean({ mes:mesGet() || (ex && ex.mes) || null, presentiel:(PSL.on || Object.values(el).some(x => x && x.pres) || (ex && ex.presentiel)) ? true : null, eleves:Object.keys(el).length ? el : null, jouees:jouees && jouees.length ? jouees : (ex && ex.jouees) || null });
 }
 function histForCourse(id){
   const l = Object.values(HIST.list).filter(h => h && h.libId === id).sort((a, b) => (b.debut || 0) - (a.debut || 0));
@@ -5444,9 +5568,9 @@ function histDetHTML(h){
   const lv = x => x.lv ? (x.lv0 && x.lv0 !== x.lv ? 'N' + x.lv0 + ' puis ' : '') + 'N' + x.lv : '';
   const nEss = L.filter(([, x]) => x.essai).length, nNew = L.filter(([, x]) => x.premier && !x.essai).length;
   return `<details class="small hdet"><summary>Détail de la séance${nEss ? ` · ${nEss} en essai` : ''}${nNew ? ` · ${nNew} nouveau${nNew > 1 ? 'x' : ''}` : ''}</summary>
-    <div class="sec dark" style="margin:6px 0 2px">Élèves</div>${L.length ? L.map(([c, x]) => `<div class="hel">${profcAv(c, x.nom, 22)}<b>${esc(x.nom || c)}</b>${x.min != null ? `<span>${x.min} min</span>` : ''}${lv(x) ? `<span class="muted">${esc(lv(x))}</span>` : ''}${x.essai ? '<span class="tytag" style="--c:#F5A623">Essai</span>' : ''}${x.premier && !x.essai ? '<span class="ctag">1er cours</span>' : ''}${x.compte ? '' : '<span class="muted">pas compté (moins de 5 min ou cours non compté)</span>'}</div>`).join('') : '<div class="muted">Pas de présence enregistrée.</div>'}
+    <div class="sec dark" style="margin:6px 0 2px">Élèves</div>${L.length ? L.map(([c, x]) => `<div class="hel">${profcAv(c, x.nom, 22)}<b>${esc(x.nom || c)}</b>${x.min != null ? `<span>${x.min} min</span>` : ''}${lv(x) ? `<span class="muted">${esc(lv(x))}</span>` : ''}${x.essai ? '<span class="tytag" style="--c:#F5A623">Essai</span>' : ''}${x.premier && !x.essai ? '<span class="ctag">1er cours</span>' : ''}${x.compte ? '' : '<span class="muted">pas compté (moins de 5 min ou cours non compté)</span>'}${mzSeance(x.mz) ? `<span class="muted">${esc(mzSeance(x.mz))}</span>` : ''}</div>`).join('') : '<div class="muted">Pas de présence enregistrée.</div>'}
     <div class="sec dark" style="margin:6px 0 2px">Étapes jouées</div>${jouees && jouees.length ? `<ol>${jouees.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : `<div class="muted">${h.plan ? 'Pas enregistré pour ce cours. Déroulé prévu : ' + esc(arr(h.plan.steps).filter(x => x && !x.off).map(stepTitle).join(', ')) : 'Pas enregistré.'}</div>`}
-    ${hbHistHTML(h)}${btHistHTML(h)}<div class="sec dark" style="margin:6px 0 2px">Chat du cours</div>${arr(h.chat).length ? `<div class="hchat">${arr(h.chat).filter(Boolean).map(x => `<p><span class="muted">${x.t ? new Date(x.t).toTimeString().slice(0, 5) : ''}</span> <b>${esc(x.n || '?')}</b> ${esc(x.m || '')}</p>`).join('')}</div>` : '<div class="muted">Aucun message (le chat est gardé depuis la v3.00).</div>'}
+    ${mesHTML(h.mes) ? `<div class="sec dark" style="margin:6px 0 2px">À quoi a servi le temps</div>${mesHTML(h.mes)}` : ''}${hbHistHTML(h)}${btHistHTML(h)}<div class="sec dark" style="margin:6px 0 2px">Chat du cours</div>${arr(h.chat).length ? `<div class="hchat">${arr(h.chat).filter(Boolean).map(x => `<p><span class="muted">${x.t ? new Date(x.t).toTimeString().slice(0, 5) : ''}</span> <b>${esc(x.n || '?')}</b> ${esc(x.m || '')}</p>`).join('')}</div>` : '<div class="muted">Aucun message (le chat est gardé depuis la v3.00).</div>'}
     <div class="sec dark" style="margin:6px 0 2px">Devoir donné</div><div>${dv ? esc(dv) : `<span class="muted">${allEssai ? 'Aucun (cours d\'essai)' : 'Aucun devoir enregistré'}</span>`}</div>
   </details>`;
 }
@@ -5857,7 +5981,7 @@ async function studentHome(el, mine){
   try{ HOME.solo = (await db.ref('solo/' + CODE).once('value')).val() || {}; }catch(e){ HOME.solo = {}; }
   naissMoi(); msConnus();
   try{ await soloRecover(); }catch(e){ console.warn('reprise solo', e); }
-  if(!IS_PROF && !VUE && HOME.solo.vu !== dayKey()){ HOME.solo.vu = dayKey(); db.ref('solo/' + CODE + '/vu').set(HOME.solo.vu).catch(() => {}); } // v3.78 : dernière visite (rappel par mail si l'élève ne vient plus)
+  if(!IS_PROF && !VUE && HOME.solo.vu !== dayKey()){ HOME.solo.vu = dayKey(); mz('venue'); setTimeout(mzFlush, 8000); db.ref('solo/' + CODE + '/vu').set(HOME.solo.vu).catch(() => {}); } // v3.78 : dernière visite (rappel par mail si l'élève ne vient plus)
   try{ ecoSync(); }catch(e){}
   await bqInit();
   try{ HOME.profil = (await db.ref('profil/' + CODE).once('value')).val() || {}; }catch(e){ HOME.profil = {}; }
@@ -6085,7 +6209,7 @@ async function cfOpen(mode){ // mode : rien = coffre de la semaine, 'pal' = coff
       return clean({ ...cur, bq:{ ...b, x0:bqX0(cur), dep:(b.dep || 0) + (mode === 'achat' ? BQ_COFFRE : 0) - d.gems, ...(np >= 0 ? { pal:{ ...(b.pal || {}), ['n' + np]:((b.pal || {})['n' + np] || 0) + 1 } } : {}) }, coffre:{ ...co, inv:d.inv, s:{ ...(co.s || {}), [w.k]:{ t:Date.now(), g:d.gems, l:d.l, q:d.q } } } }); });
     const v = r.snapshot && r.snapshot.val(); if(v) HOME.solo = v;
     if(!r.committed || !got){ toast(mode === 'achat' ? 'Tu n\'as pas assez de gemmes' : 'Ce coffre est déjà ouvert'); renderHome(); return; }
-    cfShow(got, mode);
+    if(mode === 'achat') mz('dep', BQ_COFFRE); cfShow(got, mode);
   }catch(e){ toast('Erreur : ' + (e.code || e.message)); }
   finally{ cfBusy = false; }
 }
@@ -6267,7 +6391,7 @@ function dfSheet(c, pid){
   d.onclick = async e => { if(e.target === d || e.target.closest('[data-x]')) return d.remove(); const b = e.target.closest('[data-b]'); if(!b || busy) return; busy = true; const j = dfJour();
     try{ await Sync.db.ref('defi/' + c + '/sem/' + DF.wk + '/b/' + pid + '/' + DF.pid + '_' + j).set({ d:DF.pid, e:b.dataset.b, j, t:Date.now() }); }
     catch(err){ busy = false; if(!/permission/i.test(err.code || err.message)) return toast('Erreur : ' + (err.code || err.message)); d.remove(); return toast('Bulle pas envoyée'); }
-    HOME.solo.enc = { j:dayKey(), l:[...env, pid] }; Sync.db.ref('solo/' + CODE + '/enc').set(HOME.solo.enc).catch(() => {}); d.remove(); dfPaint(); toast('Bulle envoyée !'); };
+    HOME.solo.enc = { j:dayKey(), l:[...env, pid] }; Sync.db.ref('solo/' + CODE + '/enc').set(HOME.solo.enc).catch(() => {}); d.remove(); dfPaint(); mz('bulle'); toast('Bulle envoyée !'); };
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-df]'); if(!b) return; if(b.dataset.df === 'open') cfOpen('defi'); else if(b.dataset.df === 'qui') dfSheet(b.dataset.c, b.dataset.p); });
 // côté prof : dans la carte de la classe
@@ -6376,7 +6500,7 @@ async function bqBuy(id){
   try{
     const r = await Sync.db.ref('solo/' + CODE).transaction(cur => { ok = false; if(!cur) return cur; if(cfA(id, cur) || !persoOuv(id, cur) || bqSolde(cur) < n) return; ok = true; const co = cur.coffre || {}, b = cur.bq || {};
       return clean({ ...cur, bq:{ ...b, x0:bqX0(cur), dep:(b.dep || 0) + n }, coffre:{ ...co, inv:{ ...(co.inv || {}), [id]:1 } } }); });
-    const v = r.snapshot && r.snapshot.val(); if(v) HOME.solo = v; ok = ok && r.committed; if(!ok) toast('Achat impossible');
+    const v = r.snapshot && r.snapshot.val(); if(v) HOME.solo = v; ok = ok && r.committed; if(!ok) toast('Achat impossible'); else { mz('perso'); mz('dep', n); }
   }catch(e){ ok = false; toast('Erreur : ' + (e.code || e.message)); }
   return ok;
 }
@@ -6470,7 +6594,7 @@ function vitHTML(x, pts){ // pts : bloc des points, seulement pour le prof
 const vitCadeau = (i, x) => cfPerso(i) ? persoImg(i, 54) : cfIs(i) ? `<img src="${cfSrc(i)}" alt="" title="${esc(CF_ITEMS[i][1])}" style="width:54px;height:54px">` : avatarHTML({ img:x.p && CF_ITEMS[x.p] ? x.p : 'p_robot', ...(CF_ITEMS[i][0] === 'cadre' ? { cadreC:i } : { fond:i }) }, x.n, 0, 44);
 async function vitOpen(c, id){ // profil d'un camarade : relu au moment de l'ouvrir
   let x = (VIT.c[c] || {})[id]; try{ x = (await Sync.db.ref('vitrine/c/' + c + '/' + id).once('value')).val(); }catch(e){}
-  if(!x || !x.n) return toast('Ce profil n\'est pas visible'); bqSheet('vitbox', `<div class="row"><span class="sp"></span><button class="mini b-ghost" data-bqx>Fermer</button></div>${vitHTML(x)}`);
+  if(!x || !x.n) return toast('Ce profil n\'est pas visible'); mz('vit'); bqSheet('vitbox', `<div class="row"><span class="sp"></span><button class="mini b-ghost" data-bqx>Fermer</button></div>${vitHTML(x)}`);
 }
 /* v4.31 : le prof ouvre le profil d'un élève et voit tout, aussi les gemmes et ce que l'élève cache à ses camarades. Lecture seule, relu au moment d'ouvrir (aucune règle changée). */
 async function vitProf(c){
@@ -6871,6 +6995,7 @@ const visOnStage = () => !!visStage()[Sync.uid()];
 const visCamLock = uid => { const t = +((visVs().camoff || {})[uid]) || 0; return t > 0 && Sync.now() - t < 3 * 36e5; };
 function visUser(){ if(!VIS.call) return; clearTimeout(VIS.ut); VIS.ut = setTimeout(() => { try{ VIS.call.setUserData(visUD()); }catch(e){} }, 150); }
 function visErr(e){
+  mz('visko');
   const m = String((e && (e.errorMsg || e.message || (e.error && e.error.type))) || e || '?');
   if(/payment/i.test(m)) return 'Le compte Daily n\'a pas de carte enregistrée (tableau de bord Daily › Billing).';
   if(/not.?found|no.?room|does not exist/i.test(m)) return 'Salle introuvable : vérifie le lien de la salle Daily.';
@@ -7258,7 +7383,7 @@ function rpEmbed(u){
   const y = /^https:\/\/(?:[\w-]+\.)?youtu\.?be/i.test(u || '') && ytId(u); return y ? 'https://www.youtube-nocookie.com/embed/' + y + '?playsinline=1&rel=0' : '';
 }
 function rpVoir(u){
-  const e = rpEmbed(u); if(!e) return; try{ pvStopAll(); }catch(x){}
+  const e = rpEmbed(u); if(!e) return; try{ pvStopAll(); }catch(x){} mz('rpv');
   rpSheet(rpHead('Replay du cours') + `<div class="rpvid"><span>La vidéo charge…</span><iframe src="${esc(e)}" title="Replay du cours" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
     <div class="small muted">La vidéo ne démarre pas ? Juste après le cours, elle est encore en préparation : réessaie un peu plus tard.</div>
     <a class="small" href="${esc(u)}" target="_blank" rel="noopener">Toujours rien ? Ouvre-la dans une autre page</a>`).classList.add('rpwide');
@@ -9083,6 +9208,7 @@ function soloStart(step, kind, dv, mic){ // dv : tâche du devoir jugée par l'a
   try{ navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); }catch(e){}
   if(dv){ delete RYL.res.x_0; RYL.on = true; if(RYL.cap) RYL.err = ''; }
   S.solo = true; S.soloRun = { kind, step, dv:dv || null, bb:mic ? { mic:mic === 'oui', P:{}, done:{}, q:[] } : null, t0:Date.now(), id:'s' + Date.now().toString(36), total:Math.round(getTL(step).total * 60 / stepBpm(step)) };
+  mz('exo'); if(kind === 'replay') mz('exorp');
   clearInterval(S.soloCkT); S.soloCkT = setInterval(soloCkSave, 5000);
   S.plan = { titre:'Solo', steps:[step], fiches:{} };
   S.state = { step:0, running:true, startAt:Sync.now() + 1500, beat0:0, bpm:stepBpm(step), rev:Date.now(), v:APP_VERSION };
@@ -9166,6 +9292,7 @@ async function soloFinish(full){
   S.state = { ...S.state, running:false }; stopFuture();
   const dfAv = DF.wk ? dfMoi(HOME.solo || {}, DF.wk) : 0;
   if(run.dv || run.bb) rylCapStop();
+  if(full) mz('exof'); if(run.bb && !bbPart(run.bb) && soloMs(run) > 60000) mz('tabno');
   const bb = run.bb ? bbPart(run.bb) : null, faites = Math.floor((full ? run.total : Math.max(0, Math.min(run.total, (soloMs(run) - 1500) / 1000))) / 60), rate = bb != null && bb < 1 && faites > 0;
   const res = await soloSave({ id:run.id, bb, step:run.step, kind:run.kind, full, b, total:run.total, secs:(soloMs(run) - 1500) / 1000, day:dayKey() });
   if(!res.err){ soloCkClear(run.id); } // sinon le point de sauvegarde reste : la séance sera comptée au prochain retour en ligne
@@ -10454,7 +10581,7 @@ async function jrSave(send){
     if(z){ up['jaud/' + n + '/' + z.id] = null; if(!(DV.list || {})[z.id]) up['jvieux/' + z.id] = { t:Date.now(), dur:z.dur || 0 }; } // un son envoyé au prof suit la règle des devoirs
     await Sync.db.ref('solo/' + CODE).update(up);
     const m2 = { ...mine, [id]:e }; if(z) delete m2[z.id]; so.jaud = { ...(so.jaud || {}), [n]:m2 };
-    JR.chg = true; JR.blob = null; if(JR.url){ URL.revokeObjectURL(JR.url); JR.url = ''; } if(!send) toast('C\'est dans ton jardin !');
+    mz('jrec'); JR.chg = true; JR.blob = null; if(JR.url){ URL.revokeObjectURL(JR.url); JR.url = ''; } if(!send) toast('C\'est dans ton jardin !');
   }catch(err){ e = null; toast('Erreur : ' + (err.code || err.message)); }
   finally{ JR.busy = false; jrRender(); }
   if(e && send) await jrEnvoyer(e.id);
@@ -11592,7 +11719,7 @@ const micClose = () => { const d = document.getElementById('micaide'); if(d) d.r
 function micFail(e){
   if(VUE) return; console.warn('micro', e);
   const env = micEnv(), c = micCause(e, env), t = MIC_TXT[c], st = micSteps(c, env), retry = c !== 'vieux' && c !== 'inapp' && c !== 'muet';
-  micClose(); const d = document.createElement('div'); d.id = 'micaide'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'micaidet'); d.dataset.cause = c;
+  mz('micko'); mz('mk_' + c); micClose(); const d = document.createElement('div'); d.id = 'micaide'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'micaidet'); d.dataset.cause = c;
   d.innerHTML = `<div class="card"><h3 id="micaidet">${esc(t[0])}</h3><p>${esc(t[1])}</p>${st.length ? `<ol>${st.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
     <div class="row">${retry ? '<button class="b-pink" data-mic="retry">Réessayer</button>' : ''}${c === 'inapp' || c === 'vieux' ? '<button class="b-pink" data-mic="copy">Copier le lien</button>' : ''}<button class="b-ghost" data-mic="close">Fermer</button></div>
     <div class="small muted micdet"><span>Pour ton prof :</span> <span data-noi18n>${esc([(e && e.name) || '?', String((e && e.message) || '').slice(0, 80), env.os, env.nav + ' ' + env.v, 'v' + APP_VERSION].filter(Boolean).join(' · '))}</span></div></div>`;
@@ -13146,7 +13273,7 @@ function dvJuge(cur, a, pat, ons){
 async function dvValide(cur, j, via){
   const k = cur.id + '|' + cur.i, E = LS.get('bbx-dvessai', {}) || {};
   j.cur = cur; j.err = ''; j.net = false;
-  if(!j.ok && j.vrai && !j.compte){ j.compte = 1; E[k] = (E[k] || 0) + 1; j.essai = E[k]; LS.set('bbx-dvessai', E); if(E[k] >= DVJ_ESSAIS){ j.ok = true; j.mieux = j.why; } }
+  if(!j.ok && j.vrai && !j.compte){ j.compte = 1; E[k] = (E[k] || 0) + 1; j.essai = E[k]; LS.set('bbx-dvessai', E); if(E[k] >= DVJ_ESSAIS){ j.ok = true; j.mieux = j.why; } else mz('dvko'); }
   if(!j.ok || Sync.mode !== 'firebase' || !CODE) return j;
   const key = dvoKey(cur.id, cur.i), a = j.a || {};
   try{
@@ -15223,6 +15350,7 @@ function renderStats(){
     <div class="card"><div class="sec dark">🏫 Par classe</div>
       ${R.cls.length ? `<div class="sttable"><div class="sthead c7"><span>Classe</span><span>Prof</span><span>Cours</span><span>Présences</span><span>Moy./cours</span><span>Taux</span><span>Dernier</span></div>${R.cls.map(x => `<div class="strow c7"><span><b>${esc(clsN(x.salle))}</b> <span class="muted small">${x.inscrits} inscrit${x.inscrits > 1 ? 's' : ''}</span></span><span class="small">${[...x.profs].map(k => esc(stProfName(k))).join(', ') || '–'}</span><span>${x.cours}</span><span>${x.pres}</span><span>${nf(x.moy, 1)}</span><span>${x.taux == null ? '–' : `<span class="${x.taux < .5 ? 'warn' : ''}">${Math.round(x.taux * 100)} %</span>`}</span><span class="small">${fmtDay(x.last)}</span></div>`).join('')}</div><div class="hint">Taux = présences ÷ (cours × élèves de la classe : inscrits actifs + venus sur la période). En dessous de 50 %, il est en rose.</div>` : '<div class="hint">Aucun cours sur cette période.</div>'}</div>
     ${statsMoreHTML(R, STATS.scope, STATS.per)}
+    ${mzStatsHTML(R, STATS.scope)}
     ${adm ? statsAdminHTML() : ''}`;
   if($('#cpel')) $('#cpel').scrollTop = cpeY;
   if(cpeF && $('#cpeq')){ const q = $('#cpeq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
@@ -15540,6 +15668,7 @@ function statsCSV(){
   R.pg.forEach(x => row([stNom(x.code), x.pres, x.solo, x.fleurs.join(', '), x.bpm.join(', '), x.scene, x.dv])); row([]);
   row(['Packs presque finis', R.A.packBas.map(stNom).join(', ')]); row(['Packs terminés', R.A.packFini.map(stNom).join(', ')]); row(['Absents + 30 j', R.A.absents.map(stNom).join(', ')]); row(['Jamais venus', R.A.jamais.map(stNom).join(', ')]);
   if(isAdmin()){ row([]); row(['Prof', 'Classes', 'Cours', 'Heures', 'Présences', 'Élèves actifs', 'Devoirs corrigés', 'Dernier cours']); statsAdminRows().forEach(x => row([x.nom, x.cls, x.R.C.length, nf(x.R.secs / 3600, 1), x.R.P.length, x.ref, x.corr, fmtDay(x.last)])); }
+  mzCSV(row, R, STATS.scope);
   const blob = new Blob(['﻿' + L.join('\r\n')], { type:'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'stats-bbx-classroom-' + dayKey() + '.csv'; a.click();
 }
@@ -15559,6 +15688,162 @@ document.addEventListener('click', e => {
   else if(a === 'tab-eleves'){ const b = document.querySelector('.ptabs button[data-tab="eleves"]'); if(b) b.click(); }
 });
 document.addEventListener('change', e => { const t = e.target; if(!t.dataset || !t.dataset.stf) return; STATS[t.dataset.stf] = t.value; statsSaveF(); renderStats(); });
+
+/* ---------- v4.42 : tout mesurer ----------
+   Ce qui n'était pas encore compté. Aucune règle Firebase changée, seulement des nombres (jamais de son, de texte ni d'image).
+   1) Chez l'élève : solo/{code}/mz/{AAAA-MM} = { compteur:nombre, s_… :secondes, xp0, xp, b } ; envoi chaque minute et en quittant.
+      b = dernier paquet reçu : un paquet renvoyé après une coupure n'est jamais compté deux fois.
+   2) Pendant le cours, chez le prof : historique/{id}/eleves/{code}/mz = { a:arrivé x min après le début, d:parti x min avant la fin, m:mains levées, rx:réactions,
+      mi:s au micro, ca:s caméra allumée, vi:s en visio, ry:% de rythme } et historique/{id}/mes = secondes { prof, ech, jeu, video, pause, over, sg, pres }. */
+const MZ_LAB = { venue:'Jours de venue', s_app:'Temps dans l\'espace', rpv:'Replays ouverts', s_replay:'Temps devant les replays', exo:'Exercices commencés', exof:'Exercices finis', exorp:'Exercices de cours refaits', tabno:'Tabata sans beatbox (pas comptés)', hero:'BBX Hero ouvert chez lui', herop:'Parties de BBX Hero chez lui', s_hero:'Temps sur BBX Hero chez lui', jrec:'Sons enregistrés au jardin', dvko:'Essais de devoir à refaire', perso:'Persos achetés', dep:'Gemmes dépensées', bulle:'Bulles envoyées aux camarades', vit:'Profils de camarades ouverts', micko:'Micro refusé ou en panne', visko:'Entrée en visio ratée', deco:'Coupures de connexion en cours', s_net:'Visio avec mauvais réseau', err:'Erreurs de l\'appli' };
+const MZ_TAB = { accueil:'Page d\'accueil', devoirs:'Devoirs', jardin:'Jardin', progres:'Progrès', jeu:'Jeu' };
+const MZ_MIC = { refuse:'Micro refusé', absent:'Pas de micro', occupe:'Micro pris par une autre appli', vieux:'Navigateur trop ancien', inapp:'Ouvert dans une autre appli', muet:'Micro muet', systeme:'Bloqué par le téléphone', ferme:'Demande fermée sans répondre', autre:'Autre cause' };
+const mzFmt = (k, v) => k.startsWith('s_') ? fmtDur(v) : nf(v, 0);
+/* ----- élève ----- */
+const MZ = { code:'', a:{}, p:null, busy:false, act:0, last:0, err:0, on:null };
+const mzCode = () => !IS_PROF && !VUE && !TRY && Sync.mode === 'firebase' ? (S.myCode || CODE || '') : '';
+const mzMois = () => dayKey().slice(0, 7), mzLK = () => 'bbx-mz-' + MZ.code;
+function mzReady(){ const c = mzCode(); if(!c || c === 'invité') return false; if(MZ.code !== c){ MZ.code = c; const o = LS.get(mzLK(), null) || {}; MZ.a = o.a || {}; MZ.p = o.p || null; } return true; }
+const mzKeep = () => LS.set(mzLK(), { a:MZ.a, p:MZ.p });
+function mz(k, n){ try{ if(!mzReady()) return; const v = n == null ? 1 : +n || 0; if(!v) return; const mo = mzMois(), o = MZ.a[mo] || (MZ.a[mo] = {}); o[k] = Math.round(((o[k] || 0) + v) * 10) / 10; if(!k.startsWith('s_')) mzKeep(); }catch(e){} }
+async function mzFlush(){
+  if(!mzReady() || MZ.busy) return; MZ.busy = true;
+  try{
+    if(!MZ.p){ const mo = Object.keys(MZ.a)[0]; if(!mo) return; MZ.p = { id:Date.now().toString(36) + Math.random().toString(36).slice(2, 5), mo, v:MZ.a[mo] }; delete MZ.a[mo]; }
+    mzKeep(); const P = MZ.p, g = HOME.solo && HOME.solo.gems != null && P.mo === mzMois() ? +HOME.solo.gems || 0 : null;
+    await Sync.db.ref('solo/' + MZ.code + '/mz/' + P.mo).transaction(c => { c = c || {}; if(c.b === P.id) return c; const o = { ...c, b:P.id };
+      Object.entries(P.v).forEach(([k, v]) => { o[k] = Math.round(((+o[k] || 0) + v) * 10) / 10; });
+      if(g != null){ if(o.xp0 == null) o.xp0 = g; o.xp = Math.max(+o.xp || 0, g); } return o; });
+    MZ.p = null; mzKeep();
+  }catch(e){ console.warn('mesures', e); mzKeep(); }
+  finally{ MZ.busy = false; }
+}
+function mzTick(){
+  const now = Date.now(), dt = Math.min(3, (now - (MZ.last || now)) / 1000); MZ.last = now; if(!mzReady()) return;
+  const con = Sync.connected !== false; if(S.joined && !S.solo && MZ.on === true && !con) mz('deco'); MZ.on = con;
+  if(S.joined && !S.solo && VIS.joined && VIS.net !== 'good') mz('s_net', dt);
+  if(document.visibilityState !== 'visible' || (S.joined && !S.solo) || S.soloRun) return; // en cours et pendant un exercice, le temps est déjà compté ailleurs
+  const rp = document.querySelector('#rpsheet.rpwide');
+  if(HERO.el) mz('s_hero', dt); else if(rp) mz('s_replay', dt);
+  else if($('#home') && now - MZ.act < 120e3){ mz('s_app', dt); mz('s_t_' + (HOME.tab || 'accueil'), dt); }
+}
+if(!IS_PROF){
+  MZ.act = Date.now(); setInterval(mzTick, 1000); setInterval(mzFlush, 60000);
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { MZ.act = Date.now(); }, { passive:true, capture:true }));
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') mzFlush(); }); window.addEventListener('pagehide', () => { if(mzReady()) mzKeep(); });
+  document.addEventListener('click', e => { if(e.target.closest && e.target.closest('a.rplien')) mz('rpv'); });
+  ['error', 'unhandledrejection'].forEach(ev => window.addEventListener(ev, e => { if((ev === 'error' && !e.error) || MZ.err >= 5) return; MZ.err++; mz('err'); }));
+}
+/* ----- cours, côté prof ----- */
+const MES = { ck:'', v:{}, last:0, sv:0, h:{} }, mesLK = () => 'bbx-mes-' + ROOM;
+function mesGet(){ const ck = S.state && csFresh(S.state.courseStart) ? String(S.state.courseStart) : ''; if(!ck) return null; if(MES.ck !== ck){ const o = LS.get(mesLK(), null); MES.ck = ck; MES.v = o && o.ck === ck ? o.v || {} : {}; } return MES.v; }
+function mesCat(st, step){ // qui occupe le cours à cet instant
+  if(PL.pause) return 'pause'; const ty = step.type; if(ty === 'video') return 'video';
+  if(qcOf(st) || ty === 'battle' || ty === 'hero' || ty === 'rythme' || (GR.cur && GR.cur.on)) return 'jeu';
+  if(TIMED.has(ty)) return st.running && beatAt(st, Sync.now()) < getTL(step).total ? 'jeu' : 'prof';
+  return TP_ALL.has(ty) || ty === 'qa' ? 'ech' : 'prof';
+}
+function mesTick(){
+  const now = Date.now(), dt = (now - (MES.last || now)) / 1000; MES.last = now;
+  if(TRY || PILOT.passive || !PL.on || Sync.mode !== 'firebase' || !S.plan || !S.state || S.state.closed || dt <= 0 || dt > 90) return;
+  const st = S.state, step = S.plan.steps[st.step], v = step && mesGet(); if(!v) return; const add = k => { v[k] = Math.round(((v[k] || 0) + dt) * 10) / 10; }, cat = mesCat(st, step); add(cat);
+  if((cat === 'prof' || cat === 'ech') && TP.step === st.step && Sync.now() - TP.t0 > 1000 * (TIMED.has(step.type) ? tpDef() : TP.max || Math.max(30, stepSeconds(step) || tpDef()))) add('over');
+  if(sgOn()) add('sg'); if(PRES.cur && PRES.cur.on) add('pres');
+  if(now - MES.sv > 10000){ MES.sv = now; LS.set(mesLK(), { ck:MES.ck, v }); }
+}
+if(IS_PROF) setInterval(() => { try{ mesTick(); }catch(e){ console.warn('mesures', e); } }, 1000);
+function mzTrack(ms, now){ // appelé par le suivi de présence, cours ouvert seulement
+  const vs = visVs(), st = S.state, H = MES.h, by = {}; visParts().forEach(p => { if(!p.local && p.ud && p.ud.uid) by[p.ud.uid] = p; });
+  (S.parts || []).forEach(p => { const t = trackCode(p.code, p.name); if(!t) return; const z = t.z || (t.z = { a:now }); z.d = now;
+    const up = !!(S.mains || {})[p.id]; if(up && !H[p.id]) z.m = (z.m || 0) + 1; H[p.id] = up;
+    if((vs.stage || {})[p.id] || (st.micUid && st.micUid === p.id)) z.mi = (z.mi || 0) + ms;
+    const v = by[p.id]; if(v){ z.vi = (z.vi || 0) + ms; if(visTrack(v, 'video')) z.ca = (z.ca || 0) + ms; } });
+}
+function mzReact(uid){ if(!IS_PROF || !PL.on || !csFresh((S.state || {}).courseStart)) return; const p = (S.parts || []).find(x => x.id === uid), t = p && trackCode(p.code, p.name); if(t){ const z = t.z || (t.z = { a:Date.now(), d:Date.now() }); z.rx = (z.rx || 0) + 1; } }
+function mzEleve(c, t){ // ce qui part dans l'historique de la séance pour un élève
+  const z = t && t.z; if(!z) return null; const ck = +(S.state || {}).courseStart || z.a, s = x => x ? Math.round(x / 1000) : null;
+  const ry = []; Object.values(RYP.data || {}).forEach(r => { if(r && r.code === c && +r.cs === ck) Object.values(r.steps || {}).forEach(x => { if(x && x.pct != null) ry.push(+x.pct); }); });
+  return clean({ a:Math.max(0, Math.round((z.a - ck) / 6e4)), d:Math.max(0, Math.round((Date.now() - z.d) / 6e4)), m:z.m || null, rx:z.rx || null, mi:s(z.mi), ca:s(z.ca), vi:s(z.vi), ry:ry.length ? Math.round(ry.reduce((a, b) => a + b, 0) / ry.length) : null });
+}
+const MZ_TARD = 5; // minutes : arrivé en retard, parti avant la fin
+const mzSeance = z => !z ? '' : [z.a >= MZ_TARD ? 'arrivé ' + z.a + ' min après le début' : '', z.d >= MZ_TARD ? 'parti ' + z.d + ' min avant la fin' : '', z.m ? z.m + ' main' + (z.m > 1 ? 's levées' : ' levée') : '', z.mi ? 'micro ' + fmtDur(z.mi) : '', z.ca ? 'caméra ' + fmtDur(z.ca) : '', z.rx ? z.rx + ' réaction' + (z.rx > 1 ? 's' : '') : '', z.ry != null ? 'rythme ' + z.ry + ' %' : ''].filter(Boolean).join(' · ');
+const MES_LAB = { jeu:'Les élèves jouent', prof:'Le prof explique', ech:'Questions et micro ouvert', video:'Vidéo', pause:'Pause' };
+function mesHTML(v){ // répartition du temps d'un ou plusieurs cours
+  const L = Object.keys(MES_LAB).map(k => [k, +(v || {})[k] || 0]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]), tot = L.reduce((a, x) => a + x[1], 0); if(!tot) return '';
+  const plus = [['over', 'Parole au-delà du temps prévu'], ['pres', 'Présentation affichée'], ['sg', 'Petit groupe à part']].filter(([k]) => v[k] >= 1);
+  return `<div class="actt">${L.map(([k, s]) => `<div class="actr"><span class="actl">${MES_LAB[k]}</span><div class="bar"><i style="width:${Math.max(2, Math.round(100 * s / tot))}%"></i></div><span class="tiny actv"><b>${Math.round(100 * s / tot)} %</b> ${fmtDur(s)}</span></div>`).join('')}</div>${plus.length ? `<div class="small" style="margin-top:4px">${plus.map(([k, l]) => `<span class="ctag"><span>${l}</span> ${fmtDur(v[k])}</span>`).join(' ')}</div>` : ''}`;
+}
+/* ----- calcul pour les stats ----- */
+const mzAdd = (o, x) => { Object.entries(x || {}).forEach(([k, v]) => { if(k !== 'b' && k !== 'xp' && k !== 'xp0') o[k] = (o[k] || 0) + (+v || 0); }); return o; };
+function mzEl(code, d0, d1){ // un élève : compteurs de son espace + participation aux cours, sur une période
+  const so = (DASH.solo || {})[code] || {}, o = {}, m0 = d0.slice(0, 7), m1 = d1.slice(0, 7), inT = t => { if(!t) return false; const j = dayKey(new Date(t)); return j >= d0 && j <= d1; };
+  Object.entries(so.mz || {}).forEach(([m, x]) => { if(!x || m < m0 || m > m1) return; mzAdd(o, x); if(x.xp != null && x.xp0 != null) o.xp = (o.xp || 0) + Math.max(0, x.xp - x.xp0); });
+  o.coffres = Object.values((so.coffre || {}).s || {}).filter(x => x && inT(x.t)).length; o.dvok = Object.values(so.devoirsOk || {}).filter(x => x && inT(x.t)).length; o.inv = Object.values(so.persoSons || {}).filter(x => x && inT(x.t)).length;
+  return o;
+}
+function mzCours(list){ // participation : liste de { h, code ou rien }
+  const o = { n:0, el:0, late:0, early:0, m:0, rx:0, mi:0, ca:0, vi:0, ry:[], min:0 };
+  list.forEach(({ h, code }) => Object.entries((h || {}).eleves || {}).forEach(([c, x]) => { const z = x && x.mz; if(!z || (code && c !== code)) return; o.el++; if(z.a >= MZ_TARD) o.late++; if(z.d >= MZ_TARD) o.early++; ['m', 'rx', 'mi', 'ca', 'vi'].forEach(k => { o[k] += +z[k] || 0; }); if(z.ry != null) o.ry.push(+z.ry); }));
+  o.rym = o.ry.length ? Math.round(o.ry.reduce((a, b) => a + b, 0) / o.ry.length) : null; return o;
+}
+function mzStats(R, scope){
+  const { d0, d1 } = R, inT = t => { if(!t) return false; const j = dayKey(new Date(t)); return j >= d0 && j <= d1; }, mine = R.mine.filter(c => !isSelfStu(c)), who = scope === 'me' ? myKey() : scope;
+  const EL = mine.map(c => [c, mzEl(c, d0, d1)]), T = {}, qui = k => EL.filter(([, o]) => o[k] > 0).length; EL.forEach(([, o]) => mzAdd(T, o)); T.xp = EL.reduce((a, [, o]) => a + (o.xp || 0), 0);
+  const H = R.C.map(c => c.h).filter(Boolean), P = mzCours(H.map(h => ({ h }))), mes = {}; let nMes = 0, prevu = 0, reel = 0, nDur = 0, chat = 0, faites = 0, prevues = 0; const saute = {};
+  H.forEach(h => { if(h.mes){ nMes++; mzAdd(mes, h.mes); } chat += arr(h.chat).length; const r = h.fin && h.debut ? (h.fin - h.debut) / 1000 : 0; if(r > 300 && r < 4 * 3600 && h.duree){ nDur++; prevu += h.duree; reel += r; }
+    const j = arr(h.jouees); if(j.length){ const pl = arr((h.plan || {}).steps).filter(x => x && !x.off).map(stepTitle); pl.forEach(t => { prevues++; if(j.includes(t)) faites++; else saute[t] = (saute[t] || 0) + 1; }); } });
+  let ec = 0, ecN = 0, ok = 0; const del = [];
+  mine.forEach(c => { const eco = ((DASH.solo || {})[c] || {}).ecoutes || {}; Object.values((DASH.devoirs || {})[c] || {}).forEach(d => { if(!d || !d.vu || d.statut === 'cote' || !inT(d.vu) || !(scope === 'all' || !d.profK || d.profK === who)) return; if(d.statut === 'ok') ok++; if(d.t && d.vu > d.t) del.push((d.vu - d.t) / 36e5); if(d.retour && d.vu >= ECOUTE_DEPUIS){ ecN++; if(eco[d.retour]) ec++; } }); });
+  del.sort((a, b) => a - b);
+  let rel = 0, relOk = 0; mine.forEach(c => { const r = ((DASH.eleves || {})[c] || {}).rappels; if(!r || !inT(r.t)) return; rel++; const l = rapLast(c); if(l && l >= dayKey(new Date(r.t))) relOk++; });
+  return { EL, T, qui, P, mes, nMes, prevu, reel, nDur, chat, faites, prevues, saute, ec, ecN, ok, delai:del.length ? del[del.length >> 1] : null, rel, relOk };
+}
+function mzFidelite(scope){ // élèves venus chaque mois, et combien étaient déjà là le mois d'avant
+  const who = scope === 'me' ? myKey() : scope, M = {}, first = {}; stPresRows(HIST.list || {}, DASH.eleves || {}, j => !!j).forEach(r => { if(isSelfStu(r.code)) return; const m = r.jour.slice(0, 7); if(!first[r.code] || m < first[r.code]) first[r.code] = m; if(scope === 'all' || r.prof === who) (M[m] = M[m] || new Set()).add(r.code); });
+  const now = new Date(), out = []; for(let i = 5; i >= 0; i--){ const d = new Date(now.getFullYear(), now.getMonth() - i, 1), k = dayKey(d).slice(0, 7), av = M[dayKey(new Date(now.getFullYear(), now.getMonth() - i - 1, 1)).slice(0, 7)] || new Set(), s = M[k] || new Set(); out.push({ k, l:moisC(d.getMonth()) + ' ' + d.getFullYear(), n:s.size, neuf:[...s].filter(c => first[c] === k).length, av:av.size, rev:[...av].filter(c => s.has(c)).length, cur:!i }); }
+  return out.filter((x, i, A) => x.n || x.av || A.slice(0, i).some(y => y.n));
+}
+function mzStatsHTML(R, scope){
+  const X = mzStats(R, scope), T = X.T, P = X.P, F = mzFidelite(scope), nE = X.EL.length, pc = (a, b) => b ? Math.round(100 * a / b) + ' %' : '–';
+  const tile = (n, l, sub) => `<div class="sttile"><b>${n}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</div>`, t0 = (v, l, sub) => v ? tile(v, l, sub) : '', el = k => X.qui(k) + ' élève' + (X.qui(k) > 1 ? 's' : '');
+  const vide = '<div class="small muted">Rien de mesuré pour l\'instant sur cette période.</div>', saute = Object.entries(X.saute).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const cours = [P.el ? tile(pc(P.late, P.el), 'arrivés en retard', MZ_TARD + ' min ou plus') : '', P.el ? tile(pc(P.early, P.el), 'partis avant la fin', MZ_TARD + ' min ou plus') : '', t0(P.m, 'mains levées'), P.mi ? tile(fmtDur(P.mi), 'd\'élèves au micro') : '', P.vi ? tile(pc(P.ca, P.vi), 'du temps de visio caméra allumée') : '', t0(P.rx, 'réactions envoyées'), t0(X.chat, 'messages dans le chat'), P.rym != null ? tile(P.rym + ' %', 'de rythme juste', 'moyenne des exercices écoutés') : '',
+    X.nDur ? tile((X.reel >= X.prevu ? '+' : '−') + fmtDur(Math.abs(X.reel - X.prevu) / X.nDur), 'par rapport à la durée prévue', 'en moyenne par cours') : '', X.prevues ? tile(pc(X.faites, X.prevues), 'des étapes prévues jouées') : ''].join('');
+  const esp = [T.venue ? tile(nf(T.venue / X.qui('venue'), 1), 'jours de venue par élève', el('venue')) : '', T.s_app ? tile(fmtDur(T.s_app), 'dans leur espace', 'hors exercices') : '', t0(T.rpv, 'replays ouverts', el('rpv') + ' · ' + fmtDur(T.s_replay || 0)), T.exo ? tile(pc(T.exof || 0, T.exo), 'des exercices finis', (T.exof || 0) + ' sur ' + T.exo + ' commencés') : '', t0(T.tabno, 'Tabata sans beatbox', 'pas comptés'), t0(T.hero, 'fois BBX Hero chez eux', (T.herop || 0) + ' parties · ' + fmtDur(T.s_hero || 0)), t0(T.jrec, 'sons enregistrés au jardin', el('jrec')), t0(T.inv, 'sons inventés', el('inv')), t0(T.xp, 'XP gagnés'), t0(T.coffres, 'coffres ouverts', el('coffres')), t0(T.dep, 'gemmes dépensées', 'dont ' + (T.perso || 0) + ' persos'), t0(T.bulle, 'bulles entre élèves'), t0(T.vit, 'profils de camarades ouverts')].join('');
+  const tabs = Object.keys(MZ_TAB).map(k => [k, T['s_t_' + k] || 0]).filter(x => x[1] >= 1).sort((a, b) => b[1] - a[1]), mt = tabs.length ? tabs[0][1] : 1;
+  const dv = [t0(T.dvok, 'devoirs validés par l\'appli'), t0(X.ok, 'devoirs validés par le prof'), t0(T.dvko, 'essais à refaire'), X.delai != null ? tile(X.delai < 48 ? nf(X.delai, 0) + ' h' : nf(X.delai / 24, 1) + ' j', 'pour corriger un devoir', 'une fois sur deux, c\'est plus court') : '', X.ecN ? tile(pc(X.ec, X.ecN), 'des retours audio écoutés', X.ec + ' sur ' + X.ecN + ' écoutés') : '', X.rel ? tile(pc(X.relOk, X.rel), 'de retour après un rappel', X.relOk + ' sur ' + X.rel + ' relancés') : ''].join('');
+  const mic = Object.keys(T).filter(k => k.startsWith('mk_')).sort((a, b) => T[b] - T[a]), pb = X.EL.map(([c, o]) => [c, (o.micko || 0) + (o.visko || 0) + (o.deco || 0) + (o.err || 0)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const tech = [t0(T.micko, 'micro refusé ou en panne', el('micko')), t0(T.visko, 'entrées en visio ratées', el('visko')), t0(T.deco, 'coupures pendant un cours', el('deco')), T.s_net ? tile(fmtDur(T.s_net), 'de visio avec mauvais réseau', el('s_net')) : '', t0(T.err, 'erreurs de l\'appli', el('err'))].join('');
+  const A = scope === 'all' && isAdmin() ? achList().map(x => x[1]).filter(a => { const j = dayKey(new Date(a.t)); return j >= R.d0 && j <= R.d1; }) : [], som = k => A.filter(a => !a.rembourse).reduce((s, a) => s + (+a[k] || 0), 0);
+  return `<div class="stgrid2" id="mzst">
+      <div class="card"><div class="sec dark">Ce qui se passe pendant les cours ${iBtn('mesures')}</div>${cours ? `<div class="sttiles">${cours}</div>` : vide}
+        ${saute.length ? `<div class="small" style="margin-top:8px"><b>Prévu mais pas joué :</b> ${saute.map(([t, n]) => `<span class="ctag">${esc(t)} ${n}</span>`).join(' ')}</div>` : ''}</div>
+      <div class="card"><div class="sec dark">À quoi sert le temps du cours</div>${mesHTML(X.mes) ? `<div class="hint"><span>Cours mesurés :</span> ${X.nMes}</div>${mesHTML(X.mes)}` : vide}</div>
+      <div class="card"><div class="sec dark">Ce que les élèves font dans leur espace</div>${esp ? `<div class="sttiles">${esp}</div>` : vide}
+        ${tabs.length ? `<div class="small" style="margin-top:8px"><b>Temps par onglet</b></div><div class="actt">${tabs.map(([k, s]) => `<div class="actr"><span class="actl">${MZ_TAB[k]}</span><div class="bar"><i style="width:${Math.max(2, Math.round(100 * s / mt))}%"></i></div><span class="tiny actv"><b>${fmtDur(s)}</b></span></div>`).join('')}</div>` : ''}</div>
+      <div class="card"><div class="sec dark">Devoirs, retours et rappels</div>${dv ? `<div class="sttiles">${dv}</div>` : vide}</div>
+      <div class="card"><div class="sec dark">Élèves qui restent, mois par mois</div>${F.length ? `<div class="sttable"><div class="sthead mzf"><span>Mois</span><span>Venus</span><span>Nouveaux</span><span>Revenus du mois d'avant</span></div>${F.slice().reverse().map(x => `<div class="strow mzf"><span><b>${esc(x.l)}</b>${x.cur ? ' <span class="muted small">pas fini</span>' : ''}</span><span>${x.n}</span><span>${x.neuf || '–'}</span><span>${x.av ? `<b>${pc(x.rev, x.av)}</b> <span class="muted small">${x.rev} / ${x.av}</span>` : '–'}</span></div>`).join('')}</div>` : vide}</div>
+      <div class="card"><div class="sec dark">Soucis techniques chez les élèves</div>${tech ? `<div class="sttiles">${tech}</div>` : '<div class="small muted">Aucun souci mesuré sur cette période.</div>'}
+        ${mic.length ? `<div class="small" style="margin-top:8px">${mic.map(k => `<span class="ctag"><span>${esc(MZ_MIC[k.slice(3)] || k.slice(3))}</span> ${T[k]}</span>`).join(' ')}</div>` : ''}${pb.length ? `<div style="margin-top:8px">${stChips(pb.map(x => x[0]), c => (pb.find(x => x[0] === c) || [])[1])}</div>` : ''}</div>
+      ${A.length ? `<div class="card"><div class="sec dark">Achats du site Lyrebird</div><div class="sttiles">${tile(A.length, 'commandes')}${t0(som('m'), 'mois d\'accès')}${t0(som('c'), 'cours achetés')}${t0(som('r'), 'retours achetés')}${t0(A.filter(a => a.rembourse).length, 'remboursées')}</div></div>` : ''}
+    </div>`;
+}
+function mzFicheHTML(code){ // fiche élève : ce mois-ci et depuis le début
+  const now = dayKey(), H = Object.values(HIST.list || {}), col = d0 => { const o = mzEl(code, d0, now), p = mzCours(H.filter(h => h && h.jour >= d0 && (h.eleves || {})[code]).map(h => ({ h, code }))); return { o, p }; }, A = col(now.slice(0, 8) + '01'), B = col('0000-00-00');
+  const L = [['p', 'el', 'Cours mesurés'], ['p', 'late', 'Arrivé en retard'], ['p', 'early', 'Parti avant la fin'], ['p', 'm', 'Mains levées'], ['p', 'mi', 'Temps au micro'], ['p', 'ca', 'Caméra allumée'], ['p', 'rx', 'Réactions envoyées'], ['p', 'rym', 'Rythme juste en cours'], ...Object.keys(MZ_LAB).map(k => ['o', k, MZ_LAB[k]]), ['o', 'xp', 'XP gagnés'], ['o', 'coffres', 'Coffres ouverts'], ['o', 'dvok', 'Devoirs validés par l\'appli'], ['o', 'inv', 'Sons inventés']].filter(([g, k]) => B[g][k]);
+  if(!L.length) return '<div class="small muted">Pas encore de mesure : elles commencent à sa prochaine visite.</div>';
+  const f = (k, v) => !v ? '–' : k === 'mi' || k === 'ca' ? fmtDur(v) : k === 'rym' ? v + ' %' : mzFmt(k, v);
+  return `<div class="sttable"><div class="sthead mzl"><span>Mesure</span><span>Ce mois-ci</span><span>Depuis le début</span></div>${L.map(([g, k, l]) => `<div class="strow mzl"><span>${l}</span><span>${f(k, A[g][k])}</span><span><b>${f(k, B[g][k])}</b></span></div>`).join('')}</div>`;
+}
+function mzCSV(row, R, scope){ // ajouté à l'export des stats
+  const X = mzStats(R, scope), m = s => s ? nf(s / 60, 1) : '', ks = Object.keys(MZ_LAB); row([]);
+  row(['Temps du cours (min)', ...Object.entries(MES_LAB).map(([k, l]) => l + ' : ' + (m(X.mes[k]) || 0))]); row(['Étapes prévues jouées', X.faites + ' / ' + X.prevues]); row(['Messages dans le chat', X.chat]); row(['Retours audio écoutés', X.ec + ' / ' + X.ecN]); row([]);
+  row(['Mois', 'Élèves venus', 'Nouveaux', 'Revenus du mois d\'avant', 'Venus le mois d\'avant']); mzFidelite(scope).forEach(x => row([x.l, x.n, x.neuf, x.rev, x.av])); row([]);
+  row(['Élève', 'Cours mesurés', 'Retards', 'Départs avant la fin', 'Mains levées', 'Micro (min)', 'Caméra (min)', 'Réactions', 'Rythme %', ...ks.map(k => MZ_LAB[k] + (k.startsWith('s_') ? ' (min)' : '')), 'XP gagnés', 'Coffres ouverts', 'Devoirs validés par l\'appli', 'Sons inventés']);
+  const H = R.C.map(c => c.h).filter(Boolean); X.EL.forEach(([c, o]) => { const p = mzCours(H.map(h => ({ h, code:c }))); if(!p.el && !Object.values(o).some(Boolean)) return; row([stNom(c), p.el || '', p.late || '', p.early || '', p.m || '', m(p.mi), m(p.ca), p.rx || '', p.rym == null ? '' : p.rym, ...ks.map(k => k.startsWith('s_') ? m(o[k]) : o[k] || ''), o.xp || '', o.coffres || '', o.dvok || '', o.inv || '']); });
+}
+INFO.mesures = { t:'Ce que l\'appli mesure', l:['Pendant le cours ouvert : qui arrive en retard ou part avant la fin, mains levées, temps au micro, caméra allumée, réactions, messages, et ce qui occupe le temps du cours (jouer, expliquer, questions, pause).', 'Dans l\'espace de l\'élève : jours de venue, temps par onglet, replays ouverts, exercices commencés et finis, jeu, gemmes, soucis de micro ou de connexion.', 'Seulement des nombres : aucun son ni image en plus. Le même détail est sur la fiche de chaque élève et dans l\'export.', 'Ces mesures commencent avec la version 4.42 : les cours d\'avant n\'ont pas ces chiffres.'] };
+{ const st = document.createElement('style'); st.textContent = '.mzf{grid-template-columns:1.4fr .7fr .8fr 1.5fr!important;min-width:0!important}.mzl{grid-template-columns:2fr 1fr 1fr!important;min-width:0!important}'; document.head.appendChild(st); }
 
 // v4.11 : la salle visio du prof (profVisio/{prof}/url) vaut d'office pour toutes ses classes, anciennes, nouvelles, et sa salle de démo.
 // Une classe garde sa propre salle seulement si le prof l'a choisi : classes/{classe}/visioPerso = clé de ce prof (ne vaut plus si la classe change de prof).
