@@ -3248,7 +3248,7 @@ function duelFx(w, big){
    DANS CLASSROOM (v62) — le jeu ouvert par-dessus BBX Classroom (beatbox-hero.html?classroom=1 dans une iframe de la même adresse).
    Échanges par postMessage, seulement avec la page parente de la même origine :
      jeu → Classroom : { bbxHero:'pret', v } · { bbxHero:'resultat', defi, pct, stars, score, miss, extra, leak, dead } · { bbxHero:'fermer' } · { bbxHero:'micro', name, message } (micro refusé : Classroom affiche son aide)
-     Classroom → jeu : { bbxHero:'init', nom, defi?, partie? } · { bbxHero:'go', dans } (v4.39 de Classroom : partie tous ensemble, le 1er clic tombe dans « dans » ms ; avant, le jeu envoie { bbxHero:'partie' } = « je suis prêt »)
+     Classroom → jeu : { bbxHero:'init', nom, defi?, partie? } · { bbxHero:'go', dans } (v4.41 de Classroom : partie tous ensemble, le 1er clic tombe dans « dans » ms ; avant, le jeu envoie { bbxHero:'partie' } = « je suis prêt »)
          defi = { id, nom, phrase:{ n, t, txt, bpm, cyc, niv } } (même format que « Mes cours »)
    La progression (localStorage) est gérée par Classroom : il la range par élève avant d'ouvrir le jeu et après chaque partie.
    Un défi est une phrase du cours « Défis de la classe » (id « classe ») : jouée par crsLaunch, elle reste rejouable dans Mes cours.
